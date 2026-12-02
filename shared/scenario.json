@@ -1,0 +1,365 @@
+{
+  "id": "sprint1-harborfield-demo",
+  "name": "Harborfield Demo Aerodrome",
+  "airportCode": "XHF1",
+  "disclaimer": "SIMULATED scenario for Harborfield Demo Aerodrome. Aircraft positions, activities, runway occupancy, and the event log are scripted. They are not computer-vision detections.",
+  "isSimulated": true,
+  "source": "simulation",
+  "durationSec": 90,
+  "airport": {
+    "viewBox": [0, 0, 1200, 720],
+    "terminal": { "name": "Terminal 1", "x": 140, "y": 36, "width": 920, "height": 78 },
+    "apron": { "name": "Apron", "x": 110, "y": 128, "width": 980, "height": 150 },
+    "runways": [
+      {
+        "id": "rwy-09-27",
+        "name": "09/27",
+        "x": 70,
+        "y": 437,
+        "width": 1060,
+        "height": 58,
+        "ends": ["09", "27"],
+        "heading": 90
+      },
+      {
+        "id": "rwy-18-36",
+        "name": "18/36",
+        "x": 612,
+        "y": 330,
+        "width": 58,
+        "height": 350,
+        "ends": ["18", "36"],
+        "heading": 180
+      }
+    ],
+    "taxiways": [
+      { "id": "TWY-A", "name": "A", "width": 28, "points": [[120, 310], [1080, 310]] },
+      { "id": "TWY-B", "name": "B", "width": 26, "points": [[230, 310], [230, 437]] },
+      { "id": "TWY-C", "name": "C", "width": 26, "points": [[960, 310], [960, 437]] }
+    ],
+    "stands": [
+      { "id": "S1", "name": "S1", "cx": 200, "cy": 182, "width": 68, "height": 50, "heading": 180 },
+      { "id": "S2", "name": "S2", "cx": 320, "cy": 182, "width": 68, "height": 50, "heading": 180 },
+      { "id": "S3", "name": "S3", "cx": 440, "cy": 182, "width": 68, "height": 50, "heading": 180 },
+      { "id": "S4", "name": "S4", "cx": 560, "cy": 182, "width": 68, "height": 50, "heading": 180 },
+      { "id": "S5", "name": "S5", "cx": 680, "cy": 182, "width": 68, "height": 50, "heading": 180 },
+      { "id": "S6", "name": "S6", "cx": 800, "cy": 182, "width": 68, "height": 50, "heading": 180 },
+      { "id": "S7", "name": "S7", "cx": 920, "cy": 182, "width": 68, "height": 50, "heading": 180 },
+      { "id": "S8", "name": "S8", "cx": 1040, "cy": 182, "width": 68, "height": 50, "heading": 180 }
+    ],
+    "zones": [
+      {
+        "id": "zone-rwy-09-27",
+        "name": "Runway 09/27",
+        "kind": "runway",
+        "coordinateSpace": "schematic",
+        "polygon": [[70, 437], [1130, 437], [1130, 495], [70, 495]]
+      },
+      {
+        "id": "zone-rwy-18-36",
+        "name": "Runway 18/36",
+        "kind": "runway",
+        "coordinateSpace": "schematic",
+        "polygon": [[612, 330], [670, 330], [670, 680], [612, 680]]
+      },
+      {
+        "id": "zone-twy-a",
+        "name": "Taxiway A",
+        "kind": "taxiway",
+        "coordinateSpace": "schematic",
+        "polygon": [[120, 296], [1080, 296], [1080, 324], [120, 324]]
+      },
+      {
+        "id": "zone-twy-b",
+        "name": "Taxiway B",
+        "kind": "taxiway",
+        "coordinateSpace": "schematic",
+        "polygon": [[217, 310], [243, 310], [243, 437], [217, 437]]
+      },
+      {
+        "id": "zone-twy-c",
+        "name": "Taxiway C",
+        "kind": "taxiway",
+        "coordinateSpace": "schematic",
+        "polygon": [[947, 310], [973, 310], [973, 437], [947, 437]]
+      },
+      {
+        "id": "zone-apron",
+        "name": "Apron",
+        "kind": "apron",
+        "coordinateSpace": "schematic",
+        "polygon": [[110, 128], [1090, 128], [1090, 278], [110, 278]]
+      },
+      {
+        "id": "zone-hold-b",
+        "name": "Hold short B",
+        "kind": "hold_short",
+        "coordinateSpace": "schematic",
+        "polygon": [[217, 400], [243, 400], [243, 430], [217, 430]]
+      },
+      {
+        "id": "zone-hold-c",
+        "name": "Hold short C",
+        "kind": "hold_short",
+        "coordinateSpace": "schematic",
+        "polygon": [[947, 400], [973, 400], [973, 430], [947, 430]]
+      },
+      {
+        "id": "zone-stand-s2",
+        "name": "Stand S2",
+        "kind": "stand",
+        "coordinateSpace": "schematic",
+        "polygon": [[286, 157], [354, 157], [354, 207], [286, 207]]
+      },
+      {
+        "id": "zone-stand-s7",
+        "name": "Stand S7",
+        "kind": "stand",
+        "coordinateSpace": "schematic",
+        "polygon": [[886, 157], [954, 157], [954, 207], [886, 207]]
+      }
+    ]
+  },
+  "aircraft": [
+    {
+      "id": "ac-101",
+      "callsign": "AVN101",
+      "registration": "DEMO101",
+      "aircraftType": "A320",
+      "keyframes": [
+        { "t": 0, "x": 320, "y": 182, "heading": 180, "speedKts": 0, "activity": "parked", "visible": true, "standId": "S2", "locationLabel": "Stand S2" },
+        { "t": 90, "x": 320, "y": 182, "heading": 180, "speedKts": 0, "activity": "parked", "visible": true, "standId": "S2", "locationLabel": "Stand S2" }
+      ]
+    },
+    {
+      "id": "ac-440",
+      "callsign": "AVN440",
+      "registration": "DEMO440",
+      "aircraftType": "E190",
+      "keyframes": [
+        { "t": 0, "x": 920, "y": 182, "heading": 180, "speedKts": 0, "activity": "parked", "visible": true, "standId": "S7", "locationLabel": "Stand S7" },
+        { "t": 90, "x": 920, "y": 182, "heading": 180, "speedKts": 0, "activity": "parked", "visible": true, "standId": "S7", "locationLabel": "Stand S7" }
+      ]
+    },
+    {
+      "id": "ac-204",
+      "callsign": "AVN204",
+      "registration": "DEMO204",
+      "aircraftType": "B738",
+      "keyframes": [
+        { "t": 0, "x": 680, "y": 214, "heading": 180, "speedKts": 8, "activity": "taxiing", "visible": true, "standId": "S5", "locationLabel": "Leaving stand S5" },
+        { "t": 7, "x": 680, "y": 310, "heading": 180, "speedKts": 12, "activity": "taxiing", "visible": true, "standId": null, "locationLabel": "Taxiway A" },
+        { "t": 10, "x": 720, "y": 310, "heading": 90, "speedKts": 14, "activity": "taxiing", "visible": true, "standId": null, "locationLabel": "Taxiway A" },
+        { "t": 26, "x": 960, "y": 310, "heading": 90, "speedKts": 15, "activity": "taxiing", "visible": true, "standId": null, "locationLabel": "Taxiway A" },
+        { "t": 30, "x": 960, "y": 348, "heading": 180, "speedKts": 12, "activity": "taxiing", "visible": true, "standId": null, "locationLabel": "Taxiway C" },
+        { "t": 40, "x": 960, "y": 408, "heading": 180, "speedKts": 5, "activity": "taxiing", "visible": true, "standId": null, "locationLabel": "Hold short RWY 27" },
+        { "t": 90, "x": 960, "y": 408, "heading": 180, "speedKts": 0, "activity": "taxiing", "visible": true, "standId": null, "locationLabel": "Hold short RWY 27" }
+      ]
+    },
+    {
+      "id": "ac-318",
+      "callsign": "AVN318",
+      "registration": "DEMO318",
+      "aircraftType": "A321",
+      "keyframes": [
+        { "t": 0, "x": 150, "y": 466, "heading": 90, "speedKts": 0, "activity": "taxiing", "visible": true, "standId": null, "locationLabel": "Lined up RWY 09" },
+        { "t": 5, "x": 150, "y": 466, "heading": 90, "speedKts": 0, "activity": "taxiing", "visible": true, "standId": null, "locationLabel": "Lined up RWY 09" },
+        { "t": 6, "x": 170, "y": 466, "heading": 90, "speedKts": 30, "activity": "taking_off", "visible": true, "standId": null, "locationLabel": "Takeoff roll RWY 09" },
+        { "t": 12, "x": 480, "y": 466, "heading": 90, "speedKts": 110, "activity": "taking_off", "visible": true, "standId": null, "locationLabel": "Takeoff roll RWY 09" },
+        { "t": 18, "x": 800, "y": 466, "heading": 90, "speedKts": 150, "activity": "taking_off", "visible": true, "standId": null, "locationLabel": "Takeoff roll RWY 09" },
+        { "t": 22, "x": 1040, "y": 458, "heading": 78, "speedKts": 165, "activity": "taking_off", "visible": true, "standId": null, "locationLabel": "Rotate RWY 09" },
+        { "t": 27, "x": 1165, "y": 400, "heading": 60, "speedKts": 175, "activity": "taking_off", "visible": true, "standId": null, "locationLabel": "Departing" },
+        { "t": 32, "x": 1230, "y": 340, "heading": 50, "speedKts": 180, "activity": "taking_off", "visible": false, "standId": null, "locationLabel": "Departed" },
+        { "t": 90, "x": 1230, "y": 340, "heading": 50, "speedKts": 0, "activity": "taking_off", "visible": false, "standId": null, "locationLabel": "Departed" }
+      ]
+    },
+    {
+      "id": "ac-512",
+      "callsign": "AVN512",
+      "registration": "DEMO512",
+      "aircraftType": "A20N",
+      "keyframes": [
+        { "t": 0, "x": 1160, "y": 466, "heading": 270, "speedKts": 0, "activity": "landing", "visible": false, "standId": null, "locationLabel": "Inbound — off scope" },
+        { "t": 44, "x": 1160, "y": 466, "heading": 270, "speedKts": 140, "activity": "landing", "visible": false, "standId": null, "locationLabel": "Inbound — off scope" },
+        { "t": 45, "x": 1135, "y": 466, "heading": 270, "speedKts": 140, "activity": "landing", "visible": true, "standId": null, "locationLabel": "Short final RWY 27" },
+        { "t": 47, "x": 1000, "y": 466, "heading": 270, "speedKts": 130, "activity": "landing", "visible": true, "standId": null, "locationLabel": "Rollout RWY 27" },
+        { "t": 58, "x": 620, "y": 466, "heading": 270, "speedKts": 90, "activity": "landing", "visible": true, "standId": null, "locationLabel": "Rollout RWY 27" },
+        { "t": 70, "x": 300, "y": 466, "heading": 270, "speedKts": 30, "activity": "landing", "visible": true, "standId": null, "locationLabel": "Rollout RWY 27" },
+        { "t": 76, "x": 230, "y": 466, "heading": 270, "speedKts": 14, "activity": "landing", "visible": true, "standId": null, "locationLabel": "Rollout RWY 27" },
+        { "t": 81, "x": 230, "y": 408, "heading": 0, "speedKts": 12, "activity": "taxiing", "visible": true, "standId": null, "locationLabel": "Taxiway B" },
+        { "t": 88, "x": 230, "y": 310, "heading": 0, "speedKts": 10, "activity": "taxiing", "visible": true, "standId": null, "locationLabel": "Taxiway A" },
+        { "t": 90, "x": 260, "y": 310, "heading": 90, "speedKts": 0, "activity": "taxiing", "visible": true, "standId": null, "locationLabel": "Taxiway A" }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "evt-101-parked",
+      "t": 0,
+      "severity": "info",
+      "aircraftId": "ac-101",
+      "runwayId": null,
+      "activity": "parked",
+      "title": "AVN101 parked at Stand S2",
+      "message": "Simulated: AVN101 stays parked at Stand S2. This is not a detection.",
+      "isSimulated": true,
+      "source": "simulation"
+    },
+    {
+      "id": "evt-440-parked",
+      "t": 0,
+      "severity": "info",
+      "aircraftId": "ac-440",
+      "runwayId": null,
+      "activity": "parked",
+      "title": "AVN440 parked at Stand S7",
+      "message": "Simulated: AVN440 stays parked at Stand S7. This is not a detection.",
+      "isSimulated": true,
+      "source": "simulation"
+    },
+    {
+      "id": "evt-318-lineup",
+      "t": 0,
+      "severity": "caution",
+      "aircraftId": "ac-318",
+      "runwayId": "rwy-09-27",
+      "activity": "taxiing",
+      "title": "AVN318 lined up on Runway 09",
+      "message": "Simulated: AVN318 is lined up on Runway 09. Runway 09/27 is occupied. This is not a detection.",
+      "isSimulated": true,
+      "source": "simulation"
+    },
+    {
+      "id": "evt-204-out",
+      "t": 0,
+      "severity": "info",
+      "aircraftId": "ac-204",
+      "runwayId": null,
+      "activity": "taxiing",
+      "title": "AVN204 taxiing from Stand S5",
+      "message": "Simulated: AVN204 is taxiing out from Stand S5. This is not a detection.",
+      "isSimulated": true,
+      "source": "simulation"
+    },
+    {
+      "id": "evt-318-roll",
+      "t": 6,
+      "severity": "caution",
+      "aircraftId": "ac-318",
+      "runwayId": "rwy-09-27",
+      "activity": "taking_off",
+      "title": "AVN318 takeoff roll on Runway 09",
+      "message": "Simulated: AVN318 begins its takeoff roll on Runway 09. This is not a detection.",
+      "isSimulated": true,
+      "source": "simulation"
+    },
+    {
+      "id": "evt-204-alpha",
+      "t": 10,
+      "severity": "info",
+      "aircraftId": "ac-204",
+      "runwayId": null,
+      "activity": "taxiing",
+      "title": "AVN204 established on Taxiway A",
+      "message": "Simulated: AVN204 is taxiing east on Taxiway A. This is not a detection.",
+      "isSimulated": true,
+      "source": "simulation"
+    },
+    {
+      "id": "evt-318-cross",
+      "t": 15,
+      "severity": "caution",
+      "aircraftId": "ac-318",
+      "runwayId": "rwy-18-36",
+      "activity": "taking_off",
+      "title": "AVN318 crossing Runway 18/36",
+      "message": "Simulated: AVN318's takeoff roll crosses Runway 18/36. This is not a detection.",
+      "isSimulated": true,
+      "source": "simulation"
+    },
+    {
+      "id": "evt-318-rotate",
+      "t": 22,
+      "severity": "caution",
+      "aircraftId": "ac-318",
+      "runwayId": "rwy-09-27",
+      "activity": "taking_off",
+      "title": "AVN318 rotating on Runway 09",
+      "message": "Simulated: AVN318 rotates and leaves the runway heading. This is not a detection.",
+      "isSimulated": true,
+      "source": "simulation"
+    },
+    {
+      "id": "evt-204-charlie",
+      "t": 30,
+      "severity": "info",
+      "aircraftId": "ac-204",
+      "runwayId": null,
+      "activity": "taxiing",
+      "title": "AVN204 turning onto Taxiway C",
+      "message": "Simulated: AVN204 turns south onto Taxiway C. This is not a detection.",
+      "isSimulated": true,
+      "source": "simulation"
+    },
+    {
+      "id": "evt-318-departed",
+      "t": 32,
+      "severity": "info",
+      "aircraftId": "ac-318",
+      "runwayId": "rwy-09-27",
+      "activity": "taking_off",
+      "title": "AVN318 departed",
+      "message": "Simulated: AVN318 is clear of Runway 09/27 and off the schematic. This is not a detection.",
+      "isSimulated": true,
+      "source": "simulation"
+    },
+    {
+      "id": "evt-204-hold",
+      "t": 40,
+      "severity": "caution",
+      "aircraftId": "ac-204",
+      "runwayId": "rwy-09-27",
+      "activity": "taxiing",
+      "title": "AVN204 holding short of Runway 27",
+      "message": "Simulated: AVN204 holds short of Runway 27 on Taxiway C. This is not a detection.",
+      "isSimulated": true,
+      "source": "simulation"
+    },
+    {
+      "id": "evt-512-final",
+      "t": 45,
+      "severity": "caution",
+      "aircraftId": "ac-512",
+      "runwayId": "rwy-09-27",
+      "activity": "landing",
+      "title": "AVN512 on short final Runway 27",
+      "message": "Simulated: AVN512 appears on short final for Runway 27. This is not a detection.",
+      "isSimulated": true,
+      "source": "simulation"
+    },
+    {
+      "id": "evt-512-touch",
+      "t": 47,
+      "severity": "caution",
+      "aircraftId": "ac-512",
+      "runwayId": "rwy-09-27",
+      "activity": "landing",
+      "title": "AVN512 touched down on Runway 27",
+      "message": "Simulated: AVN512 touches down on Runway 27. Runway 09/27 is occupied. This is not a detection.",
+      "isSimulated": true,
+      "source": "simulation"
+    },
+    {
+      "id": "evt-512-vacate",
+      "t": 81,
+      "severity": "info",
+      "aircraftId": "ac-512",
+      "runwayId": "rwy-09-27",
+      "activity": "taxiing",
+      "title": "AVN512 vacated via Taxiway B",
+      "message": "Simulated: AVN512 has vacated Runway 09/27 onto Taxiway B. This is not a detection.",
+      "isSimulated": true,
+      "source": "simulation"
+    }
+  ]
+}

@@ -1,0 +1,437 @@
+{
+  "mappingVersion": "0.1.2",
+  "verified": false,
+  "officialAvssClassIds": false,
+  "trainingUse": "unresolved",
+  "trainingAuthorized": false,
+  "measuredAccuracy": null,
+  "readiness": "BLOCK",
+  "approvedMapping": [
+    {
+      "id": 0,
+      "name": "airport terminal",
+      "status": "case-alias-accepted",
+      "proposedFrom": [
+        "airport terminal",
+        "Airport terminal"
+      ],
+      "officialAvssClassId": null
+    },
+    {
+      "id": 1,
+      "name": "apron",
+      "status": "case-alias-accepted",
+      "proposedFrom": [
+        "apron",
+        "Apron"
+      ],
+      "officialAvssClassId": null
+    },
+    {
+      "id": 2,
+      "name": "background",
+      "status": "proposed",
+      "proposedFrom": [
+        "background"
+      ],
+      "officialAvssClassId": null
+    },
+    {
+      "id": 3,
+      "name": "boarding bridge",
+      "status": "proposed",
+      "proposedFrom": [
+        "boarding bridge"
+      ],
+      "officialAvssClassId": null
+    },
+    {
+      "id": 4,
+      "name": "boarding bridge car",
+      "status": "case-alias-accepted",
+      "proposedFrom": [
+        "boarding bridge car",
+        "Boarding bridge car"
+      ],
+      "officialAvssClassId": null
+    },
+    {
+      "id": 5,
+      "name": "bus",
+      "status": "proposed",
+      "proposedFrom": [
+        "bus"
+      ],
+      "officialAvssClassId": null
+    },
+    {
+      "id": 6,
+      "name": "car",
+      "status": "proposed",
+      "proposedFrom": [
+        "car"
+      ],
+      "officialAvssClassId": null
+    },
+    {
+      "id": 7,
+      "name": "container",
+      "status": "proposed",
+      "proposedFrom": [
+        "container"
+      ],
+      "officialAvssClassId": null
+    },
+    {
+      "id": 8,
+      "name": "landmark",
+      "status": "case-alias-accepted",
+      "proposedFrom": [
+        "landmark",
+        "Landmark"
+      ],
+      "officialAvssClassId": null
+    },
+    {
+      "id": 9,
+      "name": "lawn",
+      "status": "case-alias-accepted",
+      "proposedFrom": [
+        "lawn",
+        "Lawn"
+      ],
+      "officialAvssClassId": null
+    },
+    {
+      "id": 10,
+      "name": "liaison road",
+      "status": "case-alias-accepted",
+      "proposedFrom": [
+        "liaison road",
+        "Liaison road"
+      ],
+      "officialAvssClassId": null
+    },
+    {
+      "id": 11,
+      "name": "other car",
+      "status": "case-alias-accepted",
+      "proposedFrom": [
+        "other car",
+        "Other Car"
+      ],
+      "officialAvssClassId": null
+    },
+    {
+      "id": 12,
+      "name": "person",
+      "status": "proposed",
+      "proposedFrom": [
+        "person"
+      ],
+      "officialAvssClassId": null
+    },
+    {
+      "id": 13,
+      "name": "plane",
+      "status": "proposed",
+      "proposedFrom": [
+        "plane"
+      ],
+      "officialAvssClassId": null
+    },
+    {
+      "id": 14,
+      "name": "pole",
+      "status": "case-alias-accepted",
+      "proposedFrom": [
+        "pole",
+        "Pole"
+      ],
+      "officialAvssClassId": null
+    },
+    {
+      "id": 15,
+      "name": "runway",
+      "status": "case-alias-accepted",
+      "proposedFrom": [
+        "runway",
+        "Runway"
+      ],
+      "officialAvssClassId": null
+    },
+    {
+      "id": 16,
+      "name": "security post",
+      "status": "proposed",
+      "proposedFrom": [
+        "security post"
+      ],
+      "officialAvssClassId": null
+    },
+    {
+      "id": 17,
+      "name": "signs",
+      "status": "proposed",
+      "proposedFrom": [
+        "signs"
+      ],
+      "officialAvssClassId": null
+    },
+    {
+      "id": 18,
+      "name": "sky",
+      "status": "proposed",
+      "proposedFrom": [
+        "sky"
+      ],
+      "officialAvssClassId": null
+    },
+    {
+      "id": 19,
+      "name": "tractor",
+      "status": "proposed",
+      "proposedFrom": [
+        "tractor"
+      ],
+      "officialAvssClassId": null
+    }
+  ],
+  "uncertainClasses": [
+    "car / other car",
+    "car / boarding bridge car",
+    "boarding bridge / boarding bridge car"
+  ],
+  "polygonRepairs": {
+    "candidates": 270,
+    "approved": 0,
+    "applied": 0,
+    "sourceModified": false,
+    "datasetCreated": false,
+    "note": "No repair has been written into a mask. Application requires reviewed true, an operator note, and approved true on each accepted row."
+  },
+  "cameraGrouping": {
+    "camerasConfirmed": false,
+    "independenceInferred": false,
+    "possibleOverlaps": [],
+    "overlapResult": "No sampled pair met the overlap threshold. This is not proof that the folders are independent cameras."
+  },
+  "candidateSplit": {
+    "provisional": true,
+    "groupsConfirmed": false,
+    "recommended": {
+      "train": [
+        "001",
+        "004",
+        "006"
+      ],
+      "val": "002",
+      "test": "003"
+    },
+    "frameCounts": {
+      "train": 1662,
+      "val": 735,
+      "test": 199
+    },
+    "missingClasses": {
+      "train": [
+        "bus",
+        "container",
+        "security post"
+      ],
+      "val": [
+        "boarding bridge",
+        "boarding bridge car",
+        "bus",
+        "container",
+        "other car",
+        "person",
+        "security post",
+        "signs",
+        "tractor"
+      ],
+      "test": [
+        "airport terminal",
+        "boarding bridge",
+        "tractor"
+      ]
+    },
+    "missingClassCount": 15
+  },
+  "classCoverage": {
+    "labels": {
+      "frameCounts": {
+        "001": 755,
+        "002": 735,
+        "003": 199,
+        "004": 239,
+        "006": 668
+      },
+      "classes": [
+        "airport terminal",
+        "apron",
+        "background",
+        "boarding bridge",
+        "boarding bridge car",
+        "bus",
+        "car",
+        "container",
+        "landmark",
+        "lawn",
+        "liaison road",
+        "other car",
+        "person",
+        "plane",
+        "pole",
+        "runway",
+        "security post",
+        "signs",
+        "sky",
+        "tractor"
+      ],
+      "bySequence": {
+        "001": [
+          "apron",
+          "background",
+          "car",
+          "landmark",
+          "lawn",
+          "liaison road",
+          "person",
+          "plane",
+          "pole",
+          "tractor"
+        ],
+        "002": [
+          "airport terminal",
+          "apron",
+          "background",
+          "car",
+          "landmark",
+          "lawn",
+          "liaison road",
+          "plane",
+          "pole",
+          "runway",
+          "sky"
+        ],
+        "003": [
+          "apron",
+          "background",
+          "boarding bridge car",
+          "bus",
+          "car",
+          "container",
+          "landmark",
+          "lawn",
+          "liaison road",
+          "other car",
+          "person",
+          "plane",
+          "pole",
+          "runway",
+          "security post",
+          "signs",
+          "sky"
+        ],
+        "004": [
+          "airport terminal",
+          "apron",
+          "background",
+          "boarding bridge",
+          "landmark",
+          "lawn",
+          "liaison road",
+          "other car",
+          "plane",
+          "pole",
+          "runway",
+          "sky",
+          "tractor"
+        ],
+        "006": [
+          "apron",
+          "background",
+          "boarding bridge car",
+          "car",
+          "lawn",
+          "person",
+          "plane",
+          "pole",
+          "signs",
+          "sky",
+          "tractor"
+        ]
+      }
+    },
+    "pixels": {
+      "present": true,
+      "classIdsBySplit": {
+        "test": [
+          0,
+          1,
+          2,
+          3,
+          8,
+          9,
+          10,
+          11,
+          13,
+          14,
+          15,
+          18,
+          19
+        ],
+        "train": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "val": [
+          1,
+          2,
+          4,
+          6,
+          9,
+          12,
+          13,
+          14,
+          17,
+          18,
+          19
+        ]
+      }
+    }
+  },
+  "license": {
+    "trainingUse": "unresolved",
+    "licenseApplied": false,
+    "documents": [],
+    "note": "No supplied document was copied onto the mapping as a training authorization. trainingUse stays unresolved when data-use terms are missing or unapplied."
+  },
+  "remainingHumanDecisions": [
+    "Decide car / other car, car / boarding bridge car, and boarding bridge / boarding bridge car.",
+    "Attest the 20 AirportVision research ids. That attestation does not set verified and does not assign official AVSS ids.",
+    "Approve or reject each of the polygon repair candidates. Group actions apply only after that group is reviewed.",
+    "Record the camera relationship for every folder pair. Do not treat a failed overlap test as independence.",
+    "Approve or replace the provisional folder split.",
+    "Supply the data-use terms before trainingUse can leave unresolved."
+  ],
+  "nextAction": "Complete the human reviews listed here. Do not start AVSS training while readiness is BLOCK."
+}

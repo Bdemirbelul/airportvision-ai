@@ -1,0 +1,48 @@
+{
+  "label": "before-scheduled-change",
+  "policy": "adaptive-small-box",
+  "frames": 30,
+  "width": 1440,
+  "height": 1080,
+  "fps": 25.0,
+  "device": "cuda",
+  "tiledFrames": 30,
+  "enhancedFrames": 0,
+  "enhancedFramesKept": 0,
+  "detections": 103,
+  "tracks": 4,
+  "inferenceWallSec": 32.072,
+  "decodeWallSec": 0.352,
+  "stageSec": {
+    "bytetrack": 0.1805,
+    "disk_write_source": 0.7584,
+    "export_wall": 0.9063,
+    "full_frame_yolo": 19.4666,
+    "mp4_encode": 0.0813,
+    "nms_and_remap": 0.0089,
+    "overlay": 0.0388,
+    "segmentation": 0.8185,
+    "tiled_yolo": 10.2952,
+    "video_decode": 0.3032
+  },
+  "stageCalls": {
+    "video_decode": 30,
+    "full_frame_yolo": 30,
+    "tiled_yolo": 120,
+    "nms_and_remap": 30,
+    "bytetrack": 30,
+    "segmentation": 1,
+    "disk_write_source": 1,
+    "overlay": 30,
+    "mp4_encode": 30,
+    "export_wall": 1
+  },
+  "gpuPeakMb": 1928.74,
+  "gpuSamples": {
+    "count": 110,
+    "meanGpuPct": 28.7,
+    "maxGpuPct": 77.0,
+    "maxUsedMb": 3332.0
+  },
+  "note": "Stage times use CUDA synchronization around GPU calls. Detection counts are not accuracy."
+}

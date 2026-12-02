@@ -1,0 +1,14 @@
+{
+  "experiment": "baseline",
+  "seed": 4101,
+  "epochs": 40,
+  "patience": 8,
+  "batchSize": 4,
+  "learningRate": 0.0001,
+  "amp": true,
+  "ignoreIndex": 255,
+  "numClasses": 20,
+  "pretrained": true,
+  "dataset": null,
+  "notes": "FCN-ResNet50 with an ImageNet backbone when pretrained is true and the dataset gate is open. The 20-class head is initialized for this label set. This file does not authorize AVSS training."
+}

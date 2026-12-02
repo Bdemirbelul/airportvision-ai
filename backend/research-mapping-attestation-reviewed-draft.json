@@ -1,0 +1,133 @@
+{
+  "verified": false,
+  "officialAvssClassIds": false,
+  "officialAvssVerification": false,
+  "trainingUse": "unresolved",
+  "researchAttestation": {
+    "checked": false,
+    "note": "All 20 proposed AirportVision research class IDs have approve-research-id decisions. The source sample crops and semantic distinctions have not been independently verified in this file; operator visual attestation remains pending. These are not official AVSS class IDs. Dataset training-use rights remain unresolved.",
+    "recordsVerifiedFlag": false
+  },
+  "classes": [
+    {
+      "id": 0,
+      "name": "airport terminal",
+      "operatorDecision": "approve-research-id",
+      "officialAvssClassId": null
+    },
+    {
+      "id": 1,
+      "name": "apron",
+      "operatorDecision": "approve-research-id",
+      "officialAvssClassId": null
+    },
+    {
+      "id": 2,
+      "name": "background",
+      "operatorDecision": "approve-research-id",
+      "officialAvssClassId": null
+    },
+    {
+      "id": 3,
+      "name": "boarding bridge",
+      "operatorDecision": "approve-research-id",
+      "officialAvssClassId": null
+    },
+    {
+      "id": 4,
+      "name": "boarding bridge car",
+      "operatorDecision": "approve-research-id",
+      "officialAvssClassId": null
+    },
+    {
+      "id": 5,
+      "name": "bus",
+      "operatorDecision": "approve-research-id",
+      "officialAvssClassId": null
+    },
+    {
+      "id": 6,
+      "name": "car",
+      "operatorDecision": "approve-research-id",
+      "officialAvssClassId": null
+    },
+    {
+      "id": 7,
+      "name": "container",
+      "operatorDecision": "approve-research-id",
+      "officialAvssClassId": null
+    },
+    {
+      "id": 8,
+      "name": "landmark",
+      "operatorDecision": "approve-research-id",
+      "officialAvssClassId": null
+    },
+    {
+      "id": 9,
+      "name": "lawn",
+      "operatorDecision": "approve-research-id",
+      "officialAvssClassId": null
+    },
+    {
+      "id": 10,
+      "name": "liaison road",
+      "operatorDecision": "approve-research-id",
+      "officialAvssClassId": null
+    },
+    {
+      "id": 11,
+      "name": "other car",
+      "operatorDecision": "approve-research-id",
+      "officialAvssClassId": null
+    },
+    {
+      "id": 12,
+      "name": "person",
+      "operatorDecision": "approve-research-id",
+      "officialAvssClassId": null
+    },
+    {
+      "id": 13,
+      "name": "plane",
+      "operatorDecision": "approve-research-id",
+      "officialAvssClassId": null
+    },
+    {
+      "id": 14,
+      "name": "pole",
+      "operatorDecision": "approve-research-id",
+      "officialAvssClassId": null
+    },
+    {
+      "id": 15,
+      "name": "runway",
+      "operatorDecision": "approve-research-id",
+      "officialAvssClassId": null
+    },
+    {
+      "id": 16,
+      "name": "security post",
+      "operatorDecision": "approve-research-id",
+      "officialAvssClassId": null
+    },
+    {
+      "id": 17,
+      "name": "signs",
+      "operatorDecision": "approve-research-id",
+      "officialAvssClassId": null
+    },
+    {
+      "id": 18,
+      "name": "sky",
+      "operatorDecision": "approve-research-id",
+      "officialAvssClassId": null
+    },
+    {
+      "id": 19,
+      "name": "tractor",
+      "operatorDecision": "approve-research-id",
+      "officialAvssClassId": null
+    }
+  ]
+}

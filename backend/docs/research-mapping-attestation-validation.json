@@ -1,0 +1,35 @@
+{
+  "mappingVersion": "0.1.2",
+  "classCount": 20,
+  "decisionCount": 20,
+  "decisionsApproveResearchId": 20,
+  "allApproveResearchId": true,
+  "idsMatchMap": true,
+  "distinctIdsPreserved": true,
+  "distinctIds": {
+    "boarding bridge": 3,
+    "boarding bridge car": 4,
+    "car": 6,
+    "other car": 11
+  },
+  "verified": false,
+  "officialAvssClassIds": false,
+  "officialAvssVerification": false,
+  "trainingUse": "unresolved",
+  "researchAttestationChecked": false,
+  "researchAttestationRecorded": false,
+  "independentVerificationComplete": false,
+  "ignoredVerificationClaim": false,
+  "ignoredTrainingClaim": false,
+  "mapUpdated": false,
+  "sourceAnnotationsModified": false,
+  "datasetsModified": false,
+  "trainingStarted": false,
+  "problems": [],
+  "attestationNote": "All 20 proposed AirportVision research class IDs have approve-research-id decisions. The source sample crops and semantic distinctions have not been independently verified in this file; operator visual attestation remains pending. These are not official AVSS class IDs. Dataset training-use rights remain unresolved.",
+  "missingAttestations": [
+    "Operator visual attestation is unchecked. Independent review of the source crops and semantic distinctions has not been recorded.",
+    "AVSS training permission has not been established. trainingUse stays unresolved."
+  ],
+  "note": "Class decisions were checked against the research map. verified stays false and trainingUse stays unresolved. No official AVSS class id was assigned."
+}

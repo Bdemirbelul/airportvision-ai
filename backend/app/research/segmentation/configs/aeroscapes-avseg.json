@@ -1,0 +1,17 @@
+{
+  "experiment": "avseg",
+  "seed": 4101,
+  "epochs": 30,
+  "patience": 7,
+  "batchSize": 4,
+  "learningRate": 0.0003,
+  "weightDecay": 0.01,
+  "optimizer": "adamw",
+  "amp": true,
+  "ignoreIndex": 255,
+  "numClasses": 12,
+  "pretrained": false,
+  "imageSize": 512,
+  "dataset": "data/segmentation-datasets/aeroscapes-seg-0.1.0",
+  "notes": "AirportVision-Seg trained on AeroScapes. Class ids are the AeroScapes ids, not the 20 AVSS research ids."
+}

@@ -1,0 +1,6 @@
+{
+  "trainingUse": "unresolved",
+  "licenseApplied": false,
+  "documents": [],
+  "note": "No supplied document was copied onto the mapping as a training authorization. trainingUse stays unresolved when data-use terms are missing or unapplied."
+}

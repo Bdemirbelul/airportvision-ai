@@ -1,0 +1,32 @@
+{
+  "model": "yolo11m.pt",
+  "imageSize": 960,
+  "confidence": 0.2,
+  "iou": 0.5,
+  "selectedTiling": "off",
+  "selectedInterval": null,
+  "accuracyStatus": "unverified",
+  "tunedOn": null,
+  "validationMetrics": null,
+  "heldOutMetrics": null,
+  "reason": "Full-frame YOLO11m 960 is the performance baseline because the warm 30-frame prefix took 2.5189 seconds with 0 internal track gaps. Scheduled interval 8 took 3.9932 seconds with 22 gaps, and interval 4 took 5.4534 seconds with 20 gaps. Box counts are not precision or recall. Held-out frames were not scored.",
+  "evidence": {
+    "fullFrameSeconds": 2.5189,
+    "fullFrameGaps": 0,
+    "interval8Seconds": 3.9932,
+    "interval8Gaps": 22,
+    "interval4Seconds": 5.4534,
+    "interval4Gaps": 20
+  },
+  "readiness": {
+    "status": "unreviewed",
+    "validationFrames": 18,
+    "approvedValidation": 0,
+    "heldOutFrames": 6
+  },
+  "prelabels": {
+    "frames": 24,
+    "unverifiedPrelabels": 24,
+    "approvedFrames": 0
+  }
+}

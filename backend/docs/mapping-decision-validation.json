@@ -1,0 +1,44 @@
+{
+  "mappingVersion": "0.1.2",
+  "verified": false,
+  "officialAvssClassIds": false,
+  "trainingUse": "unresolved",
+  "mappingVerified": false,
+  "classCount": 20,
+  "researchClassIdsPreserved": true,
+  "distinctCategories": {
+    "boarding bridge": 3,
+    "boarding bridge car": 4,
+    "car": 6,
+    "other car": 11
+  },
+  "caseMergesAccepted": [
+    "airport terminal",
+    "apron",
+    "boarding bridge car",
+    "landmark",
+    "lawn",
+    "liaison road",
+    "other car",
+    "pole",
+    "runway"
+  ],
+  "unresolved": [],
+  "errors": [],
+  "ignoredVerificationClaim": false,
+  "decisionsApplied": true,
+  "sourceAnnotationsModified": false,
+  "trainingStarted": false,
+  "remainingBeforeTraining": [
+    "mappingVerified is false. This review does not verify the 20 research classes.",
+    "trainingUse is unresolved. It was not set to allowed.",
+    "Official AVSS class ids were not assigned.",
+    "License and usage terms are empty.",
+    "Sequence folders are not confirmed as independent cameras.",
+    "car, other car, boarding bridge, and boarding bridge car remain separate classes.",
+    "Synonym pair car / other car is still needs-approval. The names were not merged.",
+    "Synonym pair car / boarding bridge car is still needs-approval. The names were not merged.",
+    "Synonym pair boarding bridge / boarding bridge car is still needs-approval. The names were not merged.",
+    "No repair candidate has been approved into a new mask version."
+  ]
+}

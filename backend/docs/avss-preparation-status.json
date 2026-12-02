@@ -1,0 +1,2767 @@
+{
+  "trainingUse": "unresolved",
+  "trainingBlocked": true,
+  "trainingAuthorized": false,
+  "verified": false,
+  "officialAvssClassIds": false,
+  "benchmarkClaimed": false,
+  "measuredAccuracy": null,
+  "datasetWritten": false,
+  "sourceAnnotationsModified": false,
+  "mapping": {
+    "mappingVersion": "0.1.2",
+    "classCount": 20,
+    "idsUnique": true,
+    "idsInRange": true,
+    "distinctIds": {
+      "boarding bridge": 3,
+      "boarding bridge car": 4,
+      "car": 6,
+      "other car": 11
+    },
+    "distinctIdsPreserved": true,
+    "researchDecisionsApproveResearchId": 20,
+    "researchAttestationRecorded": false,
+    "verified": false,
+    "officialAvssClassIds": false,
+    "officialAvssVerification": false,
+    "difference": "approve-research-id accepts an AirportVision research id. It does not assign or verify an official AVSS class id. verified stays false until visual attestation is recorded.",
+    "trainingUse": "unresolved"
+  },
+  "repairs": {
+    "candidates": 270,
+    "approved": 0,
+    "applied": 0,
+    "approvalsInvented": false,
+    "operatorReviewed": false,
+    "priority": "severe, then moderate, then mild; plane before other classes inside a severity",
+    "bySeverity": {
+      "severe": 7,
+      "moderate": 35,
+      "mild": 228
+    },
+    "byClass": {
+      "plane": 183,
+      "person": 44,
+      "boarding bridge car": 43
+    },
+    "severePlane": [
+      {
+        "sequenceId": "001",
+        "annotation": "179_0157.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "severe",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0158.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "severe",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0159.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "severe",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0160.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "severe",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0161.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "severe",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0162.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "severe",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0163.json",
+        "shapeIndex": 6,
+        "label": "plane",
+        "severity": "severe",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      }
+    ],
+    "batchApproval": {
+      "supported": true,
+      "applied": false,
+      "rule": "approve-remaining covers only undecided rows after that severity has groupReviewed true and its own note. An individual reject overrides the group. No batch was applied because no operator review was supplied."
+    },
+    "rows": [
+      {
+        "sequenceId": "001",
+        "annotation": "179_0157.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "severe",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0158.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "severe",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0159.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "severe",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0160.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "severe",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0161.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "severe",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0162.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "severe",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0163.json",
+        "shapeIndex": 6,
+        "label": "plane",
+        "severity": "severe",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0072.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "moderate",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0073.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "moderate",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0074.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "moderate",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0075.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "moderate",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0076.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "moderate",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0077.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "moderate",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0078.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "moderate",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0079.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "moderate",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0080.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "moderate",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0081.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "moderate",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0082.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "moderate",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0083.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "moderate",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0084.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "moderate",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0085.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "moderate",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0086.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "moderate",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0087.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "moderate",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0088.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "moderate",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0089.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "moderate",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0090.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "moderate",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0091.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "moderate",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0127.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "moderate",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0128.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "moderate",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0129.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "moderate",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0130.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "moderate",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0131.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "moderate",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0132.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "moderate",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0133.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "moderate",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0134.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "moderate",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0135.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "moderate",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0136.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "moderate",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0152.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "moderate",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0153.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "moderate",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0154.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "moderate",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0155.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "moderate",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0156.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "moderate",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0092.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0093.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0094.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0095.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0096.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0097.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0098.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0099.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0100.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0101.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0102.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0103.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0104.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0105.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0106.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0107.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0108.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0109.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0110.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0111.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0112.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0113.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0114.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0115.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0116.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0137.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0138.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0139.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0140.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0141.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0142.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0143.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0144.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0145.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0146.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0147.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0148.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0149.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0150.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0151.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0234.json",
+        "shapeIndex": 10,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0235.json",
+        "shapeIndex": 10,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0236.json",
+        "shapeIndex": 10,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0315.json",
+        "shapeIndex": 8,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0316.json",
+        "shapeIndex": 8,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0317.json",
+        "shapeIndex": 8,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0571.json",
+        "shapeIndex": 6,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0572.json",
+        "shapeIndex": 6,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0573.json",
+        "shapeIndex": 6,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0574.json",
+        "shapeIndex": 6,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0575.json",
+        "shapeIndex": 6,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0576.json",
+        "shapeIndex": 6,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0577.json",
+        "shapeIndex": 6,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0578.json",
+        "shapeIndex": 6,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0579.json",
+        "shapeIndex": 6,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0580.json",
+        "shapeIndex": 6,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0581.json",
+        "shapeIndex": 6,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0582.json",
+        "shapeIndex": 6,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0583.json",
+        "shapeIndex": 6,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0584.json",
+        "shapeIndex": 6,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0585.json",
+        "shapeIndex": 6,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0586.json",
+        "shapeIndex": 6,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0654.json",
+        "shapeIndex": 9,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "002",
+        "annotation": "002_0059.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "002",
+        "annotation": "002_0061.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "004",
+        "annotation": "013_0138.json",
+        "shapeIndex": 3,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0411.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0412.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0413.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0414.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0415.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0416.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0417.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0418.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0444.json",
+        "shapeIndex": 5,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0444.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0445.json",
+        "shapeIndex": 5,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0445.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0446.json",
+        "shapeIndex": 5,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0446.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0447.json",
+        "shapeIndex": 5,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0447.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0448.json",
+        "shapeIndex": 5,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0448.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0449.json",
+        "shapeIndex": 5,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0449.json",
+        "shapeIndex": 7,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0450.json",
+        "shapeIndex": 6,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0451.json",
+        "shapeIndex": 6,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0452.json",
+        "shapeIndex": 6,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0453.json",
+        "shapeIndex": 6,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0454.json",
+        "shapeIndex": 6,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0455.json",
+        "shapeIndex": 6,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0456.json",
+        "shapeIndex": 6,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0457.json",
+        "shapeIndex": 6,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0458.json",
+        "shapeIndex": 6,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0459.json",
+        "shapeIndex": 6,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0460.json",
+        "shapeIndex": 6,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0461.json",
+        "shapeIndex": 6,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0462.json",
+        "shapeIndex": 6,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0463.json",
+        "shapeIndex": 6,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0464.json",
+        "shapeIndex": 6,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0465.json",
+        "shapeIndex": 6,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0466.json",
+        "shapeIndex": 5,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0467.json",
+        "shapeIndex": 5,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0468.json",
+        "shapeIndex": 5,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0469.json",
+        "shapeIndex": 5,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0470.json",
+        "shapeIndex": 5,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0471.json",
+        "shapeIndex": 5,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0472.json",
+        "shapeIndex": 5,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0473.json",
+        "shapeIndex": 5,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0474.json",
+        "shapeIndex": 5,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0474.json",
+        "shapeIndex": 6,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0475.json",
+        "shapeIndex": 5,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0475.json",
+        "shapeIndex": 6,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0476.json",
+        "shapeIndex": 5,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0476.json",
+        "shapeIndex": 6,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0477.json",
+        "shapeIndex": 5,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0478.json",
+        "shapeIndex": 5,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0479.json",
+        "shapeIndex": 5,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0480.json",
+        "shapeIndex": 5,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0481.json",
+        "shapeIndex": 5,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0482.json",
+        "shapeIndex": 5,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0483.json",
+        "shapeIndex": 5,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0484.json",
+        "shapeIndex": 5,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0485.json",
+        "shapeIndex": 5,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0486.json",
+        "shapeIndex": 5,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0487.json",
+        "shapeIndex": 5,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0488.json",
+        "shapeIndex": 5,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0489.json",
+        "shapeIndex": 5,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0490.json",
+        "shapeIndex": 5,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0491.json",
+        "shapeIndex": 5,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0492.json",
+        "shapeIndex": 5,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0493.json",
+        "shapeIndex": 5,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0494.json",
+        "shapeIndex": 5,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0495.json",
+        "shapeIndex": 5,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0496.json",
+        "shapeIndex": 5,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0504.json",
+        "shapeIndex": 6,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0505.json",
+        "shapeIndex": 6,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0506.json",
+        "shapeIndex": 6,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0507.json",
+        "shapeIndex": 6,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0508.json",
+        "shapeIndex": 6,
+        "label": "plane",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0699.json",
+        "shapeIndex": 8,
+        "label": "person",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "001",
+        "annotation": "179_0700.json",
+        "shapeIndex": 8,
+        "label": "person",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0402.json",
+        "shapeIndex": 5,
+        "label": "person",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0403.json",
+        "shapeIndex": 5,
+        "label": "person",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0404.json",
+        "shapeIndex": 5,
+        "label": "person",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0405.json",
+        "shapeIndex": 5,
+        "label": "person",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0406.json",
+        "shapeIndex": 5,
+        "label": "person",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0407.json",
+        "shapeIndex": 5,
+        "label": "person",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0408.json",
+        "shapeIndex": 5,
+        "label": "person",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0409.json",
+        "shapeIndex": 5,
+        "label": "person",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0410.json",
+        "shapeIndex": 5,
+        "label": "person",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0411.json",
+        "shapeIndex": 5,
+        "label": "person",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0412.json",
+        "shapeIndex": 5,
+        "label": "person",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0413.json",
+        "shapeIndex": 5,
+        "label": "person",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0414.json",
+        "shapeIndex": 5,
+        "label": "person",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0415.json",
+        "shapeIndex": 5,
+        "label": "person",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0416.json",
+        "shapeIndex": 5,
+        "label": "person",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0417.json",
+        "shapeIndex": 5,
+        "label": "person",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0418.json",
+        "shapeIndex": 5,
+        "label": "person",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0419.json",
+        "shapeIndex": 5,
+        "label": "person",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0420.json",
+        "shapeIndex": 5,
+        "label": "person",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0421.json",
+        "shapeIndex": 5,
+        "label": "person",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0422.json",
+        "shapeIndex": 5,
+        "label": "person",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0423.json",
+        "shapeIndex": 5,
+        "label": "person",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0424.json",
+        "shapeIndex": 5,
+        "label": "person",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0425.json",
+        "shapeIndex": 5,
+        "label": "person",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0426.json",
+        "shapeIndex": 5,
+        "label": "person",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0427.json",
+        "shapeIndex": 4,
+        "label": "person",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0428.json",
+        "shapeIndex": 4,
+        "label": "person",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0429.json",
+        "shapeIndex": 4,
+        "label": "person",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0430.json",
+        "shapeIndex": 4,
+        "label": "person",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0431.json",
+        "shapeIndex": 4,
+        "label": "person",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0432.json",
+        "shapeIndex": 4,
+        "label": "person",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0433.json",
+        "shapeIndex": 4,
+        "label": "person",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0434.json",
+        "shapeIndex": 4,
+        "label": "person",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0435.json",
+        "shapeIndex": 4,
+        "label": "person",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0436.json",
+        "shapeIndex": 4,
+        "label": "person",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0437.json",
+        "shapeIndex": 4,
+        "label": "person",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0438.json",
+        "shapeIndex": 4,
+        "label": "person",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0439.json",
+        "shapeIndex": 4,
+        "label": "person",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0440.json",
+        "shapeIndex": 4,
+        "label": "person",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0441.json",
+        "shapeIndex": 4,
+        "label": "person",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0442.json",
+        "shapeIndex": 4,
+        "label": "person",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0443.json",
+        "shapeIndex": 4,
+        "label": "person",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0454.json",
+        "shapeIndex": 5,
+        "label": "boarding bridge car",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0455.json",
+        "shapeIndex": 5,
+        "label": "boarding bridge car",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0456.json",
+        "shapeIndex": 5,
+        "label": "boarding bridge car",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0457.json",
+        "shapeIndex": 5,
+        "label": "boarding bridge car",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0458.json",
+        "shapeIndex": 5,
+        "label": "boarding bridge car",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0459.json",
+        "shapeIndex": 5,
+        "label": "boarding bridge car",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0460.json",
+        "shapeIndex": 5,
+        "label": "boarding bridge car",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0461.json",
+        "shapeIndex": 5,
+        "label": "boarding bridge car",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0462.json",
+        "shapeIndex": 5,
+        "label": "boarding bridge car",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0463.json",
+        "shapeIndex": 5,
+        "label": "boarding bridge car",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0464.json",
+        "shapeIndex": 5,
+        "label": "boarding bridge car",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0465.json",
+        "shapeIndex": 5,
+        "label": "boarding bridge car",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0466.json",
+        "shapeIndex": 4,
+        "label": "boarding bridge car",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0467.json",
+        "shapeIndex": 4,
+        "label": "boarding bridge car",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0468.json",
+        "shapeIndex": 4,
+        "label": "boarding bridge car",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0469.json",
+        "shapeIndex": 4,
+        "label": "boarding bridge car",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0470.json",
+        "shapeIndex": 4,
+        "label": "boarding bridge car",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0471.json",
+        "shapeIndex": 4,
+        "label": "boarding bridge car",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0472.json",
+        "shapeIndex": 4,
+        "label": "boarding bridge car",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0473.json",
+        "shapeIndex": 4,
+        "label": "boarding bridge car",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0474.json",
+        "shapeIndex": 4,
+        "label": "boarding bridge car",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0475.json",
+        "shapeIndex": 4,
+        "label": "boarding bridge car",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0476.json",
+        "shapeIndex": 4,
+        "label": "boarding bridge car",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0477.json",
+        "shapeIndex": 4,
+        "label": "boarding bridge car",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0478.json",
+        "shapeIndex": 4,
+        "label": "boarding bridge car",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0479.json",
+        "shapeIndex": 4,
+        "label": "boarding bridge car",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0480.json",
+        "shapeIndex": 4,
+        "label": "boarding bridge car",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0481.json",
+        "shapeIndex": 4,
+        "label": "boarding bridge car",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0482.json",
+        "shapeIndex": 4,
+        "label": "boarding bridge car",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0483.json",
+        "shapeIndex": 4,
+        "label": "boarding bridge car",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0484.json",
+        "shapeIndex": 4,
+        "label": "boarding bridge car",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0485.json",
+        "shapeIndex": 4,
+        "label": "boarding bridge car",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0486.json",
+        "shapeIndex": 4,
+        "label": "boarding bridge car",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0487.json",
+        "shapeIndex": 4,
+        "label": "boarding bridge car",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0488.json",
+        "shapeIndex": 4,
+        "label": "boarding bridge car",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0489.json",
+        "shapeIndex": 4,
+        "label": "boarding bridge car",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0490.json",
+        "shapeIndex": 4,
+        "label": "boarding bridge car",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0491.json",
+        "shapeIndex": 4,
+        "label": "boarding bridge car",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0492.json",
+        "shapeIndex": 4,
+        "label": "boarding bridge car",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0493.json",
+        "shapeIndex": 4,
+        "label": "boarding bridge car",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0494.json",
+        "shapeIndex": 4,
+        "label": "boarding bridge car",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0495.json",
+        "shapeIndex": 4,
+        "label": "boarding bridge car",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      },
+      {
+        "sequenceId": "006",
+        "annotation": "063_0496.json",
+        "shapeIndex": 4,
+        "label": "boarding bridge car",
+        "severity": "mild",
+        "candidateDecision": "accepted-candidate",
+        "approved": false
+      }
+    ],
+    "sourceAnnotationsModified": false,
+    "datasetWritten": false
+  },
+  "split": {
+    "exported": {
+      "datasetId": "avss-seg-0.1.0",
+      "assignments": {
+        "001": "train",
+        "002": "train",
+        "006": "val",
+        "004": "test",
+        "003": "train"
+      },
+      "seed": 4101
+    },
+    "proposed": {
+      "assignments": {
+        "001": "train",
+        "004": "train",
+        "006": "train",
+        "002": "val",
+        "003": "test"
+      },
+      "recommendation": {
+        "provisional": true,
+        "groupsConfirmed": false,
+        "scoringBlocked": true,
+        "usableForScoring": false,
+        "recommended": {
+          "train": [
+            "001",
+            "004",
+            "006"
+          ],
+          "val": "002",
+          "test": "003"
+        },
+        "frameCounts": {
+          "train": 1662,
+          "val": 735,
+          "test": 199
+        },
+        "missingClassCount": 15,
+        "missingClasses": {
+          "train": [
+            "bus",
+            "container",
+            "security post"
+          ],
+          "val": [
+            "boarding bridge",
+            "boarding bridge car",
+            "bus",
+            "container",
+            "other car",
+            "person",
+            "security post",
+            "signs",
+            "tractor"
+          ],
+          "test": [
+            "airport terminal",
+            "boarding bridge",
+            "tractor"
+          ]
+        },
+        "balanceScore": 266,
+        "assignmentsCompared": 20,
+        "blockedPairsHonored": [],
+        "camerasConfirmed": false,
+        "note": "This split is provisional. Sequence folders are not confirmed cameras, and a lower missing-class count is not approval to train or publish a score."
+      }
+    },
+    "sameAssignment": false,
+    "knownGroupLeakage": false,
+    "leakage": {
+      "framesHashed": 2596,
+      "unreadable": 0,
+      "maxDistance": 6,
+      "crossSplitPairs": 0,
+      "closestCrossSplitDistance": 15,
+      "pairs": [],
+      "camerasConfirmed": false,
+      "note": "Sequence folders are not five confirmed cameras. A small hash distance is a near-duplicate to review, not proof of the same camera."
+    },
+    "groupsConfirmed": false,
+    "physicalCamerasKnown": false,
+    "scoringBlocked": true,
+    "note": "The proposed split keeps each folder whole. Folder names are not confirmed physical cameras. A failed overlap test is not evidence of independence."
+  },
+  "classCoverage": {
+    "labels": {
+      "train": [
+        "bus",
+        "container",
+        "security post"
+      ],
+      "val": [
+        "boarding bridge",
+        "boarding bridge car",
+        "bus",
+        "container",
+        "other car",
+        "person",
+        "security post",
+        "signs",
+        "tractor"
+      ],
+      "test": [
+        "airport terminal",
+        "boarding bridge",
+        "tractor"
+      ]
+    },
+    "pixels": {
+      "frames": {
+        "train": 1662,
+        "val": 735,
+        "test": 199
+      },
+      "classIdsBySplit": {
+        "test": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "train": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          17,
+          18,
+          19
+        ],
+        "val": [
+          0,
+          1,
+          2,
+          6,
+          8,
+          9,
+          10,
+          13,
+          14,
+          15,
+          18
+        ]
+      },
+      "missingClasses": {
+        "test": [
+          "airport terminal",
+          "boarding bridge",
+          "tractor"
+        ],
+        "train": [
+          "bus",
+          "container",
+          "security post"
+        ],
+        "val": [
+          "boarding bridge",
+          "boarding bridge car",
+          "bus",
+          "container",
+          "other car",
+          "person",
+          "security post",
+          "signs",
+          "tractor"
+        ]
+      }
+    }
+  },
+  "newDatasetVersion": {
+    "permitted": false,
+    "datasetWritten": false,
+    "trainingBlocked": true,
+    "trainingUse": "unresolved",
+    "reasons": [
+      "The research map is not verified. Visual attestation is still pending.",
+      "No polygon repair row is approved.",
+      "Physical camera relationships are unconfirmed.",
+      "trainingUse is unresolved. A reported download invitation is not authorization."
+    ]
+  },
+  "remainingHumanApprovals": [
+    "Check the research visual attestation. approve-research-id does not set verified and does not assign official AVSS ids.",
+    "Approve or reject each repair. Severe plane rows are first. A severity batch applies only after that group is explicitly reviewed.",
+    "Record physical camera relationships. The proposed split does not confirm independent cameras.",
+    "Supply source-backed training permission before trainingUse can leave unresolved."
+  ],
+  "authorizedTrainingCommand": "python -m app.cli.segmentation_train --config app/research/segmentation/configs/avseg-real.json --dataset data/segmentation-datasets/avss-seg-0.1.3 --output data/research-experiments/avseg-real"
+}

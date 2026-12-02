@@ -1,0 +1,169 @@
+{
+  "uploadId": "2970e09d-d1f1-4f4a-939a-975ed5c290c4",
+  "confidence": 0.2,
+  "iou": 0.5,
+  "accuracyStatus": "unverified",
+    "note": "Counts are detector boxes, not precision or recall. Recall-frame track gaps are not used: those frames are 10 apart. Track gaps below are from a second pass over consecutive frames 0-29. A ByteTrack id is not an identity-switch score. The first recall arm includes model warmup in its total; compare medianFrameSeconds and the warm consecutive-prefix seconds.",
+  "recallFrames": {
+    "yolo11m-960-full": {
+      "seconds": 17.808,
+      "firstFrameSeconds": 15.8952,
+      "medianFrameSeconds": 0.0826,
+      "detectionCount": 71,
+      "smallBoxCount": 47,
+      "byteTrackNewCount": 2,
+      "trackGaps": {
+        "trackCount": 2,
+        "gapFramesInsideSpans": 414,
+        "tracksStartingAfterFrameZero": 0,
+        "medianSpanFrames": 231,
+        "note": "Do not use these gaps. The 24 frames are 10 apart, so the span includes frames that were not processed."
+      },
+      "tiledFrames": 0,
+      "accuracyStatus": "unverified"
+    },
+    "yolo11m-960-scheduled-8": {
+      "seconds": 4.1581,
+      "firstFrameSeconds": 0.4093,
+      "medianFrameSeconds": 0.0864,
+      "detectionCount": 72,
+      "smallBoxCount": 48,
+      "byteTrackNewCount": 3,
+      "trackGaps": {
+        "trackCount": 3,
+        "gapFramesInsideSpans": 504,
+        "tracksStartingAfterFrameZero": 0,
+        "medianSpanFrames": 231,
+        "note": "Do not use these gaps. The 24 frames are 10 apart, so the span includes frames that were not processed."
+      },
+      "tiledFrames": 6,
+      "accuracyStatus": "unverified"
+    },
+    "yolo11m-960-scheduled-4": {
+      "seconds": 6.2544,
+      "firstFrameSeconds": 0.4416,
+      "medianFrameSeconds": 0.4135,
+      "detectionCount": 73,
+      "smallBoxCount": 49,
+      "byteTrackNewCount": 3,
+      "trackGaps": {
+        "trackCount": 3,
+        "gapFramesInsideSpans": 443,
+        "tracksStartingAfterFrameZero": 0,
+        "medianSpanFrames": 231,
+        "note": "Do not use these gaps. The 24 frames are 10 apart, so the span includes frames that were not processed."
+      },
+      "tiledFrames": 12,
+      "accuracyStatus": "unverified"
+    },
+    "yolo11m-960-scheduled-8-tile-batch": {
+      "seconds": 10.2431,
+      "firstFrameSeconds": 7.4552,
+      "medianFrameSeconds": 0.0882,
+      "detectionCount": 72,
+      "smallBoxCount": 48,
+      "byteTrackNewCount": 3,
+      "trackGaps": {
+        "trackCount": 3,
+        "gapFramesInsideSpans": 504,
+        "tracksStartingAfterFrameZero": 0,
+        "medianSpanFrames": 231,
+        "note": "Do not use these gaps. The 24 frames are 10 apart, so the span includes frames that were not processed."
+      },
+      "tiledFrames": 6,
+      "accuracyStatus": "unverified"
+    },
+    "yolo11n-640-full": {
+      "seconds": 11.7233,
+      "firstFrameSeconds": 10.1853,
+      "medianFrameSeconds": 0.0674,
+      "detectionCount": 25,
+      "smallBoxCount": 23,
+      "byteTrackNewCount": 1,
+      "trackGaps": {
+        "trackCount": 1,
+        "gapFramesInsideSpans": 81,
+        "tracksStartingAfterFrameZero": 1,
+        "medianSpanFrames": 91,
+        "note": "Do not use these gaps. The 24 frames are 10 apart, so the span includes frames that were not processed."
+      },
+      "tiledFrames": 0,
+      "accuracyStatus": "unverified"
+    }
+  },
+  "consecutivePrefixTracks": {
+    "yolo11m-960-full": {
+      "seconds": 2.5189,
+      "firstFrameSeconds": 0.0816,
+      "medianFrameSeconds": 0.0834,
+      "detectionCount": 85,
+      "smallBoxCount": 55,
+      "byteTrackNewCount": 3,
+      "trackFrames": {
+        "1": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29],
+        "2": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29],
+        "3": [11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
+      },
+      "trackGaps": {
+        "trackCount": 3,
+        "gapFramesInsideSpans": 0,
+        "tracksStartingAfterFrameZero": 1,
+        "medianSpanFrames": 30,
+        "note": "Tracks 1 and 2 are present on every frame. Track 3 starts at frame 11 and then stays present. No internal gaps."
+      },
+      "tiledFrames": 0,
+      "accuracyStatus": "unverified"
+    },
+    "yolo11m-960-scheduled-8": {
+      "seconds": 3.9932,
+      "firstFrameSeconds": 0.4458,
+      "medianFrameSeconds": 0.0874,
+      "detectionCount": 88,
+      "smallBoxCount": 58,
+      "byteTrackNewCount": 4,
+      "trackFrames": {
+        "1": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29],
+        "2": [0, 8, 16, 24],
+        "3": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29],
+        "5": [11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
+      },
+      "trackGaps": {
+        "trackCount": 4,
+        "gapFramesInsideSpans": 22,
+        "tracksStartingAfterFrameZero": 1,
+        "medianSpanFrames": 30,
+        "note": "Track 2 is emitted only on tiled frames 0, 8, 16, and 24. That is 21 of the 22 gaps. Track 1 misses frame 16. These are not identity switches."
+      },
+      "tiledFrames": 4,
+      "accuracyStatus": "unverified"
+    },
+    "yolo11m-960-scheduled-4": {
+      "seconds": 5.4534,
+      "firstFrameSeconds": 0.4542,
+      "medianFrameSeconds": 0.0886,
+      "detectionCount": 90,
+      "smallBoxCount": 60,
+      "byteTrackNewCount": 4,
+      "trackFrames": {
+        "1": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29],
+        "2": [0, 4, 8, 16, 20, 24],
+        "3": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29],
+        "6": [11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
+      },
+      "trackGaps": {
+        "trackCount": 4,
+        "gapFramesInsideSpans": 20,
+        "tracksStartingAfterFrameZero": 1,
+        "medianSpanFrames": 30,
+        "note": "Track 2 is emitted on tiled frames 0, 4, 8, 16, 20, and 24. Track 1 misses frame 16. These are not identity switches."
+      },
+      "tiledFrames": 8,
+      "accuracyStatus": "unverified"
+    }
+  },
+  "overlay": {
+    "tenFullHdBlendsSeconds": 2.7606
+  },
+  "selectedInterval": 8,
+  "tileBatch": false
+}

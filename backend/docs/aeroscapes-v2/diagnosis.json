@@ -1,0 +1,127 @@
+{
+  "source": "aeroscapes",
+  "v1Checkpoint": "backend/data/research-experiments/aeroscapes-avseg-v1/best.pt",
+  "v1ParameterCount": 35116,
+  "v2ParameterCount": 5453804,
+  "ignorePixels": 0,
+  "badMasks": 0,
+  "nativeTo512AreaRatio": 0.28444444444444444,
+  "maskResize": "nearest",
+  "imageResize": "bilinear",
+  "findings": [
+    "v1 has 35,116 parameters, a stride-2 first layer, and unweighted cross-entropy. On the test split it emitted pixels for background, person, vegetation, road, and sky. Bike, car, drone, boat, obstacle, and construction received no predicted pixels.",
+    "Background, vegetation, and road are 92.2 percent of training pixels. Construction is 3.9 percent and was still never predicted, so this is not only a tiny-object failure.",
+    "AeroScapes masks contain zero ignore-index pixels. The loss and metrics already exclude index 255, and a fully ignored target returns zero loss.",
+    "Nearest-neighbor mask resizing keeps class ids. The 512 canvas has 0.2844 of the native 1280x720 area, and every class pixel count scales by that factor. No small class disappears from a training image at 512."
+  ],
+  "classes": [
+    {
+      "id": 0,
+      "name": "background",
+      "trainPixelShare": 0.22153862532187543,
+      "trainImages": 2411,
+      "pixelsAfter512OverNative": 0.2836679008448939,
+      "trainImagesLostAt512": 1,
+      "v1TestPredictedShare": 0.2581278306466562
+    },
+    {
+      "id": 1,
+      "name": "person",
+      "trainPixelShare": 0.004450859900657865,
+      "trainImages": 2050,
+      "pixelsAfter512OverNative": 0.28454552413108936,
+      "trainImagesLostAt512": 0,
+      "v1TestPredictedShare": 0.002586588447476611
+    },
+    {
+      "id": 2,
+      "name": "bike",
+      "trainPixelShare": 0.0006834042791430481,
+      "trainImages": 1071,
+      "pixelsAfter512OverNative": 0.2846252475289906,
+      "trainImagesLostAt512": 0,
+      "v1TestPredictedShare": 0.0
+    },
+    {
+      "id": 3,
+      "name": "car",
+      "trainPixelShare": 0.0036652439700562236,
+      "trainImages": 657,
+      "pixelsAfter512OverNative": 0.2850075330699931,
+      "trainImagesLostAt512": 0,
+      "v1TestPredictedShare": 0.0
+    },
+    {
+      "id": 4,
+      "name": "drone",
+      "trainPixelShare": 0.000289608680123508,
+      "trainImages": 254,
+      "pixelsAfter512OverNative": 0.2844333523956339,
+      "trainImagesLostAt512": 0,
+      "v1TestPredictedShare": 0.0
+    },
+    {
+      "id": 5,
+      "name": "boat",
+      "trainPixelShare": 0.00021242833411101893,
+      "trainImages": 41,
+      "pixelsAfter512OverNative": 0.28449336985790585,
+      "trainImagesLostAt512": 0,
+      "v1TestPredictedShare": 0.0
+    },
+    {
+      "id": 6,
+      "name": "animal",
+      "trainPixelShare": 0.0006616704866871746,
+      "trainImages": 54,
+      "pixelsAfter512OverNative": 0.2843042897749108,
+      "trainImagesLostAt512": 0,
+      "v1TestPredictedShare": 5.71027214144483e-07
+    },
+    {
+      "id": 7,
+      "name": "obstacle",
+      "trainPixelShare": 0.005953974063464906,
+      "trainImages": 1597,
+      "pixelsAfter512OverNative": 0.2847599212583724,
+      "trainImagesLostAt512": 0,
+      "v1TestPredictedShare": 0.0
+    },
+    {
+      "id": 8,
+      "name": "construction",
+      "trainPixelShare": 0.038917667756866677,
+      "trainImages": 1289,
+      "pixelsAfter512OverNative": 0.2847968409902118,
+      "trainImagesLostAt512": 0,
+      "v1TestPredictedShare": 0.0
+    },
+    {
+      "id": 9,
+      "name": "vegetation",
+      "trainPixelShare": 0.362488361718858,
+      "trainImages": 2248,
+      "pixelsAfter512OverNative": 0.2847146933241617,
+      "trainImagesLostAt512": 0,
+      "v1TestPredictedShare": 0.37699377978289567
+    },
+    {
+      "id": 10,
+      "name": "road",
+      "trainPixelShare": 0.3382479913388866,
+      "trainImages": 2146,
+      "pixelsAfter512OverNative": 0.2845715341928051,
+      "trainImagesLostAt512": 5,
+      "v1TestPredictedShare": 0.3186089904220016
+    },
+    {
+      "id": 11,
+      "name": "sky",
+      "trainPixelShare": 0.022890164149269553,
+      "trainImages": 227,
+      "pixelsAfter512OverNative": 0.2850097496271831,
+      "trainImagesLostAt512": 0,
+      "v1TestPredictedShare": 0.043682239673755785
+    }
+  ]
+}

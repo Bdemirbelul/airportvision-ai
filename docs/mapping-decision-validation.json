@@ -1,0 +1,294 @@
+{
+  "mappingVersion": "0.1.0",
+  "decisionsFile": null,
+  "decisionsApplied": false,
+  "mapWritten": false,
+  "verified": false,
+  "mappingVerified": false,
+  "officialAvssClassIds": false,
+  "trainingUse": "unresolved",
+  "classCount": 20,
+  "rawLabelCount": 29,
+  "caseMergesAccepted": [],
+  "distinctCategories": {
+    "boarding bridge": 3,
+    "boarding bridge car": 4,
+    "car": 6,
+    "other car": 11
+  },
+  "unresolved": [
+    {
+      "rawLabel": "Airport terminal",
+      "normalizedLabel": "airport terminal",
+      "proposedClassId": 0,
+      "operatorDecision": "missing",
+      "problems": [
+        "No downloaded decisions file was found."
+      ]
+    },
+    {
+      "rawLabel": "airport terminal",
+      "normalizedLabel": "airport terminal",
+      "proposedClassId": 0,
+      "operatorDecision": "missing",
+      "problems": [
+        "No downloaded decisions file was found."
+      ]
+    },
+    {
+      "rawLabel": "apron",
+      "normalizedLabel": "apron",
+      "proposedClassId": 1,
+      "operatorDecision": "missing",
+      "problems": [
+        "No downloaded decisions file was found."
+      ]
+    },
+    {
+      "rawLabel": "Apron",
+      "normalizedLabel": "apron",
+      "proposedClassId": 1,
+      "operatorDecision": "missing",
+      "problems": [
+        "No downloaded decisions file was found."
+      ]
+    },
+    {
+      "rawLabel": "background",
+      "normalizedLabel": "background",
+      "proposedClassId": 2,
+      "operatorDecision": "missing",
+      "problems": [
+        "No downloaded decisions file was found."
+      ]
+    },
+    {
+      "rawLabel": "boarding bridge",
+      "normalizedLabel": "boarding bridge",
+      "proposedClassId": 3,
+      "operatorDecision": "missing",
+      "problems": [
+        "No downloaded decisions file was found."
+      ]
+    },
+    {
+      "rawLabel": "boarding bridge car",
+      "normalizedLabel": "boarding bridge car",
+      "proposedClassId": 4,
+      "operatorDecision": "missing",
+      "problems": [
+        "No downloaded decisions file was found."
+      ]
+    },
+    {
+      "rawLabel": "Boarding bridge car",
+      "normalizedLabel": "boarding bridge car",
+      "proposedClassId": 4,
+      "operatorDecision": "missing",
+      "problems": [
+        "No downloaded decisions file was found."
+      ]
+    },
+    {
+      "rawLabel": "bus",
+      "normalizedLabel": "bus",
+      "proposedClassId": 5,
+      "operatorDecision": "missing",
+      "problems": [
+        "No downloaded decisions file was found."
+      ]
+    },
+    {
+      "rawLabel": "car",
+      "normalizedLabel": "car",
+      "proposedClassId": 6,
+      "operatorDecision": "missing",
+      "problems": [
+        "No downloaded decisions file was found."
+      ]
+    },
+    {
+      "rawLabel": "container",
+      "normalizedLabel": "container",
+      "proposedClassId": 7,
+      "operatorDecision": "missing",
+      "problems": [
+        "No downloaded decisions file was found."
+      ]
+    },
+    {
+      "rawLabel": "landmark",
+      "normalizedLabel": "landmark",
+      "proposedClassId": 8,
+      "operatorDecision": "missing",
+      "problems": [
+        "No downloaded decisions file was found."
+      ]
+    },
+    {
+      "rawLabel": "Landmark",
+      "normalizedLabel": "landmark",
+      "proposedClassId": 8,
+      "operatorDecision": "missing",
+      "problems": [
+        "No downloaded decisions file was found."
+      ]
+    },
+    {
+      "rawLabel": "lawn",
+      "normalizedLabel": "lawn",
+      "proposedClassId": 9,
+      "operatorDecision": "missing",
+      "problems": [
+        "No downloaded decisions file was found."
+      ]
+    },
+    {
+      "rawLabel": "Lawn",
+      "normalizedLabel": "lawn",
+      "proposedClassId": 9,
+      "operatorDecision": "missing",
+      "problems": [
+        "No downloaded decisions file was found."
+      ]
+    },
+    {
+      "rawLabel": "liaison road",
+      "normalizedLabel": "liaison road",
+      "proposedClassId": 10,
+      "operatorDecision": "missing",
+      "problems": [
+        "No downloaded decisions file was found."
+      ]
+    },
+    {
+      "rawLabel": "Liaison road",
+      "normalizedLabel": "liaison road",
+      "proposedClassId": 10,
+      "operatorDecision": "missing",
+      "problems": [
+        "No downloaded decisions file was found."
+      ]
+    },
+    {
+      "rawLabel": "other car",
+      "normalizedLabel": "other car",
+      "proposedClassId": 11,
+      "operatorDecision": "missing",
+      "problems": [
+        "No downloaded decisions file was found."
+      ]
+    },
+    {
+      "rawLabel": "Other Car",
+      "normalizedLabel": "other car",
+      "proposedClassId": 11,
+      "operatorDecision": "missing",
+      "problems": [
+        "No downloaded decisions file was found."
+      ]
+    },
+    {
+      "rawLabel": "person",
+      "normalizedLabel": "person",
+      "proposedClassId": 12,
+      "operatorDecision": "missing",
+      "problems": [
+        "No downloaded decisions file was found."
+      ]
+    },
+    {
+      "rawLabel": "plane",
+      "normalizedLabel": "plane",
+      "proposedClassId": 13,
+      "operatorDecision": "missing",
+      "problems": [
+        "No downloaded decisions file was found."
+      ]
+    },
+    {
+      "rawLabel": "Pole",
+      "normalizedLabel": "pole",
+      "proposedClassId": 14,
+      "operatorDecision": "missing",
+      "problems": [
+        "No downloaded decisions file was found."
+      ]
+    },
+    {
+      "rawLabel": "pole",
+      "normalizedLabel": "pole",
+      "proposedClassId": 14,
+      "operatorDecision": "missing",
+      "problems": [
+        "No downloaded decisions file was found."
+      ]
+    },
+    {
+      "rawLabel": "runway",
+      "normalizedLabel": "runway",
+      "proposedClassId": 15,
+      "operatorDecision": "missing",
+      "problems": [
+        "No downloaded decisions file was found."
+      ]
+    },
+    {
+      "rawLabel": "Runway",
+      "normalizedLabel": "runway",
+      "proposedClassId": 15,
+      "operatorDecision": "missing",
+      "problems": [
+        "No downloaded decisions file was found."
+      ]
+    },
+    {
+      "rawLabel": "security post",
+      "normalizedLabel": "security post",
+      "proposedClassId": 16,
+      "operatorDecision": "missing",
+      "problems": [
+        "No downloaded decisions file was found."
+      ]
+    },
+    {
+      "rawLabel": "signs",
+      "normalizedLabel": "signs",
+      "proposedClassId": 17,
+      "operatorDecision": "missing",
+      "problems": [
+        "No downloaded decisions file was found."
+      ]
+    },
+    {
+      "rawLabel": "sky",
+      "normalizedLabel": "sky",
+      "proposedClassId": 18,
+      "operatorDecision": "missing",
+      "problems": [
+        "No downloaded decisions file was found."
+      ]
+    },
+    {
+      "rawLabel": "tractor",
+      "normalizedLabel": "tractor",
+      "proposedClassId": 19,
+      "operatorDecision": "missing",
+      "problems": [
+        "No downloaded decisions file was found."
+      ]
+    }
+  ],
+  "sourceAnnotationsModified": false,
+  "trainingStarted": false,
+  "remainingBeforeTraining": [
+    "The downloaded decisions file was not found, so no case merge was applied and semantic-classes-0.1.1.json was not written.",
+    "mappingVerified is false.",
+    "trainingUse is unresolved and was not set to allowed.",
+    "Official AVSS class ids were not assigned.",
+    "License and usage terms are empty.",
+    "Sequence folders are not confirmed as independent cameras.",
+    "car, other car, boarding bridge, and boarding bridge car remain separate classes.",
+    "No repair candidate has been approved into a new mask version."
+  ]
+}

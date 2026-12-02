@@ -1,0 +1,318 @@
+{
+  "mappingVersion": "0.1.2",
+  "idSource": "airportvision-research",
+  "officialAvssClassIds": false,
+  "verified": false,
+  "ignoreIndex": 255,
+  "overlapPolicy": "smaller-wins",
+  "overlapPolicyStatus": "proposed",
+  "license": "",
+  "usageTerms": "",
+  "redistribution": "unresolved",
+  "trainingUse": "unresolved",
+  "classes": [
+    {
+      "id": 0,
+      "name": "airport terminal",
+      "proposedFrom": [
+        "airport terminal",
+        "Airport terminal"
+      ],
+      "status": "case-alias-accepted"
+    },
+    {
+      "id": 1,
+      "name": "apron",
+      "proposedFrom": [
+        "apron",
+        "Apron"
+      ],
+      "status": "case-alias-accepted"
+    },
+    {
+      "id": 2,
+      "name": "background",
+      "proposedFrom": [
+        "background"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": 3,
+      "name": "boarding bridge",
+      "proposedFrom": [
+        "boarding bridge"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": 4,
+      "name": "boarding bridge car",
+      "proposedFrom": [
+        "boarding bridge car",
+        "Boarding bridge car"
+      ],
+      "status": "case-alias-accepted"
+    },
+    {
+      "id": 5,
+      "name": "bus",
+      "proposedFrom": [
+        "bus"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": 6,
+      "name": "car",
+      "proposedFrom": [
+        "car"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": 7,
+      "name": "container",
+      "proposedFrom": [
+        "container"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": 8,
+      "name": "landmark",
+      "proposedFrom": [
+        "landmark",
+        "Landmark"
+      ],
+      "status": "case-alias-accepted"
+    },
+    {
+      "id": 9,
+      "name": "lawn",
+      "proposedFrom": [
+        "lawn",
+        "Lawn"
+      ],
+      "status": "case-alias-accepted"
+    },
+    {
+      "id": 10,
+      "name": "liaison road",
+      "proposedFrom": [
+        "liaison road",
+        "Liaison road"
+      ],
+      "status": "case-alias-accepted"
+    },
+    {
+      "id": 11,
+      "name": "other car",
+      "proposedFrom": [
+        "other car",
+        "Other Car"
+      ],
+      "status": "case-alias-accepted"
+    },
+    {
+      "id": 12,
+      "name": "person",
+      "proposedFrom": [
+        "person"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": 13,
+      "name": "plane",
+      "proposedFrom": [
+        "plane"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": 14,
+      "name": "pole",
+      "proposedFrom": [
+        "pole",
+        "Pole"
+      ],
+      "status": "case-alias-accepted"
+    },
+    {
+      "id": 15,
+      "name": "runway",
+      "proposedFrom": [
+        "runway",
+        "Runway"
+      ],
+      "status": "case-alias-accepted"
+    },
+    {
+      "id": 16,
+      "name": "security post",
+      "proposedFrom": [
+        "security post"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": 17,
+      "name": "signs",
+      "proposedFrom": [
+        "signs"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": 18,
+      "name": "sky",
+      "proposedFrom": [
+        "sky"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": 19,
+      "name": "tractor",
+      "proposedFrom": [
+        "tractor"
+      ],
+      "status": "proposed"
+    }
+  ],
+  "conflicts": [
+    {
+      "kind": "case",
+      "status": "case-alias-accepted",
+      "normalized": "airport terminal",
+      "written": [
+        "Airport terminal",
+        "airport terminal"
+      ],
+      "labels": [],
+      "note": "The operator accepted these spellings as one research class. The class is not verified."
+    },
+    {
+      "kind": "case",
+      "status": "case-alias-accepted",
+      "normalized": "apron",
+      "written": [
+        "Apron",
+        "apron"
+      ],
+      "labels": [],
+      "note": "The operator accepted these spellings as one research class. The class is not verified."
+    },
+    {
+      "kind": "case",
+      "status": "case-alias-accepted",
+      "normalized": "boarding bridge car",
+      "written": [
+        "Boarding bridge car",
+        "boarding bridge car"
+      ],
+      "labels": [],
+      "note": "The operator accepted these spellings as one research class. The class is not verified."
+    },
+    {
+      "kind": "case",
+      "status": "case-alias-accepted",
+      "normalized": "landmark",
+      "written": [
+        "Landmark",
+        "landmark"
+      ],
+      "labels": [],
+      "note": "The operator accepted these spellings as one research class. The class is not verified."
+    },
+    {
+      "kind": "case",
+      "status": "case-alias-accepted",
+      "normalized": "lawn",
+      "written": [
+        "Lawn",
+        "lawn"
+      ],
+      "labels": [],
+      "note": "The operator accepted these spellings as one research class. The class is not verified."
+    },
+    {
+      "kind": "case",
+      "status": "case-alias-accepted",
+      "normalized": "liaison road",
+      "written": [
+        "Liaison road",
+        "liaison road"
+      ],
+      "labels": [],
+      "note": "The operator accepted these spellings as one research class. The class is not verified."
+    },
+    {
+      "kind": "case",
+      "status": "case-alias-accepted",
+      "normalized": "other car",
+      "written": [
+        "Other Car",
+        "other car"
+      ],
+      "labels": [],
+      "note": "The operator accepted these spellings as one research class. The class is not verified."
+    },
+    {
+      "kind": "case",
+      "status": "case-alias-accepted",
+      "normalized": "pole",
+      "written": [
+        "Pole",
+        "pole"
+      ],
+      "labels": [],
+      "note": "The operator accepted these spellings as one research class. The class is not verified."
+    },
+    {
+      "kind": "case",
+      "status": "case-alias-accepted",
+      "normalized": "runway",
+      "written": [
+        "Runway",
+        "runway"
+      ],
+      "labels": [],
+      "note": "The operator accepted these spellings as one research class. The class is not verified."
+    },
+    {
+      "kind": "possible-synonym",
+      "status": "needs-approval",
+      "normalized": "",
+      "written": [],
+      "labels": [
+        "car",
+        "other car"
+      ],
+      "note": "These names were not merged. Approving the file keeps them as different classes."
+    },
+    {
+      "kind": "possible-synonym",
+      "status": "needs-approval",
+      "normalized": "",
+      "written": [],
+      "labels": [
+        "car",
+        "boarding bridge car"
+      ],
+      "note": "These names were not merged. Approving the file keeps them as different classes."
+    },
+    {
+      "kind": "possible-synonym",
+      "status": "needs-approval",
+      "normalized": "",
+      "written": [],
+      "labels": [
+        "boarding bridge",
+        "boarding bridge car"
+      ],
+      "note": "These names were not merged. Approving the file keeps them as different classes."
+    }
+  ]
+}

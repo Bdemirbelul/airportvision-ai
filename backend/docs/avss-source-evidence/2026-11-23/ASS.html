@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/index.css">
+  <title>Airport Ground Video Surveillance</title>
+</head>
+<body>
+  <header class="header">
+    <h1> Airport Ground Video Surveillance</h1>
+    <nav>
+      <a class="on" href="javascript:location.reload();">Home</a>
+      <a href="./pages/Download.html">Download</a>
+      <a href="./pages/Links.html">Links</a>
+      <a href="./pages/Organizers.html">Organizers</a>
+    </nav>
+  </header>
+  <section class="section">
+    
+        <div class="video">
+    
+            <p class="para1">
+              Airport semantic segmentation is fundamental to intelligent airport applications, yet there is currently no specialized dataset for this task. We introduce ASS, the first large-scale Airport Semantic Segmentation dataset tailored to airport scenarios. ASS comprises 18 common semantic categories, 250 videos, and over 140,000 frames with precise manual annotations. ASS covers a wide range of challenges inherent to airport surveillance, including intra-class diversity, unusual shapes, inter-class similarity, extreme multi-scale, class imbalance, target occlusion, illumination changes, and weather changes. ASS serves as a research resource for both image and video semantic segmentation in airport scenarios. 
+            </p>
+            <p class="para1">
+              Since airports are security-restricted areas, we obtained data collection permission through cooperation with the Civil Aviation Administration of China. The data were collected at five major international airports in Southwest China. To ensure data diversity, we recorded over 5,000 short videos within a three-month collection period, with an average duration of 15 seconds and a frame rate of 30 FPS. The data collection equipment included four fixed cameras and one PTZ camera, with resolutions of 1280x960, 1440x1080, and 1920x1080. During data collection, we increased data diversity by varying collection times and adjusting camera angles and focal lengths. We then strictly selected the data according to diversity principles, retaining 250 videos totaling over 140,000 frames to form the ASS dataset.
+            </p>
+            <h3>Dataset</h3>
+              <p class="para2">ASS consists of 250 video sequences containing over 140,000 frames and their corresponding semantic segmentation ground truth. ASS contains multiple challenges as follows.</p>
+              <p class="para2"><span class="serif">Weather Changes: </span>Airport surveillance is affected by changing weather conditions, especially rain and fog. Reduced visibility and blurred object boundaries make accurate segmentation difficult.</p>
+              <p class="para2"><span class="serif">Inter-class Similarity: </span>Some airport categories have similar visual appearances. For example, white airplanes can be difficult to distinguish from the gray-white airport ground.</p>
+              <p class="para2"><span class="serif">Extreme Multi-scale: </span>Nearby objects with clear details and distant objects with blurred outlines may appear in the same view. This extreme scale variation is difficult for segmentation models to handle consistently.</p>
+              <p class="para2"><span class="serif">Illumination Changes: </span>Airport scenes exhibit substantial illumination changes from day to night. Shadows, reflections, and non-uniform lighting further alter object appearance.</p>      
+              <p class="para2"><span class="serif">Intra-class Diversity: </span>The same category can vary substantially in appearance. Examples include airplanes viewed from different angles, loaded and unloaded trailers, and high-pole lights during the day and at night.</p>
+              <p class="para2"><span class="serif">Unusual Shapes: </span>Airplanes have non-compact wingspan shapes, while runways and high-pole lights are elongated. These unusual shapes are difficult to segment completely.</p>
+              <p class="para2"><span class="serif">Target Occlusion: </span>Airport objects frequently occlude one another, sometimes leaving only a small portion visible. Such occlusion can significantly alter object appearance and shape.</p>
+              <p class="para2"><span class="serif">Class Imbalance: </span>Semantic categories differ greatly in occurrence frequency and pixel area. Large background classes occupy most pixels, while small objects such as people and signs occupy only limited areas.</p>
+
+            <h4>Ground Truth</h4>
+              <p class="para22">ASS provides precise pixel-wise ground truth generated entirely through manual annotation. A total of twenty-one students participated in ground-truth generation, which took several months.</p>
+            <!--<ul id="gallery">-->
+            <!--      <li>-->
+            <!--        <a href="./images/h1.jpg">-->
+            <!--         <img src="./images/h1.jpg" alt="" class="img3">-->
+            <!--        </a>-->
+            <!--        <p>Original image</p>-->
+            <!--      </li>-->
+            <!--      <li>-->
+            <!--        <a href="./images/h2.jpg">-->
+            <!--           <img src="./images/h2.jpg" alt="" class="img2">-->
+                       
+            <!--        </a>-->
+            <!--        <p>Annotated contour</p>-->
+            <!--      </li>-->
+            <!--      <li>-->
+            <!--          <a href="./images/h3.jpg">-->
+            <!--             <img src="./images/h3.jpg" alt="" class="img2">-->
+                         
+            <!--          </a>-->
+            <!--          <p>Mask</p>-->
+            <!--      </li>-->
+            <!--      <li>-->
+            <!--          <a href="./images/h4.jpg">-->
+            <!--             <img src="./images/h4.jpg" alt="" class="img2">-->
+            <!--          </a>-->
+            <!--          <p>Annotation result</p>-->
+
+            <!--      </li>-->
+            <!--      <li>-->
+            <!--          <a href="./images/h5.jpg">-->
+            <!--              <img src="./images/h5.jpg" alt="" class="img3">-->
+            <!--          </a>-->
+            <!--          <p>Ground truth</p>-->
+            <ul id="gallery">
+                  <li>
+                    <a href="./images/hp01.png">
+                     <img src="./images/hp01.png" alt="" class="img3">
+                    </a>
+                    <p>Label Interface</p>
+                  </li>
+                  <li>
+                    <a href="./images/hp02.png">
+                       <img src="./images/hp02.png" alt="" class="img3">
+                    </a>
+                    <p>Zoom in to Annotate</p>
+                  </li>
+                  <li>
+                      <a href="./images/hp03.png">
+                         <img src="./images/hp03.png" alt="" class="img3">
+                      </a>
+                      <p>Annotate contour</p>
+                  </li>
+                  <li>
+                      <a href="./images/hp04.png">
+                         <img src="./images/hp04.png" alt="" class="img3">
+                      </a>
+                      <p>Annotate Mask</p>
+                  </li>
+                  <li>
+                      <a href="./images/hp05.png">
+                          <img src="./images/hp05.png" alt="" class="img3">
+                      </a>
+                      <p>Annotation result</p>
+                  </li>
+            </ul>
+
+       </div>
+      
+
+  </section>
+</body>
+</html>

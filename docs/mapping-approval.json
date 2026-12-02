@@ -1,0 +1,585 @@
+{
+  "verified": false,
+  "officialAvssClassIds": false,
+  "trainingUse": "unresolved",
+  "classCount": 20,
+  "rawLabelCount": 29,
+  "classes": [
+    {
+      "proposedClassId": 0,
+      "name": "airport terminal",
+      "proposedFrom": [
+        "airport terminal",
+        "Airport terminal"
+      ],
+      "status": "proposed",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "proposedClassId": 1,
+      "name": "apron",
+      "proposedFrom": [
+        "apron",
+        "Apron"
+      ],
+      "status": "proposed",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "proposedClassId": 2,
+      "name": "background",
+      "proposedFrom": [
+        "background"
+      ],
+      "status": "proposed",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "proposedClassId": 3,
+      "name": "boarding bridge",
+      "proposedFrom": [
+        "boarding bridge"
+      ],
+      "status": "proposed",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "proposedClassId": 4,
+      "name": "boarding bridge car",
+      "proposedFrom": [
+        "boarding bridge car",
+        "Boarding bridge car"
+      ],
+      "status": "proposed",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "proposedClassId": 5,
+      "name": "bus",
+      "proposedFrom": [
+        "bus"
+      ],
+      "status": "proposed",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "proposedClassId": 6,
+      "name": "car",
+      "proposedFrom": [
+        "car"
+      ],
+      "status": "proposed",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "proposedClassId": 7,
+      "name": "container",
+      "proposedFrom": [
+        "container"
+      ],
+      "status": "proposed",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "proposedClassId": 8,
+      "name": "landmark",
+      "proposedFrom": [
+        "landmark",
+        "Landmark"
+      ],
+      "status": "proposed",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "proposedClassId": 9,
+      "name": "lawn",
+      "proposedFrom": [
+        "lawn",
+        "Lawn"
+      ],
+      "status": "proposed",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "proposedClassId": 10,
+      "name": "liaison road",
+      "proposedFrom": [
+        "liaison road",
+        "Liaison road"
+      ],
+      "status": "proposed",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "proposedClassId": 11,
+      "name": "other car",
+      "proposedFrom": [
+        "other car",
+        "Other Car"
+      ],
+      "status": "proposed",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "proposedClassId": 12,
+      "name": "person",
+      "proposedFrom": [
+        "person"
+      ],
+      "status": "proposed",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "proposedClassId": 13,
+      "name": "plane",
+      "proposedFrom": [
+        "plane"
+      ],
+      "status": "proposed",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "proposedClassId": 14,
+      "name": "pole",
+      "proposedFrom": [
+        "pole",
+        "Pole"
+      ],
+      "status": "proposed",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "proposedClassId": 15,
+      "name": "runway",
+      "proposedFrom": [
+        "runway",
+        "Runway"
+      ],
+      "status": "proposed",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "proposedClassId": 16,
+      "name": "security post",
+      "proposedFrom": [
+        "security post"
+      ],
+      "status": "proposed",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "proposedClassId": 17,
+      "name": "signs",
+      "proposedFrom": [
+        "signs"
+      ],
+      "status": "proposed",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "proposedClassId": 18,
+      "name": "sky",
+      "proposedFrom": [
+        "sky"
+      ],
+      "status": "proposed",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "proposedClassId": 19,
+      "name": "tractor",
+      "proposedFrom": [
+        "tractor"
+      ],
+      "status": "proposed",
+      "verified": false,
+      "officialAvssClassId": null
+    }
+  ],
+  "rows": [
+    {
+      "rawLabel": "Airport terminal",
+      "normalizedLabel": "airport terminal",
+      "proposedClassId": 0,
+      "polygonCount": 2205,
+      "ambiguity": [
+        "case-variant"
+      ],
+      "requiredDecision": "Human approval is required before this row becomes a verified class.",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "airport terminal",
+      "normalizedLabel": "airport terminal",
+      "proposedClassId": 0,
+      "polygonCount": 239,
+      "ambiguity": [
+        "case-variant"
+      ],
+      "requiredDecision": "Human approval is required before this row becomes a verified class.",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "apron",
+      "normalizedLabel": "apron",
+      "proposedClassId": 1,
+      "polygonCount": 1861,
+      "ambiguity": [
+        "case-variant"
+      ],
+      "requiredDecision": "Human approval is required before this row becomes a verified class.",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "Apron",
+      "normalizedLabel": "apron",
+      "proposedClassId": 1,
+      "polygonCount": 735,
+      "ambiguity": [
+        "case-variant"
+      ],
+      "requiredDecision": "Human approval is required before this row becomes a verified class.",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "background",
+      "normalizedLabel": "background",
+      "proposedClassId": 2,
+      "polygonCount": 2596,
+      "ambiguity": [
+        "proposed-name"
+      ],
+      "requiredDecision": "Human approval is required before this row becomes a verified class.",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "boarding bridge",
+      "normalizedLabel": "boarding bridge",
+      "proposedClassId": 3,
+      "polygonCount": 956,
+      "ambiguity": [
+        "possible-synonym-kept-separate",
+        "keep-separate-pending-semantic-verification"
+      ],
+      "requiredDecision": "Human approval is required before this row becomes a verified class.",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "boarding bridge car",
+      "normalizedLabel": "boarding bridge car",
+      "proposedClassId": 4,
+      "polygonCount": 735,
+      "ambiguity": [
+        "case-variant",
+        "possible-synonym-kept-separate",
+        "keep-separate-pending-semantic-verification"
+      ],
+      "requiredDecision": "Human approval is required before this row becomes a verified class.",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "Boarding bridge car",
+      "normalizedLabel": "boarding bridge car",
+      "proposedClassId": 4,
+      "polygonCount": 221,
+      "ambiguity": [
+        "case-variant",
+        "possible-synonym-kept-separate",
+        "keep-separate-pending-semantic-verification"
+      ],
+      "requiredDecision": "Human approval is required before this row becomes a verified class.",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "bus",
+      "normalizedLabel": "bus",
+      "proposedClassId": 5,
+      "polygonCount": 21,
+      "ambiguity": [
+        "proposed-name"
+      ],
+      "requiredDecision": "Human approval is required before this row becomes a verified class.",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "car",
+      "normalizedLabel": "car",
+      "proposedClassId": 6,
+      "polygonCount": 4141,
+      "ambiguity": [
+        "possible-synonym-kept-separate",
+        "keep-separate-pending-semantic-verification"
+      ],
+      "requiredDecision": "Human approval is required before this row becomes a verified class.",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "container",
+      "normalizedLabel": "container",
+      "proposedClassId": 7,
+      "polygonCount": 199,
+      "ambiguity": [
+        "proposed-name"
+      ],
+      "requiredDecision": "Human approval is required before this row becomes a verified class.",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "landmark",
+      "normalizedLabel": "landmark",
+      "proposedClassId": 8,
+      "polygonCount": 4694,
+      "ambiguity": [
+        "case-variant"
+      ],
+      "requiredDecision": "Human approval is required before this row becomes a verified class.",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "Landmark",
+      "normalizedLabel": "landmark",
+      "proposedClassId": 8,
+      "polygonCount": 4410,
+      "ambiguity": [
+        "case-variant"
+      ],
+      "requiredDecision": "Human approval is required before this row becomes a verified class.",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "lawn",
+      "normalizedLabel": "lawn",
+      "proposedClassId": 9,
+      "polygonCount": 6437,
+      "ambiguity": [
+        "case-variant"
+      ],
+      "requiredDecision": "Human approval is required before this row becomes a verified class.",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "Lawn",
+      "normalizedLabel": "lawn",
+      "proposedClassId": 9,
+      "polygonCount": 5145,
+      "ambiguity": [
+        "case-variant"
+      ],
+      "requiredDecision": "Human approval is required before this row becomes a verified class.",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "liaison road",
+      "normalizedLabel": "liaison road",
+      "proposedClassId": 10,
+      "polygonCount": 1193,
+      "ambiguity": [
+        "case-variant"
+      ],
+      "requiredDecision": "Human approval is required before this row becomes a verified class.",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "Liaison road",
+      "normalizedLabel": "liaison road",
+      "proposedClassId": 10,
+      "polygonCount": 735,
+      "ambiguity": [
+        "case-variant"
+      ],
+      "requiredDecision": "Human approval is required before this row becomes a verified class.",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "other car",
+      "normalizedLabel": "other car",
+      "proposedClassId": 11,
+      "polygonCount": 376,
+      "ambiguity": [
+        "case-variant",
+        "possible-synonym-kept-separate",
+        "keep-separate-pending-semantic-verification"
+      ],
+      "requiredDecision": "Human approval is required before this row becomes a verified class.",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "Other Car",
+      "normalizedLabel": "other car",
+      "proposedClassId": 11,
+      "polygonCount": 105,
+      "ambiguity": [
+        "case-variant",
+        "possible-synonym-kept-separate",
+        "keep-separate-pending-semantic-verification"
+      ],
+      "requiredDecision": "Human approval is required before this row becomes a verified class.",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "person",
+      "normalizedLabel": "person",
+      "proposedClassId": 12,
+      "polygonCount": 2926,
+      "ambiguity": [
+        "proposed-name"
+      ],
+      "requiredDecision": "Human approval is required before this row becomes a verified class.",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "plane",
+      "normalizedLabel": "plane",
+      "proposedClassId": 13,
+      "polygonCount": 16873,
+      "ambiguity": [
+        "proposed-name"
+      ],
+      "requiredDecision": "Human approval is required before this row becomes a verified class.",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "Pole",
+      "normalizedLabel": "pole",
+      "proposedClassId": 14,
+      "polygonCount": 4410,
+      "ambiguity": [
+        "case-variant"
+      ],
+      "requiredDecision": "Human approval is required before this row becomes a verified class.",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "pole",
+      "normalizedLabel": "pole",
+      "proposedClassId": 14,
+      "polygonCount": 3573,
+      "ambiguity": [
+        "case-variant"
+      ],
+      "requiredDecision": "Human approval is required before this row becomes a verified class.",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "runway",
+      "normalizedLabel": "runway",
+      "proposedClassId": 15,
+      "polygonCount": 1831,
+      "ambiguity": [
+        "case-variant"
+      ],
+      "requiredDecision": "Human approval is required before this row becomes a verified class.",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "Runway",
+      "normalizedLabel": "runway",
+      "proposedClassId": 15,
+      "polygonCount": 735,
+      "ambiguity": [
+        "case-variant"
+      ],
+      "requiredDecision": "Human approval is required before this row becomes a verified class.",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "security post",
+      "normalizedLabel": "security post",
+      "proposedClassId": 16,
+      "polygonCount": 398,
+      "ambiguity": [
+        "proposed-name"
+      ],
+      "requiredDecision": "Human approval is required before this row becomes a verified class.",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "signs",
+      "normalizedLabel": "signs",
+      "proposedClassId": 17,
+      "polygonCount": 2871,
+      "ambiguity": [
+        "proposed-name"
+      ],
+      "requiredDecision": "Human approval is required before this row becomes a verified class.",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "sky",
+      "normalizedLabel": "sky",
+      "proposedClassId": 18,
+      "polygonCount": 1841,
+      "ambiguity": [
+        "proposed-name"
+      ],
+      "requiredDecision": "Human approval is required before this row becomes a verified class.",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "tractor",
+      "normalizedLabel": "tractor",
+      "proposedClassId": 19,
+      "polygonCount": 832,
+      "ambiguity": [
+        "proposed-name"
+      ],
+      "requiredDecision": "Human approval is required before this row becomes a verified class.",
+      "verified": false,
+      "officialAvssClassId": null
+    }
+  ],
+  "keptSeparate": [
+    "car",
+    "other car",
+    "boarding bridge",
+    "boarding bridge car"
+  ],
+  "note": "This report lists proposed research ids. It does not approve them, does not assign official AVSS class ids, and does not change trainingUse."
+}

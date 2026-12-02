@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/index.css">
+  <style type="text/css">
+    ul li
+    {
+      list-style: none;
+      float: left;
+      margin-right: 14px;
+    }
+
+  </style>
+  <title>Airport Ground Video Surveillance</title>
+</head>
+<body>
+  <header class="header">
+    <h1> Airport Ground Video Surveillance</h1>
+    <nav>
+      <a class="on" href="javascript:location.reload();">Home</a>
+      <a href="./pages/Download.html">Download</a>
+      <a href="./pages/Links.html">Links</a>
+      <a href="./pages/Organizers.html">Organizers</a>
+    </nav>
+  </header>
+  <section class="section">
+    
+        <div class="video">
+    
+            <p class="para1">
+              The detection of foreground targets on airport surface is the foundation of airport surveillance applications, but there are no object detection datasets specifically designed for movable targets on the airport surface. AFTD is an application-oriented dataset for movable target surveillance on the airport surface. Currently, the AFTD dataset has a 10050 image data containing 25968 aircraft instances, 24388 vehicle instances, and 5745 person instances, which encompasses a variety of challenges on airport surface movable target detection, such as  super multi-scale, multi-level occlusions and viewangle changes. We use manual annotation to label the images. </p>
+              <br>
+            <h3>Dataset</h3>
+              <p class="para2">AFTD contains 10050 image data and below are the variations of movable target detection on airport surface.</p>
+              
+              <p class="para2"><span class="serif">Super multi-scale: </span>Compared with the scale change in ordinary monitoring scenes, the scale of aircraft in airports varies greatly on the imaging plane. The airport has a vast area, with monitoring distances spanning the range of ten meters to kilometers. When the scale of the aircraft is too large, details may be magnified, resulting in the algorithm being unable to effectively capture the global features of the object. When the scale of the aircraft is too small, it is difficult to effectively capture the local features of the object.</p>
+
+              <p class="para2"><span class="serif">Multi-level occlusion: </span>In airport, there is a frequent occurrence of aircraft being obstructed by other objects, such as bridges, adjacent aircraft, etc. and it is also frequent that part of the aircraft's body is outside the screen. Occlusion often leads to incomplete feature information of the object, or even results in a serious lack of key identification features. </p>
+
+              <p class="para2"><span class="serif">Viewangle changes: </span>The appearance of the aircraft varies tremendously from one viewangle to another because of the wingspan shape. The shape of an aircraft is completely different in the side and front and rear viewangle.</p>
+              
+              <p class="para2"><span class="serif">Illumination changes: </span>Airports, as a typical outdoor scene, make all the data in AFTD subject to illumination variations.</p>
+              
+              <p class="para2"><span class="serif">Weather changes: </span>There are various weather changes in airports and different weather conditions have a significant impact on the visibility of the outdoor environment. </p>
+              
+              <p class="para2"><span class="serif">Complex background.: </span>In addition to movable targets, there are a large number of buildings and greenery in and around the airport, which constitute a complex visual background.</p>
+
+            <h4>Ground Truth</h4>
+              <p class="para22">The AFTD dataset provides precise bounding boxes for movable targets on the airport ground, and five students were involved in the labeling effort.</p>
+           
+           <!--例图-->
+            <!--<h4>Examples</h4>-->
+            <!--  <p class="para2">Here are some examples of challenges.</p>-->
+
+            <!--<ul id="gallery">-->
+            <!--      <li>-->
+            <!--        <a href="./images/scale.png">-->
+            <!--         <img src="./images/scale.png" alt="" class="img3">-->
+            <!--        </a>-->
+            <!--        <p>Multi-scale</p>-->
+            <!--      </li>-->
+            <!--      <li>-->
+            <!--        <a href="./images/occlusion.png">-->
+            <!--           <img src="./images/occlusion.png" alt="" class="img2">-->
+            <!--        </a>-->
+            <!--        <p>Multi-level occlusion</p>-->
+            <!--      </li>-->
+            <!--      <li>-->
+            <!--          <a href="./images/light.png">-->
+            <!--             <img src="./images/light.png" alt="" class="img2">-->
+            <!--          </a>-->
+            <!--          <p>light changes</p>-->
+            <!--      </li>-->
+            <!--      <li>-->
+            <!--          <a href="./images/weather.png">-->
+            <!--             <img src="./images/weather.png" alt="" class="img2">-->
+            <!--          </a>-->
+            <!--          <p>weather changes</p>-->
+
+            <!--      </li>-->
+            <!--      <li>-->
+            <!--          <a href="./images/background.png">-->
+            <!--              <img src="./images/background.png" alt="" class="img3">-->
+            <!--          </a>-->
+            <!--          <p>background</p>-->
+            <!--      </li>-->
+            <!--</ul>-->
+            
+            <a href="../index.html"> <h4>Go back to the homepage</h4> </a>
+
+       </div>
+      
+
+  </section>
+</body>
+</html>

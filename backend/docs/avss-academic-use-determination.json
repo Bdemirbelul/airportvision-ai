@@ -1,0 +1,177 @@
+{
+  "academicUseAuthorized": false,
+  "academicTrainingUse": "unresolved",
+  "commercialUse": "unresolved",
+  "redistribution": "unresolved",
+  "licenseText": "",
+  "grantSentences": [],
+  "operatorConfirmation": {
+    "statement": "The operator confirms that the dataset was downloaded directly from http://www.agvs-caac.com/avss/avss.html and that the source explicitly permits students to use the dataset for academic research. The stated project is a noncommercial university Image Processing assignment.",
+    "usedAsPermissionText": false,
+    "note": "The operator statement is a lead. It is not the retrieved permission text."
+  },
+  "pages": [
+    {
+      "url": "http://www.agvs-caac.com/avss/avss.html",
+      "retrievedAt": "2026-11-23T13:08:00+00:00",
+      "httpStatus": 200,
+      "sha256": "55ae31b8b47d7ee36b4ad40eb76994085bffe3f296b980306b00cf3e81ecb1e3",
+      "bytes": 8709,
+      "grantSentences": [],
+      "descriptiveSentences": [
+        "AVSS serves both as a research resource for airport semantic segmentation and a robustness evaluation tool for segmentation algorithms in practical applications.",
+        "A total of twenty-one students participated in the work of ground truth generation, which took several months."
+      ]
+    },
+    {
+      "url": "http://www.agvs-caac.com/avss/pages/Download.html",
+      "retrievedAt": "2026-11-23T13:08:00+00:00",
+      "httpStatus": 200,
+      "sha256": "69eb09ed3ef3e94ee36b6b58c2544549a624c34505830d55221d49793fdcaca8",
+      "bytes": 24180,
+      "grantSentences": [],
+      "descriptiveSentences": []
+    },
+    {
+      "url": "http://www.agvs-caac.com/avss/pages/Links.html",
+      "retrievedAt": "2026-11-23T13:08:00+00:00",
+      "httpStatus": 200,
+      "sha256": "4b5bee43ca9b5742fcf363ede8d23ed80924e55306c2d981f7246549a20d7e42",
+      "bytes": 3842,
+      "grantSentences": [],
+      "descriptiveSentences": [
+        "Airport Ground Video Surveillance Airport Ground Video Surveillance Home Download Links Organizers Annotation tool 'Anylabeling' is download here Please contact us for full dataset."
+      ]
+    },
+    {
+      "url": "http://www.agvs-caac.com/avss/pages/Organizers.html",
+      "retrievedAt": "2026-11-23T13:08:00+00:00",
+      "httpStatus": 200,
+      "sha256": "246a11844bf8ef5b0288e8ba02e9fe332aa15f8046dd52c50615e071432526db",
+      "bytes": 704,
+      "grantSentences": [],
+      "descriptiveSentences": []
+    },
+    {
+      "url": "http://www.agvs-caac.com/",
+      "retrievedAt": "2026-11-23T13:08:00+00:00",
+      "httpStatus": 200,
+      "sha256": "f4804a18a886edc0fd2be39357ba1b9d655d4540aed46a593b6b0fe30feab703",
+      "bytes": 3263,
+      "grantSentences": [],
+      "descriptiveSentences": []
+    },
+    {
+      "url": "http://www.agvs-caac.com/AGVS-S/AGVS-S-index.html",
+      "retrievedAt": "2026-11-23T13:08:00+00:00",
+      "httpStatus": 200,
+      "sha256": "17cb682cd593f7af40ca2a99f88c0b3f6fb9f37f17ecc1f23d473e17972a1e71",
+      "bytes": 6860,
+      "grantSentences": [],
+      "descriptiveSentences": [
+        "A total of fifteen students participated in the work of ground truth generation, which took several months."
+      ]
+    },
+    {
+      "url": "http://www.agvs-caac.com/AGVS-VSS/AGVS-VSS-index.html",
+      "retrievedAt": "2026-11-23T13:08:00+00:00",
+      "httpStatus": 200,
+      "sha256": "88f96974f3c6129c90ae96bdef885d7293a840495548560d1a3ce1b029d5f6a5",
+      "bytes": 7049,
+      "grantSentences": [],
+      "descriptiveSentences": [
+        "A total of twenty-one students participated in the work of ground truth generation, which took several months."
+      ]
+    },
+    {
+      "url": "http://www.agvs-caac.com/ASS/ASS.html",
+      "retrievedAt": "2026-11-23T13:08:00+00:00",
+      "httpStatus": 200,
+      "sha256": "473f6c3e556970a9bea8b8167fcfe3ab0b3eb994e5c19c5d4576edf46bc0d41d",
+      "bytes": 7692,
+      "grantSentences": [],
+      "descriptiveSentences": [
+        "ASS serves as a research resource for both image and video semantic segmentation in airport scenarios.",
+        "A total of twenty-one students participated in ground-truth generation, which took several months."
+      ]
+    },
+    {
+      "url": "http://www.agvs-caac.com/aftd/aftd.html",
+      "retrievedAt": "2026-11-23T13:08:00+00:00",
+      "httpStatus": 200,
+      "sha256": "d434732eadf26c8e8b57c480a6b584c0cc96fb55f79d26ab32a293b6faacdd40",
+      "bytes": 5943,
+      "grantSentences": [],
+      "descriptiveSentences": [
+        "Ground Truth The AFTD dataset provides precise bounding boxes for movable targets on the airport ground, and five students were involved in the labeling effort."
+      ]
+    },
+    {
+      "url": "https://web.archive.org/web/20211130130444/http://agvs-caac.com/AGVS-S/AGVS-S-index.html",
+      "retrievedAt": "2026-11-23T13:08:00+00:00",
+      "httpStatus": 200,
+      "sha256": "c0b5d303f1429a37217d5be5b3f46ac287ae268e823561d409028fec7817ffbd",
+      "bytes": 8750,
+      "grantSentences": [],
+      "descriptiveSentences": [
+        "A total of fifteen students participated in the work of ground truth generation, which took several months."
+      ]
+    }
+  ],
+  "localChecks": [
+    {
+      "path": "C:\\Users\\bdemi\\OneDrive\\Masa\u00fcst\u00fc\\001",
+      "exists": true,
+      "avssLicenseOrReadmeFiles": [],
+      "unrelatedFiles": []
+    },
+    {
+      "path": "C:\\Users\\bdemi\\OneDrive\\Masa\u00fcst\u00fc\\002",
+      "exists": true,
+      "avssLicenseOrReadmeFiles": [],
+      "unrelatedFiles": [
+        {
+          "path": "C:\\Users\\bdemi\\OneDrive\\Masa\u00fcst\u00fc\\002\\ffmpeg-2026-11-05-git-0893feba65-essentials_build\\LICENSE",
+          "appliedAsAvssPermission": false,
+          "note": "FFmpeg software license found inside the folder tree. It is not an AVSS dataset term."
+        },
+        {
+          "path": "C:\\Users\\bdemi\\OneDrive\\Masa\u00fcst\u00fc\\002\\ffmpeg-2026-11-05-git-0893feba65-essentials_build\\README.txt",
+          "appliedAsAvssPermission": false,
+          "note": "FFmpeg software license found inside the folder tree. It is not an AVSS dataset term."
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\bdemi\\OneDrive\\Masa\u00fcst\u00fc\\003",
+      "exists": true,
+      "avssLicenseOrReadmeFiles": [],
+      "unrelatedFiles": []
+    },
+    {
+      "path": "C:\\Users\\bdemi\\OneDrive\\Masa\u00fcst\u00fc\\004",
+      "exists": true,
+      "avssLicenseOrReadmeFiles": [],
+      "unrelatedFiles": []
+    },
+    {
+      "path": "C:\\Users\\bdemi\\OneDrive\\Masa\u00fcst\u00fc\\006",
+      "exists": true,
+      "avssLicenseOrReadmeFiles": [],
+      "unrelatedFiles": []
+    }
+  ],
+  "mappingVerified": false,
+  "officialAvssClassIds": false,
+  "groupsConfirmed": false,
+  "physicalCamerasKnown": false,
+  "polygonApprovalsInvented": false,
+  "trainingGateOpened": false,
+  "trainingAuthorized": false,
+  "missingEvidence": [
+    "An explicit permission sentence, on the official AVSS pages or in a file shipped with the download, that permits students or academic researchers to use the dataset. A purpose statement that the dataset serves as a research resource is not that permission. The word students on these pages refers to people who created the ground truth.",
+    "An explicit commercial-use grant or prohibition. None was inferred from the academic-use question.",
+    "An explicit redistribution grant or prohibition. None was inferred."
+  ],
+  "note": "Academic use is authorized only when a retrieved page contains an explicit permission sentence. This record does not set a class map to verified, does not confirm cameras, and does not open the training gate."
+}

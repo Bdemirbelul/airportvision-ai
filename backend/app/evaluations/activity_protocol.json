@@ -1,0 +1,21 @@
+{
+  "name": "activity-evaluation-protocol",
+  "classifierVersion": "temporal-rules-1",
+  "developmentSplit": "Synthetic tracks used to check the rules. These are not accuracy.",
+  "validationSplit": "Independently labeled real video, held out from threshold tuning.",
+  "minimumValidationLabels": 20,
+  "requiredCases": [
+    "aircraft stationary on the ground",
+    "aircraft moving on the ground",
+    "aircraft approaching a runway",
+    "aircraft departing a runway",
+    "camera pan or zoom",
+    "partial occlusion",
+    "false airplane detection",
+    "fragmented tracking",
+    "no detected aircraft"
+  ],
+  "independentLabelsPresent": false,
+  "accuracyEstablished": false,
+  "note": "The MiG-29K clip is a regression example only. Do not assign it a ground-truth activity."
+}

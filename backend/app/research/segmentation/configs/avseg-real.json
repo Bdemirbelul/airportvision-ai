@@ -1,0 +1,17 @@
+{
+  "experiment": "avseg",
+  "seed": 4101,
+  "epochs": 40,
+  "patience": 8,
+  "batchSize": 4,
+  "learningRate": 0.001,
+  "amp": true,
+  "ignoreIndex": 255,
+  "numClasses": 20,
+  "pretrained": false,
+  "dataset": null,
+  "notes": "AirportVision-Seg real-run config. dataset is null until avss-seg-0.1.3 exists and its header allows training. This file does not set trainingUse to allowed and does not authorize an AVSS run.",
+  "trainingAuthorized": false,
+  "trainingUse": "unresolved",
+  "sourceUrl": "http://www.agvs-caac.com/avss/avss.html"
+}

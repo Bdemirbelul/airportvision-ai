@@ -1,0 +1,314 @@
+{
+  "parentDatasetId": "avss-seg-0.1.0",
+  "parentModified": false,
+  "labelmeModified": false,
+  "samplesWritten": 2596,
+  "samplesExcluded": 0,
+  "unreadableMasks": 0,
+  "sizeMismatches": 0,
+  "invalidClassIds": [],
+  "invalidPolygons": 270,
+  "framesWithInvalidPolygons": 210,
+  "outOfBoundsPolygons": 3668,
+  "unmappedPolygons": 0,
+  "paintedPolygons": 73024,
+  "ignoreIndex": 255,
+  "ignorePixels": 10817202,
+  "pixels": 5156006400,
+  "repairsApplied": 0,
+  "groundTruthInvented": false,
+  "selectedSplit": {
+    "train": [
+      "001",
+      "004",
+      "006"
+    ],
+    "val": "002",
+    "test": "003",
+    "frameCounts": {
+      "train": 1662,
+      "val": 735,
+      "test": 199
+    },
+    "supervisedValClasses": [
+      0,
+      1,
+      2,
+      6,
+      8,
+      9,
+      10,
+      13,
+      14,
+      15,
+      18
+    ],
+    "supervisedTestClasses": [
+      1,
+      2,
+      4,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      17,
+      18
+    ],
+    "missingClasses": {
+      "train": [
+        5,
+        7,
+        16
+      ],
+      "val": [
+        3,
+        4,
+        5,
+        7,
+        11,
+        12,
+        16,
+        17,
+        19
+      ],
+      "test": [
+        0,
+        3,
+        19
+      ]
+    },
+    "missingClassCount": 15,
+    "sequenceOverlap": false,
+    "physicalCamerasKnown": false,
+    "groupsConfirmed": false,
+    "missingClassNames": {
+      "train": [
+        "bus",
+        "container",
+        "security post"
+      ],
+      "val": [
+        "boarding bridge",
+        "boarding bridge car",
+        "bus",
+        "container",
+        "other car",
+        "person",
+        "security post",
+        "signs",
+        "tractor"
+      ],
+      "test": [
+        "airport terminal",
+        "boarding bridge",
+        "tractor"
+      ]
+    },
+    "reason": "Whole source folders stay in one split. This assignment shares 14 painted classes between train and test and 11 between train and val. The exported seed-4101 assignment shares 12 painted classes between train and test. Folder names are not confirmed physical cameras."
+  },
+  "exportedSeed4101": {
+    "train": [
+      "001",
+      "002",
+      "003"
+    ],
+    "val": "006",
+    "test": "004",
+    "frameCounts": {
+      "train": 1689,
+      "val": 668,
+      "test": 239
+    },
+    "supervisedValClasses": [
+      1,
+      2,
+      4,
+      6,
+      9,
+      12,
+      13,
+      14,
+      17,
+      18,
+      19
+    ],
+    "supervisedTestClasses": [
+      0,
+      1,
+      2,
+      8,
+      9,
+      10,
+      11,
+      13,
+      14,
+      15,
+      18,
+      19
+    ],
+    "missingClasses": {
+      "train": [
+        3
+      ],
+      "val": [
+        0,
+        3,
+        5,
+        7,
+        8,
+        10,
+        11,
+        15,
+        16
+      ],
+      "test": [
+        4,
+        5,
+        6,
+        7,
+        12,
+        16,
+        17
+      ]
+    },
+    "missingClassCount": 17,
+    "sequenceOverlap": false,
+    "physicalCamerasKnown": false,
+    "groupsConfirmed": false,
+    "missingClassNames": {
+      "train": [
+        "boarding bridge"
+      ],
+      "val": [
+        "airport terminal",
+        "boarding bridge",
+        "bus",
+        "container",
+        "landmark",
+        "liaison road",
+        "other car",
+        "runway",
+        "security post"
+      ],
+      "test": [
+        "boarding bridge car",
+        "bus",
+        "car",
+        "container",
+        "person",
+        "security post",
+        "signs"
+      ]
+    }
+  },
+  "classesOnlyInTestSequence003": [
+    "bus",
+    "container",
+    "security post"
+  ],
+  "macroExclusion": "bus, container, and security post have painted pixels only in sequence 003. Under the selected split they are test-only and are excluded from any supervised macro that requires training support. airport terminal, boarding bridge, and tractor have no painted pixels in the test split and are excluded from test macro averages.",
+  "bySequence": {
+    "001": {
+      "frames": 755,
+      "ignorePixels": 3085832,
+      "pixels": 1565568000,
+      "classNames": [
+        "apron",
+        "background",
+        "car",
+        "landmark",
+        "lawn",
+        "liaison road",
+        "person",
+        "plane",
+        "pole",
+        "tractor"
+      ]
+    },
+    "002": {
+      "frames": 735,
+      "ignorePixels": 1114960,
+      "pixels": 1524096000,
+      "classNames": [
+        "airport terminal",
+        "apron",
+        "background",
+        "car",
+        "landmark",
+        "lawn",
+        "liaison road",
+        "plane",
+        "pole",
+        "runway",
+        "sky"
+      ]
+    },
+    "003": {
+      "frames": 199,
+      "ignorePixels": 269149,
+      "pixels": 309484800,
+      "classNames": [
+        "apron",
+        "background",
+        "boarding bridge car",
+        "bus",
+        "car",
+        "container",
+        "landmark",
+        "lawn",
+        "liaison road",
+        "other car",
+        "person",
+        "plane",
+        "pole",
+        "runway",
+        "security post",
+        "signs",
+        "sky"
+      ]
+    },
+    "004": {
+      "frames": 239,
+      "ignorePixels": 2238454,
+      "pixels": 371692800,
+      "classNames": [
+        "airport terminal",
+        "apron",
+        "background",
+        "boarding bridge",
+        "landmark",
+        "lawn",
+        "liaison road",
+        "other car",
+        "plane",
+        "pole",
+        "runway",
+        "sky",
+        "tractor"
+      ]
+    },
+    "006": {
+      "frames": 668,
+      "ignorePixels": 4108807,
+      "pixels": 1385164800,
+      "classNames": [
+        "apron",
+        "background",
+        "boarding bridge car",
+        "car",
+        "lawn",
+        "person",
+        "plane",
+        "pole",
+        "signs",
+        "sky",
+        "tractor"
+      ]
+    }
+  }
+}

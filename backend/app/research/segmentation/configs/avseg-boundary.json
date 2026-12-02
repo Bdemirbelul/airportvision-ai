@@ -1,0 +1,14 @@
+{
+  "experiment": "avseg-boundary",
+  "seed": 4101,
+  "epochs": 40,
+  "patience": 8,
+  "batchSize": 4,
+  "learningRate": 0.001,
+  "amp": true,
+  "ignoreIndex": 255,
+  "numClasses": 20,
+  "pretrained": false,
+  "dataset": null,
+  "notes": "AirportVision-Seg with cross-entropy, soft Dice, and extra weight on class boundaries. Ignore index 255 is excluded. This file does not authorize AVSS training."
+}

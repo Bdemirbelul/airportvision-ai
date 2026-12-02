@@ -1,0 +1,239 @@
+{
+  "verified": false,
+  "officialAvssClassIds": false,
+  "trainingUse": "unresolved",
+  "decisions": [
+    {
+      "rawLabel": "Airport terminal",
+      "normalizedLabel": "airport terminal",
+      "proposedClassId": 0,
+      "operatorDecision": "approve-proposed-id",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "airport terminal",
+      "normalizedLabel": "airport terminal",
+      "proposedClassId": 0,
+      "operatorDecision": "approve-proposed-id",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "apron",
+      "normalizedLabel": "apron",
+      "proposedClassId": 1,
+      "operatorDecision": "approve-proposed-id",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "Apron",
+      "normalizedLabel": "apron",
+      "proposedClassId": 1,
+      "operatorDecision": "approve-proposed-id",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "background",
+      "normalizedLabel": "background",
+      "proposedClassId": 2,
+      "operatorDecision": "approve-proposed-id",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "boarding bridge",
+      "normalizedLabel": "boarding bridge",
+      "proposedClassId": 3,
+      "operatorDecision": "approve-proposed-id",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "boarding bridge car",
+      "normalizedLabel": "boarding bridge car",
+      "proposedClassId": 4,
+      "operatorDecision": "approve-proposed-id",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "Boarding bridge car",
+      "normalizedLabel": "boarding bridge car",
+      "proposedClassId": 4,
+      "operatorDecision": "approve-proposed-id",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "bus",
+      "normalizedLabel": "bus",
+      "proposedClassId": 5,
+      "operatorDecision": "approve-proposed-id",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "car",
+      "normalizedLabel": "car",
+      "proposedClassId": 6,
+      "operatorDecision": "approve-proposed-id",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "container",
+      "normalizedLabel": "container",
+      "proposedClassId": 7,
+      "operatorDecision": "approve-proposed-id",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "landmark",
+      "normalizedLabel": "landmark",
+      "proposedClassId": 8,
+      "operatorDecision": "approve-proposed-id",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "Landmark",
+      "normalizedLabel": "landmark",
+      "proposedClassId": 8,
+      "operatorDecision": "approve-proposed-id",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "lawn",
+      "normalizedLabel": "lawn",
+      "proposedClassId": 9,
+      "operatorDecision": "approve-proposed-id",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "Lawn",
+      "normalizedLabel": "lawn",
+      "proposedClassId": 9,
+      "operatorDecision": "approve-proposed-id",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "liaison road",
+      "normalizedLabel": "liaison road",
+      "proposedClassId": 10,
+      "operatorDecision": "approve-proposed-id",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "Liaison road",
+      "normalizedLabel": "liaison road",
+      "proposedClassId": 10,
+      "operatorDecision": "approve-proposed-id",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "other car",
+      "normalizedLabel": "other car",
+      "proposedClassId": 11,
+      "operatorDecision": "approve-proposed-id",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "Other Car",
+      "normalizedLabel": "other car",
+      "proposedClassId": 11,
+      "operatorDecision": "approve-proposed-id",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "person",
+      "normalizedLabel": "person",
+      "proposedClassId": 12,
+      "operatorDecision": "approve-proposed-id",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "plane",
+      "normalizedLabel": "plane",
+      "proposedClassId": 13,
+      "operatorDecision": "approve-proposed-id",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "Pole",
+      "normalizedLabel": "pole",
+      "proposedClassId": 14,
+      "operatorDecision": "approve-proposed-id",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "pole",
+      "normalizedLabel": "pole",
+      "proposedClassId": 14,
+      "operatorDecision": "approve-proposed-id",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "runway",
+      "normalizedLabel": "runway",
+      "proposedClassId": 15,
+      "operatorDecision": "approve-proposed-id",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "Runway",
+      "normalizedLabel": "runway",
+      "proposedClassId": 15,
+      "operatorDecision": "approve-proposed-id",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "security post",
+      "normalizedLabel": "security post",
+      "proposedClassId": 16,
+      "operatorDecision": "approve-proposed-id",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "signs",
+      "normalizedLabel": "signs",
+      "proposedClassId": 17,
+      "operatorDecision": "approve-proposed-id",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "sky",
+      "normalizedLabel": "sky",
+      "proposedClassId": 18,
+      "operatorDecision": "approve-proposed-id",
+      "verified": false,
+      "officialAvssClassId": null
+    },
+    {
+      "rawLabel": "tractor",
+      "normalizedLabel": "tractor",
+      "proposedClassId": 19,
+      "operatorDecision": "approve-proposed-id",
+      "verified": false,
+      "officialAvssClassId": null
+    }
+  ]
+}

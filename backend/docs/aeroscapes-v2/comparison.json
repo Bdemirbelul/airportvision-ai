@@ -1,0 +1,150 @@
+{
+  "v1Miou": 0.16276987979887514,
+  "v2Miou": 0.39371280568316364,
+  "deltaMiou": 0.2309429258842885,
+  "v1Dice": 0.21510617999239925,
+  "v2Dice": 0.48608241923300793,
+  "v1PixelAccuracy": 0.6667732486018428,
+  "v2PixelAccuracy": 0.8310569127400717,
+  "classes": [
+    {
+      "id": 0,
+      "name": "background",
+      "v1Iou": 0.3241543809180212,
+      "v2Iou": 0.6728972752842648,
+      "deltaIou": 0.3487428943662436,
+      "v1Dice": 0.4896020971411032,
+      "v2Dice": 0.8044693302162546,
+      "support": 39845370
+    },
+    {
+      "id": 1,
+      "name": "person",
+      "v1Iou": 0.02492486147631021,
+      "v2Iou": 0.24340661463210042,
+      "deltaIou": 0.21848175315579021,
+      "v1Dice": 0.04863744146162721,
+      "v2Dice": 0.3915157145985099,
+      "support": 487147
+    },
+    {
+      "id": 2,
+      "name": "bike",
+      "v1Iou": 0.0,
+      "v2Iou": 0.2674598868304783,
+      "deltaIou": 0.2674598868304783,
+      "v1Dice": 0.0,
+      "v2Dice": 0.4220407913647066,
+      "support": 18566
+    },
+    {
+      "id": 3,
+      "name": "car",
+      "v1Iou": 0.0,
+      "v2Iou": 0.5941009535850224,
+      "deltaIou": 0.5941009535850224,
+      "v1Dice": 0.0,
+      "v2Dice": 0.7453743155336939,
+      "support": 805361
+    },
+    {
+      "id": 4,
+      "name": "drone",
+      "v1Iou": 0.0,
+      "v2Iou": 0.0,
+      "deltaIou": 0.0,
+      "v1Dice": 0.0,
+      "v2Dice": 0.0,
+      "support": 64491
+    },
+    {
+      "id": 5,
+      "name": "boat",
+      "v1Iou": 0.0,
+      "v2Iou": 0.0,
+      "deltaIou": 0.0,
+      "v1Dice": 0.0,
+      "v2Dice": 0.0,
+      "support": 29780
+    },
+    {
+      "id": 6,
+      "name": "animal",
+      "v1Iou": 0.0,
+      "v2Iou": 0.0,
+      "deltaIou": 0.0,
+      "v1Dice": 0.0,
+      "v2Dice": 0.0,
+      "support": 244871
+    },
+    {
+      "id": 7,
+      "name": "obstacle",
+      "v1Iou": 0.0,
+      "v2Iou": 0.1305111116844598,
+      "deltaIou": 0.1305111116844598,
+      "v1Dice": 0.0,
+      "v2Dice": 0.23088868448183308,
+      "support": 700101
+    },
+    {
+      "id": 8,
+      "name": "construction",
+      "v1Iou": 0.0,
+      "v2Iou": 0.39280078050935086,
+      "deltaIou": 0.39280078050935086,
+      "v1Dice": 0.0,
+      "v2Dice": 0.5640444577661747,
+      "support": 12076063
+    },
+    {
+      "id": 9,
+      "name": "vegetation",
+      "v1Iou": 0.7617657055746259,
+      "v2Iou": 0.8388273227850036,
+      "deltaIou": 0.07706161721037774,
+      "v1Dice": 0.8647752685436283,
+      "v2Dice": 0.9123502923749841,
+      "support": 74617684
+    },
+    {
+      "id": 10,
+      "name": "road",
+      "v1Iou": 0.49304318639669015,
+      "v2Iou": 0.7002913630421657,
+      "deltaIou": 0.2072481766454755,
+      "v1Dice": 0.6604540188641166,
+      "v2Dice": 0.8237310125356427,
+      "support": 33598518
+    },
+    {
+      "id": 11,
+      "name": "sky",
+      "v1Iou": 0.3493504232208543,
+      "v2Iou": 0.8842583598451178,
+      "deltaIou": 0.5349079366242635,
+      "v1Dice": 0.5178053338983161,
+      "v2Dice": 0.9385744319242952,
+      "support": 7381360
+    }
+  ],
+  "improvedByMoreThan0.02Iou": [
+    "background",
+    "person",
+    "bike",
+    "car",
+    "obstacle",
+    "construction",
+    "vegetation",
+    "road",
+    "sky"
+  ],
+  "declinedByMoreThan0.02Iou": [],
+  "stillBelow0.05Iou": [
+    "drone",
+    "boat",
+    "animal"
+  ],
+  "airportClassesClaimed": false,
+  "statement": "AeroScapes classes are aerial scene labels. They are not runway, apron, terminal, or AVSS research ids."
+}

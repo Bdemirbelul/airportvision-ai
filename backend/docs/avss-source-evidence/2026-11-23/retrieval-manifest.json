@@ -1,0 +1,72 @@
+[
+  {
+    "path": "C:\\Users\\bdemi\\source\\repos\\airportvision-ai\\backend\\docs\\avss-source-evidence\\2026-11-23\\avss.html",
+    "url": "http://www.agvs-caac.com/avss/avss.html",
+    "httpStatus": 200,
+    "retrievedAt": "2026-11-23T13:08:00+00:00",
+    "file": "avss.html"
+  },
+  {
+    "path": "C:\\Users\\bdemi\\source\\repos\\airportvision-ai\\backend\\docs\\avss-source-evidence\\2026-11-23\\Download.html",
+    "url": "http://www.agvs-caac.com/avss/pages/Download.html",
+    "httpStatus": 200,
+    "retrievedAt": "2026-11-23T13:08:00+00:00",
+    "file": "Download.html"
+  },
+  {
+    "path": "C:\\Users\\bdemi\\source\\repos\\airportvision-ai\\backend\\docs\\avss-source-evidence\\2026-11-23\\Links.html",
+    "url": "http://www.agvs-caac.com/avss/pages/Links.html",
+    "httpStatus": 200,
+    "retrievedAt": "2026-11-23T13:08:00+00:00",
+    "file": "Links.html"
+  },
+  {
+    "path": "C:\\Users\\bdemi\\source\\repos\\airportvision-ai\\backend\\docs\\avss-source-evidence\\2026-11-23\\Organizers.html",
+    "url": "http://www.agvs-caac.com/avss/pages/Organizers.html",
+    "httpStatus": 200,
+    "retrievedAt": "2026-11-23T13:08:00+00:00",
+    "file": "Organizers.html"
+  },
+  {
+    "path": "C:\\Users\\bdemi\\source\\repos\\airportvision-ai\\backend\\docs\\avss-source-evidence\\2026-11-23\\site-index.html",
+    "url": "http://www.agvs-caac.com/",
+    "httpStatus": 200,
+    "retrievedAt": "2026-11-23T13:08:00+00:00",
+    "file": "site-index.html"
+  },
+  {
+    "path": "C:\\Users\\bdemi\\source\\repos\\airportvision-ai\\backend\\docs\\avss-source-evidence\\2026-11-23\\AGVS-S-index.html",
+    "url": "http://www.agvs-caac.com/AGVS-S/AGVS-S-index.html",
+    "httpStatus": 200,
+    "retrievedAt": "2026-11-23T13:08:00+00:00",
+    "file": "AGVS-S-index.html"
+  },
+  {
+    "path": "C:\\Users\\bdemi\\source\\repos\\airportvision-ai\\backend\\docs\\avss-source-evidence\\2026-11-23\\AGVS-VSS-index.html",
+    "url": "http://www.agvs-caac.com/AGVS-VSS/AGVS-VSS-index.html",
+    "httpStatus": 200,
+    "retrievedAt": "2026-11-23T13:08:00+00:00",
+    "file": "AGVS-VSS-index.html"
+  },
+  {
+    "path": "C:\\Users\\bdemi\\source\\repos\\airportvision-ai\\backend\\docs\\avss-source-evidence\\2026-11-23\\ASS.html",
+    "url": "http://www.agvs-caac.com/ASS/ASS.html",
+    "httpStatus": 200,
+    "retrievedAt": "2026-11-23T13:08:00+00:00",
+    "file": "ASS.html"
+  },
+  {
+    "path": "C:\\Users\\bdemi\\source\\repos\\airportvision-ai\\backend\\docs\\avss-source-evidence\\2026-11-23\\aftd.html",
+    "url": "http://www.agvs-caac.com/aftd/aftd.html",
+    "httpStatus": 200,
+    "retrievedAt": "2026-11-23T13:08:00+00:00",
+    "file": "aftd.html"
+  },
+  {
+    "path": "C:\\Users\\bdemi\\source\\repos\\airportvision-ai\\backend\\docs\\avss-source-evidence\\2026-11-23\\wayback-agvs-s-2021.html",
+    "url": "https://web.archive.org/web/20211130130444/http://agvs-caac.com/AGVS-S/AGVS-S-index.html",
+    "httpStatus": 200,
+    "retrievedAt": "2026-11-23T13:08:00+00:00",
+    "file": "wayback-agvs-s-2021.html"
+  }
+]

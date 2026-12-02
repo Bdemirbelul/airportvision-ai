@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/index.css">
+  <title>Airport Ground Video Surveillance</title>
+</head>
+<body>
+  <header class="header">
+    <h1> Airport Ground Video Surveillance</h1>
+    <nav>
+      <a class="on" href="javascript:location.reload();">Home</a>
+      <a href="./pages/Download.html">Download</a>
+      <a href="./pages/Links.html">Links</a>
+      <a href="./pages/Organizers.html">Organizers</a>
+    </nav>
+  </header>
+  <section class="section">
+    
+        <div class="video">
+    
+            <p class="para1">
+            Airport semantic segmentation is fundamental to intelligent airport applications, yet there currently lacks a specialized dataset and algorithms for this task. In this paper, we introduce the first large-scale video semantic segmentation benchmark, AVSS, designed for airport ground video surveillance. AVSS comprises 18 common semantic categories in airport ground, 250 videos, totaling over 140,000 frames with accurate manual annotations. AVSS covers a wide range of challenges for airport ground video surveillance, such as extreme multi-scale, intra-class diversity, inter-class similarity, irregular targets, object occlusion, class imbalance, lighting changes, and weather variations. We evaluate 14 state-of-the-art (SOTA) semantic segmentation algorithms on AVSS. The significant performance declines indicate that current models are far from being ready for practical application. Furthermore, we discuss video semantic segmentation algorithms for airport ground surveillance. AVSS serves both as a research resource for airport semantic segmentation and a robustness evaluation tool for segmentation algorithms in practical applications. 
+            </p>
+              <p class="para1">
+                Since airport grounds are semi-militarized areas, we obtained data collection permissions through cooperation with the Civil Aviation Administration of China. The data collection site is a large international airport in Southwest China. To ensure data diversity, we recorded over 5,000 short videos within a three-month collection period, with an average duration of 15 seconds and a frame rate of 30 FPS. The data collection equipment included four fixed cameras and one PTZ camera, with resolutions vary in 1280×960, 1440×1080, and 1920×1080. During data collection, we increased data diversity by varying collection times and adjusting camera angles and focal lengths. We then strictly selected data based on diversity principles, picking 250 videos totaling about 140,000 frames to form the AVSS database.
+                </p>
+            <h3>Dataset</h3>
+              <p class="para2">AVSS consists of 250 long videos (<span class="xieti">S1~S25</span>, 140,000 + frames) and corresponding semantic segmentation ground truth. AVSS contains multiple challenges as follows.</p>
+              <p class="para2"><span class="serif">Haze: </span>Haze is a kind of disastrous weather. Haze is common in China, especially in winter. Air visibility is significantly reduced in haze days. This presents as imaging ambiguity and is easy to cause large-scale detection defects.</p>
+              <p class="para2"><span class="serif">Camouflage: </span>Camouflage is widespread in other change detection datasets, but it has a special manifestation in ground surveillance. The airport ground made of cement is gray-white, and the main color of the aircraft is also white.</p>
+              <p class="para2"><span class="serif">Simultaneous Multi-scale Detection: </span>  In ground surveillance, both aircraft near dozens of meters and visible in details, and far beyond a kilometer and even blurred in outline, can be seen in the same camera field view at the same time. There may be conflicts in the treatment of different scale targets.</p>
+              <p class="para2"><span class="serif">Shadow and Non-uniform Illumination Change: </span>Because the airport ground is an outdoor scenario, shadow and illumination must be considered. Since the airport ground is very wide, the illumination changes are almost non-uniform.</p>      
+              <p class="para2"><span class="serif">Shape and Color Variation: </span>  Head-looking, side-looking, tail-looking and both close-range and long-range aircraft can be seen in AVSS. The color of aircraft also varies greatly in AVSS, e.g. all-white, all-red, all-blue and white-based aircraft mixed with various strips or patterns of other colors.</p>
+              <p class="para2"><span class="serif">Stripe Shape: </span>The fuselage and wing of the aircraft have strip shape, which is difficult to be completely detected. The detection integrity of fuselage and wing is important for some applications, e.g. visual conflict alert and docking guidance. </p>
+              <p class="para2"><span class="serif">PTZ Camera: </span>PTZ video is a special challenge for unsupervised methods, which generally assume that the background is stationary to facilitate pixel-wise modeling.</p>
+              <p class="para2"><span class="serif">Other Challenges: </span>There are some interesting challenges in AVSS, such as the water mist stirring by engines, and separated shadows and objects when planes are just flying up after gliding. Some extreme cases like midnight and strong reflection are not included in AVSS, but six such videos without ground truth (<span class="xieti">V1~V6</span>) are also attached.</p>
+
+            <h4>Ground Truth</h4>
+              <p class="para22">AVSS provides very precise pixel-wise ground truth, which is completely generated by manual annotation. A total of twenty-one students participated in the work of ground truth generation, which took several months.</p>
+            <!--<ul id="gallery">-->
+            <!--      <li>-->
+            <!--        <a href="./images/h1.jpg">-->
+            <!--         <img src="./images/h1.jpg" alt="" class="img3">-->
+            <!--        </a>-->
+            <!--        <p>Original image</p>-->
+            <!--      </li>-->
+            <!--      <li>-->
+            <!--        <a href="./images/h2.jpg">-->
+            <!--           <img src="./images/h2.jpg" alt="" class="img2">-->
+                       
+            <!--        </a>-->
+            <!--        <p>Annotated contour</p>-->
+            <!--      </li>-->
+            <!--      <li>-->
+            <!--          <a href="./images/h3.jpg">-->
+            <!--             <img src="./images/h3.jpg" alt="" class="img2">-->
+                         
+            <!--          </a>-->
+            <!--          <p>Mask</p>-->
+            <!--      </li>-->
+            <!--      <li>-->
+            <!--          <a href="./images/h4.jpg">-->
+            <!--             <img src="./images/h4.jpg" alt="" class="img2">-->
+            <!--          </a>-->
+            <!--          <p>Annotation result</p>-->
+
+            <!--      </li>-->
+            <!--      <li>-->
+            <!--          <a href="./images/h5.jpg">-->
+            <!--              <img src="./images/h5.jpg" alt="" class="img3">-->
+            <!--          </a>-->
+            <!--          <p>Ground truth</p>-->
+            <ul id="gallery">
+                  <li>
+                    <a href="./images/hp01.png">
+                     <img src="./images/hp01.png" alt="" class="img3">
+                    </a>
+                    <p>Label Interface</p>
+                  </li>
+                  <li>
+                    <a href="./images/hp02.png">
+                       <img src="./images/hp02.png" alt="" class="img3">
+                    </a>
+                    <p>Zoom in to Annotate</p>
+                  </li>
+                  <li>
+                      <a href="./images/hp03.png">
+                         <img src="./images/hp03.png" alt="" class="img3">
+                      </a>
+                      <p>Annotate contour</p>
+                  </li>
+                  <li>
+                      <a href="./images/hp04.png">
+                         <img src="./images/hp04.png" alt="" class="img3">
+                      </a>
+                      <p>Annotate Mask</p>
+                  </li>
+                  <li>
+                      <a href="./images/hp05.png">
+                          <img src="./images/hp05.png" alt="" class="img3">
+                      </a>
+                      <p>Annotation result</p>
+                  </li>
+            </ul>
+
+       </div>
+      
+
+  </section>
+</body>
+</html>

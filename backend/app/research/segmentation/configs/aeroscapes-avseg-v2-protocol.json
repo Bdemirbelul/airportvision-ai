@@ -1,0 +1,25 @@
+{
+  "study": "aeroscapes-avseg-v2",
+  "datasetId": "aeroscapes-seg-0.1.0",
+  "split": "The existing sequence-grouped AeroScapes split: 2411 train, 210 val, 648 test. Sequences do not cross splits.",
+  "architecture": "avseg-v2",
+  "imageSize": 512,
+  "seed": 4101,
+  "optimizer": "adamw",
+  "learningRate": 0.0003,
+  "weightDecay": 0.01,
+  "amp": true,
+  "ablationEpochs": 4,
+  "ablationPatience": 8,
+  "scoreTestDuringAblation": false,
+  "variants": [
+    {"id": "ce", "dice": false, "classWeighted": false, "balancedSampling": false, "boundaryLoss": false},
+    {"id": "ce-dice", "dice": true, "classWeighted": false, "balancedSampling": false, "boundaryLoss": false},
+    {"id": "weighted-ce-dice", "dice": true, "classWeighted": true, "balancedSampling": false, "boundaryLoss": false},
+    {"id": "balanced-ce-dice", "dice": true, "classWeighted": false, "balancedSampling": true, "boundaryLoss": false},
+    {"id": "weighted-ce-dice-boundary", "dice": true, "classWeighted": true, "balancedSampling": false, "boundaryLoss": true}
+  ],
+  "selectionRule": "Choose the variant whose best validation mIoU is highest. If the top two differ by less than 0.005, choose the higher mean validation IoU on person, bike, car, drone, boat, animal, and obstacle. Those seven classes are below 2 percent of training pixels. Do not read the test split while choosing.",
+  "finalTraining": "Train the chosen variant for up to 30 epochs with patience 7. Select best.pt by validation mIoU. Score the test split once after that selection.",
+  "v1Preserved": "backend/data/research-experiments/aeroscapes-avseg-v1 is not an output of this study."
+}

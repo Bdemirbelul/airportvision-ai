@@ -1,0 +1,318 @@
+{
+  "mappingVersion": "0.1.0",
+  "idSource": "airportvision-research",
+  "officialAvssClassIds": false,
+  "verified": false,
+  "ignoreIndex": 255,
+  "overlapPolicy": "smaller-wins",
+  "overlapPolicyStatus": "proposed",
+  "license": "",
+  "usageTerms": "",
+  "redistribution": "unresolved",
+  "trainingUse": "unresolved",
+  "classes": [
+    {
+      "id": 0,
+      "name": "airport terminal",
+      "proposedFrom": [
+        "airport terminal",
+        "Airport terminal"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": 1,
+      "name": "apron",
+      "proposedFrom": [
+        "apron",
+        "Apron"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": 2,
+      "name": "background",
+      "proposedFrom": [
+        "background"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": 3,
+      "name": "boarding bridge",
+      "proposedFrom": [
+        "boarding bridge"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": 4,
+      "name": "boarding bridge car",
+      "proposedFrom": [
+        "boarding bridge car",
+        "Boarding bridge car"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": 5,
+      "name": "bus",
+      "proposedFrom": [
+        "bus"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": 6,
+      "name": "car",
+      "proposedFrom": [
+        "car"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": 7,
+      "name": "container",
+      "proposedFrom": [
+        "container"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": 8,
+      "name": "landmark",
+      "proposedFrom": [
+        "landmark",
+        "Landmark"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": 9,
+      "name": "lawn",
+      "proposedFrom": [
+        "lawn",
+        "Lawn"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": 10,
+      "name": "liaison road",
+      "proposedFrom": [
+        "liaison road",
+        "Liaison road"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": 11,
+      "name": "other car",
+      "proposedFrom": [
+        "other car",
+        "Other Car"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": 12,
+      "name": "person",
+      "proposedFrom": [
+        "person"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": 13,
+      "name": "plane",
+      "proposedFrom": [
+        "plane"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": 14,
+      "name": "pole",
+      "proposedFrom": [
+        "pole",
+        "Pole"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": 15,
+      "name": "runway",
+      "proposedFrom": [
+        "runway",
+        "Runway"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": 16,
+      "name": "security post",
+      "proposedFrom": [
+        "security post"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": 17,
+      "name": "signs",
+      "proposedFrom": [
+        "signs"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": 18,
+      "name": "sky",
+      "proposedFrom": [
+        "sky"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": 19,
+      "name": "tractor",
+      "proposedFrom": [
+        "tractor"
+      ],
+      "status": "proposed"
+    }
+  ],
+  "conflicts": [
+    {
+      "kind": "case",
+      "status": "needs-approval",
+      "normalized": "airport terminal",
+      "written": [
+        "Airport terminal",
+        "airport terminal"
+      ],
+      "labels": [],
+      "note": "These spellings are one proposed class. The mapping is not verified."
+    },
+    {
+      "kind": "case",
+      "status": "needs-approval",
+      "normalized": "apron",
+      "written": [
+        "Apron",
+        "apron"
+      ],
+      "labels": [],
+      "note": "These spellings are one proposed class. The mapping is not verified."
+    },
+    {
+      "kind": "case",
+      "status": "needs-approval",
+      "normalized": "boarding bridge car",
+      "written": [
+        "Boarding bridge car",
+        "boarding bridge car"
+      ],
+      "labels": [],
+      "note": "These spellings are one proposed class. The mapping is not verified."
+    },
+    {
+      "kind": "case",
+      "status": "needs-approval",
+      "normalized": "landmark",
+      "written": [
+        "Landmark",
+        "landmark"
+      ],
+      "labels": [],
+      "note": "These spellings are one proposed class. The mapping is not verified."
+    },
+    {
+      "kind": "case",
+      "status": "needs-approval",
+      "normalized": "lawn",
+      "written": [
+        "Lawn",
+        "lawn"
+      ],
+      "labels": [],
+      "note": "These spellings are one proposed class. The mapping is not verified."
+    },
+    {
+      "kind": "case",
+      "status": "needs-approval",
+      "normalized": "liaison road",
+      "written": [
+        "Liaison road",
+        "liaison road"
+      ],
+      "labels": [],
+      "note": "These spellings are one proposed class. The mapping is not verified."
+    },
+    {
+      "kind": "case",
+      "status": "needs-approval",
+      "normalized": "other car",
+      "written": [
+        "Other Car",
+        "other car"
+      ],
+      "labels": [],
+      "note": "These spellings are one proposed class. The mapping is not verified."
+    },
+    {
+      "kind": "case",
+      "status": "needs-approval",
+      "normalized": "pole",
+      "written": [
+        "Pole",
+        "pole"
+      ],
+      "labels": [],
+      "note": "These spellings are one proposed class. The mapping is not verified."
+    },
+    {
+      "kind": "case",
+      "status": "needs-approval",
+      "normalized": "runway",
+      "written": [
+        "Runway",
+        "runway"
+      ],
+      "labels": [],
+      "note": "These spellings are one proposed class. The mapping is not verified."
+    },
+    {
+      "kind": "possible-synonym",
+      "status": "needs-approval",
+      "normalized": "",
+      "written": [],
+      "labels": [
+        "car",
+        "other car"
+      ],
+      "note": "These names were not merged. Approving the file keeps them as different classes."
+    },
+    {
+      "kind": "possible-synonym",
+      "status": "needs-approval",
+      "normalized": "",
+      "written": [],
+      "labels": [
+        "car",
+        "boarding bridge car"
+      ],
+      "note": "These names were not merged. Approving the file keeps them as different classes."
+    },
+    {
+      "kind": "possible-synonym",
+      "status": "needs-approval",
+      "normalized": "",
+      "written": [],
+      "labels": [
+        "boarding bridge",
+        "boarding bridge car"
+      ],
+      "note": "These names were not merged. Approving the file keeps them as different classes."
+    }
+  ]
+}

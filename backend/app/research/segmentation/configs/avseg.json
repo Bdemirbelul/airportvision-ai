@@ -1,0 +1,14 @@
+{
+  "experiment": "avseg",
+  "seed": 4101,
+  "epochs": 40,
+  "patience": 8,
+  "batchSize": 4,
+  "learningRate": 0.001,
+  "amp": true,
+  "ignoreIndex": 255,
+  "numClasses": 20,
+  "pretrained": false,
+  "dataset": null,
+  "notes": "Lightweight AirportVision-Seg encoder-decoder with cross-entropy and soft Dice. This file does not authorize AVSS training."
+}

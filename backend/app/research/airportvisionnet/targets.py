@@ -23,6 +23,25 @@ class AssignedTargets:
     positives: int
 
 
+def _claim_mask(grid_x: torch.Tensor, grid_y: torch.Tensor, boxes: torch.Tensor, stride: int) -> torch.Tensor:
+    """Mark cells inside each box. A box with no interior cell claims its nearest cell within 1.5 strides."""
+    x1, y1, x2, y2 = boxes.unbind(-1)
+    inside = (
+        (grid_x > x1[:, None, None])
+        & (grid_x < x2[:, None, None])
+        & (grid_y > y1[:, None, None])
+        & (grid_y < y2[:, None, None])
+    )
+    missing = ~inside.flatten(1).any(dim=1)
+    if bool(missing.any()):
+        center_x = (x1 + x2) * 0.5
+        center_y = (y1 + y2) * 0.5
+        distance = (grid_x - center_x[:, None, None]).abs() + (grid_y - center_y[:, None, None]).abs()
+        nearest = distance == distance.flatten(1).min(dim=1).values[:, None, None]
+        inside = inside | (missing[:, None, None] & nearest & (distance <= stride * 1.5))
+    return inside
+
+
 def assign_level(
     height: int,
     width: int,
@@ -47,26 +66,25 @@ def assign_level(
     xs = (torch.arange(width, device=device) + 0.5) * stride
     grid_y, grid_x = torch.meshgrid(ys, xs, indexing="ij")
     assigned = torch.full((height, width), -1, device=device, dtype=torch.long)
-    area = torch.full((height, width), float("inf"), device=device)
     chosen = torch.zeros((height, width, 4), device=device)
     if boxes.numel():
-        for box, label in zip(boxes, class_index, strict=True):
-            x1, y1, x2, y2 = box
-            inside = (grid_x > x1) & (grid_x < x2) & (grid_y > y1) & (grid_y < y2)
-            if not bool(inside.any()):
-                distance = (grid_x - (x1 + x2) * 0.5).abs() + (grid_y - (y1 + y2) * 0.5).abs()
-                inside = distance <= stride * 1.5
-                inside = inside & (distance == distance.min())
-            box_area = float((x2 - x1) * (y2 - y1))
-            replace = inside & (box_area < area)
-            assigned = torch.where(replace, label.to(dtype=torch.long), assigned)
-            area = torch.where(replace, torch.tensor(box_area, device=device), area)
-            chosen[replace] = box
+        claim = _claim_mask(grid_x, grid_y, boxes, stride)
+        box_area = (boxes[:, 2] - boxes[:, 0]) * (boxes[:, 3] - boxes[:, 1])
+        ranked_area = torch.where(claim, box_area[:, None, None], torch.tensor(float("inf"), device=device))
+        best = ranked_area.argmin(dim=0)
+        positive_cells = claim.any(dim=0)
+        chosen = boxes[best]
+        chosen = torch.where(positive_cells.unsqueeze(-1), chosen, torch.zeros_like(chosen))
+        assigned = torch.where(positive_cells, class_index.to(dtype=torch.long)[best], assigned)
     ignored = torch.zeros((height, width), dtype=torch.bool, device=device)
     if ignore_boxes.numel():
-        for box in ignore_boxes:
-            x1, y1, x2, y2 = box
-            ignored = ignored | ((grid_x > x1) & (grid_x < x2) & (grid_y > y1) & (grid_y < y2))
+        x1, y1, x2, y2 = ignore_boxes.unbind(-1)
+        ignored = (
+            (grid_x > x1[:, None, None])
+            & (grid_x < x2[:, None, None])
+            & (grid_y > y1[:, None, None])
+            & (grid_y < y2[:, None, None])
+        ).any(dim=0)
     positive = assigned >= 0
     ignored = ignored & ~positive
     negative = ~positive & ~ignored

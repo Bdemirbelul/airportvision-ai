@@ -95,9 +95,76 @@ export function DetectionSciencePanel() {
         })}
       </div>
       <p>
-        Eligible detection images {String(unified?.eligibleDetectionImages ?? "unavailable")}. Eligible segmentation images {String(unified?.eligibleSegmentationImages ?? "unavailable")}. Multi-task images {String(unified?.eligibleMultiTaskImages ?? "unavailable")}. AVSS paired frames {String(unified?.pairedFrames ?? "unavailable")}. Release {String(unified?.publisherSource ?? "none")}. Full-training decision {String(unified?.trainingDecision ?? "unavailable")}. Architecture {String((unified?.decisions as Record<string, string> | undefined)?.architecture ?? "unavailable")}. Person training {String((unified?.decisions as Record<string, string> | undefined)?.personTraining ?? "unavailable")}. Production deployment {String((unified?.decisions as Record<string, string> | undefined)?.productionDeployment ?? "unavailable")}.
+        Eligible detection images {String(unified?.eligibleDetectionImages ?? "unavailable")}. Eligible segmentation images {String(unified?.eligibleSegmentationImages ?? "unavailable")}. Multi-task images {String(unified?.eligibleMultiTaskImages ?? "unavailable")}. AVSS paired frames {String(unified?.pairedFrames ?? "unavailable")}. Release {String(unified?.publisherSource ?? "none")}. Full-training decision {String(unified?.trainingDecision ?? "unavailable")}. Architecture {String((unified?.decisions as Record<string, string> | undefined)?.architecture ?? "unavailable")}. Detection training {String((unified?.decisions as Record<string, string> | undefined)?.detectionTraining ?? "unavailable")}. Person training {String((unified?.decisions as Record<string, string> | undefined)?.personTraining ?? "unavailable")}. Segmentation training {String((unified?.decisions as Record<string, string> | undefined)?.segmentationTraining ?? "unavailable")}. Frozen-test evaluation {String((unified?.decisions as Record<string, string> | undefined)?.frozenTestEvaluation ?? "unavailable")}. Production deployment {String((unified?.decisions as Record<string, string> | undefined)?.productionDeployment ?? "unavailable")}.
       </p>
+      <LearningStatus learning={unified?.learning} decisions={unified?.decisions as Record<string, string> | undefined} />
       <p className="text-muted">Full multi-task training remains NO-GO. Person mapping and ground-support-equipment are unresolved. The production runtime remains YOLO11m.</p>
     </div>
+  );
+}
+
+interface LearningEpoch {
+  epoch?: number;
+  trainLoss?: number;
+  validationLoss?: number;
+  ap50?: number | null;
+  precisionAt50?: number | null;
+  recallAt50?: number | null;
+  smallAp50?: number | null;
+  meanMatchedIou?: number | null;
+}
+
+interface LearningView {
+  originalsIdentified?: number;
+  groundPairedStems?: number;
+  aircraftShare?: number | null;
+  backgroundPixels?: number | null;
+  experimentAEpochs?: number;
+  experimentABestEpoch?: number | null;
+  experimentABestValidationLoss?: number | null;
+  experimentACheckpoint?: string;
+  experimentACheckpointPresent?: boolean;
+  frozenTestUsed?: boolean;
+  experimentA?: { task?: string; imageSize?: number; batchSize?: number; seed?: number; epochs?: number; amp?: boolean };
+  history?: LearningEpoch[];
+  perClass?: { name?: string; groundTruth?: number; ap50?: number | null; recallAt50?: number | null }[];
+  blockers?: string[];
+}
+
+function learningNumber(value: number | null | undefined): string {
+  if (typeof value !== "number" || Number.isNaN(value)) return "unavailable";
+  return value.toFixed(4);
+}
+
+function LearningStatus({ learning, decisions }: { learning: unknown; decisions: Record<string, string> | undefined }) {
+  const view = (learning ?? {}) as LearningView;
+  const config = view.experimentA ?? {};
+  const history = view.history ?? [];
+  const classes = view.perClass ?? [];
+  return (
+    <>
+      <p data-testid="learning-status">
+        Originals identified {String(view.originalsIdentified ?? "unavailable")}. Ground paired stems {String(view.groundPairedStems ?? "unavailable")}. Aircraft share of supervised pixels {learningNumber(view.aircraftShare ?? null)}. Verified background pixels {String(view.backgroundPixels ?? "unavailable")}. Experiment A epochs {String(view.experimentAEpochs ?? 0)}. Best epoch {String(view.experimentABestEpoch ?? "not-run")}. Experiment A best validation loss {view.experimentABestValidationLoss == null ? "not-run" : learningNumber(view.experimentABestValidationLoss)}. Frozen test used {String(view.frozenTestUsed ?? false)}.
+      </p>
+      <p data-testid="learning-config">
+        Experiment A configuration {config.task ?? "not-run"} at {String(config.imageSize ?? "unavailable")} px, batch {String(config.batchSize ?? "unavailable")}, seed {String(config.seed ?? "unavailable")}, planned epochs {String(config.epochs ?? "unavailable")}, mixed precision {String(config.amp ?? false)}. Checkpoint {view.experimentACheckpoint ?? "unavailable"} {view.experimentACheckpointPresent ? "present" : "absent"}. Detection decision {decisions?.detectionTraining ?? "unavailable"}.
+      </p>
+      <div data-testid="learning-curves">
+        {history.length === 0 ? <p>No measured epoch has been written.</p> : history.map((row) => (
+          <p key={row.epoch}>
+            Epoch {row.epoch}: train {learningNumber(row.trainLoss)} · validation {learningNumber(row.validationLoss)} · AP50 {learningNumber(row.ap50)} · precision {learningNumber(row.precisionAt50)} · recall {learningNumber(row.recallAt50)} · small AP50 {learningNumber(row.smallAp50)} · mean matched IoU {learningNumber(row.meanMatchedIou)}
+          </p>
+        ))}
+      </div>
+      <div data-testid="learning-classes">
+        <p>Per-class metrics are from the lowest validation-loss epoch.</p>
+        {classes.length === 0 ? <p>Per-class validation metrics are not available.</p> : classes.map((row) => (
+          <p key={row.name}>{row.name}: ground truth {row.groundTruth}, AP50 {learningNumber(row.ap50)}, recall {learningNumber(row.recallAt50)}</p>
+        ))}
+      </div>
+      <div data-testid="learning-blockers">
+        {(view.blockers ?? []).map((item) => <p key={item}>{item}</p>)}
+      </div>
+    </>
   );
 }

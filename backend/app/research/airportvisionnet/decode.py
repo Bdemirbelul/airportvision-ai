@@ -11,8 +11,14 @@ def decode_detections(
     score_threshold: float = 0.25,
     iou_threshold: float = 0.5,
     max_detections: int = 100,
+    max_candidates: int = 1000,
 ) -> list[torch.Tensor]:
-    """Return one ``(K, 6)`` tensor per image: x1, y1, x2, y2, score, class."""
+    """Return one ``(K, 6)`` tensor per image: x1, y1, x2, y2, score, class.
+
+    Each class keeps its ``max_candidates`` highest scores before NMS. NMS then
+    keeps the higher score when two boxes of that class overlap by more than
+    ``iou_threshold``. The image result is the top ``max_detections`` scores.
+    """
     levels = outputs["detection"]
     strides = outputs["strides"]
     if not isinstance(levels, list) or not isinstance(strides, tuple):
@@ -45,6 +51,8 @@ def decode_detections(
         kept: list[torch.Tensor] = []
         for class_id in merged[:, 5].unique():
             rows = merged[merged[:, 5] == class_id]
+            if rows.shape[0] > max_candidates:
+                rows = rows[torch.topk(rows[:, 4], max_candidates).indices]
             order = nms(rows[:, :4], rows[:, 4], iou_threshold)
             kept.append(rows[order])
         if not kept:

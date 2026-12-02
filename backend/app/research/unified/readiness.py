@@ -30,7 +30,7 @@ def experiment_readiness(settings: Settings) -> dict[str, object]:
     polygon_report = supervision.get("polygons") if isinstance(supervision.get("polygons"), dict) else {}
     training_detection = int(release_counts.get("train") or package_counts.get("train") or 0)
     detection_blocker = (
-        f"The unified release has {training_detection} training images with verified detection boxes. Full training was not started."
+        f"The unified release has {training_detection} training images with verified detection boxes. The 640 px development run is not a full training result, and the 960 run was not started."
         if training_detection
         else "No publisher detection package is available, and the local detection sets have no approved labels."
     )
@@ -70,12 +70,14 @@ def experiment_readiness(settings: Settings) -> dict[str, object]:
         "fullyTrained": False,
         "independentlyEvaluated": False,
         "productionApproved": False,
+        "learning": _learning(),
         "decisions": {
             "architecture": "GO" if micro else "PENDING",
-            "detectionTraining": "GO" if micro else "PENDING",
+            "detectionTraining": _detection_decision(micro),
             "personTraining": "NO-GO",
-            "segmentationTraining": "GO" if polygon_report.get("segmentationEligibleImages") else "PENDING",
+            "segmentationTraining": "NO-GO",
             "fullMultiTaskTraining": "NO-GO",
+            "frozenTestEvaluation": "NO-GO",
             "productionDeployment": "NO-GO",
         },
         "unresolvedClasses": pending,
@@ -138,6 +140,122 @@ def supervision_path() -> Path:
 
 def _supervision() -> dict[str, object]:
     path = supervision_path()
+    if not path.is_file():
+        return {}
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    return payload if isinstance(payload, dict) else {}
+
+
+def _learning() -> dict[str, object]:
+    accounting = _research_json("dataset-accounting-v1.1.json")
+    overfit = _research_json("localization-overfit.json")
+    balance = _research_json("segmentation-balance.json")
+    profile = _research_json("airportvisionnet-profile.json")
+    controlled = _research_json("train-experiment-a-640.json")
+    cases = overfit.get("cases") if isinstance(overfit.get("cases"), list) else []
+    history = controlled.get("history") if isinstance(controlled.get("history"), list) else []
+    compact_history = [_compact_epoch(row) for row in history if isinstance(row, dict)]
+    config = controlled.get("config") if isinstance(controlled.get("config"), dict) else {}
+    checkpoint = Path(__file__).resolve().parents[3] / "data" / "external" / "runs" / "airportvisionnet" / "experiment-a-640" / "best.pt"
+    return {
+        "originalsIdentified": accounting.get("originalsIdentified"),
+        "heldOutCopiesBySource": accounting.get("heldOutCopiesBySource"),
+        "groundPairedStems": accounting.get("groundPairedStems"),
+        "localization": [
+            {"images": case.get("images"), "finalCellIou": case.get("finalCellIou"), "boxL1": case.get("boxL1"), "steps": case.get("stepsRun")}
+            for case in cases
+            if isinstance(case, dict)
+        ],
+        "aircraftShare": balance.get("aircraftShareAllGroundImages"),
+        "backgroundPixels": balance.get("backgroundPixels"),
+        "segmentationModes": [row.get("mode") for row in balance.get("results", [])] if isinstance(balance.get("results"), list) else [],
+        "profile": profile.get("rows") if isinstance(profile.get("rows"), list) else [],
+        "experimentA": {
+            "task": config.get("task"),
+            "imageSize": config.get("image_size"),
+            "batchSize": config.get("batch_size"),
+            "seed": config.get("seed"),
+            "epochs": config.get("epochs"),
+            "amp": config.get("amp"),
+        },
+        "history": compact_history,
+        "perClass": _best_per_class(history),
+        "experimentAEpochs": len(compact_history),
+        "experimentABestEpoch": _best_epoch(history),
+        "experimentABestValidationLoss": controlled.get("bestValidationLoss"),
+        "experimentACheckpoint": "backend/data/external/runs/airportvisionnet/experiment-a-640/best.pt",
+        "experimentACheckpointPresent": checkpoint.is_file(),
+        "frozenTestUsed": False,
+        "blockers": [
+            "Person, worker-as-person, and ground-support-equipment decisions are still null.",
+            "Verified background pixels are 0, so segmentation training stays closed.",
+            "Experiment A mean development AP50 stayed under 0.01, so the 960 run was not started.",
+            "Frozen test sequences were not evaluated.",
+            "AirportVisionNet is not the production detector.",
+        ],
+    }
+
+
+def _compact_epoch(row: dict[str, object]) -> dict[str, object]:
+    metrics = row.get("metrics") if isinstance(row.get("metrics"), dict) else {}
+    return {
+        "epoch": row.get("epoch"),
+        "trainLoss": row.get("trainLoss"),
+        "validationLoss": row.get("validationLoss"),
+        "ap50": metrics.get("ap50"),
+        "ap50To95": metrics.get("ap50To95"),
+        "precisionAt50": metrics.get("precisionAt50"),
+        "recallAt50": metrics.get("recallAt50"),
+        "smallAp50": metrics.get("smallAp50"),
+        "meanMatchedIou": metrics.get("meanMatchedIou"),
+    }
+
+
+def _best_epoch(history: list[object]) -> int | None:
+    rows = [row for row in history if isinstance(row, dict) and isinstance(row.get("validationLoss"), (int, float))]
+    if not rows:
+        return None
+    return int(min(rows, key=lambda row: float(row["validationLoss"]))["epoch"])
+
+
+def _detection_decision(micro: dict[str, object]) -> str:
+    """NO-GO once a finished development run stays below AP50 0.01."""
+    history = _research_json("train-experiment-a-640.json").get("history")
+    if isinstance(history, list):
+        scores = []
+        for row in history:
+            if not isinstance(row, dict) or not isinstance(row.get("metrics"), dict):
+                continue
+            value = row["metrics"].get("ap50")
+            if isinstance(value, (int, float)):
+                scores.append(float(value))
+        if scores and max(scores) < 0.01:
+            return "NO-GO"
+    return "GO" if micro else "PENDING"
+
+
+def _best_per_class(history: list[object]) -> list[dict[str, object]]:
+    rows = [row for row in history if isinstance(row, dict) and isinstance(row.get("validationLoss"), (int, float))]
+    if not rows:
+        return []
+    chosen = min(rows, key=lambda row: float(row["validationLoss"]))
+    metrics = chosen.get("metrics") if isinstance(chosen.get("metrics"), dict) else {}
+    per_class = metrics.get("perClass") if isinstance(metrics.get("perClass"), dict) else {}
+    rows = []
+    for name, values in per_class.items():
+        if not isinstance(values, dict) or not values.get("groundTruth"):
+            continue
+        rows.append({
+            "name": name,
+            "groundTruth": values.get("groundTruth"),
+            "ap50": values.get("ap50"),
+            "recallAt50": values.get("recallAt50"),
+        })
+    return rows
+
+
+def _research_json(name: str) -> dict[str, object]:
+    path = Path(__file__).resolve().parents[4] / "docs" / "research" / name
     if not path.is_file():
         return {}
     payload = json.loads(path.read_text(encoding="utf-8"))

@@ -133,6 +133,23 @@ def test_forward_backward_optimizer_and_checkpoint(tmp_path: Path):
     assert decoded[0].shape[1] == 6
 
 
+def test_decode_keeps_separated_boxes_and_honors_the_candidate_cap():
+    outputs = {
+        "detection": [
+            {
+                "box": torch.full((1, 4, 2, 2), 0.1),
+                "objectness": torch.full((1, 1, 2, 2), 10.0),
+                "logits": torch.zeros(1, 2, 2, 2),
+            }
+        ],
+        "strides": (8,),
+    }
+    full = decode_detections(outputs, score_threshold=0.05, max_candidates=100)
+    limited = decode_detections(outputs, score_threshold=0.05, max_candidates=1)
+    assert full[0].shape[0] == 4
+    assert limited[0].shape[0] == 1
+
+
 def test_synthetic_subset_loss_decreases():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     torch.manual_seed(7)

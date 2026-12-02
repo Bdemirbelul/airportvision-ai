@@ -93,6 +93,7 @@ def airportvision_loss(
     outputs: dict[str, object],
     samples: list[dict[str, torch.Tensor | bool]],
     ignore_index: int = IGNORE_INDEX,
+    box_l1: float = 0.0,
 ) -> LossRecord:
     detection = outputs["detection"]
     strides = outputs["strides"]
@@ -151,6 +152,11 @@ def airportvision_loss(
                     dim=-1,
                 )
                 localization = localization + giou_loss(decoded[positive], target_box[positive]).sum()
+                if box_l1:
+                    predicted_ltrb = level["box"][batch_index].permute(1, 2, 0)
+                    localization = localization + box_l1 * nn.functional.smooth_l1_loss(
+                        predicted_ltrb[positive], target.box[positive], reduction="sum"
+                    )
     normalizer = max(positives, 1)
     if detection_samples == 0:
         detection_loss = zero

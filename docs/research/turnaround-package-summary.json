@@ -1,0 +1,64 @@
+{
+  "datasetVersion": "airportvision-unified-0.2.0",
+  "ontologyVersion": "airportvision-ontology-0.3.0",
+  "source": "aircraft-turnaround",
+  "sourceUrl": "https://universe.roboflow.com/rf100-vl/aircraft-turnaround-dataset-5dnjf-orrm3-hffk",
+  "archiveUrl": "https://huggingface.co/datasets/LibreYOLO/rf100-vl/resolve/main/aircraft-turnaround-dataset.tar",
+  "archiveSha256": "fbc9c4ee8a39858fd7a6e3737a3287b1129e5ab269017c9a1d320161c1ab80b6",
+  "license": "MIT",
+  "academicTraining": "MIT permits use, modification, and redistribution with the copyright notice.",
+  "annotationType": "detection-boxes",
+  "semanticMasks": 0,
+  "instanceMasks": 0,
+  "publishedSplitUsed": false,
+  "publishedSplitLeaksEveryNamedVideo": true,
+  "splitStatus": "grouped-by-sequence-size",
+  "splitNote": "Each source video stays in one split. Sequences merge only when a 32x32 thumbnail mean absolute error is below 3, which is the range of a recompressed copy. A coarser match is not treated as the same scene. Split sizes follow the image counts.",
+  "nearDuplicateMerges": [],
+  "knownDetectionClasses": [
+    "aircraft",
+    "connected-boarding-bridge",
+    "cargo-loading-equipment",
+    "connected-catering-truck",
+    "connected-pushback-tug"
+  ],
+  "knownSegmentationClasses": [],
+  "classCounts": {
+    "aircraft": 2746,
+    "connected-boarding-bridge": 640,
+    "connected-catering-truck": 240,
+    "cargo-loading-equipment": 332,
+    "connected-pushback-tug": 481
+  },
+  "issues": [],
+  "leakage": [],
+  "benchmarkReservation": {
+    "recallImagesHashed": 24,
+    "reservedSceneImagesHashed": 239,
+    "exactMatches": 0,
+    "nearMatches": 0,
+    "coarseHashCollisionsKept": 0,
+    "closestThumbnailMae": null,
+    "sequencesReserved": []
+  },
+  "counts": {
+    "images": 1002,
+    "uniqueHashes": 1002,
+    "detection": 1002,
+    "segmentation": 0,
+    "multiTask": 0,
+    "train": 702,
+    "val": 150,
+    "test": 150,
+    "unassigned": 0,
+    "reservedBenchmark": 0,
+    "sequences": 36,
+    "splitBuckets": 3
+  },
+  "previews": [
+    "turnaround-51594e80448f0ec7.jpg",
+    "turnaround-25747e4c681f76b7.jpg",
+    "turnaround-5684aeb6834c16f1.jpg"
+  ],
+  "sampleCount": 1002
+}

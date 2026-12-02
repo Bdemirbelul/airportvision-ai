@@ -1,0 +1,123 @@
+{
+  "datasetVersion": "airport-unified-v1.0.0",
+  "ontologyVersion": "airportvision-ontology-0.4.0",
+  "counts": {
+    "images": 9764,
+    "uniqueHashes": 9761,
+    "train": 6825,
+    "val": 1439,
+    "test": 1444,
+    "segmentation": 0,
+    "instance": 6892,
+    "bySource": {
+      "airport-ground-operations": {
+        "images": 6892,
+        "train": 6370,
+        "trainDetection": 6370,
+        "test": 448,
+        "val": 74
+      },
+      "diploma-2": {
+        "images": 1870,
+        "val": 856,
+        "train": 126,
+        "trainDetection": 116,
+        "test": 888
+      },
+      "aircraft-turnaround": {
+        "images": 1002,
+        "val": 535,
+        "test": 128,
+        "train": 339,
+        "trainDetection": 339
+      }
+    }
+  },
+  "classCounts": {
+    "aircraft": 22745,
+    "worker": 18644,
+    "safety-vest": 12296,
+    "cone": 4497,
+    "tug": 1542,
+    "catering-truck": 291,
+    "jet-bridge": 646,
+    "ramp-loader": 1190,
+    "ground-power-unit": 584,
+    "baggage-truck": 763,
+    "fuel-truck": 773,
+    "tank-hose": 255,
+    "rolling-stairway": 530,
+    "stairway": 757,
+    "connected-boarding-bridge": 640,
+    "connected-catering-truck": 240,
+    "cargo-loading-equipment": 332,
+    "connected-pushback-tug": 481
+  },
+  "person": {
+    "diplomaPersonBoxesQuarantined": 2566,
+    "trainingPersonBoxes": 0,
+    "reason": "Diploma does not document complete person coverage, ground labels workers separately, turnaround has no person class, and AVSS person labels are pending."
+  },
+  "issues": [],
+  "issueCount": 0,
+  "leakage": [],
+  "merges": [
+    {
+      "reason": "same-named-ryanair-sequence",
+      "left": "diploma:video:Ryanair-turnaround-Bratislava_mp4",
+      "right": "turnaround:video:X2Download-app-Ryanair-turnaround-Bratislava-720p-mp4"
+    }
+  ],
+  "benchmarkReservation": {
+    "referenceHashes": 263,
+    "exactMatches": 0,
+    "sequencesReserved": []
+  },
+  "license": {
+    "airport-ground-operations": "CC BY 4.0",
+    "diploma-2": "CC BY 4.0",
+    "aircraft-turnaround": "MIT",
+    "avss": "unresolved"
+  },
+  "avssIncluded": false,
+  "semanticMasksFabricated": 0,
+  "contactSheet": [
+    "baggage-truck",
+    "cargo-loading-equipment",
+    "catering-truck",
+    "cone",
+    "connected-boarding-bridge",
+    "connected-catering-truck",
+    "connected-pushback-tug",
+    "fuel-truck",
+    "ground-power-unit",
+    "jet-bridge",
+    "ramp-loader",
+    "rolling-stairway",
+    "safety-vest",
+    "stairway",
+    "tank-hose",
+    "tug",
+    "worker"
+  ],
+  "archives": {
+    "ground": {
+      "name": "Airport Ground Operations.v1-2026-07-30-final-version.coco.zip",
+      "bytes": 448883391,
+      "sha256": "dd3396ad5d0da2dca69e6c989d4e89ae995add565c6c664355d3870d51e71994",
+      "entries": 6897,
+      "unsafePaths": [],
+      "extracted": true,
+      "destination": "C:\\Users\\bdemi\\source\\repos\\airportvision-ai\\backend\\data\\external\\sources\\airport-ground-operations"
+    },
+    "diploma": {
+      "name": "diploma-2.v1i.coco.zip",
+      "bytes": 179739305,
+      "sha256": "85d394112f075393e70a9e08f1298efbe858a975f630339512291ea1ae31bb1a",
+      "entries": 1875,
+      "unsafePaths": [],
+      "extracted": true,
+      "destination": "C:\\Users\\bdemi\\source\\repos\\airportvision-ai\\backend\\data\\external\\sources\\diploma-2"
+    }
+  }
+}

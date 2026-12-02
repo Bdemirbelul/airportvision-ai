@@ -119,6 +119,4 @@ Earlier sprint notes are in `docs/`. The current system description is this file
 
 Sprint 8.0 made the resolved runtime, activity engine, and trajectory report consistent. Sprint 8.1 freezes the YOLO11m baseline, adds detection metrics that refuse unverified labels, and specifies AirportVisionNet. It does not train that network.
 
-Sprint 8.2 audits the local AVSS sequences, adds the unified sample contract, and keeps Experiments B, C, and D blocked. The 24-frame recall set is a near duplicate of AVSS folder `004` (download-page S4). That sequence is reserved with the benchmark. No class mapping was approved and no training was started.
-
-Sprint 8.3 can score the frozen baseline only after a person approves recall frames that are not used to choose the configuration, and only if AVSS S4 stays out of training. Experiment B still waits on approved instance labels and a split whose groups are real cameras or sequences that do not repeat the benchmark. Production stays on YOLO11m until a later experiment has a real checkpoint and a held-out score.
+The local COCO exports for Airport Ground Operations and diploma-2 are included in `airport-unified-v1.0.0` with the MIT turnaround set. The release has 9,764 images and 9,761 distinct hashes. Detection counts are 6,825 train, 1,439 validation, and 1,444 test. Person boxes are quarantined. AVSS stays out. The training decision is NO-GO because AirportVisionNet is not implemented. Production stays on YOLO11m.

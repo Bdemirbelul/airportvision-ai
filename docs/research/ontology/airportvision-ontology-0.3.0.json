@@ -1,0 +1,672 @@
+{
+  "ontologyVersion": "airportvision-ontology-0.3.0",
+  "ignoreIndex": 255,
+  "backgroundIsDetectionClass": false,
+  "classes": [
+    {
+      "id": 0,
+      "name": "aircraft",
+      "role": "detection",
+      "detection": true,
+      "segmentation": false
+    },
+    {
+      "id": 1,
+      "name": "person",
+      "role": "detection",
+      "detection": true,
+      "segmentation": false
+    },
+    {
+      "id": 2,
+      "name": "car",
+      "role": "detection",
+      "detection": true,
+      "segmentation": false
+    },
+    {
+      "id": 3,
+      "name": "bus",
+      "role": "detection",
+      "detection": true,
+      "segmentation": false
+    },
+    {
+      "id": 4,
+      "name": "truck",
+      "role": "detection",
+      "detection": true,
+      "segmentation": false
+    },
+    {
+      "id": 5,
+      "name": "tug",
+      "role": "detection",
+      "detection": true,
+      "segmentation": false
+    },
+    {
+      "id": 6,
+      "name": "baggage-cart",
+      "role": "detection",
+      "detection": true,
+      "segmentation": false
+    },
+    {
+      "id": 7,
+      "name": "ground-support-vehicle",
+      "role": "detection",
+      "detection": true,
+      "segmentation": false
+    },
+    {
+      "id": 8,
+      "name": "emergency-vehicle",
+      "role": "detection",
+      "detection": true,
+      "segmentation": false
+    },
+    {
+      "id": 10,
+      "name": "boarding-bridge",
+      "role": "segmentation",
+      "detection": false,
+      "segmentation": true
+    },
+    {
+      "id": 11,
+      "name": "runway",
+      "role": "segmentation",
+      "detection": false,
+      "segmentation": true
+    },
+    {
+      "id": 12,
+      "name": "taxiway",
+      "role": "segmentation",
+      "detection": false,
+      "segmentation": true
+    },
+    {
+      "id": 13,
+      "name": "apron",
+      "role": "segmentation",
+      "detection": false,
+      "segmentation": true
+    },
+    {
+      "id": 14,
+      "name": "aircraft-stand",
+      "role": "segmentation",
+      "detection": false,
+      "segmentation": true
+    },
+    {
+      "id": 15,
+      "name": "terminal",
+      "role": "segmentation",
+      "detection": false,
+      "segmentation": true
+    },
+    {
+      "id": 16,
+      "name": "airport-building",
+      "role": "segmentation",
+      "detection": false,
+      "segmentation": true
+    },
+    {
+      "id": 17,
+      "name": "vegetation",
+      "role": "segmentation",
+      "detection": false,
+      "segmentation": true
+    },
+    {
+      "id": 18,
+      "name": "background",
+      "role": "segmentation",
+      "detection": false,
+      "segmentation": true
+    },
+    {
+      "id": 19,
+      "name": "connected-boarding-bridge",
+      "role": "detection",
+      "detection": true,
+      "segmentation": false
+    },
+    {
+      "id": 20,
+      "name": "cargo-loading-equipment",
+      "role": "detection",
+      "detection": true,
+      "segmentation": false
+    },
+    {
+      "id": 21,
+      "name": "connected-catering-truck",
+      "role": "detection",
+      "detection": true,
+      "segmentation": false
+    },
+    {
+      "id": 22,
+      "name": "connected-pushback-tug",
+      "role": "detection",
+      "detection": true,
+      "segmentation": false
+    }
+  ],
+  "unsupportedUntilAnnotated": [
+    "truck",
+    "baggage-cart",
+    "ground-support-vehicle",
+    "emergency-vehicle",
+    "taxiway",
+    "aircraft-stand",
+    "airport-building"
+  ],
+  "aeroscapesSegmentationClasses": [
+    "background",
+    "person",
+    "bike",
+    "car",
+    "drone",
+    "boat",
+    "animal",
+    "obstacle",
+    "construction",
+    "vegetation",
+    "road",
+    "sky"
+  ],
+  "aeroscapesNote": "AeroScapes road is not runway or taxiway. Sky is not background. Drone, boat, bike, and animal are not airport classes.",
+  "decisions": [
+    {
+      "source": "avss",
+      "raw": "airport terminal",
+      "written": [
+        "Airport terminal",
+        "airport terminal"
+      ],
+      "proposedCanonical": "terminal",
+      "ambiguity": "formatting",
+      "detectionEligible": false,
+      "segmentationEligible": false,
+      "instanceSemantics": "not-established",
+      "humanApproval": "formatting-resolved",
+      "rationale": "Case spellings are one source label. Mapping that label to terminal is still pending."
+    },
+    {
+      "source": "avss",
+      "raw": "airport terminal",
+      "written": [
+        "airport terminal"
+      ],
+      "proposedCanonical": "terminal",
+      "ambiguity": "needs-operator",
+      "detectionEligible": false,
+      "segmentationEligible": false,
+      "instanceSemantics": "not-established",
+      "humanApproval": "pending",
+      "rationale": "Airport terminal is a candidate terminal label. The polygon is not verified."
+    },
+    {
+      "source": "avss",
+      "raw": "apron",
+      "written": [
+        "apron"
+      ],
+      "proposedCanonical": "apron",
+      "ambiguity": "needs-operator",
+      "detectionEligible": false,
+      "segmentationEligible": false,
+      "instanceSemantics": "not-established",
+      "humanApproval": "pending",
+      "rationale": "The source word is apron. The polygon is not verified airport-surface ground truth."
+    },
+    {
+      "source": "avss",
+      "raw": "apron",
+      "written": [
+        "Apron",
+        "apron"
+      ],
+      "proposedCanonical": "apron",
+      "ambiguity": "formatting",
+      "detectionEligible": false,
+      "segmentationEligible": false,
+      "instanceSemantics": "not-established",
+      "humanApproval": "formatting-resolved",
+      "rationale": "Case spellings are one source label. Semantic approval is still pending."
+    },
+    {
+      "source": "avss",
+      "raw": "background",
+      "written": [
+        "background"
+      ],
+      "proposedCanonical": "background",
+      "ambiguity": "needs-operator",
+      "detectionEligible": false,
+      "segmentationEligible": false,
+      "instanceSemantics": "not-established",
+      "humanApproval": "pending",
+      "rationale": "The source word is background. It is not a detection box, and it is not the ignore index."
+    },
+    {
+      "source": "avss",
+      "raw": "boarding bridge",
+      "written": [
+        "boarding bridge"
+      ],
+      "proposedCanonical": "boarding-bridge",
+      "ambiguity": "needs-operator",
+      "detectionEligible": false,
+      "segmentationEligible": false,
+      "instanceSemantics": "not-established",
+      "humanApproval": "pending",
+      "rationale": "The source word is boarding bridge. It is not boarding bridge car."
+    },
+    {
+      "source": "avss",
+      "raw": "boarding bridge car",
+      "written": [
+        "Boarding bridge car",
+        "boarding bridge car"
+      ],
+      "proposedCanonical": null,
+      "ambiguity": "formatting",
+      "detectionEligible": false,
+      "segmentationEligible": false,
+      "instanceSemantics": "not-established",
+      "humanApproval": "formatting-resolved",
+      "rationale": "Case spellings are one source label. It is not merged with boarding bridge or car."
+    },
+    {
+      "source": "avss",
+      "raw": "boarding bridge car",
+      "written": [
+        "boarding bridge car"
+      ],
+      "proposedCanonical": null,
+      "ambiguity": "needs-operator",
+      "detectionEligible": false,
+      "segmentationEligible": false,
+      "instanceSemantics": "not-established",
+      "humanApproval": "pending",
+      "rationale": "A boarding bridge car is not a boarding bridge and not a generic car."
+    },
+    {
+      "source": "avss",
+      "raw": "bus",
+      "written": [
+        "bus"
+      ],
+      "proposedCanonical": "bus",
+      "ambiguity": "needs-operator",
+      "detectionEligible": false,
+      "segmentationEligible": false,
+      "instanceSemantics": "not-established",
+      "humanApproval": "pending",
+      "rationale": "The source word is bus. It is not automatically a passenger bus, and the polygon is not an approved instance."
+    },
+    {
+      "source": "avss",
+      "raw": "car",
+      "written": [
+        "car"
+      ],
+      "proposedCanonical": "car",
+      "ambiguity": "needs-operator",
+      "detectionEligible": false,
+      "segmentationEligible": false,
+      "instanceSemantics": "not-established",
+      "humanApproval": "pending",
+      "rationale": "Car stays car. It is not other car and not boarding bridge car."
+    },
+    {
+      "source": "avss",
+      "raw": "container",
+      "written": [
+        "container"
+      ],
+      "proposedCanonical": null,
+      "ambiguity": "needs-operator",
+      "detectionEligible": false,
+      "segmentationEligible": false,
+      "instanceSemantics": "not-established",
+      "humanApproval": "pending",
+      "rationale": "No canonical container class is approved."
+    },
+    {
+      "source": "avss",
+      "raw": "landmark",
+      "written": [
+        "Landmark",
+        "landmark"
+      ],
+      "proposedCanonical": null,
+      "ambiguity": "formatting",
+      "detectionEligible": false,
+      "segmentationEligible": false,
+      "instanceSemantics": "not-established",
+      "humanApproval": "formatting-resolved",
+      "rationale": "Case spellings are one source label. Landmark has no canonical class."
+    },
+    {
+      "source": "avss",
+      "raw": "landmark",
+      "written": [
+        "landmark"
+      ],
+      "proposedCanonical": null,
+      "ambiguity": "needs-operator",
+      "detectionEligible": false,
+      "segmentationEligible": false,
+      "instanceSemantics": "not-established",
+      "humanApproval": "pending",
+      "rationale": "Landmark is not infrastructure ground truth."
+    },
+    {
+      "source": "avss",
+      "raw": "lawn",
+      "written": [
+        "Lawn",
+        "lawn"
+      ],
+      "proposedCanonical": "vegetation",
+      "ambiguity": "formatting",
+      "detectionEligible": false,
+      "segmentationEligible": false,
+      "instanceSemantics": "not-established",
+      "humanApproval": "formatting-resolved",
+      "rationale": "Case spellings are one source label. Lawn is not automatically vegetation."
+    },
+    {
+      "source": "avss",
+      "raw": "lawn",
+      "written": [
+        "lawn"
+      ],
+      "proposedCanonical": "vegetation",
+      "ambiguity": "needs-operator",
+      "detectionEligible": false,
+      "segmentationEligible": false,
+      "instanceSemantics": "not-established",
+      "humanApproval": "pending",
+      "rationale": "Lawn may be broader or narrower than vegetation. The mapping stays pending."
+    },
+    {
+      "source": "avss",
+      "raw": "liaison road",
+      "written": [
+        "Liaison road",
+        "liaison road"
+      ],
+      "proposedCanonical": null,
+      "ambiguity": "formatting",
+      "detectionEligible": false,
+      "segmentationEligible": false,
+      "instanceSemantics": "not-established",
+      "humanApproval": "formatting-resolved",
+      "rationale": "Case spellings are one source label. Liaison road is not a taxiway."
+    },
+    {
+      "source": "avss",
+      "raw": "liaison road",
+      "written": [
+        "liaison road"
+      ],
+      "proposedCanonical": null,
+      "ambiguity": "needs-operator",
+      "detectionEligible": false,
+      "segmentationEligible": false,
+      "instanceSemantics": "not-established",
+      "humanApproval": "pending",
+      "rationale": "Liaison road is not runway, taxiway, or apron."
+    },
+    {
+      "source": "avss",
+      "raw": "other car",
+      "written": [
+        "Other Car",
+        "other car"
+      ],
+      "proposedCanonical": null,
+      "ambiguity": "formatting",
+      "detectionEligible": false,
+      "segmentationEligible": false,
+      "instanceSemantics": "not-established",
+      "humanApproval": "formatting-resolved",
+      "rationale": "Case spellings are one source label. Other car is not merged with car."
+    },
+    {
+      "source": "avss",
+      "raw": "other car",
+      "written": [
+        "other car"
+      ],
+      "proposedCanonical": null,
+      "ambiguity": "needs-operator",
+      "detectionEligible": false,
+      "segmentationEligible": false,
+      "instanceSemantics": "not-established",
+      "humanApproval": "pending",
+      "rationale": "Other car is a different source name from car."
+    },
+    {
+      "source": "avss",
+      "raw": "person",
+      "written": [
+        "person"
+      ],
+      "proposedCanonical": "person",
+      "ambiguity": "needs-operator",
+      "detectionEligible": false,
+      "segmentationEligible": false,
+      "instanceSemantics": "not-established",
+      "humanApproval": "pending",
+      "rationale": "Person is a candidate instance class. The polygon is not an approved detection box."
+    },
+    {
+      "source": "avss",
+      "raw": "plane",
+      "written": [
+        "plane"
+      ],
+      "proposedCanonical": "aircraft",
+      "ambiguity": "needs-operator",
+      "detectionEligible": false,
+      "segmentationEligible": false,
+      "instanceSemantics": "not-established",
+      "humanApproval": "pending",
+      "rationale": "The source word is plane. AVSS polygons are not approved aircraft instances."
+    },
+    {
+      "source": "avss",
+      "raw": "pole",
+      "written": [
+        "Pole",
+        "pole"
+      ],
+      "proposedCanonical": null,
+      "ambiguity": "formatting",
+      "detectionEligible": false,
+      "segmentationEligible": false,
+      "instanceSemantics": "not-established",
+      "humanApproval": "formatting-resolved",
+      "rationale": "Case spellings are one source label. Pole has no canonical class."
+    },
+    {
+      "source": "avss",
+      "raw": "pole",
+      "written": [
+        "pole"
+      ],
+      "proposedCanonical": null,
+      "ambiguity": "needs-operator",
+      "detectionEligible": false,
+      "segmentationEligible": false,
+      "instanceSemantics": "not-established",
+      "humanApproval": "pending",
+      "rationale": "Pole is not a detection or surface class."
+    },
+    {
+      "source": "avss",
+      "raw": "runway",
+      "written": [
+        "Runway",
+        "runway"
+      ],
+      "proposedCanonical": "runway",
+      "ambiguity": "formatting",
+      "detectionEligible": false,
+      "segmentationEligible": false,
+      "instanceSemantics": "not-established",
+      "humanApproval": "formatting-resolved",
+      "rationale": "Case spellings are one source label. The polygon is not verified runway ground truth."
+    },
+    {
+      "source": "avss",
+      "raw": "runway",
+      "written": [
+        "runway"
+      ],
+      "proposedCanonical": "runway",
+      "ambiguity": "needs-operator",
+      "detectionEligible": false,
+      "segmentationEligible": false,
+      "instanceSemantics": "not-established",
+      "humanApproval": "pending",
+      "rationale": "A runway label is not assigned from a model or from a visual guess. This source polygon is still pending."
+    },
+    {
+      "source": "avss",
+      "raw": "security post",
+      "written": [
+        "security post"
+      ],
+      "proposedCanonical": null,
+      "ambiguity": "needs-operator",
+      "detectionEligible": false,
+      "segmentationEligible": false,
+      "instanceSemantics": "not-established",
+      "humanApproval": "pending",
+      "rationale": "No canonical security-post class is approved."
+    },
+    {
+      "source": "avss",
+      "raw": "signs",
+      "written": [
+        "signs"
+      ],
+      "proposedCanonical": null,
+      "ambiguity": "needs-operator",
+      "detectionEligible": false,
+      "segmentationEligible": false,
+      "instanceSemantics": "not-established",
+      "humanApproval": "pending",
+      "rationale": "Signs are not a detection class and not background."
+    },
+    {
+      "source": "avss",
+      "raw": "sky",
+      "written": [
+        "sky"
+      ],
+      "proposedCanonical": null,
+      "ambiguity": "needs-operator",
+      "detectionEligible": false,
+      "segmentationEligible": false,
+      "instanceSemantics": "not-established",
+      "humanApproval": "pending",
+      "rationale": "Sky is not merged into background."
+    },
+    {
+      "source": "avss",
+      "raw": "tractor",
+      "written": [
+        "tractor"
+      ],
+      "proposedCanonical": "tug",
+      "ambiguity": "needs-operator",
+      "detectionEligible": false,
+      "segmentationEligible": false,
+      "instanceSemantics": "not-established",
+      "humanApproval": "pending",
+      "rationale": "A tractor may be a tug. The words are not treated as the same object."
+    },
+    {
+      "source": "aircraft-turnaround",
+      "raw": "Aircraft",
+      "written": [
+        "Aircraft"
+      ],
+      "proposedCanonical": "aircraft",
+      "ambiguity": "source-definition",
+      "detectionEligible": true,
+      "segmentationEligible": false,
+      "instanceSemantics": "established",
+      "humanApproval": "approved",
+      "rationale": "The published class definition is the visible aircraft body, including wings and tail, excluding connected equipment."
+    },
+    {
+      "source": "aircraft-turnaround",
+      "raw": "Connected Bridge",
+      "written": [
+        "Connected Bridge"
+      ],
+      "proposedCanonical": "connected-boarding-bridge",
+      "ambiguity": "source-definition",
+      "detectionEligible": true,
+      "segmentationEligible": false,
+      "instanceSemantics": "established",
+      "humanApproval": "approved",
+      "rationale": "The published rule annotates a boarding bridge only while it is attached. It is not the generic boarding-bridge class, because an unattached bridge is left unlabeled."
+    },
+    {
+      "source": "aircraft-turnaround",
+      "raw": "Cargo Loading Equipment",
+      "written": [
+        "Cargo Loading Equipment"
+      ],
+      "proposedCanonical": "cargo-loading-equipment",
+      "ambiguity": "source-definition",
+      "detectionEligible": true,
+      "segmentationEligible": false,
+      "instanceSemantics": "established",
+      "humanApproval": "approved",
+      "rationale": "The published class is cargo equipment interfacing with the aircraft. It is not a baggage cart and not a generic ground-support vehicle."
+    },
+    {
+      "source": "aircraft-turnaround",
+      "raw": "Connected Catering Truck",
+      "written": [
+        "Connected Catering Truck"
+      ],
+      "proposedCanonical": "connected-catering-truck",
+      "ambiguity": "source-definition",
+      "detectionEligible": true,
+      "segmentationEligible": false,
+      "instanceSemantics": "established",
+      "humanApproval": "approved",
+      "rationale": "The published rule annotates a catering truck only while it is connected. It is not the generic truck class."
+    },
+    {
+      "source": "aircraft-turnaround",
+      "raw": "Connected Pushback Tug",
+      "written": [
+        "Connected Pushback Tug"
+      ],
+      "proposedCanonical": "connected-pushback-tug",
+      "ambiguity": "source-definition",
+      "detectionEligible": true,
+      "segmentationEligible": false,
+      "instanceSemantics": "established",
+      "humanApproval": "approved",
+      "rationale": "The published rule annotates a pushback tug only while it is connected. It is not the generic tug class."
+    }
+  ]
+}

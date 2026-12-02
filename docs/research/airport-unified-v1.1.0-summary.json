@@ -1,0 +1,150 @@
+{
+  "datasetVersion": "airport-unified-v1.1.0",
+  "builtFrom": "airport-unified-v1.0.0",
+  "ontologyVersion": "airportvision-ontology-0.5.0",
+  "files": 9764,
+  "uniqueHashes": 9761,
+  "allSplits": {
+    "train": 6835,
+    "test": 1464,
+    "val": 1465
+  },
+  "detectionEligible": {
+    "train": 6825,
+    "val": 1439,
+    "test": 1444,
+    "total": 9708
+  },
+  "excludedFromDetection": {
+    "images": 56,
+    "reasons": {
+      "no-annotation": 48,
+      "only-quarantined:person": 8
+    },
+    "bySource": {
+      "diploma-2": 56
+    }
+  },
+  "sourceStems": {
+    "airport-ground-operations:2": 2838,
+    "airport-ground-operations:1": 1216,
+    "diploma-2:3": 473,
+    "diploma-2:4": 16,
+    "diploma-2:2": 21,
+    "diploma-2:1": 214,
+    "diploma-2:6": 21,
+    "diploma-2:5": 1,
+    "aircraft-turnaround:1": 1002
+  },
+  "stemsCrossingSplits": [],
+  "evaluationPairMatesHeldOutOfMetrics": {
+    "train": 2705,
+    "test": 734,
+    "val": 523
+  },
+  "evaluationRepresentatives": {
+    "train": 4130,
+    "test": 730,
+    "val": 942
+  },
+  "groundSequenceFiles": {
+    "ground:03": 3320,
+    "ground:05": 2752,
+    "ground:02": 448,
+    "ground:04": 298,
+    "ground:01": 74
+  },
+  "groundSequenceSplits": {
+    "ground:01": "val",
+    "ground:02": "test",
+    "ground:03": "train",
+    "ground:04": "train",
+    "ground:05": "train"
+  },
+  "worker": {
+    "boxes": 18644,
+    "images": 6348,
+    "bySource": {
+      "airport-ground-operations": 18644
+    },
+    "pixelArea": {
+      "min": 0.25,
+      "median": 569.3100000000003,
+      "max": 6257.532,
+      "below32sq": 13731,
+      "below96sq": 4913,
+      "large": 0
+    },
+    "imagesWithOverlappingBoxes": 673,
+    "occlusionLabeled": false
+  },
+  "quarantinedPerson": {
+    "boxes": 2566,
+    "images": 1076,
+    "bySource": {
+      "diploma-2": 2566
+    },
+    "pixelArea": {
+      "min": 510.0,
+      "median": 3337.0,
+      "max": 71013.75,
+      "below32sq": 151,
+      "below96sq": 2279,
+      "large": 136
+    },
+    "imagesWithOverlappingBoxes": 112,
+    "occlusionLabeled": false
+  },
+  "diplomaPersonGeometry": {
+    "validBoxes": 2566,
+    "invalidBoxes": 0,
+    "quarantineReason": "coverage-not-documented"
+  },
+  "polygons": {
+    "images": 6892,
+    "segmentationEligibleImages": 6892,
+    "counts": {
+      "box-only": 2099,
+      "painted": 52512,
+      "invalid": 2,
+      "unmapped-polygons": 11934,
+      "overlap-pixels": 4218647,
+      "ignored-pixels": 2544690153,
+      "supervised-pixels": 278273047
+    },
+    "classPixels": {
+      "aircraft": 271458444,
+      "worker": 6232993,
+      "safety-vest": 69560,
+      "cone": 424243,
+      "tug": 87807
+    },
+    "compactClassIds": {
+      "aircraft": 0,
+      "tug": 1,
+      "worker": 2,
+      "safety-vest": 3,
+      "cone": 4
+    },
+    "ignoreIndex": 255,
+    "backgroundPixels": 0
+  },
+  "hierarchy": [
+    {
+      "parent": "person",
+      "child": "airport-worker",
+      "source": "airport-ground-operations",
+      "raw": "worker",
+      "status": "pending-operator",
+      "evidence": "The source label is worker. A worker box is not approved as a person until an operator accepts the hierarchy. The training label remains worker."
+    }
+  ],
+  "avssIncluded": false,
+  "semanticBackgroundAssumed": false,
+  "contactSheet": [
+    "worker",
+    "person",
+    "safety-vest",
+    "ground-support-equipment"
+  ]
+}

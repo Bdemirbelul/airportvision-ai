@@ -1,0 +1,419 @@
+{
+  "model": "airportvisionnet-0.1.0",
+  "yoloWeightsLoaded": false,
+  "parameters": 414138,
+  "convolutionFlopsAt320": 455904000,
+  "device": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "peakMemoryBytes": 69201920,
+  "images": 16,
+  "steps": 40,
+  "seconds": 42.64286160003394,
+  "imagesPerSecond": 3.752093410163465,
+  "initialLoss": 7.074827194213867,
+  "finalLoss": 2.592650890350342,
+  "history": [
+    {
+      "step": 1,
+      "total": 7.074827194213867,
+      "classification": 0.9514501690864563,
+      "localization": 0.9918993711471558,
+      "objectness": 3.771200656890869,
+      "segmentation": 1.3602765798568726,
+      "positives": 3461,
+      "supervisedPixels": 2374
+    },
+    {
+      "step": 2,
+      "total": 5.958587646484375,
+      "classification": 0.9069931507110596,
+      "localization": 0.9912521243095398,
+      "objectness": 3.5351381301879883,
+      "segmentation": 0.5252044796943665,
+      "positives": 3247,
+      "supervisedPixels": 2107
+    },
+    {
+      "step": 3,
+      "total": 5.2235331535339355,
+      "classification": 0.8720757961273193,
+      "localization": 0.98941570520401,
+      "objectness": 3.2071964740753174,
+      "segmentation": 0.15484516322612762,
+      "positives": 3242,
+      "supervisedPixels": 2096
+    },
+    {
+      "step": 4,
+      "total": 4.674349784851074,
+      "classification": 0.8356088399887085,
+      "localization": 0.9854075908660889,
+      "objectness": 2.782853841781616,
+      "segmentation": 0.07047920674085617,
+      "positives": 2957,
+      "supervisedPixels": 1821
+    },
+    {
+      "step": 5,
+      "total": 4.359886646270752,
+      "classification": 0.802466869354248,
+      "localization": 0.9767916798591614,
+      "objectness": 2.5236499309539795,
+      "segmentation": 0.056978147476911545,
+      "positives": 2962,
+      "supervisedPixels": 1801
+    },
+    {
+      "step": 6,
+      "total": 4.138617992401123,
+      "classification": 0.7751979231834412,
+      "localization": 0.9757830500602722,
+      "objectness": 2.3631691932678223,
+      "segmentation": 0.024467363953590393,
+      "positives": 2816,
+      "supervisedPixels": 1608
+    },
+    {
+      "step": 7,
+      "total": 4.032137870788574,
+      "classification": 0.7632123231887817,
+      "localization": 0.9727325439453125,
+      "objectness": 2.2735371589660645,
+      "segmentation": 0.022656042128801346,
+      "positives": 2856,
+      "supervisedPixels": 1585
+    },
+    {
+      "step": 8,
+      "total": 4.0195512771606445,
+      "classification": 0.7667416334152222,
+      "localization": 0.9756063222885132,
+      "objectness": 2.2625038623809814,
+      "segmentation": 0.014699309132993221,
+      "positives": 3119,
+      "supervisedPixels": 1868
+    },
+    {
+      "step": 9,
+      "total": 3.859647750854492,
+      "classification": 0.7498660683631897,
+      "localization": 0.9740357398986816,
+      "objectness": 2.103403329849243,
+      "segmentation": 0.03234238922595978,
+      "positives": 2986,
+      "supervisedPixels": 1702
+    },
+    {
+      "step": 10,
+      "total": 3.8120641708374023,
+      "classification": 0.7414079904556274,
+      "localization": 0.9728642702102661,
+      "objectness": 2.0719759464263916,
+      "segmentation": 0.02581585943698883,
+      "positives": 3074,
+      "supervisedPixels": 1882
+    },
+    {
+      "step": 11,
+      "total": 3.986210584640503,
+      "classification": 0.7517815828323364,
+      "localization": 0.9742624759674072,
+      "objectness": 2.227923631668091,
+      "segmentation": 0.0322430320084095,
+      "positives": 3275,
+      "supervisedPixels": 2162
+    },
+    {
+      "step": 12,
+      "total": 4.225000381469727,
+      "classification": 0.7646313309669495,
+      "localization": 0.9752967357635498,
+      "objectness": 2.3929624557495117,
+      "segmentation": 0.09210948646068573,
+      "positives": 3304,
+      "supervisedPixels": 2157
+    },
+    {
+      "step": 13,
+      "total": 3.9759347438812256,
+      "classification": 0.7451702952384949,
+      "localization": 0.9773389101028442,
+      "objectness": 2.190110445022583,
+      "segmentation": 0.06331523507833481,
+      "positives": 3304,
+      "supervisedPixels": 2175
+    },
+    {
+      "step": 14,
+      "total": 3.991405487060547,
+      "classification": 0.7452622056007385,
+      "localization": 0.9815821051597595,
+      "objectness": 2.2285492420196533,
+      "segmentation": 0.03601191192865372,
+      "positives": 3576,
+      "supervisedPixels": 2455
+    },
+    {
+      "step": 15,
+      "total": 3.7543723583221436,
+      "classification": 0.7207494974136353,
+      "localization": 0.9719855189323425,
+      "objectness": 2.0233588218688965,
+      "segmentation": 0.03827868774533272,
+      "positives": 3340,
+      "supervisedPixels": 2209
+    },
+    {
+      "step": 16,
+      "total": 3.6868538856506348,
+      "classification": 0.7120680212974548,
+      "localization": 0.971160888671875,
+      "objectness": 1.9579936265945435,
+      "segmentation": 0.04563149809837341,
+      "positives": 3333,
+      "supervisedPixels": 2206
+    },
+    {
+      "step": 17,
+      "total": 3.717172861099243,
+      "classification": 0.711382269859314,
+      "localization": 0.9722022414207458,
+      "objectness": 2.0179009437561035,
+      "segmentation": 0.015687519684433937,
+      "positives": 3461,
+      "supervisedPixels": 2374
+    },
+    {
+      "step": 18,
+      "total": 3.498641014099121,
+      "classification": 0.6858493685722351,
+      "localization": 0.9699633717536926,
+      "objectness": 1.823514699935913,
+      "segmentation": 0.01931375078856945,
+      "positives": 3247,
+      "supervisedPixels": 2107
+    },
+    {
+      "step": 19,
+      "total": 3.460925579071045,
+      "classification": 0.6809381246566772,
+      "localization": 0.9724687337875366,
+      "objectness": 1.78226637840271,
+      "segmentation": 0.0252523273229599,
+      "positives": 3242,
+      "supervisedPixels": 2096
+    },
+    {
+      "step": 20,
+      "total": 3.1730196475982666,
+      "classification": 0.6397296786308289,
+      "localization": 0.9643804430961609,
+      "objectness": 1.5495291948318481,
+      "segmentation": 0.019380606710910797,
+      "positives": 2957,
+      "supervisedPixels": 1821
+    },
+    {
+      "step": 21,
+      "total": 3.14410138130188,
+      "classification": 0.6331375241279602,
+      "localization": 0.9609412550926208,
+      "objectness": 1.5409965515136719,
+      "segmentation": 0.009025932289659977,
+      "positives": 2962,
+      "supervisedPixels": 1801
+    },
+    {
+      "step": 22,
+      "total": 3.1253461837768555,
+      "classification": 0.6225107312202454,
+      "localization": 0.9552461504936218,
+      "objectness": 1.5438483953475952,
+      "segmentation": 0.0037407618947327137,
+      "positives": 2816,
+      "supervisedPixels": 1608
+    },
+    {
+      "step": 23,
+      "total": 3.1246535778045654,
+      "classification": 0.6209189295768738,
+      "localization": 0.9560652375221252,
+      "objectness": 1.5306588411331177,
+      "segmentation": 0.01701079122722149,
+      "positives": 2856,
+      "supervisedPixels": 1585
+    },
+    {
+      "step": 24,
+      "total": 3.179013729095459,
+      "classification": 0.626140832901001,
+      "localization": 0.9563684463500977,
+      "objectness": 1.5811269283294678,
+      "segmentation": 0.015377589501440525,
+      "positives": 3119,
+      "supervisedPixels": 1868
+    },
+    {
+      "step": 25,
+      "total": 3.031381368637085,
+      "classification": 0.5983439683914185,
+      "localization": 0.94214928150177,
+      "objectness": 1.4667466878890991,
+      "segmentation": 0.02414131723344326,
+      "positives": 2986,
+      "supervisedPixels": 1702
+    },
+    {
+      "step": 26,
+      "total": 3.0508370399475098,
+      "classification": 0.5993161797523499,
+      "localization": 0.944148063659668,
+      "objectness": 1.4899580478668213,
+      "segmentation": 0.017414579167962074,
+      "positives": 3074,
+      "supervisedPixels": 1882
+    },
+    {
+      "step": 27,
+      "total": 3.149010419845581,
+      "classification": 0.6089497804641724,
+      "localization": 0.9487727880477905,
+      "objectness": 1.5700017213821411,
+      "segmentation": 0.021286271512508392,
+      "positives": 3275,
+      "supervisedPixels": 2162
+    },
+    {
+      "step": 28,
+      "total": 3.2061941623687744,
+      "classification": 0.612253725528717,
+      "localization": 0.9480254054069519,
+      "objectness": 1.6288472414016724,
+      "segmentation": 0.017067918553948402,
+      "positives": 3304,
+      "supervisedPixels": 2157
+    },
+    {
+      "step": 29,
+      "total": 3.1275928020477295,
+      "classification": 0.5986390709877014,
+      "localization": 0.9458508491516113,
+      "objectness": 1.5517358779907227,
+      "segmentation": 0.031367041170597076,
+      "positives": 3304,
+      "supervisedPixels": 2175
+    },
+    {
+      "step": 30,
+      "total": 3.2161550521850586,
+      "classification": 0.6077962517738342,
+      "localization": 0.9533905386924744,
+      "objectness": 1.6250101327896118,
+      "segmentation": 0.02995818294584751,
+      "positives": 3576,
+      "supervisedPixels": 2455
+    },
+    {
+      "step": 31,
+      "total": 3.0416035652160645,
+      "classification": 0.581195056438446,
+      "localization": 0.9434762597084045,
+      "objectness": 1.493211269378662,
+      "segmentation": 0.023720843717455864,
+      "positives": 3340,
+      "supervisedPixels": 2209
+    },
+    {
+      "step": 32,
+      "total": 2.9842586517333984,
+      "classification": 0.572060227394104,
+      "localization": 0.9423947334289551,
+      "objectness": 1.4406232833862305,
+      "segmentation": 0.02918032743036747,
+      "positives": 3333,
+      "supervisedPixels": 2206
+    },
+    {
+      "step": 33,
+      "total": 3.122049331665039,
+      "classification": 0.5889347791671753,
+      "localization": 0.9410468339920044,
+      "objectness": 1.5834245681762695,
+      "segmentation": 0.008643108420073986,
+      "positives": 3461,
+      "supervisedPixels": 2374
+    },
+    {
+      "step": 34,
+      "total": 2.9900152683258057,
+      "classification": 0.5644679069519043,
+      "localization": 0.9276233315467834,
+      "objectness": 1.487941026687622,
+      "segmentation": 0.009983108378946781,
+      "positives": 3247,
+      "supervisedPixels": 2107
+    },
+    {
+      "step": 35,
+      "total": 2.8216896057128906,
+      "classification": 0.5384232997894287,
+      "localization": 0.9204354882240295,
+      "objectness": 1.351225733757019,
+      "segmentation": 0.011604707688093185,
+      "positives": 3242,
+      "supervisedPixels": 2096
+    },
+    {
+      "step": 36,
+      "total": 2.5447487831115723,
+      "classification": 0.49369677901268005,
+      "localization": 0.9093828201293945,
+      "objectness": 1.1334717273712158,
+      "segmentation": 0.008197641931474209,
+      "positives": 2957,
+      "supervisedPixels": 1821
+    },
+    {
+      "step": 37,
+      "total": 2.568049192428589,
+      "classification": 0.4946196973323822,
+      "localization": 0.90716153383255,
+      "objectness": 1.1614569425582886,
+      "segmentation": 0.004810995887964964,
+      "positives": 2962,
+      "supervisedPixels": 1801
+    },
+    {
+      "step": 38,
+      "total": 2.567272663116455,
+      "classification": 0.4852932393550873,
+      "localization": 0.8915529251098633,
+      "objectness": 1.1882723569869995,
+      "segmentation": 0.0021542091853916645,
+      "positives": 2816,
+      "supervisedPixels": 1608
+    },
+    {
+      "step": 39,
+      "total": 2.532221555709839,
+      "classification": 0.480354905128479,
+      "localization": 0.8862696290016174,
+      "objectness": 1.159818410873413,
+      "segmentation": 0.005778701975941658,
+      "positives": 2856,
+      "supervisedPixels": 1585
+    },
+    {
+      "step": 40,
+      "total": 2.592650890350342,
+      "classification": 0.48873594403266907,
+      "localization": 0.8912726044654846,
+      "objectness": 1.2046397924423218,
+      "segmentation": 0.008002452552318573,
+      "positives": 3119,
+      "supervisedPixels": 1868
+    }
+  ],
+  "checkpoint": "airportvisionnet-0.1.0-micro.pt",
+  "generalization": "not-measured",
+  "fullyTrained": false
+}

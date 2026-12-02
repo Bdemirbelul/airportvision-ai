@@ -1,0 +1,33 @@
+{
+  "status": "pending-operator",
+  "questions": [
+    {
+      "id": "worker-as-airport-worker",
+      "proposal": "person/airport-worker",
+      "source": "airport-ground-operations",
+      "raw": "worker",
+      "decision": null,
+      "reason": "Three training crops show a tiny unreadable box, a high-visibility torso, and a larger person in a high-visibility vest. That is consistent with a human instance, including partial boxes. It does not prove every visible person was labeled. The training label remains worker.",
+      "boxes": 18644,
+      "images": 6348
+    },
+    {
+      "id": "diploma-person-coverage",
+      "proposal": "use-as-positive-person-only",
+      "source": "diploma-2",
+      "raw": "person",
+      "decision": null,
+      "reason": "All 2,566 boxes have positive area inside the image. Sampled crops show people. The README does not say every visible person was boxed, so the boxes stay quarantined and their regions are ignored rather than used as background.",
+      "validBoxes": 2566,
+      "invalidBoxes": 0
+    },
+    {
+      "id": "ground-support-equipment",
+      "proposal": "keep-quarantined",
+      "source": "airport-ground-operations",
+      "raw": "ground support equipment",
+      "decision": null,
+      "reason": "Sampled crops show a baggage cart, a truck, and a catering truck. Those are different subclasses. No parent logit is trained."
+    }
+  ]
+}

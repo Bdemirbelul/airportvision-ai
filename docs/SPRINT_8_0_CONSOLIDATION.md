@@ -140,9 +140,9 @@ During YOLO, one status poll timed out at 30 seconds while the single server pro
 
 ## 8. Git commit
 
-Hash: filled in after the initial commit is created.
+Initial commit: `614e726b5cc2914b966b2f12a3626956b3f88213`.
 
-The commit contains source and documentation. It does not contain dataset images or masks, uploads, checkpoint weights, generated MP4 files, research experiment outputs, or `.env` files. `backend/data/external/` is now ignored. The repository was not pushed.
+The commit contains source and documentation. It does not contain dataset images or masks, uploads, checkpoint weights, generated MP4 files, research experiment outputs, or `.env` files. `backend/data/external/` is ignored. The repository was not pushed. This hash line is recorded in the following commit so the hash can name the source commit itself.
 
 ## 9. Remaining issues and risks
 
@@ -166,4 +166,4 @@ Do not start it from this sprint. The useful next work is operational, not anoth
 
 ## Git hash
 
-The hash of the initial source commit is `PENDING_INITIAL_COMMIT`.
+The hash of the initial source commit is `614e726b5cc2914b966b2f12a3626956b3f88213`.

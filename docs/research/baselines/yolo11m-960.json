@@ -1,0 +1,33 @@
+{
+  "baselineId": "yolo11m-960-v1",
+  "customTrained": false,
+  "role": "research-baseline-and-current-production-detector",
+  "architecture": "Ultralytics YOLO11m",
+  "weights": "yolo11m.pt",
+  "sha256": "d5ffc1a674953a08e11a8d21e022781b1b23a19b730afc309290bd9fb5305b95",
+  "bytes": 40684120,
+  "parameters": 20114688,
+  "imageSize": 960,
+  "confidence": 0.2,
+  "nmsIou": 0.5,
+  "maxDetections": 300,
+  "device": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "cuda": true,
+  "precision": "fp16-amp",
+  "measurement": {
+    "input": "1440x1080 zeros",
+    "warmup": 1,
+    "repeats": 10,
+    "elapsedSec": 0.9530606999760494,
+    "meanLatencySec": 0.09530606999760494,
+    "framesPerSec": 10.492511127834042,
+    "peakGpuBytes": 147441152,
+    "scope": "single-image YOLO predict, not the full video pipeline"
+  },
+  "dependencies": {
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "ultralytics": "8.4.216",
+    "opencv": "5.1.0.95"
+  }
+}

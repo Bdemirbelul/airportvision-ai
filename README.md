@@ -95,7 +95,7 @@ The scripted Harborfield view is still available. It is labeled simulation and d
 
 ## Research limitations
 
-Detection precision, recall, and F1 on airport video are not measured. The COCO detector was not trained on airport ground cameras.
+Detection precision, recall, and F1 on airport video are not measured. The 24-frame recall set is still unverified detector prelabels, so Sprint 8.1 does not publish an AP. The COCO detector was not trained on airport ground cameras. AirportVisionNet is a proposed single network and has no trained checkpoint. YOLO11m remains the production detector and the frozen baseline `yolo11m-960-v1`.
 
 AirportVision-Seg v2 test metrics, from the AeroScapes test split of 648 frames, are mIoU 0.3937, Dice 0.4861, and pixel accuracy 0.8311. `benchmarkClaimed` is false. Those numbers are not airport-surface accuracy. Drone, boat, and animal IoU on that test split are 0. The checkpoint metadata records validation mIoU 0.3536 at epoch 27. Do not average the epoch validation class IoUs with the test report.
 
@@ -114,3 +114,9 @@ shared/            Scripted Harborfield scenario
 ```
 
 Earlier sprint notes are in `docs/`. The current system description is this file and `docs/AIRPORTVISION_ARCHITECTURE_AUDIT.md`.
+
+## Roadmap
+
+Sprint 8.0 made the resolved runtime, activity engine, and trajectory report consistent. Sprint 8.1 freezes the YOLO11m baseline, adds detection metrics that refuse unverified labels, and specifies AirportVisionNet. It does not train that network.
+
+Sprint 8.2 can start when a human has approved the recall frames, or a larger verified set, and the frozen baseline has been scored on those approved frames only. The next training step is Experiment B, a fine-tune, and only after the airport labels used for it are approved and grouped so the same camera or video cannot sit in two splits. Experiment C is compared with B, not with the untouched baseline, so a fine-tune is not mistaken for an architecture gain. Production stays on YOLO11m until a later experiment has a real checkpoint and a held-out score.

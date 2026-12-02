@@ -1,0 +1,72 @@
+{
+  "status": "not-started",
+  "trainingRun": false,
+  "productionCheckpoint": "yolo11m.pt",
+  "baselineId": "yolo11m-960-v1",
+  "airportVisionNetCheckpoint": null,
+  "controls": {
+    "imageSize": 960,
+    "confidence": 0.2,
+    "nmsIou": 0.5,
+    "maxDetections": 300,
+    "splitRule": "camera, video, and sha256 groups stay inside one split",
+    "groundTruth": "operator-approved labels only",
+    "metrics": ["precision", "recall", "f1", "ap50", "ap75", "map50-95", "per-class", "per-size", "latency"],
+    "heldOutUse": "report only, not for choosing a configuration"
+  },
+  "experiments": [
+    {
+      "id": "A",
+      "name": "unmodified pretrained YOLO11m",
+      "change": "none",
+      "initialization": "yolo11m-960-v1",
+      "fineTune": false,
+      "architectureChange": false
+    },
+    {
+      "id": "B",
+      "name": "YOLO11m fine-tuned on the unified airport set",
+      "change": "weights only",
+      "initialization": "yolo11m-960-v1",
+      "fineTune": true,
+      "architectureChange": false,
+      "comparedWith": "A"
+    },
+    {
+      "id": "C",
+      "name": "AirportVisionNet spatial fusion",
+      "change": "fusion block",
+      "initialization": "yolo11m-960-v1",
+      "fineTune": true,
+      "architectureChange": true,
+      "comparedWith": "B"
+    },
+    {
+      "id": "D",
+      "name": "detection and segmentation heads",
+      "change": "shared segmentation head",
+      "initialization": "C",
+      "fineTune": true,
+      "architectureChange": true,
+      "comparedWith": "C"
+    },
+    {
+      "id": "E",
+      "name": "temporal state",
+      "change": "explicit temporal state",
+      "initialization": "D",
+      "fineTune": true,
+      "architectureChange": true,
+      "comparedWith": "D"
+    },
+    {
+      "id": "F",
+      "name": "full AirportVisionNet",
+      "change": "only the contributions that beat their control",
+      "initialization": "the last experiment that won its comparison",
+      "fineTune": true,
+      "architectureChange": true,
+      "comparedWith": "A"
+    }
+  ]
+}

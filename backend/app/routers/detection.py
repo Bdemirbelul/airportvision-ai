@@ -16,6 +16,7 @@ from app.schemas.detection_dataset import (
     SuggestionResult,
     ValidationReport,
 )
+from app.services.detection_science import export_coco
 from app.services.detection_studio import (
     approve_evaluation,
     list_studio_datasets,
@@ -136,6 +137,11 @@ def post_approve(
 @router.post("/{dataset_id}/prelabel", response_model=PrelabelResult)
 def post_prelabel(dataset_id: str, request: Request) -> PrelabelResult:
     return _call(lambda: prelabel_recall(_settings(request), dataset_id))
+
+
+@router.post("/{dataset_id}/export-coco")
+def post_coco(dataset_id: str, request: Request) -> dict[str, object]:
+    return _call(lambda: export_coco(_settings(request), dataset_id))
 
 
 @router.post("/{dataset_id}/samples/{sample_id}/suggestions", response_model=SuggestionResult)

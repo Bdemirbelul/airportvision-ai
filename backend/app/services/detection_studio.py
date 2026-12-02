@@ -7,6 +7,7 @@ Detector suggestions are returned to the caller and are not stored.
 
 from __future__ import annotations
 
+import json
 import re
 from pathlib import Path
 
@@ -147,6 +148,7 @@ def save_boxes(settings: Settings, dataset_id: str, sample_id: str, body: LabelW
         parsed,
         review_state="none",
         label_status="positive",
+        metadata=[(box.occlusion, box.difficult) for box in body.boxes],
     )
 
 
@@ -160,6 +162,7 @@ def mark_verified_empty(settings: Settings, dataset_id: str, sample_id: str, bod
         [],
         review_state="verified-empty",
         label_status="negative",
+        metadata=[],
     )
 
 
@@ -340,6 +343,7 @@ def _write_prelabel(
     )
     _replace_sample(directory, manifest, updated)
     manifest.samples = [updated if item.sample_id == sample.sample_id else item for item in manifest.samples]
+    _remove_meta(directory, sample.sample_id)
 
 
 def _clear_prelabel(directory: Path, manifest: DetectionManifest, sample: DetectionSample) -> None:
@@ -360,6 +364,7 @@ def _clear_prelabel(directory: Path, manifest: DetectionManifest, sample: Detect
     )
     _replace_sample(directory, manifest, updated)
     manifest.samples = [updated if item.sample_id == sample.sample_id else item for item in manifest.samples]
+    _remove_meta(directory, sample.sample_id)
 
 
 def run_studio_validation(settings: Settings, dataset_id: str) -> ValidationReport:
@@ -381,6 +386,7 @@ def _store_label(
     *,
     review_state: str,
     label_status: str,
+    metadata: list[tuple[str, bool]] | None = None,
 ) -> StudioSampleDetail:
     _, manifest, directory = _open(settings, dataset_id)
     sample = _find(manifest, sample_id)
@@ -400,6 +406,8 @@ def _store_label(
         }
     )
     _replace_sample(directory, manifest, updated)
+    if metadata is not None:
+        _write_meta(directory, sample_id, metadata)
     return _detail(dataset_id, updated, directory)
 
 
@@ -470,7 +478,14 @@ def _summary(dataset_id: str, sample: DetectionSample, directory: Path) -> Studi
 def _detail(dataset_id: str, sample: DetectionSample, directory: Path) -> StudioSampleDetail:
     summary = _summary(dataset_id, sample, directory)
     boxes, errors, _exists = _boxes(directory, sample.sample_id)
-    stored = [] if errors else [StudioBox(cx=box.cx, cy=box.cy, width=box.width, height=box.height) for box in boxes]
+    meta = _read_meta(directory, sample.sample_id)
+    stored = []
+    if not errors:
+        for index, box in enumerate(boxes):
+            occlusion, difficult = meta[index] if index < len(meta) else ("none", False)
+            stored.append(
+                StudioBox(cx=box.cx, cy=box.cy, width=box.width, height=box.height, occlusion=occlusion, difficult=difficult)
+            )
     return StudioSampleDetail(**summary.model_dump(), boxes=stored)
 
 
@@ -525,6 +540,48 @@ def _check_revision(sample: DetectionSample, expected: int | None) -> None:
 def _replace_sample(directory: Path, manifest: DetectionManifest, updated: DetectionSample) -> None:
     samples = [updated if item.sample_id == updated.sample_id else item for item in manifest.samples]
     _write_model(directory / MANIFEST_NAME, manifest.model_copy(update={"samples": samples}))
+
+
+def _meta_path(directory: Path, sample_id: str) -> Path:
+    return _contained(directory, "metadata", sample_id, ".json")
+
+
+def _write_meta(directory: Path, sample_id: str, metadata: list[tuple[str, bool]]) -> None:
+    path = _meta_path(directory, sample_id)
+    if not metadata:
+        if path.is_file():
+            path.unlink()
+        return
+    payload = {
+        "version": 1,
+        "boxes": [{"occlusion": occlusion, "difficult": difficult} for occlusion, difficult in metadata],
+    }
+    _write_text(path, json.dumps(payload, indent=2) + "\n")
+
+
+def _read_meta(directory: Path, sample_id: str) -> list[tuple[str, bool]]:
+    path = _meta_path(directory, sample_id)
+    if not path.is_file():
+        return []
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return []
+    rows: list[tuple[str, bool]] = []
+    for item in payload.get("boxes") or []:
+        if not isinstance(item, dict):
+            continue
+        occlusion = item.get("occlusion")
+        if occlusion not in {"none", "partial", "heavy"}:
+            occlusion = "none"
+        rows.append((occlusion, bool(item.get("difficult"))))
+    return rows
+
+
+def _remove_meta(directory: Path, sample_id: str) -> None:
+    path = _meta_path(directory, sample_id)
+    if path.is_file():
+        path.unlink()
 
 
 def _write_text(path: Path, text: str) -> None:

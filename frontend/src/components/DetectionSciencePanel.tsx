@@ -1,0 +1,84 @@
+import { useEffect, useState } from "react";
+import { apiUrl } from "../lib/api.ts";
+import {
+  evaluationHeadline,
+  metricText,
+  type BaselineStatus,
+  type DetectionEvaluationStatus,
+} from "../lib/detectionScience.ts";
+
+interface Inventory {
+  detectionDatasets: { id: string; images: number; approved: number; trainingUse: string | null; splits: Record<string, number> }[];
+  aeroscapesImages: number;
+  ontologyAmbiguous: number;
+  downloadedThisRequest: boolean;
+}
+
+export function DetectionSciencePanel() {
+  const [evaluation, setEvaluation] = useState<DetectionEvaluationStatus | null>(null);
+  const [baseline, setBaseline] = useState<BaselineStatus | null>(null);
+  const [inventory, setInventory] = useState<Inventory | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    async function load() {
+      try {
+        const [evaluationResponse, baselineResponse, inventoryResponse] = await Promise.all([
+          fetch(apiUrl("/api/research/detection-evaluation")),
+          fetch(apiUrl("/api/research/baseline")),
+          fetch(apiUrl("/api/research/dataset-inventory")),
+        ]);
+        if (!evaluationResponse.ok || !baselineResponse.ok || !inventoryResponse.ok) {
+          throw new Error("The research status could not be loaded.");
+        }
+        const [evaluationBody, baselineBody, inventoryBody] = await Promise.all([
+          evaluationResponse.json() as Promise<DetectionEvaluationStatus>,
+          baselineResponse.json() as Promise<BaselineStatus>,
+          inventoryResponse.json() as Promise<Inventory>,
+        ]);
+        if (!cancelled) {
+          setEvaluation(evaluationBody);
+          setBaseline(baselineBody);
+          setInventory(inventoryBody);
+        }
+      } catch (caught) {
+        if (!cancelled) setError(caught instanceof Error ? caught.message : "Research status failed.");
+      }
+    }
+    void load();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  return (
+    <div className="space-y-2 border border-line p-3 text-xs" data-testid="detection-science">
+      <p className="font-semibold">Detection baseline</p>
+      <p data-testid="science-headline">{evaluationHeadline(evaluation, error)}</p>
+      <p>
+        Active runtime detector remains the resolved production model. Research baseline{" "}
+        {baseline ? `${baseline.baselineId} · ${baseline.configuration.weights} · ${baseline.configuration.imageSize}px · confidence ${baseline.configuration.confidence.toFixed(2)}` : "unavailable"}.
+        Checkpoint match: {baseline ? (baseline.identityMatchesFrozenRecord ? "yes" : "no") : "unavailable"}. Custom-trained: {baseline?.customTrained ? "yes" : "no"}.
+      </p>
+      <p>AirportVisionNet: {evaluation?.airportVisionNet ?? "not-trained"}. Training has not started.</p>
+      <p>
+        Ground truth {evaluation ? `${evaluation.approved} approved, ${evaluation.remaining} remaining, ${evaluation.unverifiedPrelabels ?? 0} unverified prelabels` : "unavailable"}.
+      </p>
+      <p>
+        Precision {metricText(evaluation?.metrics?.precision)} · recall {metricText(evaluation?.metrics?.recall)} · F1 {metricText(evaluation?.metrics?.f1)} · AP50 {metricText(evaluation?.metrics?.ap50)} · AP75 {metricText(evaluation?.metrics?.ap75)} · mAP50–95 {metricText(evaluation?.metrics?.map50To95)}
+      </p>
+      <div data-testid="detection-failures">
+        {(evaluation?.failureCategories ?? []).map((category) => (
+          <p key={category.id}>{category.id}: {category.count === null ? "unavailable" : category.count}. {category.reason}</p>
+        ))}
+      </div>
+      <p>
+        Local detection sets {inventory ? inventory.detectionDatasets.map((item) => `${item.id} ${item.images} images, ${item.approved} approved`).join("; ") : "unavailable"}.
+        AeroScapes images {inventory?.aeroscapesImages ?? "unavailable"}. Ambiguous ontology rows {inventory?.ontologyAmbiguous ?? "unavailable"}. Downloaded by this panel: {inventory?.downloadedThisRequest ? "yes" : "no"}.
+      </p>
+      <p className="text-muted">{baseline?.note} {evaluation?.note}</p>
+      <p className="text-muted">Training blocker: verified ground truth is incomplete, and AirportVisionNet has no trained checkpoint. The production runtime was not switched.</p>
+    </div>
+  );
+}

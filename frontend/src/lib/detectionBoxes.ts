@@ -3,6 +3,8 @@ export interface NormBox {
   cy: number;
   width: number;
   height: number;
+  occlusion?: "none" | "partial" | "heavy";
+  difficult?: boolean;
 }
 
 export interface PixelRect {
@@ -161,6 +163,30 @@ export function smallBoxCount(boxes: NormBox[]): number {
   return boxes.filter((box) => box.width * box.height < 0.002).length;
 }
 
+export function duplicateDropIndexes(boxes: NormBox[], imageWidth: number, imageHeight: number, minimumIou = 0.9): number[] {
+  const dropped: number[] = [];
+  const pixels = boxes.map((box) => yoloToPixels(box, imageWidth, imageHeight));
+  for (let index = 0; index < pixels.length; index += 1) {
+    if (dropped.includes(index)) continue;
+    for (let later = index + 1; later < pixels.length; later += 1) {
+      if (dropped.includes(later)) continue;
+      if (pixelIou(pixels[index], pixels[later]) >= minimumIou) dropped.push(later);
+    }
+  }
+  return dropped;
+}
+
+function pixelIou(left: PixelRect, right: PixelRect): number {
+  const x1 = Math.max(left.x, right.x);
+  const y1 = Math.max(left.y, right.y);
+  const x2 = Math.min(left.x + left.w, right.x + right.w);
+  const y2 = Math.min(left.y + left.h, right.y + right.h);
+  const intersection = Math.max(0, x2 - x1) * Math.max(0, y2 - y1);
+  if (intersection <= 0) return 0;
+  const union = left.w * left.h + right.w * right.h - intersection;
+  return union > 0 ? intersection / union : 0;
+}
+
 export function sameBoxes(saved: NormBox[], draft: NormBox[]): boolean {
   if (saved.length !== draft.length) return false;
   return saved.every((box, index) => {
@@ -169,7 +195,9 @@ export function sameBoxes(saved: NormBox[], draft: NormBox[]): boolean {
     return Math.abs(box.cx - other.cx) < 1e-6
       && Math.abs(box.cy - other.cy) < 1e-6
       && Math.abs(box.width - other.width) < 1e-6
-      && Math.abs(box.height - other.height) < 1e-6;
+      && Math.abs(box.height - other.height) < 1e-6
+      && (box.occlusion ?? "none") === (other.occlusion ?? "none")
+      && Boolean(box.difficult) === Boolean(other.difficult);
   });
 }
 

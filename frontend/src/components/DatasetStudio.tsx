@@ -7,6 +7,7 @@ import {
   hitTest,
   moveNormBox,
   nextZoom,
+  duplicateDropIndexes,
   overlapPairs,
   pixelsToYolo,
   resizeFromCorner,
@@ -183,7 +184,15 @@ export function DatasetStudio() {
     try {
       const payload = await readJson<SampleDetail>(`/api/detection-datasets/${id}/samples/${nextSampleId}`);
       setDetail(payload);
-      setDraft(payload.boxes.map((box) => ({ id: `box-${idRef.current++}`, cx: box.cx, cy: box.cy, width: box.width, height: box.height })));
+      setDraft(payload.boxes.map((box) => ({
+        id: `box-${idRef.current++}`,
+        cx: box.cx,
+        cy: box.cy,
+        width: box.width,
+        height: box.height,
+        occlusion: box.occlusion ?? "none",
+        difficult: Boolean(box.difficult),
+      })));
       setSuggestions([]);
       setSelected(null);
       setConfirmEmpty(false);
@@ -295,7 +304,15 @@ export function DatasetStudio() {
         "PUT",
         {
           expectedRevision: detail.labelRevision,
-          boxes: draft.map((box) => ({ classId: 0, cx: box.cx, cy: box.cy, width: box.width, height: box.height })),
+          boxes: draft.map((box) => ({
+            classId: 0,
+            cx: box.cx,
+            cy: box.cy,
+            width: box.width,
+            height: box.height,
+            occlusion: box.occlusion ?? "none",
+            difficult: Boolean(box.difficult),
+          })),
         },
       );
       applySaved(payload);
@@ -442,7 +459,15 @@ export function DatasetStudio() {
 
   function applySaved(payload: SampleDetail) {
     setDetail(payload);
-    setDraft(payload.boxes.map((box) => ({ id: `box-${idRef.current++}`, cx: box.cx, cy: box.cy, width: box.width, height: box.height })));
+    setDraft(payload.boxes.map((box) => ({
+      id: `box-${idRef.current++}`,
+      cx: box.cx,
+      cy: box.cy,
+      width: box.width,
+      height: box.height,
+      occlusion: "none" as const,
+      difficult: false,
+    })));
     setSuggestions([]);
     setSelected(null);
     setConfirmEmpty(false);
@@ -772,8 +797,22 @@ export function DatasetStudio() {
             >
               Approve for scoring
             </button>
-            <button type="button" data-testid="discard-changes" className="rounded border border-line px-2 py-1 text-sm" onClick={() => detail && setDraft(detail.boxes.map((box) => ({ id: `box-${idRef.current++}`, cx: box.cx, cy: box.cy, width: box.width, height: box.height })))} disabled={!dirty}>Discard</button>
+            <button type="button" data-testid="discard-changes" className="rounded border border-line px-2 py-1 text-sm" onClick={() => detail && setDraft(detail.boxes.map((box) => ({ id: `box-${idRef.current++}`, cx: box.cx, cy: box.cy, width: box.width, height: box.height, occlusion: box.occlusion ?? "none", difficult: Boolean(box.difficult) })))} disabled={!dirty}>Discard</button>
             <button type="button" data-testid="delete-box" className="rounded border border-line px-2 py-1 text-sm" onClick={removeSelected} disabled={!selected}>Delete box</button>
+            <button type="button" data-testid="not-aircraft" className="rounded border border-line px-2 py-1 text-sm" onClick={removeSelected} disabled={!selected}>Not an aircraft</button>
+            <button
+              type="button"
+              data-testid="remove-duplicates"
+              className="rounded border border-line px-2 py-1 text-sm"
+              onClick={() => {
+                if (!detail) return;
+                const indexes = duplicateDropIndexes(draft, detail.width, detail.height);
+                setDraft((current) => current.filter((_, index) => !indexes.includes(index)));
+              }}
+              disabled={!detail || draft.length < 2}
+            >
+              Remove duplicate boxes
+            </button>
             <button type="button" className="rounded border border-line px-2 py-1 text-sm" onClick={() => setZoom((current) => nextZoom(current, "out"))}>Zoom out</button>
             <button type="button" data-testid="zoom-reset" className="rounded border border-line px-2 py-1 text-sm" onClick={() => setZoom(1)}>Reset zoom</button>
             <button type="button" className="rounded border border-line px-2 py-1 text-sm" onClick={() => setZoom((current) => nextZoom(current, "in"))}>Zoom in</button>
@@ -806,7 +845,35 @@ export function DatasetStudio() {
               {detail.reviewReasons && detail.reviewReasons.length > 0 ? (
                 <p className="mt-2 text-xs text-muted">Review flags: {detail.reviewReasons.join(", ")}.</p>
               ) : null}
-              <p className="mt-2 text-muted">Class 0 · aircraft. {draft.length === 1 ? "1 draft box" : `${draft.length} draft boxes`}.</p>
+              <p className="mt-2 text-muted">Class 0 · aircraft. A wrong class is removed with “Not an aircraft”; this dataset has no second class. {draft.length === 1 ? "1 draft box" : `${draft.length} draft boxes`}.</p>
+              {selected ? (
+                <div className="mt-2 grid gap-2 text-xs" data-testid="box-metadata">
+                  <label>
+                    Occlusion
+                    <select
+                      className="ml-2 rounded border border-line bg-transparent px-1"
+                      value={draft.find((box) => box.id === selected)?.occlusion ?? "none"}
+                      onChange={(event) => {
+                        const value = event.target.value as "none" | "partial" | "heavy";
+                        setDraft((current) => current.map((box) => box.id === selected ? { ...box, occlusion: value } : box));
+                      }}
+                    >
+                      <option value="none">none</option>
+                      <option value="partial">partial</option>
+                      <option value="heavy">heavy</option>
+                    </select>
+                  </label>
+                  <label>
+                    <input
+                      type="checkbox"
+                      className="mr-2"
+                      checked={Boolean(draft.find((box) => box.id === selected)?.difficult)}
+                      onChange={(event) => setDraft((current) => current.map((box) => box.id === selected ? { ...box, difficult: event.target.checked } : box))}
+                    />
+                    Difficult object
+                  </label>
+                </div>
+              ) : null}
               {overlaps > 0 ? <p className="mt-2 text-amber">{overlaps === 1 ? "1 pair of boxes overlaps" : `${overlaps} pairs of boxes overlap`}. Both can be saved.</p> : null}
               {small > 0 ? <p className="mt-2 text-amber">{small === 1 ? "1 box is" : `${small} boxes are`} under 0.2% of the frame. Small aircraft can stay.</p> : null}
               {detail.errors.map((item) => <p key={item} className="mt-2 text-alert">{item}</p>)}

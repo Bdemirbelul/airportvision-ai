@@ -9,6 +9,7 @@ import {
   overlapPairs,
   pixelsToYolo,
   resizeFromCorner,
+  duplicateDropIndexes,
   sameBoxes,
   smallBoxCount,
   yoloToPixels,
@@ -64,5 +65,13 @@ describe("detection box coordinates", () => {
     expect(nextZoom(1, "in")).toBe(1.5);
     expect(nextZoom(1, "out")).toBe(0.75);
     expect(nextZoom(2, "reset")).toBe(1);
+  });
+
+  it("marks a later copy as a duplicate and keeps the first box", () => {
+    const boxes = [
+      { cx: 0.5, cy: 0.5, width: 0.2, height: 0.2 },
+      { cx: 0.5, cy: 0.5, width: 0.2, height: 0.2 },
+    ];
+    expect(duplicateDropIndexes(boxes, 200, 100)).toEqual([1]);
   });
 });

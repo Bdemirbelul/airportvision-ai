@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { DetectionSciencePanel } from "./DetectionSciencePanel.tsx";
 import { annotationShortcut, benchmarkCoverage, boundaryStyle, labelReady, nextRate, resumeFields, type StoredLabel } from "../lib/annotation.ts";
 import { apiUrl } from "../lib/api.ts";
 import { COMMONS_MIG, registrationPending } from "../lib/commonsClip.ts";
@@ -364,6 +365,7 @@ export function EvaluationPanel({
       <p className="text-xs text-muted">
         Enter labels before running evaluation. The form does not show classifier predictions. Takeoff and landing candidates are not verified operations.
       </p>
+      <DetectionSciencePanel />
       <div className="space-y-1 text-xs" data-testid="source-catalog">
         <p className="text-muted">Investigated sources. None of these archives was downloaded, and none supplies the activity labels.</p>
         {sources.map((source) => (

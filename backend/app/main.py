@@ -15,6 +15,7 @@ from app.routers import (
     health,
     homography,
     pipeline,
+    research,
     scene,
     simulation,
     uploads,
@@ -85,6 +86,7 @@ def create_app() -> FastAPI:
     app.include_router(evaluation.router, prefix="/api")
     app.include_router(detection.router, prefix="/api")
     app.include_router(detection_quality.router, prefix="/api")
+    app.include_router(research.router, prefix="/api")
 
     @app.get("/")
     def root() -> dict[str, str | bool]:

@@ -182,6 +182,9 @@ class StudioProgress(ApiModel):
     invalid: int = 0
 
 
+OcclusionValue = Literal["none", "partial", "heavy"]
+
+
 class StudioBox(ApiModel):
     class_id: Literal[0] = AIRCRAFT_CLASS_ID
     class_name: Literal["aircraft"] = AIRCRAFT_CLASS_NAME
@@ -190,6 +193,8 @@ class StudioBox(ApiModel):
     width: float
     height: float
     source: Literal["human"] = "human"
+    occlusion: OcclusionValue = "none"
+    difficult: bool = False
 
 
 class BoxWrite(ApiModel):
@@ -198,6 +203,8 @@ class BoxWrite(ApiModel):
     cy: float
     width: float
     height: float
+    occlusion: OcclusionValue = "none"
+    difficult: bool = False
 
 
 class LabelWrite(ApiModel):

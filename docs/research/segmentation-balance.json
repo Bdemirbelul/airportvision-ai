@@ -1,0 +1,56 @@
+{
+  "trainingImages": 16,
+  "developmentImages": 8,
+  "sequences": [
+    "ground:03",
+    "ground:04",
+    "ground:05"
+  ],
+  "frozenTestUsed": false,
+  "aircraftShareAllGroundImages": 0.9755110921684054,
+  "trainingPixelCounts": {
+    "aircraft": 139842,
+    "tug": 59,
+    "worker": 3695,
+    "safety-vest": 16,
+    "cone": 256
+  },
+  "weights": {
+    "aircraft": 0.12537410855293274,
+    "tug": 1.2186564207077026,
+    "worker": 1.2186564207077026,
+    "safety-vest": 1.2186564207077026,
+    "cone": 1.2186564207077026
+  },
+  "backgroundPixels": 0,
+  "results": [
+    {
+      "mode": "cross-entropy",
+      "initialLoss": 1.546750783920288,
+      "finalLoss": 0.00041911055450327694,
+      "developmentIou": {
+        "aircraft": 0.9994502738118172,
+        "worker": 0.75
+      }
+    },
+    {
+      "mode": "balanced-cross-entropy",
+      "initialLoss": 0.19687873125076294,
+      "finalLoss": 2.083038998534903e-05,
+      "developmentIou": {
+        "aircraft": 0.9992721751332283,
+        "worker": 0.8333333333333334
+      }
+    },
+    {
+      "mode": "balanced-cross-entropy-dice",
+      "initialLoss": 1.0130541324615479,
+      "finalLoss": 0.00010911511344602332,
+      "developmentIou": {
+        "aircraft": 0.9991347566246986,
+        "worker": 0.9333333373069763
+      }
+    }
+  ],
+  "claim": "partial-supervision IoU on annotated pixels only"
+}

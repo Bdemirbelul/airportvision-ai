@@ -1,0 +1,119 @@
+{
+  "device": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "rows": [
+    {
+      "size": 320,
+      "precision": "fp32",
+      "maxBatch": 16,
+      "batchesTried": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "forwardSeconds": 0.03348019998520613,
+      "stepSeconds": 2.1499251999193802,
+      "imagesPerSecond": 7.442119381920814,
+      "peakAllocatedBytes": 469483520,
+      "peakReservedBytes": 587202560,
+      "finite": true,
+      "smallObjectPositivesAtStride8": 4
+    },
+    {
+      "size": 320,
+      "precision": "amp",
+      "maxBatch": 16,
+      "batchesTried": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "forwardSeconds": 0.03465879999566823,
+      "stepSeconds": 2.291179900057614,
+      "imagesPerSecond": 6.98330148566582,
+      "peakAllocatedBytes": 285307392,
+      "peakReservedBytes": 383778816,
+      "finite": true,
+      "smallObjectPositivesAtStride8": 4
+    },
+    {
+      "size": 640,
+      "precision": "fp32",
+      "maxBatch": 16,
+      "batchesTried": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "forwardSeconds": 0.04605839995201677,
+      "stepSeconds": 2.44679429999087,
+      "imagesPerSecond": 6.5391684131599055,
+      "peakAllocatedBytes": 1841098240,
+      "peakReservedBytes": 2122317824,
+      "finite": true,
+      "smallObjectPositivesAtStride8": 4
+    },
+    {
+      "size": 640,
+      "precision": "amp",
+      "maxBatch": 16,
+      "batchesTried": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "forwardSeconds": 0.0855791000649333,
+      "stepSeconds": 2.404669199953787,
+      "imagesPerSecond": 6.653721850933795,
+      "peakAllocatedBytes": 1139469312,
+      "peakReservedBytes": 1405091840,
+      "finite": true,
+      "smallObjectPositivesAtStride8": 4
+    },
+    {
+      "size": 960,
+      "precision": "fp32",
+      "maxBatch": 16,
+      "batchesTried": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "forwardSeconds": 0.029061100096441805,
+      "stepSeconds": 0.4757924999576062,
+      "imagesPerSecond": 33.628104691489725,
+      "peakAllocatedBytes": 4132509696,
+      "peakReservedBytes": 4970250240,
+      "finite": true,
+      "smallObjectPositivesAtStride8": 4
+    },
+    {
+      "size": 960,
+      "precision": "amp",
+      "maxBatch": 16,
+      "batchesTried": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "forwardSeconds": 0.018403700087219477,
+      "stepSeconds": 0.43799269990995526,
+      "imagesPerSecond": 36.53028921096028,
+      "peakAllocatedBytes": 2539346432,
+      "peakReservedBytes": 3160408064,
+      "finite": true,
+      "smallObjectPositivesAtStride8": 4
+    }
+  ]
+}

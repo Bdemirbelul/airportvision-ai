@@ -1,0 +1,660 @@
+{
+  "boxL1Selected": 0.0,
+  "cases": [
+    {
+      "images": 4,
+      "stepsRun": 88,
+      "stopped": "cell-iou",
+      "boxL1": 0.0,
+      "seed": 4101,
+      "size": 320,
+      "augmentation": false,
+      "split": "train",
+      "sequences": [
+        "ground:03",
+        "ground:04",
+        "ground:05"
+      ],
+      "positiveCellsByLevel": {
+        "8": 705,
+        "16": 172,
+        "32": 44
+      },
+      "initialLocalization": 0.9906411170959473,
+      "finalLocalization": 0.25151368975639343,
+      "initialCellIou": 0.02038760855793953,
+      "finalCellIou": 0.7557848691940308,
+      "finalBoxGrad": 0.017665388993918896,
+      "history": [
+        {
+          "step": 1,
+          "localization": 0.9906411170959473,
+          "classification": 0.9963980913162231,
+          "objectness": 3.9264330863952637,
+          "cellIou": 0.02038760855793953,
+          "boxGrad": 0.0005548813787754625,
+          "positives": 2791
+        },
+        {
+          "step": 5,
+          "localization": 0.9765020608901978,
+          "classification": 1.0251315832138062,
+          "objectness": 2.48590087890625,
+          "cellIou": 0.033505041152238846,
+          "boxGrad": 0.002703422389458865,
+          "positives": 2791
+        },
+        {
+          "step": 9,
+          "localization": 0.9733744859695435,
+          "classification": 1.0401618480682373,
+          "objectness": 2.1431360244750977,
+          "cellIou": 0.038505084812641144,
+          "boxGrad": 0.002234179395600222,
+          "positives": 2791
+        },
+        {
+          "step": 13,
+          "localization": 0.9637582898139954,
+          "classification": 1.0179038047790527,
+          "objectness": 2.001389741897583,
+          "cellIou": 0.04887997731566429,
+          "boxGrad": 0.0032248433271888644,
+          "positives": 2791
+        },
+        {
+          "step": 17,
+          "localization": 0.9588006734848022,
+          "classification": 0.9941809773445129,
+          "objectness": 1.8759077787399292,
+          "cellIou": 0.05648387223482132,
+          "boxGrad": 0.003001128148753196,
+          "positives": 2791
+        },
+        {
+          "step": 21,
+          "localization": 0.9476480484008789,
+          "classification": 0.9660734534263611,
+          "objectness": 1.7657345533370972,
+          "cellIou": 0.0687846839427948,
+          "boxGrad": 0.003758022066904232,
+          "positives": 2791
+        },
+        {
+          "step": 25,
+          "localization": 0.9356986284255981,
+          "classification": 0.9349040985107422,
+          "objectness": 1.660262107849121,
+          "cellIou": 0.08262485265731812,
+          "boxGrad": 0.00535495241638273,
+          "positives": 2791
+        },
+        {
+          "step": 29,
+          "localization": 0.9174106121063232,
+          "classification": 0.9038835763931274,
+          "objectness": 1.5558059215545654,
+          "cellIou": 0.10244578123092651,
+          "boxGrad": 0.00737629464128986,
+          "positives": 2791
+        },
+        {
+          "step": 33,
+          "localization": 0.8905332684516907,
+          "classification": 0.8704967498779297,
+          "objectness": 1.4544817209243774,
+          "cellIou": 0.13084904849529266,
+          "boxGrad": 0.009749558055773377,
+          "positives": 2791
+        },
+        {
+          "step": 37,
+          "localization": 0.862053632736206,
+          "classification": 0.8405159711837769,
+          "objectness": 1.3701425790786743,
+          "cellIou": 0.164393350481987,
+          "boxGrad": 0.011318266042508185,
+          "positives": 2791
+        },
+        {
+          "step": 41,
+          "localization": 0.8095934987068176,
+          "classification": 0.808492124080658,
+          "objectness": 1.272171139717102,
+          "cellIou": 0.21881414949893951,
+          "boxGrad": 0.01510791596956551,
+          "positives": 2791
+        },
+        {
+          "step": 45,
+          "localization": 0.7460899949073792,
+          "classification": 0.7741603851318359,
+          "objectness": 1.1827473640441895,
+          "cellIou": 0.2830990254878998,
+          "boxGrad": 0.019737067923415452,
+          "positives": 2791
+        },
+        {
+          "step": 49,
+          "localization": 0.6709774136543274,
+          "classification": 0.7401418089866638,
+          "objectness": 1.1042232513427734,
+          "cellIou": 0.36143505573272705,
+          "boxGrad": 0.017881139821838588,
+          "positives": 2791
+        },
+        {
+          "step": 53,
+          "localization": 0.6415061950683594,
+          "classification": 0.7056334018707275,
+          "objectness": 1.0067250728607178,
+          "cellIou": 0.3908040523529053,
+          "boxGrad": 0.016655369894579053,
+          "positives": 2791
+        },
+        {
+          "step": 57,
+          "localization": 0.5844598412513733,
+          "classification": 0.6691689491271973,
+          "objectness": 0.9339656233787537,
+          "cellIou": 0.4453051686286926,
+          "boxGrad": 0.010934014280792326,
+          "positives": 2791
+        },
+        {
+          "step": 61,
+          "localization": 0.5303868651390076,
+          "classification": 0.6288774609565735,
+          "objectness": 0.8687375783920288,
+          "cellIou": 0.49492692947387695,
+          "boxGrad": 0.023563707596622407,
+          "positives": 2791
+        },
+        {
+          "step": 65,
+          "localization": 0.48307058215141296,
+          "classification": 0.5887193083763123,
+          "objectness": 0.8073552846908569,
+          "cellIou": 0.539827287197113,
+          "boxGrad": 0.01820143876830116,
+          "positives": 2791
+        },
+        {
+          "step": 69,
+          "localization": 0.392149418592453,
+          "classification": 0.5553928017616272,
+          "objectness": 0.7539457678794861,
+          "cellIou": 0.6247988939285278,
+          "boxGrad": 0.022597989765927196,
+          "positives": 2791
+        },
+        {
+          "step": 73,
+          "localization": 0.34056708216667175,
+          "classification": 0.5168929100036621,
+          "objectness": 0.6910035014152527,
+          "cellIou": 0.674015998840332,
+          "boxGrad": 0.022605292149819434,
+          "positives": 2791
+        },
+        {
+          "step": 77,
+          "localization": 0.3115999400615692,
+          "classification": 0.4786980450153351,
+          "objectness": 0.6421502232551575,
+          "cellIou": 0.6992391347885132,
+          "boxGrad": 0.02011997695080936,
+          "positives": 2791
+        },
+        {
+          "step": 81,
+          "localization": 0.2913913130760193,
+          "classification": 0.4399494230747223,
+          "objectness": 0.5867728590965271,
+          "cellIou": 0.7178210020065308,
+          "boxGrad": 0.02270361391128972,
+          "positives": 2791
+        },
+        {
+          "step": 85,
+          "localization": 0.27031469345092773,
+          "classification": 0.40207815170288086,
+          "objectness": 0.538335919380188,
+          "cellIou": 0.7376850247383118,
+          "boxGrad": 0.016891616745851934,
+          "positives": 2791
+        }
+      ],
+      "overlay": "airport-ground-operations-001e0316d9faaafd.jpg",
+      "generalization": "not-measured"
+    },
+    {
+      "images": 16,
+      "stepsRun": 353,
+      "stopped": "cell-iou",
+      "boxL1": 0.0,
+      "seed": 4101,
+      "size": 320,
+      "augmentation": false,
+      "split": "train",
+      "sequences": [
+        "ground:03",
+        "ground:04",
+        "ground:05"
+      ],
+      "positiveCellsByLevel": {
+        "8": 705,
+        "16": 172,
+        "32": 44
+      },
+      "initialLocalization": 0.9906782507896423,
+      "finalLocalization": 0.2416733056306839,
+      "initialCellIou": 0.02005081996321678,
+      "finalCellIou": 0.7637450695037842,
+      "finalBoxGrad": 0.05828251503407955,
+      "history": [
+        {
+          "step": 1,
+          "localization": 0.9906782507896423,
+          "classification": 0.9970872402191162,
+          "objectness": 3.915083169937134,
+          "cellIou": 0.02005081996321678,
+          "boxGrad": 0.0006139569595688954,
+          "positives": 2587
+        },
+        {
+          "step": 18,
+          "localization": 0.9401381611824036,
+          "classification": 0.9931086897850037,
+          "objectness": 1.8110069036483765,
+          "cellIou": 0.08411844074726105,
+          "boxGrad": 0.005933955020736903,
+          "positives": 2165
+        },
+        {
+          "step": 35,
+          "localization": 0.8336628079414368,
+          "classification": 0.8413144946098328,
+          "objectness": 1.2593986988067627,
+          "cellIou": 0.2150084525346756,
+          "boxGrad": 0.014014258165843785,
+          "positives": 2062
+        },
+        {
+          "step": 52,
+          "localization": 0.7514138221740723,
+          "classification": 0.714992105960846,
+          "objectness": 1.2705435752868652,
+          "cellIou": 0.2849314212799072,
+          "boxGrad": 0.013953293208032846,
+          "positives": 2717
+        },
+        {
+          "step": 69,
+          "localization": 0.6134117841720581,
+          "classification": 0.5621778964996338,
+          "objectness": 0.9269405603408813,
+          "cellIou": 0.4198484420776367,
+          "boxGrad": 0.013064166763797402,
+          "positives": 2801
+        },
+        {
+          "step": 86,
+          "localization": 0.5118805766105652,
+          "classification": 0.3863314092159271,
+          "objectness": 0.6478326320648193,
+          "cellIou": 0.5103882551193237,
+          "boxGrad": 0.027741070371121168,
+          "positives": 2622
+        },
+        {
+          "step": 103,
+          "localization": 0.47426119446754456,
+          "classification": 0.2719178795814514,
+          "objectness": 0.5326351523399353,
+          "cellIou": 0.5435053706169128,
+          "boxGrad": 0.020636351662687957,
+          "positives": 2822
+        },
+        {
+          "step": 120,
+          "localization": 0.5115577578544617,
+          "classification": 0.19158919155597687,
+          "objectness": 0.4281773567199707,
+          "cellIou": 0.5086724758148193,
+          "boxGrad": 0.036999311530962586,
+          "positives": 2944
+        },
+        {
+          "step": 137,
+          "localization": 0.5209145545959473,
+          "classification": 0.07733802497386932,
+          "objectness": 0.2934775948524475,
+          "cellIou": 0.48836836218833923,
+          "boxGrad": 0.059092393377795815,
+          "positives": 2305
+        },
+        {
+          "step": 154,
+          "localization": 0.41214272379875183,
+          "classification": 0.0724371001124382,
+          "objectness": 0.2273467630147934,
+          "cellIou": 0.6010491847991943,
+          "boxGrad": 0.04871345032006502,
+          "positives": 2804
+        },
+        {
+          "step": 171,
+          "localization": 0.40755099058151245,
+          "classification": 0.059799011796712875,
+          "objectness": 0.19754411280155182,
+          "cellIou": 0.6035637259483337,
+          "boxGrad": 0.04344145325012505,
+          "positives": 2646
+        },
+        {
+          "step": 188,
+          "localization": 0.3453495502471924,
+          "classification": 0.047533418983221054,
+          "objectness": 0.14257116615772247,
+          "cellIou": 0.6644439101219177,
+          "boxGrad": 0.03994362102821469,
+          "positives": 2834
+        },
+        {
+          "step": 205,
+          "localization": 0.5667396187782288,
+          "classification": 0.07954634726047516,
+          "objectness": 0.2723531126976013,
+          "cellIou": 0.4447472095489502,
+          "boxGrad": 0.07682182965800166,
+          "positives": 3593
+        },
+        {
+          "step": 222,
+          "localization": 0.5713148713111877,
+          "classification": 0.0686829537153244,
+          "objectness": 0.2500053644180298,
+          "cellIou": 0.4387821853160858,
+          "boxGrad": 0.07744460040703416,
+          "positives": 3695
+        },
+        {
+          "step": 239,
+          "localization": 0.6159948110580444,
+          "classification": 0.05806191638112068,
+          "objectness": 0.21036992967128754,
+          "cellIou": 0.3918401896953583,
+          "boxGrad": 0.07497135433368385,
+          "positives": 3756
+        },
+        {
+          "step": 256,
+          "localization": 0.3812336027622223,
+          "classification": 0.016365274786949158,
+          "objectness": 0.09909489750862122,
+          "cellIou": 0.6331901550292969,
+          "boxGrad": 0.06769359344616532,
+          "positives": 2791
+        },
+        {
+          "step": 273,
+          "localization": 0.3499719798564911,
+          "classification": 0.013720844872295856,
+          "objectness": 0.07959829270839691,
+          "cellIou": 0.6595841646194458,
+          "boxGrad": 0.048408252419903874,
+          "positives": 2587
+        },
+        {
+          "step": 290,
+          "localization": 0.42288243770599365,
+          "classification": 0.02204597182571888,
+          "objectness": 0.1419190615415573,
+          "cellIou": 0.5823403596878052,
+          "boxGrad": 0.07449733838438988,
+          "positives": 2165
+        },
+        {
+          "step": 307,
+          "localization": 0.4151698648929596,
+          "classification": 0.025659047067165375,
+          "objectness": 0.14031445980072021,
+          "cellIou": 0.5881596207618713,
+          "boxGrad": 0.0704607111401856,
+          "positives": 2062
+        },
+        {
+          "step": 324,
+          "localization": 0.27978914976119995,
+          "classification": 0.02298065274953842,
+          "objectness": 0.08994516730308533,
+          "cellIou": 0.725466251373291,
+          "boxGrad": 0.06831001630052924,
+          "positives": 2717
+        },
+        {
+          "step": 341,
+          "localization": 0.2810300886631012,
+          "classification": 0.026870861649513245,
+          "objectness": 0.07362459599971771,
+          "cellIou": 0.7233430743217468,
+          "boxGrad": 0.05892667849548161,
+          "positives": 2801
+        }
+      ],
+      "overlay": "airport-ground-operations-001e0316d9faaafd.jpg",
+      "generalization": "not-measured"
+    },
+    {
+      "images": 32,
+      "stepsRun": 460,
+      "stopped": "cell-iou",
+      "boxL1": 0.0,
+      "seed": 4101,
+      "size": 320,
+      "augmentation": false,
+      "split": "train",
+      "sequences": [
+        "ground:03",
+        "ground:04",
+        "ground:05"
+      ],
+      "positiveCellsByLevel": {
+        "8": 705,
+        "16": 172,
+        "32": 44
+      },
+      "initialLocalization": 0.9906782507896423,
+      "finalLocalization": 0.2459166795015335,
+      "initialCellIou": 0.02005081996321678,
+      "finalCellIou": 0.7581174969673157,
+      "finalBoxGrad": 0.061437892727553844,
+      "history": [
+        {
+          "step": 1,
+          "localization": 0.9906782507896423,
+          "classification": 0.9970872402191162,
+          "objectness": 3.915083169937134,
+          "cellIou": 0.02005081996321678,
+          "boxGrad": 0.000613957192399539,
+          "positives": 2587
+        },
+        {
+          "step": 24,
+          "localization": 0.953738272190094,
+          "classification": 0.9442705512046814,
+          "objectness": 2.147244453430176,
+          "cellIou": 0.062370266765356064,
+          "boxGrad": 0.002643874060595408,
+          "positives": 3006
+        },
+        {
+          "step": 47,
+          "localization": 0.8459157943725586,
+          "classification": 0.7991010546684265,
+          "objectness": 1.7520287036895752,
+          "cellIou": 0.1748182475566864,
+          "boxGrad": 0.013236479251645505,
+          "positives": 3527
+        },
+        {
+          "step": 70,
+          "localization": 0.6391452550888062,
+          "classification": 0.559373140335083,
+          "objectness": 1.0163248777389526,
+          "cellIou": 0.3915817439556122,
+          "boxGrad": 0.010732502734754235,
+          "positives": 2622
+        },
+        {
+          "step": 93,
+          "localization": 0.5264149308204651,
+          "classification": 0.37009239196777344,
+          "objectness": 0.6842353343963623,
+          "cellIou": 0.49248164892196655,
+          "boxGrad": 0.00941929139662534,
+          "positives": 2807
+        },
+        {
+          "step": 116,
+          "localization": 0.6172646284103394,
+          "classification": 0.3069247901439667,
+          "objectness": 0.7455437779426575,
+          "cellIou": 0.3988284766674042,
+          "boxGrad": 0.05208954541012645,
+          "positives": 3929
+        },
+        {
+          "step": 139,
+          "localization": 0.4746793806552887,
+          "classification": 0.10229955613613129,
+          "objectness": 0.3444279134273529,
+          "cellIou": 0.5430617928504944,
+          "boxGrad": 0.04456904646940529,
+          "positives": 2646
+        },
+        {
+          "step": 162,
+          "localization": 0.6423361897468567,
+          "classification": 0.04692463576793671,
+          "objectness": 0.4137783944606781,
+          "cellIou": 0.3607492446899414,
+          "boxGrad": 0.07314798189327121,
+          "positives": 2165
+        },
+        {
+          "step": 185,
+          "localization": 0.35711178183555603,
+          "classification": 0.05483987554907799,
+          "objectness": 0.23769503831863403,
+          "cellIou": 0.6554851531982422,
+          "boxGrad": 0.04531491477973759,
+          "positives": 3312
+        },
+        {
+          "step": 208,
+          "localization": 0.43988239765167236,
+          "classification": 0.0735381692647934,
+          "objectness": 0.34003910422325134,
+          "cellIou": 0.5704807639122009,
+          "boxGrad": 0.018947078264318407,
+          "positives": 3034
+        },
+        {
+          "step": 231,
+          "localization": 0.41132768988609314,
+          "classification": 0.04530520737171173,
+          "objectness": 0.1871775984764099,
+          "cellIou": 0.6023033261299133,
+          "boxGrad": 0.05797173175960779,
+          "positives": 2822
+        },
+        {
+          "step": 254,
+          "localization": 0.4103323817253113,
+          "classification": 0.037346165627241135,
+          "objectness": 0.19099202752113342,
+          "cellIou": 0.6018299460411072,
+          "boxGrad": 0.07903958600945771,
+          "positives": 3562
+        },
+        {
+          "step": 277,
+          "localization": 0.3779580295085907,
+          "classification": 0.03827907145023346,
+          "objectness": 0.15382947027683258,
+          "cellIou": 0.6280052661895752,
+          "boxGrad": 0.07719555916264653,
+          "positives": 3639
+        },
+        {
+          "step": 300,
+          "localization": 0.31069594621658325,
+          "classification": 0.04409275949001312,
+          "objectness": 0.15838059782981873,
+          "cellIou": 0.696753203868866,
+          "boxGrad": 0.05582698434591293,
+          "positives": 2834
+        },
+        {
+          "step": 323,
+          "localization": 0.4754786789417267,
+          "classification": 0.03993111848831177,
+          "objectness": 0.4061695635318756,
+          "cellIou": 0.5277127027511597,
+          "boxGrad": 0.06769020529463887,
+          "positives": 2062
+        },
+        {
+          "step": 346,
+          "localization": 0.5126973390579224,
+          "classification": 0.025019869208335876,
+          "objectness": 0.13701237738132477,
+          "cellIou": 0.49139371514320374,
+          "boxGrad": 0.07295547076500952,
+          "positives": 2495
+        },
+        {
+          "step": 369,
+          "localization": 0.397359162569046,
+          "classification": 0.032200586050748825,
+          "objectness": 0.1330891102552414,
+          "cellIou": 0.611009955406189,
+          "boxGrad": 0.07247985014691949,
+          "positives": 3422
+        },
+        {
+          "step": 392,
+          "localization": 0.3253087103366852,
+          "classification": 0.042564839124679565,
+          "objectness": 0.14306186139583588,
+          "cellIou": 0.6818314790725708,
+          "boxGrad": 0.04837557906284928,
+          "positives": 2944
+        },
+        {
+          "step": 415,
+          "localization": 0.2881125509738922,
+          "classification": 0.026429560035467148,
+          "objectness": 0.12146724760532379,
+          "cellIou": 0.7191831469535828,
+          "boxGrad": 0.06858765985816717,
+          "positives": 3454
+        },
+        {
+          "step": 438,
+          "localization": 0.2728513181209564,
+          "classification": 0.020403074100613594,
+          "objectness": 0.07669049501419067,
+          "cellIou": 0.7307565212249756,
+          "boxGrad": 0.0742981769144535,
+          "positives": 3641
+        }
+      ],
+      "overlay": "airport-ground-operations-001e0316d9faaafd.jpg",
+      "generalization": "not-measured"
+    }
+  ],
+  "testMetric": false
+}

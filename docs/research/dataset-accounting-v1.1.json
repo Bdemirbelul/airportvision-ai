@@ -1,0 +1,72 @@
+{
+  "files": 9764,
+  "bySource": {
+    "airport-ground-operations": 6892,
+    "diploma-2": 1870,
+    "aircraft-turnaround": 1002
+  },
+  "detectionEligible": 9708,
+  "detectionAbsent": 56,
+  "detectionAbsentBySource": {
+    "diploma-2": 56
+  },
+  "stemCopiesBySource": {
+    "airport-ground-operations": {
+      "2": 2838,
+      "1": 1216
+    },
+    "diploma-2": {
+      "3": 473,
+      "4": 16,
+      "2": 21,
+      "1": 214,
+      "6": 21,
+      "5": 1
+    },
+    "aircraft-turnaround": {
+      "1": 1002
+    }
+  },
+  "groundFiles": 6892,
+  "groundStems": 4054,
+  "groundPairedStems": 2838,
+  "groundSequenceSplits": {
+    "ground:01|val": 74,
+    "ground:02|test": 448,
+    "ground:03|train": 3320,
+    "ground:04|train": 298,
+    "ground:05|train": 2752
+  },
+  "representativePolicy": "minimum-sha256",
+  "policyNote": "extra.name groups a Roboflow export pair. date_captured matches on most pairs and differs by one second on the rest, so it is an export clock rather than an unaugmented-file marker. The representative is the copy with the smaller SHA-256. That choice is stable and is not an original-identity claim.",
+  "representatives": 5802,
+  "heldOutCopiesBySplit": {
+    "train": 2705,
+    "test": 734,
+    "val": 523
+  },
+  "heldOutCopiesBySource": {
+    "airport-ground-operations": 2838,
+    "diploma-2": 1124
+  },
+  "heldOutCopiesBySourceAndSplit": {
+    "airport-ground-operations|train": 2630,
+    "airport-ground-operations|test": 179,
+    "airport-ground-operations|val": 29,
+    "diploma-2|val": 494,
+    "diploma-2|train": 75,
+    "diploma-2|test": 555
+  },
+  "filenamePolicyHeldOutBySplit": {
+    "train": 2705,
+    "test": 734,
+    "val": 523
+  },
+  "stemsCrossingSplits": [],
+  "originalsIdentified": 0,
+  "captureClock": {
+    "pairsWithIdenticalExportClock": 2171,
+    "pairsOneSecondApart": 667,
+    "other": 0
+  }
+}

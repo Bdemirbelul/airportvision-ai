@@ -1,0 +1,899 @@
+{
+  "model": "airportvisionnet-0.1.0",
+  "dataset": "airport-unified-v1.0.0",
+  "ontology": "airportvision-ontology-0.5.0",
+  "config": {
+    "run_id": "experiment-a-640",
+    "task": "detection",
+    "image_size": 640,
+    "epochs": 10,
+    "batch_size": 16,
+    "accumulation": 1,
+    "lr": 0.001,
+    "seed": 4101,
+    "amp": false,
+    "clip": 1.0,
+    "patience": 3,
+    "box_l1": 0.0,
+    "resume": false,
+    "limit": null
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "trainLoss": 1.7063489499109568,
+      "validationLoss": 2.8391232946867584,
+      "metrics": {
+        "perClass": {
+          "aircraft": {
+            "groundTruth": 1855,
+            "ap50": 0.011973647746474123,
+            "ap50To95": 0.002265730171693095,
+            "precisionAt50": 0.02603869495305773,
+            "recallAt50": 0.2706199460916442
+          },
+          "tug": {
+            "groundTruth": 109,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          },
+          "connected-boarding-bridge": {
+            "groundTruth": 361,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "cargo-loading-equipment": {
+            "groundTruth": 127,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "connected-catering-truck": {
+            "groundTruth": 119,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "connected-pushback-tug": {
+            "groundTruth": 241,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          },
+          "worker": {
+            "groundTruth": 491,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "safety-vest": {
+            "groundTruth": 344,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "cone": {
+            "groundTruth": 174,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          },
+          "baggage-truck": {
+            "groundTruth": 85,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "catering-truck": {
+            "groundTruth": 70,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          },
+          "fuel-truck": {
+            "groundTruth": 121,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          },
+          "ground-power-unit": {
+            "groundTruth": 144,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          },
+          "jet-bridge": {
+            "groundTruth": 76,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "ramp-loader": {
+            "groundTruth": 163,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          },
+          "rolling-stairway": {
+            "groundTruth": 107,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "stairway": {
+            "groundTruth": 130,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "tank-hose": {
+            "groundTruth": 56,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          }
+        },
+        "ap50": 0.0006652026525818957,
+        "ap50To95": 0.00012587389842739417,
+        "precisionAt50": 0.00725590807255908,
+        "recallAt50": 0.10517494238424471,
+        "meanMatchedIou": 0.11437951401680471,
+        "positiveRecallAt50": 0.10517494238424471,
+        "smallAp50": 0.0,
+        "smallAp50To95": 0.0,
+        "groundTruth": 4773,
+        "protocol": "per-image greedy matching at the decoded score threshold; quarantined centers omitted; small AP drops predictions matched to larger boxes; meanMatchedIou counts a miss as 0; not a frozen-test score and not a complete-scene AP"
+      }
+    },
+    {
+      "epoch": 2,
+      "trainLoss": 0.872989947053539,
+      "validationLoss": 4.895651571212277,
+      "metrics": {
+        "perClass": {
+          "aircraft": {
+            "groundTruth": 1855,
+            "ap50": 0.025007288006329585,
+            "ap50To95": 0.004785642811017915,
+            "precisionAt50": 0.07533502354219486,
+            "recallAt50": 0.2242587601078167
+          },
+          "tug": {
+            "groundTruth": 109,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          },
+          "connected-boarding-bridge": {
+            "groundTruth": 361,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "cargo-loading-equipment": {
+            "groundTruth": 127,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          },
+          "connected-catering-truck": {
+            "groundTruth": 119,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "connected-pushback-tug": {
+            "groundTruth": 241,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          },
+          "worker": {
+            "groundTruth": 491,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "safety-vest": {
+            "groundTruth": 344,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "cone": {
+            "groundTruth": 174,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          },
+          "baggage-truck": {
+            "groundTruth": 85,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "catering-truck": {
+            "groundTruth": 70,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          },
+          "fuel-truck": {
+            "groundTruth": 121,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "ground-power-unit": {
+            "groundTruth": 144,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          },
+          "jet-bridge": {
+            "groundTruth": 76,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "ramp-loader": {
+            "groundTruth": 163,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          },
+          "rolling-stairway": {
+            "groundTruth": 107,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          },
+          "stairway": {
+            "groundTruth": 130,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          },
+          "tank-hose": {
+            "groundTruth": 56,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          }
+        },
+        "ap50": 0.0013892937781294214,
+        "ap50To95": 0.00026586904505655084,
+        "precisionAt50": 0.004715911667346846,
+        "recallAt50": 0.0871569243662267,
+        "meanMatchedIou": 0.087635328705405,
+        "positiveRecallAt50": 0.0871569243662267,
+        "smallAp50": 0.0,
+        "smallAp50To95": 0.0,
+        "groundTruth": 4773,
+        "protocol": "per-image greedy matching at the decoded score threshold; quarantined centers omitted; small AP drops predictions matched to larger boxes; meanMatchedIou counts a miss as 0; not a frozen-test score and not a complete-scene AP"
+      }
+    },
+    {
+      "epoch": 3,
+      "trainLoss": 0.7064211954738631,
+      "validationLoss": 2.717743511610134,
+      "metrics": {
+        "perClass": {
+          "aircraft": {
+            "groundTruth": 1855,
+            "ap50": 0.12889659425556133,
+            "ap50To95": 0.037438401917890336,
+            "precisionAt50": 0.09009441510641703,
+            "recallAt50": 0.3035040431266846
+          },
+          "tug": {
+            "groundTruth": 109,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          },
+          "connected-boarding-bridge": {
+            "groundTruth": 361,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "cargo-loading-equipment": {
+            "groundTruth": 127,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          },
+          "connected-catering-truck": {
+            "groundTruth": 119,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "connected-pushback-tug": {
+            "groundTruth": 241,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "worker": {
+            "groundTruth": 491,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "safety-vest": {
+            "groundTruth": 344,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "cone": {
+            "groundTruth": 174,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          },
+          "baggage-truck": {
+            "groundTruth": 85,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "catering-truck": {
+            "groundTruth": 70,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "fuel-truck": {
+            "groundTruth": 121,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "ground-power-unit": {
+            "groundTruth": 144,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          },
+          "jet-bridge": {
+            "groundTruth": 76,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "ramp-loader": {
+            "groundTruth": 163,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          },
+          "rolling-stairway": {
+            "groundTruth": 107,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          },
+          "stairway": {
+            "groundTruth": 130,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "tank-hose": {
+            "groundTruth": 56,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          }
+        },
+        "ap50": 0.007160921903086741,
+        "ap50To95": 0.0020799112176605743,
+        "precisionAt50": 0.006350029889128253,
+        "recallAt50": 0.11795516446679237,
+        "meanMatchedIou": 0.1108659124795984,
+        "positiveRecallAt50": 0.11795516446679237,
+        "smallAp50": 0.0,
+        "smallAp50To95": 0.0,
+        "groundTruth": 4773,
+        "protocol": "per-image greedy matching at the decoded score threshold; quarantined centers omitted; small AP drops predictions matched to larger boxes; meanMatchedIou counts a miss as 0; not a frozen-test score and not a complete-scene AP"
+      }
+    },
+    {
+      "epoch": 4,
+      "trainLoss": 0.6186486144118256,
+      "validationLoss": 2.8148095720557755,
+      "metrics": {
+        "perClass": {
+          "aircraft": {
+            "groundTruth": 1855,
+            "ap50": 0.11823740271643653,
+            "ap50To95": 0.02809391200300418,
+            "precisionAt50": 0.06097345132743363,
+            "recallAt50": 0.37142857142857144
+          },
+          "tug": {
+            "groundTruth": 109,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          },
+          "connected-boarding-bridge": {
+            "groundTruth": 361,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "cargo-loading-equipment": {
+            "groundTruth": 127,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          },
+          "connected-catering-truck": {
+            "groundTruth": 119,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          },
+          "connected-pushback-tug": {
+            "groundTruth": 241,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "worker": {
+            "groundTruth": 491,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "safety-vest": {
+            "groundTruth": 344,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "cone": {
+            "groundTruth": 174,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          },
+          "baggage-truck": {
+            "groundTruth": 85,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          },
+          "catering-truck": {
+            "groundTruth": 70,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "fuel-truck": {
+            "groundTruth": 121,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "ground-power-unit": {
+            "groundTruth": 144,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          },
+          "jet-bridge": {
+            "groundTruth": 76,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "ramp-loader": {
+            "groundTruth": 163,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          },
+          "rolling-stairway": {
+            "groundTruth": 107,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          },
+          "stairway": {
+            "groundTruth": 130,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "tank-hose": {
+            "groundTruth": 56,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          }
+        },
+        "ap50": 0.006568744595357585,
+        "ap50To95": 0.0015607728890557877,
+        "precisionAt50": 0.007778630780346821,
+        "recallAt50": 0.14435365598156297,
+        "meanMatchedIou": 0.1263640963160342,
+        "positiveRecallAt50": 0.14435365598156297,
+        "smallAp50": 0.0,
+        "smallAp50To95": 0.0,
+        "groundTruth": 4773,
+        "protocol": "per-image greedy matching at the decoded score threshold; quarantined centers omitted; small AP drops predictions matched to larger boxes; meanMatchedIou counts a miss as 0; not a frozen-test score and not a complete-scene AP"
+      }
+    },
+    {
+      "epoch": 5,
+      "trainLoss": 0.5507435719696157,
+      "validationLoss": 3.058598384549541,
+      "metrics": {
+        "perClass": {
+          "aircraft": {
+            "groundTruth": 1855,
+            "ap50": 0.09151656930419481,
+            "ap50To95": 0.017926108598090545,
+            "precisionAt50": 0.04440757991450265,
+            "recallAt50": 0.3752021563342318
+          },
+          "tug": {
+            "groundTruth": 109,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          },
+          "connected-boarding-bridge": {
+            "groundTruth": 361,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "cargo-loading-equipment": {
+            "groundTruth": 127,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "connected-catering-truck": {
+            "groundTruth": 119,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          },
+          "connected-pushback-tug": {
+            "groundTruth": 241,
+            "ap50": 6.124323772583444e-05,
+            "ap50To95": 9.61736098435759e-06,
+            "precisionAt50": 0.0019076688286913392,
+            "recallAt50": 0.02074688796680498
+          },
+          "worker": {
+            "groundTruth": 491,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "safety-vest": {
+            "groundTruth": 344,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "cone": {
+            "groundTruth": 174,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          },
+          "baggage-truck": {
+            "groundTruth": 85,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "catering-truck": {
+            "groundTruth": 70,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          },
+          "fuel-truck": {
+            "groundTruth": 121,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "ground-power-unit": {
+            "groundTruth": 144,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          },
+          "jet-bridge": {
+            "groundTruth": 76,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "ramp-loader": {
+            "groundTruth": 163,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          },
+          "rolling-stairway": {
+            "groundTruth": 107,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          },
+          "stairway": {
+            "groundTruth": 130,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "tank-hose": {
+            "groundTruth": 56,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          }
+        },
+        "ap50": 0.0050876562523289245,
+        "ap50To95": 0.0009964292199486056,
+        "precisionAt50": 0.007912767662629386,
+        "recallAt50": 0.14686779803058872,
+        "meanMatchedIou": 0.1314686634063949,
+        "positiveRecallAt50": 0.14686779803058872,
+        "smallAp50": 0.0,
+        "smallAp50To95": 0.0,
+        "groundTruth": 4773,
+        "protocol": "per-image greedy matching at the decoded score threshold; quarantined centers omitted; small AP drops predictions matched to larger boxes; meanMatchedIou counts a miss as 0; not a frozen-test score and not a complete-scene AP"
+      }
+    },
+    {
+      "epoch": 6,
+      "trainLoss": 0.5047561234868927,
+      "validationLoss": 3.0215165553554413,
+      "metrics": {
+        "perClass": {
+          "aircraft": {
+            "groundTruth": 1855,
+            "ap50": 0.11565590959235657,
+            "ap50To95": 0.02643224211562955,
+            "precisionAt50": 0.04615779675162098,
+            "recallAt50": 0.3876010781671159
+          },
+          "tug": {
+            "groundTruth": 109,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          },
+          "connected-boarding-bridge": {
+            "groundTruth": 361,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "cargo-loading-equipment": {
+            "groundTruth": 127,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "connected-catering-truck": {
+            "groundTruth": 119,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          },
+          "connected-pushback-tug": {
+            "groundTruth": 241,
+            "ap50": 9.628622245292638e-05,
+            "ap50To95": 1.4556112264706948e-05,
+            "precisionAt50": 0.0020639834881320948,
+            "recallAt50": 0.024896265560165973
+          },
+          "worker": {
+            "groundTruth": 491,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "safety-vest": {
+            "groundTruth": 344,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "cone": {
+            "groundTruth": 174,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "baggage-truck": {
+            "groundTruth": 85,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          },
+          "catering-truck": {
+            "groundTruth": 70,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "fuel-truck": {
+            "groundTruth": 121,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "ground-power-unit": {
+            "groundTruth": 144,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          },
+          "jet-bridge": {
+            "groundTruth": 76,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "ramp-loader": {
+            "groundTruth": 163,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          },
+          "rolling-stairway": {
+            "groundTruth": 107,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          },
+          "stairway": {
+            "groundTruth": 130,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "tank-hose": {
+            "groundTruth": 56,
+            "ap50": 0.0,
+            "ap50To95": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          }
+        },
+        "ap50": 0.006430677545267194,
+        "ap50To95": 0.0014692665682163476,
+        "precisionAt50": 0.0081964433088759,
+        "recallAt50": 0.15189608212864028,
+        "meanMatchedIou": 0.1364023971665441,
+        "positiveRecallAt50": 0.15189608212864028,
+        "smallAp50": 0.0,
+        "smallAp50To95": 0.0,
+        "groundTruth": 4773,
+        "protocol": "per-image greedy matching at the decoded score threshold; quarantined centers omitted; small AP drops predictions matched to larger boxes; meanMatchedIou counts a miss as 0; not a frozen-test score and not a complete-scene AP"
+      }
+    }
+  ],
+  "bestValidationLoss": 2.717743511610134,
+  "scoreThreshold": 0.05,
+  "maxCandidatesPerClass": 1000,
+  "yoloWeightsLoaded": false,
+  "frozenTestUsed": false,
+  "productionActivated": false
+}

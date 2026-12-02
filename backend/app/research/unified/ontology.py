@@ -36,12 +36,12 @@ class SourceDecision:
 
 
 CLASSES: tuple[CanonicalClass, ...] = (
-    CanonicalClass(0, "aircraft", "detection", True, False),
+    CanonicalClass(0, "aircraft", "detection", True, True),
     CanonicalClass(1, "person", "detection", True, False),
     CanonicalClass(2, "car", "detection", True, False),
     CanonicalClass(3, "bus", "detection", True, False),
     CanonicalClass(4, "truck", "detection", True, False),
-    CanonicalClass(5, "tug", "detection", True, False),
+    CanonicalClass(5, "tug", "detection", True, True),
     CanonicalClass(6, "baggage-cart", "detection", True, False),
     CanonicalClass(7, "ground-support-vehicle", "detection", True, False),
     CanonicalClass(8, "emergency-vehicle", "detection", True, False),
@@ -58,9 +58,9 @@ CLASSES: tuple[CanonicalClass, ...] = (
     CanonicalClass(20, "cargo-loading-equipment", "detection", True, False),
     CanonicalClass(21, "connected-catering-truck", "detection", True, False),
     CanonicalClass(22, "connected-pushback-tug", "detection", True, False),
-    CanonicalClass(23, "worker", "detection", True, False),
-    CanonicalClass(24, "safety-vest", "detection", True, False),
-    CanonicalClass(25, "cone", "detection", True, False),
+    CanonicalClass(23, "worker", "detection", True, True),
+    CanonicalClass(24, "safety-vest", "detection", True, True),
+    CanonicalClass(25, "cone", "detection", True, True),
     CanonicalClass(26, "baggage-truck", "detection", True, False),
     CanonicalClass(27, "catering-truck", "detection", True, False),
     CanonicalClass(28, "fuel-truck", "detection", True, False),
@@ -242,8 +242,16 @@ class MappingRecord:
     segmentation: bool
 
 
-def _verified(source: str, category_id: int, raw: str, canonical: str, evidence: str) -> MappingRecord:
-    return MappingRecord(source, category_id, raw, canonical, "high", evidence, "verified", True, False)
+def _verified(
+    source: str,
+    category_id: int,
+    raw: str,
+    canonical: str,
+    evidence: str,
+    *,
+    segmentation: bool = False,
+) -> MappingRecord:
+    return MappingRecord(source, category_id, raw, canonical, "high", evidence, "verified", True, segmentation)
 
 
 def _ambiguous(source: str, category_id: int | None, raw: str, evidence: str) -> MappingRecord:
@@ -251,12 +259,12 @@ def _ambiguous(source: str, category_id: int | None, raw: str, evidence: str) ->
 
 
 MAPPINGS: tuple[MappingRecord, ...] = (
-    _verified("airport-ground-operations", 1, "aircraft", "aircraft", "The export label is aircraft."),
-    _verified("airport-ground-operations", 2, "airport tug", "tug", "The label says tug. It is not the connected-only pushback class."),
-    _verified("airport-ground-operations", 3, "cone", "cone", "The label is a traffic cone, which has no broader airport class."),
+    _verified("airport-ground-operations", 1, "aircraft", "aircraft", "The export label is aircraft.", segmentation=True),
+    _verified("airport-ground-operations", 2, "airport tug", "tug", "The label says tug. It is not the connected-only pushback class.", segmentation=True),
+    _verified("airport-ground-operations", 3, "cone", "cone", "The label is a traffic cone, which has no broader airport class.", segmentation=True),
     _ambiguous("airport-ground-operations", 4, "ground support equipment", "The label mixes unspecified ground equipment. It is not one vehicle class."),
-    _verified("airport-ground-operations", 5, "safety vest", "safety-vest", "The project text separates the vest from the worker. It is not a person."),
-    _verified("airport-ground-operations", 6, "worker", "worker", "The label is worker. Passengers are not mentioned, so this is not the person class."),
+    _verified("airport-ground-operations", 5, "safety vest", "safety-vest", "The project text separates the vest from the worker. It is not a person.", segmentation=True),
+    _verified("airport-ground-operations", 6, "worker", "worker", "The label is worker. Passengers are not mentioned, so this is not the person class.", segmentation=True),
     _verified("diploma-2", 1, "airplane", "aircraft", "Airplane is the aircraft label in this export."),
     _verified("diploma-2", 2, "baggage_truck", "baggage-truck", "A baggage truck is not a baggage cart."),
     _verified("diploma-2", 3, "catering_truck", "catering-truck", "The label does not say the truck is connected, so it is not the connected-catering-truck class."),
@@ -271,6 +279,18 @@ MAPPINGS: tuple[MappingRecord, ...] = (
     _verified("diploma-2", 12, "tug", "tug", "The label is tug, without a connected-only rule."),
     _ambiguous("aircraft-turnaround", None, "person", "This detection export has no person class."),
     _ambiguous("avss", None, "person", "AVSS person polygons remain pending and the training license is unresolved."),
+)
+
+
+HIERARCHY_PROPOSALS: tuple[dict[str, str], ...] = (
+    {
+        "parent": "person",
+        "child": "airport-worker",
+        "source": "airport-ground-operations",
+        "raw": "worker",
+        "status": "pending-operator",
+        "evidence": "The source label is worker. A worker box is not approved as a person until an operator accepts the hierarchy. The training label remains worker.",
+    },
 )
 
 
@@ -334,6 +354,7 @@ def registry_document() -> dict[str, object]:
         "unsupportedUntilAnnotated": list(UNSUPPORTED_UNTIL_ANNOTATED),
         "aeroscapesSegmentationClasses": list(AEROSCAPES_SEGMENTATION),
         "aeroscapesNote": "AeroScapes road is not runway or taxiway. Sky is not background. Drone, boat, bike, and animal are not airport classes.",
+        "hierarchyProposals": list(HIERARCHY_PROPOSALS),
         "mappings": [
             {
                 "source": item.source,

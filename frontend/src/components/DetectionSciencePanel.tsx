@@ -65,7 +65,9 @@ export function DetectionSciencePanel() {
         {baseline ? `${baseline.baselineId} · ${baseline.configuration.weights} · ${baseline.configuration.imageSize}px · confidence ${baseline.configuration.confidence.toFixed(2)}` : "unavailable"}.
         Checkpoint match: {baseline ? (baseline.identityMatchesFrozenRecord ? "yes" : "no") : "unavailable"}. Custom-trained: {baseline?.customTrained ? "yes" : "no"}.
       </p>
-      <p>AirportVisionNet: {evaluation?.airportVisionNet ?? "not-trained"}. Training has not started.</p>
+      <p>
+        AirportVisionNet {String(unified?.architectureStatus ?? "specified")} · {String(unified?.modelVersion ?? "unversioned")}. CUDA validated {String(unified?.cudaValidated ?? false)}. Micro-trained {String(unified?.microTrained ?? false)}. Fully trained {String(unified?.fullyTrained ?? false)}. Independently evaluated {String(unified?.independentlyEvaluated ?? false)}. Production approved {String(unified?.productionApproved ?? false)}. Recall-benchmark status {evaluation?.airportVisionNet ?? "not-trained"}.
+      </p>
       <p>
         Ground truth {evaluation ? `${evaluation.approved} approved, ${evaluation.remaining} remaining, ${evaluation.unverifiedPrelabels ?? 0} unverified prelabels` : "unavailable"}.
       </p>
@@ -93,9 +95,9 @@ export function DetectionSciencePanel() {
         })}
       </div>
       <p>
-        Eligible detection images {String(unified?.eligibleDetectionImages ?? "unavailable")}. Eligible segmentation images {String(unified?.eligibleSegmentationImages ?? "unavailable")}. Multi-task images {String(unified?.eligibleMultiTaskImages ?? "unavailable")}. AVSS paired frames {String(unified?.pairedFrames ?? "unavailable")}. Release {String(unified?.publisherSource ?? "none")}. Training decision {String(unified?.trainingDecision ?? "unavailable")}.
+        Eligible detection images {String(unified?.eligibleDetectionImages ?? "unavailable")}. Eligible segmentation images {String(unified?.eligibleSegmentationImages ?? "unavailable")}. Multi-task images {String(unified?.eligibleMultiTaskImages ?? "unavailable")}. AVSS paired frames {String(unified?.pairedFrames ?? "unavailable")}. Release {String(unified?.publisherSource ?? "none")}. Full-training decision {String(unified?.trainingDecision ?? "unavailable")}. Architecture {String((unified?.decisions as Record<string, string> | undefined)?.architecture ?? "unavailable")}. Person training {String((unified?.decisions as Record<string, string> | undefined)?.personTraining ?? "unavailable")}. Production deployment {String((unified?.decisions as Record<string, string> | undefined)?.productionDeployment ?? "unavailable")}.
       </p>
-      <p className="text-muted">Training blocker: verified ground truth is incomplete, and AirportVisionNet has no trained checkpoint. The production runtime was not switched.</p>
+      <p className="text-muted">Full multi-task training remains NO-GO. Person mapping and ground-support-equipment are unresolved. The production runtime remains YOLO11m.</p>
     </div>
   );
 }

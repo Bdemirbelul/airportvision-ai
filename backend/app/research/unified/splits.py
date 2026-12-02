@@ -57,6 +57,34 @@ def assign_groups(samples: list[dict[str, str | None]], seed: int = 4101) -> Spl
     return SplitReport(status, assignments, tuple(f"unresolved:{item}" for item in unresolved), len(groups), note)
 
 
+def assign_by_size(
+    samples: list[dict[str, str | None]],
+    ratios: tuple[tuple[str, float], ...] = (("train", 0.70), ("val", 0.15), ("test", 0.15)),
+) -> dict[str, str]:
+    """Assign each sequence to one split, aiming at the ratios without splitting a sequence."""
+    sizes: dict[str, int] = {}
+    for sample in samples:
+        key = group_key(sample)
+        if key is None:
+            continue
+        sizes[key] = sizes.get(key, 0) + 1
+    total = sum(sizes.values()) or 1
+    targets = dict(ratios)
+    counts = {name: 0 for name in targets}
+    assignments: dict[str, str] = {}
+    for sequence, size in sorted(sizes.items(), key=lambda item: (-item[1], item[0])):
+        choice = min(targets, key=lambda name: (counts[name] + size) / total - targets[name])
+        assignments[sequence] = choice
+        counts[choice] += size
+    empty = [name for name, count in counts.items() if count == 0]
+    if empty:
+        donor = max(counts, key=lambda name: counts[name])
+        movable = sorted((sequence for sequence, split in assignments.items() if split == donor), key=lambda sequence: sizes[sequence])
+        for split, sequence in zip(empty, movable):
+            assignments[sequence] = split
+    return assignments
+
+
 def hamming(left: int, right: int) -> int:
     return (left ^ right).bit_count()
 

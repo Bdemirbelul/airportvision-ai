@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 from app.config import Settings
-from app.research.unified import ONTOLOGY_VERSION
+from app.research.unified import DATASET_VERSION, ONTOLOGY_VERSION, UNIFIED_RELEASE
 from app.research.unified.ontology import SOURCE_DECISIONS
 
 
@@ -20,10 +20,20 @@ def experiment_readiness(settings: Settings) -> dict[str, object]:
     ]
     inventory = _inventory()
     approved_detection = recall["approved"] + aircraft["approved"]
+    package = _package()
+    release = _release()
+    package_counts = package.get("counts") if isinstance(package.get("counts"), dict) else {}
+    release_counts = release.get("counts") if isinstance(release.get("counts"), dict) else {}
+    training_detection = int(release_counts.get("train") or package_counts.get("train") or 0)
+    detection_blocker = (
+        f"The turnaround package has {training_detection} training images with publisher detection boxes. Training was not started."
+        if training_detection
+        else "No publisher detection package is available, and the local detection sets have no approved labels."
+    )
     blockers = {
         "B": [
-            "No approved airport detection labels.",
-            "AVSS semantic mappings are pending.",
+            detection_blocker,
+            "AVSS semantic mappings are pending and are not part of the training package.",
             "Sequence folders are not confirmed cameras, so a three-way split is not independent.",
             "AVSS folder 004 matches the recall benchmark closely enough that the sequence is reserved, not trained.",
         ],
@@ -39,9 +49,15 @@ def experiment_readiness(settings: Settings) -> dict[str, object]:
     return {
         "ontologyVersion": ONTOLOGY_VERSION,
         "approvedDetectionImages": approved_detection,
-        "eligibleDetectionImages": approved_detection,
-        "eligibleSegmentationImages": 0,
-        "eligibleMultiTaskImages": 0,
+        "eligibleDetectionImages": training_detection,
+        "eligibleSegmentationImages": int(package_counts.get("segmentation") or 0),
+        "eligibleMultiTaskImages": int(package_counts.get("multiTask") or 0),
+        "trainingSplit": release_counts or package_counts,
+        "publisherSource": release.get("datasetVersion") or package.get("source"),
+        "publisherLicense": release.get("license") or package.get("license"),
+        "sources": release_counts.get("bySource") if isinstance(release_counts, dict) else {},
+        "personCoverage": release.get("person"),
+        "trainingDecision": "NO-GO",
         "unresolvedClasses": pending,
         "recall": recall,
         "aircraftV1": aircraft,
@@ -86,3 +102,27 @@ def _detection_counts(settings: Settings, dataset_id: str) -> dict[str, int | st
 
 def inventory_path() -> Path:
     return Path(__file__).resolve().parents[4] / "docs" / "research" / "unified-inventory.json"
+
+
+def package_path() -> Path:
+    return Path(__file__).resolve().parents[3] / "data" / "external" / "unified" / f"{DATASET_VERSION}" / "summary.json"
+
+
+def release_path() -> Path:
+    return Path(__file__).resolve().parents[3] / "data" / "external" / "unified" / UNIFIED_RELEASE / "summary.json"
+
+
+def _release() -> dict[str, object]:
+    path = release_path()
+    if not path.is_file():
+        return {}
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    return payload if isinstance(payload, dict) else {}
+
+
+def _package() -> dict[str, object]:
+    path = package_path()
+    if not path.is_file():
+        return {}
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    return payload if isinstance(payload, dict) else {}

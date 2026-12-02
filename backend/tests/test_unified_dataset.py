@@ -132,7 +132,7 @@ def test_shipped_mappings_do_not_merge_car_names():
     assert raw["other car"].proposed_canonical is None
     assert raw["boarding bridge car"].proposed_canonical is None
     assert raw["plane"].human_approval == "pending"
-    assert all(item.detection_eligible is False for item in SOURCE_DECISIONS)
+    assert all(item.detection_eligible is False for item in SOURCE_DECISIONS if item.source == "avss")
 
 
 def test_grouped_split_is_reproducible_and_refuses_too_few_groups():

@@ -54,6 +54,22 @@ CLASSES: tuple[CanonicalClass, ...] = (
     CanonicalClass(16, "airport-building", "segmentation", False, True),
     CanonicalClass(17, "vegetation", "segmentation", False, True),
     CanonicalClass(18, "background", "segmentation", False, True),
+    CanonicalClass(19, "connected-boarding-bridge", "detection", True, False),
+    CanonicalClass(20, "cargo-loading-equipment", "detection", True, False),
+    CanonicalClass(21, "connected-catering-truck", "detection", True, False),
+    CanonicalClass(22, "connected-pushback-tug", "detection", True, False),
+    CanonicalClass(23, "worker", "detection", True, False),
+    CanonicalClass(24, "safety-vest", "detection", True, False),
+    CanonicalClass(25, "cone", "detection", True, False),
+    CanonicalClass(26, "baggage-truck", "detection", True, False),
+    CanonicalClass(27, "catering-truck", "detection", True, False),
+    CanonicalClass(28, "fuel-truck", "detection", True, False),
+    CanonicalClass(29, "ground-power-unit", "detection", True, False),
+    CanonicalClass(30, "jet-bridge", "detection", True, False),
+    CanonicalClass(31, "ramp-loader", "detection", True, False),
+    CanonicalClass(32, "rolling-stairway", "detection", True, False),
+    CanonicalClass(33, "stairway", "detection", True, False),
+    CanonicalClass(34, "tank-hose", "detection", True, False),
 )
 
 # Candidate names that no local approved annotation supports yet.
@@ -135,6 +151,66 @@ SOURCE_DECISIONS: tuple[SourceDecision, ...] = (
     _pending("signs", None, "Signs are not a detection class and not background."),
     _pending("sky", None, "Sky is not merged into background."),
     _pending("tractor", "tug", "A tractor may be a tug. The words are not treated as the same object."),
+    SourceDecision(
+        "aircraft-turnaround",
+        "Aircraft",
+        ("Aircraft",),
+        "aircraft",
+        "source-definition",
+        True,
+        False,
+        "established",
+        "approved",
+        "The published class definition is the visible aircraft body, including wings and tail, excluding connected equipment.",
+    ),
+    SourceDecision(
+        "aircraft-turnaround",
+        "Connected Bridge",
+        ("Connected Bridge",),
+        "connected-boarding-bridge",
+        "source-definition",
+        True,
+        False,
+        "established",
+        "approved",
+        "The published rule annotates a boarding bridge only while it is attached. It is not the generic boarding-bridge class, because an unattached bridge is left unlabeled.",
+    ),
+    SourceDecision(
+        "aircraft-turnaround",
+        "Cargo Loading Equipment",
+        ("Cargo Loading Equipment",),
+        "cargo-loading-equipment",
+        "source-definition",
+        True,
+        False,
+        "established",
+        "approved",
+        "The published class is cargo equipment interfacing with the aircraft. It is not a baggage cart and not a generic ground-support vehicle.",
+    ),
+    SourceDecision(
+        "aircraft-turnaround",
+        "Connected Catering Truck",
+        ("Connected Catering Truck",),
+        "connected-catering-truck",
+        "source-definition",
+        True,
+        False,
+        "established",
+        "approved",
+        "The published rule annotates a catering truck only while it is connected. It is not the generic truck class.",
+    ),
+    SourceDecision(
+        "aircraft-turnaround",
+        "Connected Pushback Tug",
+        ("Connected Pushback Tug",),
+        "connected-pushback-tug",
+        "source-definition",
+        True,
+        False,
+        "established",
+        "approved",
+        "The published rule annotates a pushback tug only while it is connected. It is not the generic tug class.",
+    ),
 )
 
 AEROSCAPES_SEGMENTATION = (
@@ -151,6 +227,57 @@ AEROSCAPES_SEGMENTATION = (
     "road",
     "sky",
 )
+
+
+@dataclass(frozen=True)
+class MappingRecord:
+    source: str
+    category_id: int | None
+    raw: str
+    canonical: str | None
+    confidence: str
+    evidence: str
+    verification: str
+    detection: bool
+    segmentation: bool
+
+
+def _verified(source: str, category_id: int, raw: str, canonical: str, evidence: str) -> MappingRecord:
+    return MappingRecord(source, category_id, raw, canonical, "high", evidence, "verified", True, False)
+
+
+def _ambiguous(source: str, category_id: int | None, raw: str, evidence: str) -> MappingRecord:
+    return MappingRecord(source, category_id, raw, None, "low", evidence, "ambiguous", False, False)
+
+
+MAPPINGS: tuple[MappingRecord, ...] = (
+    _verified("airport-ground-operations", 1, "aircraft", "aircraft", "The export label is aircraft."),
+    _verified("airport-ground-operations", 2, "airport tug", "tug", "The label says tug. It is not the connected-only pushback class."),
+    _verified("airport-ground-operations", 3, "cone", "cone", "The label is a traffic cone, which has no broader airport class."),
+    _ambiguous("airport-ground-operations", 4, "ground support equipment", "The label mixes unspecified ground equipment. It is not one vehicle class."),
+    _verified("airport-ground-operations", 5, "safety vest", "safety-vest", "The project text separates the vest from the worker. It is not a person."),
+    _verified("airport-ground-operations", 6, "worker", "worker", "The label is worker. Passengers are not mentioned, so this is not the person class."),
+    _verified("diploma-2", 1, "airplane", "aircraft", "Airplane is the aircraft label in this export."),
+    _verified("diploma-2", 2, "baggage_truck", "baggage-truck", "A baggage truck is not a baggage cart."),
+    _verified("diploma-2", 3, "catering_truck", "catering-truck", "The label does not say the truck is connected, so it is not the connected-catering-truck class."),
+    _verified("diploma-2", 4, "fuel_truck", "fuel-truck", "The label is a fuel truck."),
+    _verified("diploma-2", 5, "ground_power", "ground-power-unit", "The label is ground power equipment."),
+    _verified("diploma-2", 6, "jet_bridge", "jet-bridge", "A jet bridge is not merged into the unverified boarding-bridge segmentation class."),
+    _ambiguous("diploma-2", 7, "person", "The export contains person boxes, and the README does not say whether every visible person was boxed."),
+    _verified("diploma-2", 8, "ramp_loader", "ramp-loader", "A ramp loader is not relabeled as a belt loader or a cargo loader."),
+    _verified("diploma-2", 9, "rolling_stairway", "rolling-stairway", "Rolling stairway stays separate from stairway."),
+    _verified("diploma-2", 10, "stairway", "stairway", "Stairway stays separate from rolling stairway."),
+    _verified("diploma-2", 11, "tank_hose", "tank-hose", "A hose is not a fuel truck."),
+    _verified("diploma-2", 12, "tug", "tug", "The label is tug, without a connected-only rule."),
+    _ambiguous("aircraft-turnaround", None, "person", "This detection export has no person class."),
+    _ambiguous("avss", None, "person", "AVSS person polygons remain pending and the training license is unresolved."),
+)
+
+
+def mapping_for(source: str, raw: str) -> MappingRecord | None:
+    folded = raw.casefold()
+    matches = [item for item in MAPPINGS if item.source == source and item.raw.casefold() == folded]
+    return matches[0] if matches else None
 
 
 def class_by_name(name: str) -> CanonicalClass | None:
@@ -207,6 +334,20 @@ def registry_document() -> dict[str, object]:
         "unsupportedUntilAnnotated": list(UNSUPPORTED_UNTIL_ANNOTATED),
         "aeroscapesSegmentationClasses": list(AEROSCAPES_SEGMENTATION),
         "aeroscapesNote": "AeroScapes road is not runway or taxiway. Sky is not background. Drone, boat, bike, and animal are not airport classes.",
+        "mappings": [
+            {
+                "source": item.source,
+                "categoryId": item.category_id,
+                "raw": item.raw,
+                "canonical": item.canonical,
+                "confidence": item.confidence,
+                "evidence": item.evidence,
+                "verification": item.verification,
+                "detection": item.detection,
+                "segmentation": item.segmentation,
+            }
+            for item in MAPPINGS
+        ],
         "decisions": [
             {
                 "source": item.source,

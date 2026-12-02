@@ -93,7 +93,7 @@ export function DetectionSciencePanel() {
         })}
       </div>
       <p>
-        Eligible detection images {String(unified?.eligibleDetectionImages ?? "unavailable")}. Eligible segmentation images {String(unified?.eligibleSegmentationImages ?? "unavailable")}. Multi-task images {String(unified?.eligibleMultiTaskImages ?? "unavailable")}. AVSS paired frames {String(unified?.pairedFrames ?? "unavailable")}.
+        Eligible detection images {String(unified?.eligibleDetectionImages ?? "unavailable")}. Eligible segmentation images {String(unified?.eligibleSegmentationImages ?? "unavailable")}. Multi-task images {String(unified?.eligibleMultiTaskImages ?? "unavailable")}. AVSS paired frames {String(unified?.pairedFrames ?? "unavailable")}. Release {String(unified?.publisherSource ?? "none")}. Training decision {String(unified?.trainingDecision ?? "unavailable")}.
       </p>
       <p className="text-muted">Training blocker: verified ground truth is incomplete, and AirportVisionNet has no trained checkpoint. The production runtime was not switched.</p>
     </div>

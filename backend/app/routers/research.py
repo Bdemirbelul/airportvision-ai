@@ -4,11 +4,14 @@ These routes do not change the production detector and do not start training.
 """
 
 from fastapi import APIRouter, HTTPException, Request
+from fastapi.responses import Response
 
 from app.config import Settings, get_settings
 from app.research.detection.baseline import baseline_report
 from app.research.detection.ontology import SOURCE_MAPPINGS, ambiguous_mappings
 from app.schemas.detection_dataset import DetectionDatasetError
+from app.research.unified.readiness import experiment_readiness
+from app.research.unified.review import review_crop, review_rows
 from app.services.detection_science import dataset_inventory, detection_readiness, split_report
 
 router = APIRouter(prefix="/research", tags=["research"])
@@ -58,6 +61,21 @@ def get_ontology() -> dict[str, object]:
         "mappings": [dict(row) for row in SOURCE_MAPPINGS],
         "ambiguous": ambiguous_mappings(),
     }
+
+
+@router.get("/unified-readiness")
+def get_unified_readiness(request: Request) -> dict[str, object]:
+    return experiment_readiness(_settings(request))
+
+
+@router.get("/avss-review")
+def get_avss_review() -> dict[str, object]:
+    return review_rows()
+
+
+@router.get("/avss-review/crop")
+def get_avss_crop(label: str) -> Response:
+    return Response(content=review_crop(label), media_type="image/png")
 
 
 @router.get("/splits/{dataset_id}")

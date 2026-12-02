@@ -32,7 +32,8 @@ export type DetectionAction =
   | "zoom-out"
   | "zoom-reset"
   | "verified-empty"
-  | "needs-review";
+  | "needs-review"
+  | "next-unreviewed";
 
 const MIN_PIXELS = 2;
 
@@ -211,6 +212,7 @@ export function detectionShortcut(key: string, meta: boolean): DetectionAction |
   if (key === "0") return "zoom-reset";
   if (key.toLowerCase() === "e") return "verified-empty";
   if (key.toLowerCase() === "r") return "needs-review";
+  if (key.toLowerCase() === "u") return "next-unreviewed";
   return null;
 }
 

@@ -62,6 +62,7 @@ describe("detection box coordinates", () => {
     expect(detectionShortcut("0", false)).toBe("zoom-reset");
     expect(detectionShortcut("e", false)).toBe("verified-empty");
     expect(detectionShortcut("r", false)).toBe("needs-review");
+    expect(detectionShortcut("u", false)).toBe("next-unreviewed");
     expect(nextZoom(1, "in")).toBe(1.5);
     expect(nextZoom(1, "out")).toBe(0.75);
     expect(nextZoom(2, "reset")).toBe(1);

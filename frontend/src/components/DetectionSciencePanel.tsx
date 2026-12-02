@@ -18,29 +18,33 @@ export function DetectionSciencePanel() {
   const [evaluation, setEvaluation] = useState<DetectionEvaluationStatus | null>(null);
   const [baseline, setBaseline] = useState<BaselineStatus | null>(null);
   const [inventory, setInventory] = useState<Inventory | null>(null);
+  const [unified, setUnified] = useState<Record<string, unknown> | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
     async function load() {
       try {
-        const [evaluationResponse, baselineResponse, inventoryResponse] = await Promise.all([
+        const [evaluationResponse, baselineResponse, inventoryResponse, unifiedResponse] = await Promise.all([
           fetch(apiUrl("/api/research/detection-evaluation")),
           fetch(apiUrl("/api/research/baseline")),
           fetch(apiUrl("/api/research/dataset-inventory")),
+          fetch(apiUrl("/api/research/unified-readiness")),
         ]);
-        if (!evaluationResponse.ok || !baselineResponse.ok || !inventoryResponse.ok) {
+        if (!evaluationResponse.ok || !baselineResponse.ok || !inventoryResponse.ok || !unifiedResponse.ok) {
           throw new Error("The research status could not be loaded.");
         }
-        const [evaluationBody, baselineBody, inventoryBody] = await Promise.all([
+        const [evaluationBody, baselineBody, inventoryBody, unifiedBody] = await Promise.all([
           evaluationResponse.json() as Promise<DetectionEvaluationStatus>,
           baselineResponse.json() as Promise<BaselineStatus>,
           inventoryResponse.json() as Promise<Inventory>,
+          unifiedResponse.json() as Promise<Record<string, unknown>>,
         ]);
         if (!cancelled) {
           setEvaluation(evaluationBody);
           setBaseline(baselineBody);
           setInventory(inventoryBody);
+          setUnified(unifiedBody);
         }
       } catch (caught) {
         if (!cancelled) setError(caught instanceof Error ? caught.message : "Research status failed.");
@@ -78,6 +82,19 @@ export function DetectionSciencePanel() {
         AeroScapes images {inventory?.aeroscapesImages ?? "unavailable"}. Ambiguous ontology rows {inventory?.ontologyAmbiguous ?? "unavailable"}. Downloaded by this panel: {inventory?.downloadedThisRequest ? "yes" : "no"}.
       </p>
       <p className="text-muted">{baseline?.note} {evaluation?.note}</p>
+      <div data-testid="experiment-readiness">
+        {(["B", "C", "D"] as const).map((name) => {
+          const experiment = (unified?.experiments as Record<string, { ready?: boolean; blockers?: string[] }> | undefined)?.[name];
+          return (
+            <p key={name}>
+              Experiment {name}: {experiment ? (experiment.ready ? "ready" : "blocked") : "unavailable"}. {(experiment?.blockers ?? []).join(" ")}
+            </p>
+          );
+        })}
+      </div>
+      <p>
+        Eligible detection images {String(unified?.eligibleDetectionImages ?? "unavailable")}. Eligible segmentation images {String(unified?.eligibleSegmentationImages ?? "unavailable")}. Multi-task images {String(unified?.eligibleMultiTaskImages ?? "unavailable")}. AVSS paired frames {String(unified?.pairedFrames ?? "unavailable")}.
+      </p>
       <p className="text-muted">Training blocker: verified ground truth is incomplete, and AirportVisionNet has no trained checkpoint. The production runtime was not switched.</p>
     </div>
   );

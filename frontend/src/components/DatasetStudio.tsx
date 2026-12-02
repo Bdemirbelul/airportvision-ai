@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { AvssReview } from "./AvssReview.tsx";
 import { apiUrl } from "../lib/api.ts";
 import {
   clientToImage,
@@ -168,7 +169,12 @@ export function DatasetStudio() {
     try {
       const payload = await readJson<DatasetDetail>(`/api/detection-datasets/${id}`);
       setDataset(payload);
-      setSampleId((current) => payload.samples.some((sample) => sample.sampleId === current) ? current : payload.samples[0]?.sampleId ?? "");
+      const stored = window.localStorage.getItem(`av-studio:${id}`);
+      setSampleId((current) => {
+        if (payload.samples.some((sample) => sample.sampleId === current)) return current;
+        if (stored && payload.samples.some((sample) => sample.sampleId === stored)) return stored;
+        return payload.samples[0]?.sampleId ?? "";
+      });
     } catch (exc) {
       setError(exc instanceof Error ? exc.message : "The detection dataset could not be loaded.");
     }
@@ -212,6 +218,7 @@ export function DatasetStudio() {
 
   useEffect(() => {
     void loadSample(datasetId, sampleId);
+    if (datasetId && sampleId) window.localStorage.setItem(`av-studio:${datasetId}`, sampleId);
   }, [datasetId, sampleId, loadSample]);
 
   useEffect(() => {
@@ -240,6 +247,7 @@ export function DatasetStudio() {
     remove: () => undefined as void,
     empty: () => undefined as void,
     review: () => undefined as void,
+    unreviewed: () => undefined as void,
   });
   commands.current.next = () => chooseRelative(1);
   commands.current.previous = () => chooseRelative(-1);
@@ -247,6 +255,7 @@ export function DatasetStudio() {
   commands.current.remove = () => removeSelected();
   commands.current.empty = () => void verifyEmpty();
   commands.current.review = () => void markReview();
+  commands.current.unreviewed = () => chooseNextUnreviewed();
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -264,10 +273,19 @@ export function DatasetStudio() {
       if (action === "zoom-reset") setZoom(1);
       if (action === "verified-empty") commands.current.empty();
       if (action === "needs-review") commands.current.review();
+      if (action === "next-unreviewed") commands.current.unreviewed();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
+
+  function chooseNextUnreviewed() {
+    if (!dataset) return;
+    const start = dataset.samples.findIndex((sample) => sample.sampleId === sampleId);
+    const ordered = dataset.samples.slice(start + 1).concat(dataset.samples.slice(0, start + 1));
+    const next = ordered.find((sample) => sample.sampleId !== sampleId && (sample.studioStatus === "unlabeled" || sample.labelOrigin === "detector-prelabel" || sample.evaluationApproved === false));
+    if (next) chooseSample(next.sampleId);
+  }
 
   function chooseSample(next: string) {
     if (next === sampleId) return;
@@ -615,6 +633,7 @@ export function DatasetStudio() {
         </p>
       ) : null}
       {notice ? <p className="mt-3 text-sm text-amber">{notice}</p> : null}
+      <AvssReview />
       {dataset?.labelBoundary ? <p className="mt-2 text-xs text-muted">{dataset.labelBoundary}</p> : null}
       {dataset?.usageTerms && (!dataset.trainingUse || dataset.trainingUse === "not-applicable") ? (
         <p className="mt-2 text-sm text-muted" data-testid="evaluation-terms">{dataset.usageTerms}</p>
@@ -787,6 +806,7 @@ export function DatasetStudio() {
           <div className="mt-2 flex shrink-0 flex-wrap gap-2">
             <button type="button" data-testid="previous-sample" className="rounded border border-line px-2 py-1 text-sm" onClick={() => chooseRelative(-1)}>Previous</button>
             <button type="button" data-testid="next-sample" className="rounded border border-line px-2 py-1 text-sm" onClick={() => chooseRelative(1)}>Next</button>
+            <button type="button" data-testid="next-unreviewed" className="rounded border border-line px-2 py-1 text-sm" onClick={chooseNextUnreviewed}>Next unreviewed</button>
             <button type="button" data-testid="save-boxes" className="rounded bg-cyan px-3 py-1 text-sm font-semibold text-bg" disabled={busy} onClick={() => void save()}>Save</button>
             <button
               type="button"
@@ -818,7 +838,7 @@ export function DatasetStudio() {
             <button type="button" className="rounded border border-line px-2 py-1 text-sm" onClick={() => setZoom((current) => nextZoom(current, "in"))}>Zoom in</button>
           </div>
           <p className="mt-2 text-xs text-muted">
-            Keys: arrows or comma and period move frames, S saves, Delete removes the selected box, minus and plus zoom, 0 resets zoom, E verifies empty, R marks review.
+            Keys: arrows or comma and period move frames, U jumps to the next unreviewed frame, S saves, Delete removes the selected box, minus and plus zoom, 0 resets zoom, E verifies empty, R marks review.
             {dirty ? " This frame has unsaved changes." : ""}
           </p>
         </div>

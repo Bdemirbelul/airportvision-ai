@@ -1,0 +1,43 @@
+{
+  "datasetVersion": "airportvision-unified-0.1.0",
+  "ontologyVersion": "airportvision-ontology-0.2.0",
+  "status": "not-independent",
+  "cameraIndependence": "unresolved",
+  "groupsConfirmed": false,
+  "assignments": {},
+  "trainableCounts": {
+    "train": 0,
+    "val": 0,
+    "test": 0
+  },
+  "reserved": [
+    {
+      "id": "airport-recall-eval",
+      "images": 24,
+      "validationFrames": 18,
+      "heldOutFrames": 6,
+      "approved": 0,
+      "reason": "The 24 frames stay out of training. The six held-out frames also stay out of architecture and hyperparameter selection. None are approved ground truth."
+    },
+    {
+      "id": "avss-folder-004",
+      "pageSequence": "S4",
+      "filenamePrefix": "013",
+      "images": 239,
+      "reason": "Every recall frame has a nearest frame in this folder with 32x32 grayscale mean absolute error below 1. Exact SHA-256 overlap is 0. The sequence is reserved with the benchmark and is not a training split."
+    }
+  ],
+  "unassigned": [
+    {
+      "id": "aircraft-v1",
+      "images": 21,
+      "reason": "One video, split unassigned. The verified-empty review state on frame 0 is not evaluationApproved."
+    },
+    {
+      "id": "avss-folders-001-002-003-006",
+      "images": 2357,
+      "reason": "Filename prefixes match the archived download page samples for S1, S2, S3, and S6. Folder names are not confirmed cameras, and training use is unresolved."
+    }
+  ],
+  "note": "No train, validation, or test assignment was invented. Five local sequence folders are not an independent three-way camera split, and one of them repeats the recall scene."
+}

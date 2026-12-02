@@ -1,0 +1,230 @@
+{
+  "rootsPresent": [
+    "C:\\Users\\bdemi\\OneDrive\\Masa\u00fcst\u00fc\\001",
+    "C:\\Users\\bdemi\\OneDrive\\Masa\u00fcst\u00fc\\002",
+    "C:\\Users\\bdemi\\OneDrive\\Masa\u00fcst\u00fc\\003",
+    "C:\\Users\\bdemi\\OneDrive\\Masa\u00fcst\u00fc\\004",
+    "C:\\Users\\bdemi\\OneDrive\\Masa\u00fcst\u00fc\\006"
+  ],
+  "rootsMissing": [
+    "C:\\Users\\bdemi\\OneDrive\\Masa\u00fcst\u00fc\\005"
+  ],
+  "folders": [
+    {
+      "name": "001",
+      "jpg": 755,
+      "json": 755,
+      "paired": 755,
+      "unreadable": 0,
+      "polygons": 14641,
+      "nonPolygon": 0,
+      "shortPolygons": 0,
+      "sizes": {
+        "1920x1080": 755
+      },
+      "prefixes": {
+        "179": 755
+      }
+    },
+    {
+      "name": "002",
+      "jpg": 735,
+      "json": 735,
+      "paired": 735,
+      "unreadable": 0,
+      "polygons": 29809,
+      "nonPolygon": 0,
+      "shortPolygons": 0,
+      "sizes": {
+        "1920x1080": 735
+      },
+      "prefixes": {
+        "002": 735
+      }
+    },
+    {
+      "name": "003",
+      "jpg": 199,
+      "json": 199,
+      "paired": 199,
+      "unreadable": 0,
+      "polygons": 10442,
+      "nonPolygon": 0,
+      "shortPolygons": 0,
+      "sizes": {
+        "1440x1080": 199
+      },
+      "prefixes": {
+        "004": 199
+      }
+    },
+    {
+      "name": "004",
+      "jpg": 239,
+      "json": 239,
+      "paired": 239,
+      "unreadable": 0,
+      "polygons": 8157,
+      "nonPolygon": 0,
+      "shortPolygons": 0,
+      "sizes": {
+        "1440x1080": 239
+      },
+      "prefixes": {
+        "013": 239
+      }
+    },
+    {
+      "name": "005",
+      "jpg": 0,
+      "json": 0,
+      "paired": 0,
+      "unreadable": 0,
+      "polygons": 0,
+      "nonPolygon": 0,
+      "shortPolygons": 0,
+      "sizes": {},
+      "prefixes": {}
+    },
+    {
+      "name": "006",
+      "jpg": 668,
+      "json": 668,
+      "paired": 668,
+      "unreadable": 0,
+      "polygons": 10245,
+      "nonPolygon": 0,
+      "shortPolygons": 0,
+      "sizes": {
+        "1920x1080": 668
+      },
+      "prefixes": {
+        "063": 668
+      }
+    }
+  ],
+  "jpg": 2596,
+  "json": 2596,
+  "paired": 2596,
+  "unreadable": 0,
+  "polygons": 73294,
+  "nonPolygon": 0,
+  "shortPolygons": 0,
+  "labels": {
+    "plane": 16873,
+    "lawn": 6437,
+    "Lawn": 5145,
+    "landmark": 4694,
+    "Pole": 4410,
+    "Landmark": 4410,
+    "car": 4141,
+    "pole": 3573,
+    "person": 2926,
+    "signs": 2871,
+    "background": 2596,
+    "Airport terminal": 2205,
+    "apron": 1861,
+    "sky": 1841,
+    "runway": 1831,
+    "liaison road": 1193,
+    "boarding bridge": 956,
+    "tractor": 832,
+    "Liaison road": 735,
+    "Apron": 735,
+    "Runway": 735,
+    "boarding bridge car": 735,
+    "security post": 398,
+    "other car": 376,
+    "airport terminal": 239,
+    "Boarding bridge car": 221,
+    "container": 199,
+    "Other Car": 105,
+    "bus": 21
+  },
+  "examples": {
+    "plane": "C:\\Users\\bdemi\\OneDrive\\Masa\u00fcst\u00fc\\001\\179_0000.json",
+    "person": "C:\\Users\\bdemi\\OneDrive\\Masa\u00fcst\u00fc\\001\\179_0000.json",
+    "background": "C:\\Users\\bdemi\\OneDrive\\Masa\u00fcst\u00fc\\001\\179_0000.json",
+    "pole": "C:\\Users\\bdemi\\OneDrive\\Masa\u00fcst\u00fc\\001\\179_0000.json",
+    "lawn": "C:\\Users\\bdemi\\OneDrive\\Masa\u00fcst\u00fc\\001\\179_0000.json",
+    "liaison road": "C:\\Users\\bdemi\\OneDrive\\Masa\u00fcst\u00fc\\001\\179_0000.json",
+    "apron": "C:\\Users\\bdemi\\OneDrive\\Masa\u00fcst\u00fc\\001\\179_0000.json",
+    "landmark": "C:\\Users\\bdemi\\OneDrive\\Masa\u00fcst\u00fc\\001\\179_0000.json",
+    "tractor": "C:\\Users\\bdemi\\OneDrive\\Masa\u00fcst\u00fc\\001\\179_0164.json",
+    "car": "C:\\Users\\bdemi\\OneDrive\\Masa\u00fcst\u00fc\\001\\179_0237.json",
+    "Liaison road": "C:\\Users\\bdemi\\OneDrive\\Masa\u00fcst\u00fc\\002\\002_0000.json",
+    "Pole": "C:\\Users\\bdemi\\OneDrive\\Masa\u00fcst\u00fc\\002\\002_0000.json",
+    "Airport terminal": "C:\\Users\\bdemi\\OneDrive\\Masa\u00fcst\u00fc\\002\\002_0000.json",
+    "sky": "C:\\Users\\bdemi\\OneDrive\\Masa\u00fcst\u00fc\\002\\002_0000.json",
+    "Lawn": "C:\\Users\\bdemi\\OneDrive\\Masa\u00fcst\u00fc\\002\\002_0000.json",
+    "Apron": "C:\\Users\\bdemi\\OneDrive\\Masa\u00fcst\u00fc\\002\\002_0000.json",
+    "Landmark": "C:\\Users\\bdemi\\OneDrive\\Masa\u00fcst\u00fc\\002\\002_0000.json",
+    "Runway": "C:\\Users\\bdemi\\OneDrive\\Masa\u00fcst\u00fc\\002\\002_0000.json",
+    "Other Car": "C:\\Users\\bdemi\\OneDrive\\Masa\u00fcst\u00fc\\003\\004_0000.json",
+    "bus": "C:\\Users\\bdemi\\OneDrive\\Masa\u00fcst\u00fc\\003\\004_0000.json",
+    "Boarding bridge car": "C:\\Users\\bdemi\\OneDrive\\Masa\u00fcst\u00fc\\003\\004_0000.json",
+    "container": "C:\\Users\\bdemi\\OneDrive\\Masa\u00fcst\u00fc\\003\\004_0000.json",
+    "signs": "C:\\Users\\bdemi\\OneDrive\\Masa\u00fcst\u00fc\\003\\004_0000.json",
+    "runway": "C:\\Users\\bdemi\\OneDrive\\Masa\u00fcst\u00fc\\003\\004_0000.json",
+    "security post": "C:\\Users\\bdemi\\OneDrive\\Masa\u00fcst\u00fc\\003\\004_0000.json",
+    "boarding bridge car": "C:\\Users\\bdemi\\OneDrive\\Masa\u00fcst\u00fc\\003\\004_0021.json",
+    "other car": "C:\\Users\\bdemi\\OneDrive\\Masa\u00fcst\u00fc\\004\\013_0000.json",
+    "boarding bridge": "C:\\Users\\bdemi\\OneDrive\\Masa\u00fcst\u00fc\\004\\013_0000.json",
+    "airport terminal": "C:\\Users\\bdemi\\OneDrive\\Masa\u00fcst\u00fc\\004\\013_0000.json"
+  },
+  "sizes": {
+    "1920x1080": 2158,
+    "1440x1080": 438
+  },
+  "exactDuplicateGroups": 0,
+  "exactDuplicateFiles": 0,
+  "pageCorrespondence": [
+    {
+      "pageName": "S1",
+      "samplePrefix": "179",
+      "localFolder": "001",
+      "present": true
+    },
+    {
+      "pageName": "S2",
+      "samplePrefix": "002",
+      "localFolder": "002",
+      "present": true
+    },
+    {
+      "pageName": "S3",
+      "samplePrefix": "004",
+      "localFolder": "003",
+      "present": true
+    },
+    {
+      "pageName": "S4",
+      "samplePrefix": "013",
+      "localFolder": "004",
+      "present": true
+    },
+    {
+      "pageName": "S5",
+      "samplePrefix": "057",
+      "localFolder": null,
+      "present": false
+    },
+    {
+      "pageName": "S6",
+      "samplePrefix": "063",
+      "localFolder": "006",
+      "present": true
+    }
+  ],
+  "sourceFilesModified": false,
+  "benchmarkNearDuplicate": {
+    "recallFrames": 24,
+    "avssFolder": "004",
+    "filenamePrefix": "013",
+    "pageSequence": "S4",
+    "exactSha256Overlap": 0,
+    "nearest32x32GrayscaleMae": "below 1 for every recall frame",
+    "reservedFromTraining": true,
+    "sourceFilesModified": false
+  }
+}

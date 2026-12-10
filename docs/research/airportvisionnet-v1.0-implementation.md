@@ -1,6 +1,6 @@
 # AirportVisionNet v1.0 — Implementation
 
-The package is `backend/app/research/airportvisionnet/v1/`. Production code under `backend/app/research/airportvisionnet/model.py` is unchanged. The v0.2 through v0.5.1 modules, checkpoints, and reports are unchanged. Tests live in `backend/tests/test_airportvisionnet_v1.py` and use synthetic tensors only.
+The package is `backend/app/research/airportvisionnet/v1/`. Production code under `backend/app/research/airportvisionnet/model.py` is unchanged. The v0.2 through v0.5.1 modules, checkpoints, and reports are unchanged. Tests live in `backend/tests/test_airportvisionnet_v1.py` and `backend/tests/test_airportvisionnet_v1_systems.py`. They use synthetic tensors only.
 
 ## Modules
 
@@ -17,7 +17,14 @@ The package is `backend/app/research/airportvisionnet/v1/`. Production code unde
 | `supervision.py` | Verified-negative and ignore masks |
 | `losses.py` | Quality focal, distribution focal, GIoU, reference alignment |
 | `decode.py` | The shared score, retention, NMS, letterbox invert |
-| `preprocessing.py` | Letterbox and pad rectangles. No grayscale or frame difference |
+| `preprocessing.py` | Letterbox and pad rectangles |
+| `imaging/` | Grayscale, histogram, filters, Sobel, Canny, morphology, components |
+| `motion/` | Frame difference, background models, affine camera motion, Lucas-Kanade flow |
+| `spatial_features.py` | Aligned evidence bundle and coordinate maps. Not concatenated into the detector |
+| `temporal.py` | Optional causal gated fusion. Not called by `forward` |
+| `tracking/` | Kalman tracker and Hungarian association. Not production ByteTrack |
+| `scene/` | Configured polygons, homography application, activity labels |
+| `pipeline.py` | Classical chain. `detections` stays `None` |
 | `initialization.py` | Foreground prior and distance-bin prior |
 | `registry.py` | `build("base" \| "large" \| "xl")` and `toy_config()` |
 | `diagnostics.py` | Assignment counts and reasons |
@@ -55,14 +62,16 @@ From `backend`, with the project virtualenv:
 .\.venv\Scripts\python -m pytest tests/test_airportvisionnet_v1.py
 ```
 
-The file checks configuration rejection, P2–P5 shapes, fusion normalization, distributional round-trip, refusal to clamp an illegal bin, half-cell assignment, task-aligned preference for overlap, partial-label ignore, full-image padding, empty-image negatives, outside-canvas and unrepresentable diagnostics, collision counting, a finite synthetic loss, gradients into the class head, the distance head, and the stem without an optimizer step, activation checkpointing, checkpoint round-trip, score identity with `sigmoid`, separation of the 0.05 filter from unthresholded retention, the training lock, the refusal of a future module, an unchanged production head count, and the three profile parameter counts. Sixteen tests passed in that run.
+`tests/test_airportvisionnet_v1.py` checks the detector contracts. `tests/test_airportvisionnet_v1_systems.py` checks vectorized assignment, collisions, FP32 geometry under FP16 inputs, background strategies, letterbox decoding, image processing, motion, flow, temporal fusion, Kalman prediction, association, zones, activity uncertainty, the classical pipeline, and the training lock. Both files use synthetic tensors. Twenty-six tests passed. No optimizer step was run.
 
 Profile forwards in the test use a 64×64 canvas so the check stays a shape and wiring test. They are not a resolution benchmark.
 
 ## Implemented and not implemented
 
-Implemented: the three profiles, the connected forward, assignment, the four-term loss, decoding, serialization, and the lock.
+Implemented: the three RGB profiles, assignment, the four-term loss, decoding, serialization, the lock, and the classical vision, motion, temporal, tracking, and zone modules described in `airportvisionnet-v1.0-vision.md`.
 
-Not implemented, and not stubbed with invented outputs: the optimization loop, mixed-precision measurement, dataset evaluation, grayscale, frame differencing, morphology, optical flow, temporal fusion, tracking, semantic segmentation, zone polygons, and scene summaries.
+Not implemented: the optimization loop, mixed-precision measurement, dataset evaluation, and semantic segmentation. `contracts.unavailable` still raises if a caller uses the stub entry. The new modules are real functions; they are not wired into production inference.
 
-Known limits of the implemented geometry: a side longer than `reg_max * stride` pixels cannot be represented, and on P5 that limit is 1024 pixels. Such an object is reported unmatched. Assignment walks candidate cells in Python; that is correct for the synthetic tests and is not a fused kernel. Stochastic depth makes train-time forwards nondeterministic when the rate is above zero; evaluation disables it. GroupNorm is the normalization. BatchNorm is not used.
+The RGB profiles do not contain the temporal module. A `TemporalFusion` at the Base fused width (160) has 256,960 parameters, at the Large width (192) 369,792, and at the XL width (224) 503,104. Those counts are `10 C^2 + 6 C` from the 3×3 residual, the 1×1 gate, and the 1×1 motion projection. They are not added to 14,358,116, 23,449,904, or 40,880,624.
+
+Known limits: a side longer than `reg_max * stride` pixels cannot be represented, and on P5 that limit is 1024 pixels. Such an object is reported unmatched and its interior is ignore. Assignment samples a bounded candidate set and then matches that set in Python. It does not loop over every cell of a 1280-pixel map. Stochastic depth makes train-time forwards nondeterministic when the rate is above zero; evaluation disables it. GroupNorm is the normalization. BatchNorm is not used.

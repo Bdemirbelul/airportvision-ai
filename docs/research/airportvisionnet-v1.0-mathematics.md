@@ -39,7 +39,18 @@ Positive and negative terms are averaged separately. If `N+` is the number of po
 L_cls = mean_{positives} L_QFL + mean_{negatives} L_QFL
 ```
 
-If `N+ = 0` and `N- > 0`, the loss is the negative mean. If both are zero, the classification term is zero. Focal modulation keeps an easy negative, where `p` is already near 0, from dominating the mean. The separate mean keeps the count of background cells from rescaling the positive term. Both rules are in this one loss because v0.5.1 had to add them as two later patches; they are the same defect.
+If `N+ = 0` and `N- > 0`, the loss is the negative mean. If both are zero, the classification term is a zero that is still multiplied into the class, distance, and offset logits, so a fully ignored batch has a defined backward. Focal modulation keeps an easy negative, where `p` is already near 0, from dominating the mean. The separate mean keeps the count of background cells from rescaling the positive term.
+
+`background_strategy` selects one of four alternatives. They are not added together.
+
+| Strategy | Positive term | Negative term | Negative set |
+| --- | --- | --- | --- |
+| `quality_focal` (default) | QFL against the detached IoU | QFL against 0 | every verified negative |
+| `balanced` | plain BCE | the same plain BCE | every verified negative, as its own mean |
+| `hard_negative` | QFL | QFL | the hardest `hard_negative_ratio * max(N+, 1)` cells |
+| `focal_background` | plain BCE against the IoU | QFL against 0 | every verified negative |
+
+The default remains quality focal loss. The other three are present for a later controlled comparison. A future trainer must pick one.
 
 ## Reference and distribution
 
@@ -109,7 +120,7 @@ with `α = 1`, `β = 6`, and both factors detached. "Informative" means the best
 1 / (1 + ||cell_center - object_center|| / stride)
 ```
 
-The top 8 cells per object are eligible. Greedy selection gives a cell to the higher score and counts the rejected claim as a collision.
+Ordinary candidates are a scale-aware center sample of at most `candidate_budget` locations, not every cell of the feature map. A half-cell candidate is added only for an object that has no ordinary representable cell. The top 8 cells per object are eligible. Greedy selection gives a cell to the higher score. A rejected claim is a collision, and the losing object is offered its next free cell. If that object still has no cell, the report names the collision. Grid coordinates, expected bins, box construction, IoU, and this score are computed in FP32. A cast from FP16 or BF16 features keeps the gradient.
 
 ## Fusion
 
@@ -129,6 +140,8 @@ A cell is exactly one of:
 | --- | --- |
 | Assigned foreground | detached IoU on that class, 0 on other supervised classes |
 | Verified negative | 0 on every supervised class |
-| Ignore, pad, or unknown | no term |
+| Ignore, pad, unknown, or unselected object interior | no term |
 
-Incomplete annotations stay in the third row. They are not written as zeros.
+Incomplete annotations stay in the third row. They are not written as zeros. A cell inside a supervised box is ignore unless it was selected as a positive, so an unassigned object is not turned into background.
+
+Image-processing, optical-flow, tracking, and zone equations are in `airportvisionnet-v1.0-vision.md`. They are not terms in `L`.

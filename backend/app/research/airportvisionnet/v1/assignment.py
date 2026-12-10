@@ -1,23 +1,27 @@
-"""Adaptive assignment.
+"""Vectorized adaptive assignment.
 
-Matching scores may use detached predictions. The selected cells are discrete,
-so the match itself does not carry a gradient. A ground-truth box whose center
-lies outside the canvas, or whose sides do not fit any level's bins, is
-reported and left unmatched. Distances are never clamped into range.
+Ordinary positives are cells whose centers lie in a scale-aware region around
+the object center and inside the ground-truth box. A half-cell offset is used
+only when no cell center can represent the object. Matching scores may use
+detached predictions. The selected cells are discrete, so the match itself
+does not carry a gradient.
 
-At random initialization predicted overlap is unreliable. Geometry is the
-fallback until the best candidate IoU reaches ``min_predicted_iou``.
+Candidate locations are a bounded sample around each object. The routine does
+not allocate a ground-truth by full-grid tensor and does not synchronize once
+per cell. Distances outside ``[0, reg_max]`` are reported and left unmatched.
+They are never clamped into range.
 """
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 
 import torch
 
 from app.research.airportvisionnet.v1.config import SIZE_RANGES, STRIDES, ModelConfig
 from app.research.airportvisionnet.v1.diagnostics import AssignmentReport
-from app.research.airportvisionnet.v1.geometry import box_iou, level_centers, representable, sides_from_reference
+from app.research.airportvisionnet.v1.geometry import aligned_iou, sides_representable
 from app.research.airportvisionnet.v1.supervision import centers_inside, compose_ignore
 
 
@@ -34,21 +38,149 @@ class LevelTarget:
 
 
 @dataclass
-class _Candidate:
+class _Record:
     score: float
     gt: int
     level: int
     row: int
     col: int
-    offset: torch.Tensor
-    distance: torch.Tensor
-    box: torch.Tensor
+    offset_x: float
+    offset_y: float
+    sides: tuple[float, float, float, float]
     fallback: bool
 
 
-def _nearest(center: float, stride: int, limit: int) -> int:
-    index = int(round(center / stride - 0.5))
-    return min(max(index, 0), limit - 1)
+def _sample_axes(budget: int, device: torch.device) -> tuple[torch.Tensor, torch.Tensor]:
+    side = max(1, int(math.ceil(math.sqrt(budget))))
+    axis = torch.linspace(-1.0, 1.0, side, device=device, dtype=torch.float32)
+    gy, gx = torch.meshgrid(axis, axis, indexing="ij")
+    gx = gx.reshape(-1)[:budget]
+    gy = gy.reshape(-1)[:budget]
+    if gx.numel() < budget:
+        pad = budget - int(gx.numel())
+        gx = torch.cat((gx, gx.new_zeros(pad)))
+        gy = torch.cat((gy, gy.new_zeros(pad)))
+    return gx, gy
+
+
+def _ordinary_candidates(
+    boxes: torch.Tensor,
+    stride: int,
+    rows: int,
+    cols: int,
+    reg_max: int,
+    radius_strides: float,
+    center_fraction: float,
+    budget: int,
+) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
+    """Return row, col, valid, sides ``(N, K, 4)``, and center distance ``(N, K)``."""
+    device = boxes.device
+    count = int(boxes.shape[0])
+    gx, gy = _sample_axes(budget, device)
+    cx = (boxes[:, 0] + boxes[:, 2]) * 0.5
+    cy = (boxes[:, 1] + boxes[:, 3]) * 0.5
+    width = (boxes[:, 2] - boxes[:, 0]).clamp(min=0)
+    height = (boxes[:, 3] - boxes[:, 1]).clamp(min=0)
+    radius = torch.maximum(
+        torch.full((count,), float(radius_strides) * stride, device=device, dtype=torch.float32),
+        torch.minimum(width, height) * float(center_fraction),
+    )
+    radius = torch.minimum(radius, (0.5 * torch.maximum(width, height)).clamp(min=1.0))
+    sample_x = cx[:, None] + gx.view(1, -1) * radius[:, None]
+    sample_y = cy[:, None] + gy.view(1, -1) * radius[:, None]
+    col = torch.div(sample_x, stride, rounding_mode="floor").long()
+    row = torch.div(sample_y, stride, rounding_mode="floor").long()
+    cell_x = (col.to(torch.float32) + 0.5) * stride
+    cell_y = (row.to(torch.float32) + 0.5) * stride
+    on_map = (row >= 0) & (col >= 0) & (row < rows) & (col < cols)
+    inside = (
+        (cell_x >= boxes[:, None, 0])
+        & (cell_x <= boxes[:, None, 2])
+        & (cell_y >= boxes[:, None, 1])
+        & (cell_y <= boxes[:, None, 3])
+    )
+    sides = torch.stack(
+        (
+            (cell_x - boxes[:, None, 0]) / stride,
+            (cell_y - boxes[:, None, 1]) / stride,
+            (boxes[:, None, 2] - cell_x) / stride,
+            (boxes[:, None, 3] - cell_y) / stride,
+        ),
+        dim=-1,
+    )
+    distance = torch.sqrt((cell_x - cx[:, None]) ** 2 + (cell_y - cy[:, None]) ** 2)
+    valid = on_map & inside & sides_representable(sides, reg_max) & (distance <= radius[:, None] + stride * 0.51)
+    return row, col, valid, sides, distance
+
+
+def _fallback_candidates(
+    boxes: torch.Tensor,
+    stride: int,
+    rows: int,
+    cols: int,
+    reg_max: int,
+    image_size: tuple[int, int],
+) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
+    """Nearest cell with a half-cell residual. Valid only when the center is on the canvas."""
+    height, width = image_size
+    cx = (boxes[:, 0] + boxes[:, 2]) * 0.5
+    cy = (boxes[:, 1] + boxes[:, 3]) * 0.5
+    on_canvas = (cx >= 0) & (cy >= 0) & (cx < width) & (cy < height)
+    col = torch.round(cx / stride - 0.5).long().clamp(0, cols - 1)
+    row = torch.round(cy / stride - 0.5).long().clamp(0, rows - 1)
+    cell_x = (col.to(torch.float32) + 0.5) * stride
+    cell_y = (row.to(torch.float32) + 0.5) * stride
+    delta_x = (cx - cell_x) / stride
+    delta_y = (cy - cell_y) / stride
+    half = (delta_x.abs() <= 0.5 + 1.0e-4) & (delta_y.abs() <= 0.5 + 1.0e-4)
+    sides = torch.stack(
+        (
+            (cx - boxes[:, 0]) / stride,
+            (cy - boxes[:, 1]) / stride,
+            (boxes[:, 2] - cx) / stride,
+            (boxes[:, 3] - cy) / stride,
+        ),
+        dim=-1,
+    )
+    valid = on_canvas & half & sides_representable(sides, reg_max)
+    offset = torch.stack((delta_x, delta_y), dim=-1)
+    return row, col, valid, sides, offset
+
+
+def _task_scores(
+    predictions: dict[str, list[torch.Tensor]],
+    level: int,
+    labels: torch.Tensor,
+    row: torch.Tensor,
+    col: torch.Tensor,
+    valid: torch.Tensor,
+    boxes: torch.Tensor,
+    alpha: float,
+    beta: float,
+) -> tuple[torch.Tensor, torch.Tensor]:
+    pred_boxes = predictions["boxes"][level].detach().float()
+    pred_scores = predictions["scores"][level].detach().float()
+    rows = row.clamp(0, pred_boxes.shape[-2] - 1)
+    cols = col.clamp(0, pred_boxes.shape[-1] - 1)
+    gathered = pred_boxes[:, rows, cols].permute(1, 2, 0).reshape(-1, 4)
+    truth = boxes[:, None, :].expand(-1, row.shape[1], 4).reshape(-1, 4)
+    overlap = aligned_iou(gathered, truth).view(row.shape)
+    class_index = labels.long().clamp(0, pred_scores.shape[0] - 1)
+    probability = pred_scores[class_index[:, None], rows, cols]
+    score = probability.clamp(min=1.0e-6).pow(alpha) * overlap.clamp(min=1.0e-6).pow(beta)
+    best = torch.where(valid, overlap, overlap.new_zeros(())).amax(dim=1)
+    return score, best
+
+
+def _paint_ignore(levels: list[LevelTarget], boxes: torch.Tensor) -> None:
+    for level in levels:
+        grid_y = (torch.arange(level.positive.shape[0], device=boxes.device, dtype=torch.float32) + 0.5) * level.stride
+        grid_x = (torch.arange(level.positive.shape[1], device=boxes.device, dtype=torch.float32) + 0.5) * level.stride
+        yy, xx = torch.meshgrid(grid_y, grid_x, indexing="ij")
+        for box in boxes:
+            inside = (xx >= box[0]) & (xx <= box[2]) & (yy >= box[1]) & (yy <= box[3])
+            level.ignore = level.ignore | inside
+        level.ignore = level.ignore & ~level.positive
 
 
 def assign_image(
@@ -62,136 +194,255 @@ def assign_image(
 ) -> tuple[list[LevelTarget], AssignmentReport]:
     height, width = image_size
     device = boxes.device if boxes.numel() else supervised.device
-    dtype = torch.float32
+    boxes = boxes.to(device=device, dtype=torch.float32)
+    labels = labels.to(device=device)
+    supervised = supervised.to(device=device, dtype=torch.bool)
     report = AssignmentReport(objects=int(boxes.shape[0]) if boxes.ndim == 2 else 0)
-    ignore_regions = compose_ignore(ignore_boxes.to(device=device), boxes, labels, supervised)
+    ignore_regions = compose_ignore(ignore_boxes.to(device=device, dtype=torch.float32), boxes, labels, supervised)
     levels: list[LevelTarget] = []
-    grids: list[tuple[torch.Tensor, torch.Tensor]] = []
+    shapes: list[tuple[int, int]] = []
     for stride in STRIDES:
-        grid_y, grid_x = level_centers(stride, height, width, device, dtype)
-        rows, cols = grid_y.shape
-        ignore = centers_inside(torch.stack((grid_x.reshape(-1), grid_y.reshape(-1)), dim=1), ignore_regions.to(device=device)).reshape(rows, cols)
+        rows, cols = height // stride, width // stride
+        ys = (torch.arange(rows, device=device, dtype=torch.float32) + 0.5) * stride
+        xs = (torch.arange(cols, device=device, dtype=torch.float32) + 0.5) * stride
+        yy, xx = torch.meshgrid(ys, xs, indexing="ij")
+        centers = torch.stack((xx.reshape(-1), yy.reshape(-1)), dim=1)
+        ignore = centers_inside(centers, ignore_regions).reshape(rows, cols)
+        shapes.append((rows, cols))
         levels.append(
             LevelTarget(
                 stride=stride,
                 positive=torch.zeros(rows, cols, dtype=torch.bool, device=device),
                 ignore=ignore,
                 label=torch.zeros(rows, cols, dtype=torch.long, device=device),
-                box=torch.zeros(4, rows, cols, dtype=dtype, device=device),
-                distance=torch.zeros(4, rows, cols, dtype=dtype, device=device),
-                offset=torch.zeros(2, rows, cols, dtype=dtype, device=device),
-                supervised=supervised.to(device=device),
+                box=torch.zeros(4, rows, cols, dtype=torch.float32, device=device),
+                distance=torch.zeros(4, rows, cols, dtype=torch.float32, device=device),
+                offset=torch.zeros(2, rows, cols, dtype=torch.float32, device=device),
+                supervised=supervised,
             )
         )
-        grids.append((grid_y, grid_x))
+    if boxes.ndim != 2 or boxes.shape[0] == 0:
+        return levels, report
 
-    candidates: list[_Candidate] = []
-    pred_boxes = None
-    pred_probs = None
-    if predictions is not None:
-        pred_boxes = [item.detach() for item in predictions["boxes"]]
-        pred_probs = [item.detach() for item in predictions["scores"]]
+    label_list = [int(value) for value in labels.detach().cpu().tolist()]
+    supervised_list = [bool(value) for value in supervised.detach().cpu().tolist()]
+    active = [
+        index
+        for index, label in enumerate(label_list)
+        if 0 <= label < len(supervised_list) and supervised_list[label]
+    ]
+    if not active:
+        return levels, report
+    active_index = torch.tensor(active, device=device, dtype=torch.long)
+    active_boxes = boxes[active_index]
+    active_labels = labels[active_index]
+    cx = (active_boxes[:, 0] + active_boxes[:, 2]) * 0.5
+    cy = (active_boxes[:, 1] + active_boxes[:, 3]) * 0.5
+    outside = (cx < 0) | (cy < 0) | (cx >= width) | (cy >= height)
+    report.outside_canvas = int(outside.sum())
+    for index in torch.nonzero(outside, as_tuple=False).flatten().tolist():
+        report.reasons.append(f"object {active[int(index)]} has its center outside the canvas")
 
-    for gt_index in range(report.objects):
-        box = boxes[gt_index].to(dtype=dtype)
-        label = int(labels[gt_index].item())
-        if not bool(supervised[label]):
+    size = torch.maximum(active_boxes[:, 2] - active_boxes[:, 0], active_boxes[:, 3] - active_boxes[:, 1])
+    preferred = torch.zeros(active_boxes.shape[0], dtype=torch.long, device=device)
+    for level_index, (low, high) in enumerate(SIZE_RANGES):
+        preferred = torch.where((size > low) & (size <= high), torch.full_like(preferred, level_index), preferred)
+
+    ordinary_valid: list[torch.Tensor] = []
+    ordinary_pack: list[tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]] = []
+    for level_index, stride in enumerate(STRIDES):
+        rows, cols = shapes[level_index]
+        row, col, valid, sides, distance = _ordinary_candidates(
+            active_boxes,
+            stride,
+            rows,
+            cols,
+            config.reg_max,
+            config.center_radius,
+            config.center_fraction,
+            config.candidate_budget,
+        )
+        valid = valid & ~outside[:, None]
+        ordinary_valid.append(valid)
+        ordinary_pack.append((row, col, sides, distance))
+    covered = torch.stack([item.any(dim=1) for item in ordinary_valid], dim=1).any(dim=1)
+
+    level_geometry = []
+    level_task: list[tuple[torch.Tensor, torch.Tensor] | None] = []
+    global_best = torch.zeros(active_boxes.shape[0], device=device)
+    for level_index, stride in enumerate(STRIDES):
+        row, col, sides, distance = ordinary_pack[level_index]
+        valid = ordinary_valid[level_index]
+        geometric = 1.0 / (1.0 + distance / stride)
+        geometric = geometric + (preferred == level_index).to(geometric.dtype)[:, None] * 0.01
+        level_geometry.append(geometric)
+        if predictions is None:
+            level_task.append(None)
             continue
-        center_x = float((box[0] + box[2]) * 0.5)
-        center_y = float((box[1] + box[3]) * 0.5)
-        if center_x < 0 or center_y < 0 or center_x >= width or center_y >= height:
-            report.outside_canvas += 1
-            report.unmatched += 1
-            report.reasons.append(f"object {gt_index} center is outside the canvas")
+        task, best = _task_scores(
+            predictions,
+            level_index,
+            active_labels,
+            row,
+            col,
+            valid,
+            active_boxes,
+            config.assign_alpha,
+            config.assign_beta,
+        )
+        level_task.append((task, best))
+        global_best = torch.maximum(global_best, best)
+    records: list[_Record] = []
+    seen: set[tuple[int, int, int, int]] = set()
+    for level_index, stride in enumerate(STRIDES):
+        row, col, sides, distance = ordinary_pack[level_index]
+        valid = ordinary_valid[level_index]
+        geometric = level_geometry[level_index]
+        if predictions is None or level_task[level_index] is None:
+            score = geometric
+        else:
+            task, _best = level_task[level_index]
+            object_uses_task = global_best >= config.min_predicted_iou
+            score = torch.where(object_uses_task[:, None], task, geometric)
+        score = score.masked_fill(~valid, -1.0)
+        pool = min(config.assign_pool, int(score.shape[1]))
+        top_score, top_slot = torch.topk(score, pool, dim=1)
+        keep = top_score > -0.5
+        gt_i, slot_i = torch.nonzero(keep, as_tuple=True)
+        if gt_i.numel() == 0:
             continue
-        max_side = float(max(box[2] - box[0], box[3] - box[1]))
-        preferred = [index for index, (low, high) in enumerate(SIZE_RANGES) if low < max_side <= high or (index == 0 and max_side <= high)]
-        gathered: list[_Candidate] = []
-        for level, stride in enumerate(STRIDES):
-            grid_y, grid_x = grids[level]
-            rows, cols = grid_y.shape
-            nearest_row = _nearest(center_y, stride, rows)
-            nearest_col = _nearest(center_x, stride, cols)
-            radius = config.center_radius * stride
-            for row in range(rows):
-                for col in range(cols):
-                    cell_x = float(grid_x[row, col])
-                    cell_y = float(grid_y[row, col])
-                    delta_x = (center_x - cell_x) / stride
-                    delta_y = (center_y - cell_y) / stride
-                    inside = bool(box[0] <= cell_x < box[2] and box[1] <= cell_y < box[3])
-                    near = (cell_x - center_x) ** 2 + (cell_y - center_y) ** 2 <= radius ** 2
-                    half_cell = abs(delta_x) <= 0.5 + 1e-4 and abs(delta_y) <= 0.5 + 1e-4
-                    is_nearest = row == nearest_row and col == nearest_col
-                    if not (inside or (near and half_cell) or is_nearest):
-                        continue
-                    if not half_cell:
-                        continue
-                    sides_center = sides_from_reference(box, box.new_tensor(center_x), box.new_tensor(center_y), stride)
-                    sides_cell = sides_from_reference(box, box.new_tensor(cell_x), box.new_tensor(cell_y), stride)
-                    if inside and representable(sides_cell, config.reg_max):
-                        offset = torch.zeros(2, dtype=dtype)
-                        sides = sides_cell
-                        fallback = False
-                    elif representable(sides_center, config.reg_max):
-                        offset = torch.tensor([delta_x, delta_y], dtype=dtype)
-                        sides = sides_center
-                        fallback = True
-                    else:
-                        continue
-                    distance = (cell_x - center_x) ** 2 + (cell_y - center_y) ** 2
-                    geometric = 1.0 / (1.0 + distance ** 0.5 / stride)
-                    gathered.append(
-                        _Candidate(geometric, gt_index, level, row, col, offset, sides, box, fallback)
+        chosen_slot = top_slot[gt_i, slot_i]
+        chosen_row = row[gt_i, chosen_slot]
+        chosen_col = col[gt_i, chosen_slot]
+        chosen_sides = sides[gt_i, chosen_slot]
+        chosen_score = top_score[gt_i, slot_i]
+        gt_cpu = gt_i.detach().cpu().tolist()
+        row_cpu = chosen_row.detach().cpu().tolist()
+        col_cpu = chosen_col.detach().cpu().tolist()
+        score_cpu = chosen_score.detach().cpu().tolist()
+        sides_cpu = chosen_sides.detach().cpu().tolist()
+        for local_gt, cell_row, cell_col, cell_score, cell_sides in zip(gt_cpu, row_cpu, col_cpu, score_cpu, sides_cpu):
+            key = (int(local_gt), level_index, int(cell_row), int(cell_col))
+            if key in seen:
+                continue
+            seen.add(key)
+            records.append(
+                _Record(
+                    score=float(cell_score),
+                    gt=int(local_gt),
+                    level=level_index,
+                    row=int(cell_row),
+                    col=int(cell_col),
+                    offset_x=0.0,
+                    offset_y=0.0,
+                    sides=(float(cell_sides[0]), float(cell_sides[1]), float(cell_sides[2]), float(cell_sides[3])),
+                    fallback=False,
+                )
+            )
+
+    need_fallback = (~covered) & (~outside)
+    if bool(need_fallback.any()):
+        fallback_boxes = active_boxes
+        any_fallback = torch.zeros(active_boxes.shape[0], dtype=torch.bool, device=device)
+        for level_index, stride in enumerate(STRIDES):
+            rows, cols = shapes[level_index]
+            row, col, valid, sides, offset = _fallback_candidates(
+                fallback_boxes, stride, rows, cols, config.reg_max, image_size
+            )
+            valid = valid & need_fallback & ~any_fallback
+            any_fallback = any_fallback | valid
+            if not bool(valid.any()):
+                continue
+            local = torch.nonzero(valid, as_tuple=False).flatten()
+            distance = torch.sqrt(offset[local, 0] ** 2 + offset[local, 1] ** 2) * stride
+            geometric = 1.0 / (1.0 + distance / stride)
+            for cursor, local_gt in enumerate(local.detach().cpu().tolist()):
+                key = (int(local_gt), level_index, int(row[local_gt]), int(col[local_gt]))
+                if key in seen:
+                    continue
+                seen.add(key)
+                side = sides[int(local_gt)].detach().cpu().tolist()
+                records.append(
+                    _Record(
+                        score=float(geometric[cursor]),
+                        gt=int(local_gt),
+                        level=level_index,
+                        row=int(row[local_gt]),
+                        col=int(col[local_gt]),
+                        offset_x=float(offset[int(local_gt), 0]),
+                        offset_y=float(offset[int(local_gt), 1]),
+                        sides=(float(side[0]), float(side[1]), float(side[2]), float(side[3])),
+                        fallback=True,
                     )
-        if not gathered:
-            report.unrepresentable += 1
-            report.unmatched += 1
-            report.reasons.append(f"object {gt_index} does not fit the distance bins on any level")
-            continue
-        usable = [item for item in gathered if item.level in preferred] or gathered
-        if pred_boxes is not None and pred_probs is not None:
-            scored: list[_Candidate] = []
-            best_iou = 0.0
-            for item in usable:
-                predicted = pred_boxes[item.level][:, item.row, item.col].reshape(1, 4)
-                overlap = float(box_iou(predicted, item.box.reshape(1, 4))[0, 0])
-                best_iou = max(best_iou, overlap)
-                probability = float(pred_probs[item.level][label, item.row, item.col])
-                aligned = (max(probability, 0.0) ** config.assign_alpha) * (max(overlap, 0.0) ** config.assign_beta)
-                scored.append(_Candidate(aligned, item.gt, item.level, item.row, item.col, item.offset, item.distance, item.box, item.fallback))
-            if best_iou >= config.min_predicted_iou:
-                usable = scored
-        usable.sort(key=lambda item: item.score, reverse=True)
-        candidates.extend(usable[: config.assign_topk * 4])
+                )
+        missing = need_fallback & ~any_fallback
+        report.unrepresentable = int(missing.sum())
+        for index in torch.nonzero(missing, as_tuple=False).flatten().tolist():
+            report.reasons.append(
+                f"object {active[int(index)]} is not representable: every side exceeds reg_max on every stride"
+            )
+    else:
+        report.unrepresentable = 0
 
-    candidates.sort(key=lambda item: item.score, reverse=True)
-    taken: set[tuple[int, int, int]] = set()
-    kept: dict[int, int] = {}
-    for item in candidates:
-        if kept.get(item.gt, 0) >= config.assign_topk:
+    by_object: list[list[_Record]] = [[] for _ in active]
+    for record in records:
+        by_object[record.gt].append(record)
+    for group in by_object:
+        group.sort(key=lambda item: (-item.score, item.level, item.row, item.col))
+        del group[config.assign_pool :]
+
+    ordered = [record for group in by_object for record in group]
+    ordered.sort(key=lambda item: (-item.score, item.gt, item.level, item.row, item.col))
+    taken: dict[tuple[int, int, int], int] = {}
+    counts = [0 for _ in active]
+    chosen: list[_Record] = []
+    for record in ordered:
+        if counts[record.gt] >= config.assign_topk:
             continue
-        key = (item.level, item.row, item.col)
-        if key in taken:
+        key = (record.level, record.row, record.col)
+        owner = taken.get(key)
+        if owner is not None and owner != record.gt:
             report.collisions += 1
             continue
-        taken.add(key)
-        kept[item.gt] = kept.get(item.gt, 0) + 1
-        level = levels[item.level]
-        level.positive[item.row, item.col] = True
-        level.label[item.row, item.col] = int(labels[item.gt].item())
-        level.box[:, item.row, item.col] = item.box.to(device=device)
-        level.distance[:, item.row, item.col] = item.distance.to(device=device)
-        level.offset[:, item.row, item.col] = item.offset.to(device=device)
-        level.ignore[item.row, item.col] = False
-        report.positives_per_level[item.level] += 1
-        if item.fallback:
+        if owner == record.gt:
+            continue
+        taken[key] = record.gt
+        counts[record.gt] += 1
+        chosen.append(record)
+    for local_gt, group in enumerate(by_object):
+        if counts[local_gt] > 0 or not group:
+            continue
+        reassigned = False
+        for record in group:
+            key = (record.level, record.row, record.col)
+            owner = taken.get(key)
+            if owner is None:
+                taken[key] = local_gt
+                counts[local_gt] = 1
+                chosen.append(record)
+                reassigned = True
+                break
+            if owner != local_gt:
+                report.collisions += 1
+        if not reassigned:
+            report.reasons.append(
+                f"object {active[local_gt]} had candidates but every cell was claimed by a higher-scoring object"
+            )
+
+    for record in chosen:
+        level = levels[record.level]
+        level.positive[record.row, record.col] = True
+        level.label[record.row, record.col] = active_labels[record.gt]
+        level.box[:, record.row, record.col] = active_boxes[record.gt]
+        level.distance[:, record.row, record.col] = torch.tensor(record.sides, dtype=torch.float32, device=device)
+        level.offset[0, record.row, record.col] = record.offset_x
+        level.offset[1, record.row, record.col] = record.offset_y
+        if record.fallback:
             report.fallback_cells += 1
-    placed_objects = sum(1 for gt in range(report.objects) if kept.get(gt, 0) > 0 and bool(supervised[int(labels[gt].item())]))
-    supervised_objects = sum(1 for gt in range(report.objects) if bool(supervised[int(labels[gt].item())]))
-    report.placed = placed_objects
-    already = report.outside_canvas + report.unrepresentable
-    report.unmatched = supervised_objects - placed_objects
-    if report.unmatched > already:
-        report.reasons.append(f"{report.unmatched - already} objects lost their cells to collisions or an empty candidate list")
+        report.positives_per_level[record.level] += 1
+    report.placed = sum(1 for count in counts if count > 0)
+    report.unmatched = len(active) - report.placed
+    if report.unmatched and not report.reasons:
+        report.reasons.append(f"{report.unmatched} supervised objects remained unmatched")
+    _paint_ignore(levels, active_boxes[~outside] if bool((~outside).any()) else active_boxes[:0])
     return levels, report

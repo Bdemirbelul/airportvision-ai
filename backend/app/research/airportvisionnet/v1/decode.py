@@ -1,27 +1,55 @@
 """Inference decoding.
 
-The score is the sigmoid of the classification logit. That is the same
-quantity the quality-aware focal loss trains. Candidate retention (top-k per
-level, then NMS) is separate from an operational confidence threshold. The
-threshold defaults to unset so a future AP calculation can rank low-scoring
-boxes instead of dropping them first.
+The authoritative score is the sigmoid of the classification logit. Candidate
+retention is per class, then class-aware NMS. An operational confidence
+threshold is a separate configuration from evaluation, which leaves the
+threshold unset so low-score boxes remain available for ranking.
+
+When letterbox metadata is provided, padding strips are removed before
+candidate selection. Boxes are clipped only when the selected configuration
+asks for a canvas-bounded output.
 """
 
 from __future__ import annotations
 
+from collections.abc import Sequence
+from dataclasses import dataclass
+
 import torch
 
 from app.research.airportvisionnet.v1.geometry import level_boxes
-from app.research.airportvisionnet.v1.preprocessing import Letterbox, invert_letterbox
+from app.research.airportvisionnet.v1.preprocessing import Letterbox, invert_letterbox, pad_rectangles
 from app.research.airportvisionnet.v1.supervision import centers_inside
+
+
+@dataclass(frozen=True)
+class DecodeConfig:
+    name: str
+    confidence_threshold: float | None
+    candidates_per_class: int
+    max_detections: int
+    nms_iou: float
+    class_aware: bool
+    clip_to_canvas: bool
+
+
+def operational_decode_config() -> DecodeConfig:
+    """Fixed operating point used by a deployed reader. Not the AP protocol."""
+    return DecodeConfig("operational", 0.05, 100, 100, 0.5, True, True)
+
+
+def evaluation_decode_config() -> DecodeConfig:
+    """Rank every finite candidate. The threshold stays unset on purpose."""
+    return DecodeConfig("evaluation", None, 300, 300, 0.5, True, False)
 
 
 def authoritative_score(cls_logits: torch.Tensor) -> torch.Tensor:
     """Object presence, class identity, and localization quality in one probability."""
-    return cls_logits.sigmoid()
+    return cls_logits.float().sigmoid()
 
 
-def _nms(boxes: torch.Tensor, scores: torch.Tensor, limit: float, maximum: int) -> torch.Tensor:
+def reference_nms(boxes: torch.Tensor, scores: torch.Tensor, limit: float, maximum: int) -> torch.Tensor:
+    """Greedy NMS used when torchvision is unavailable and as the correctness reference."""
     if boxes.numel() == 0:
         return torch.zeros(0, dtype=torch.long, device=boxes.device)
     order = scores.argsort(descending=True)
@@ -43,6 +71,58 @@ def _nms(boxes: torch.Tensor, scores: torch.Tensor, limit: float, maximum: int) 
     return torch.tensor(keep, dtype=torch.long, device=boxes.device)
 
 
+def suppress_overlaps(
+    boxes: torch.Tensor,
+    scores: torch.Tensor,
+    limit: float,
+    maximum: int,
+    implementation: str = "auto",
+) -> torch.Tensor:
+    """Class-agnostic NMS. ``auto`` uses torchvision and falls back to the reference."""
+    if boxes.numel() == 0:
+        return torch.zeros(0, dtype=torch.long, device=boxes.device)
+    if implementation != "reference":
+        try:
+            from torchvision.ops import nms
+
+            keep = nms(boxes.float().contiguous(), scores.float().contiguous(), float(limit))
+            return keep[:maximum]
+        except Exception:
+            if implementation == "torchvision":
+                raise
+    return reference_nms(boxes.float(), scores.float(), limit, maximum)
+
+
+def _retain(scores: torch.Tensor, labels: torch.Tensor, per_class: int, class_aware: bool) -> torch.Tensor:
+    if scores.numel() == 0:
+        return torch.zeros(0, dtype=torch.long, device=scores.device)
+    if not class_aware:
+        if scores.numel() <= per_class:
+            return torch.arange(scores.numel(), device=scores.device)
+        return torch.topk(scores, per_class).indices
+    pieces: list[torch.Tensor] = []
+    for class_id in labels.unique(sorted=True):
+        selected = torch.nonzero(labels == class_id, as_tuple=False).flatten()
+        if selected.numel() > per_class:
+            chosen = torch.topk(scores[selected], per_class).indices
+            selected = selected[chosen]
+        pieces.append(selected)
+    return torch.cat(pieces) if pieces else torch.zeros(0, dtype=torch.long, device=scores.device)
+
+
+def _frame_for_image(
+    batch_index: int,
+    batch: int,
+    letterbox: Letterbox | None,
+    letterboxes: Sequence[Letterbox | None] | None,
+) -> Letterbox | None:
+    if letterboxes is None:
+        return letterbox
+    if len(letterboxes) != batch:
+        raise ValueError("Letterbox metadata must contain one entry per image.")
+    return letterboxes[batch_index]
+
+
 def decode_detections(
     outputs: dict[str, list[torch.Tensor] | torch.Tensor],
     *,
@@ -50,18 +130,39 @@ def decode_detections(
     reg_max: int,
     confidence_threshold: float | None = None,
     candidates_per_level: int = 1000,
+    candidates_per_class: int | None = None,
     max_detections: int = 300,
     nms_iou: float = 0.5,
     class_aware: bool = True,
     ignore_regions: torch.Tensor | None = None,
     letterbox: Letterbox | None = None,
+    letterboxes: Sequence[Letterbox | None] | None = None,
+    clip_to_canvas: bool = False,
+    config: DecodeConfig | None = None,
 ) -> list[dict[str, torch.Tensor]]:
-    """Decode a batch. Boxes are on the network canvas unless ``letterbox`` is set."""
+    """Decode a batch. ``max_detections`` is applied per class after NMS, not as a global pre-NMS cap."""
+    if config is not None:
+        confidence_threshold = config.confidence_threshold
+        candidates_per_class = config.candidates_per_class
+        max_detections = config.max_detections
+        nms_iou = config.nms_iou
+        class_aware = config.class_aware
+        clip_to_canvas = config.clip_to_canvas
+    per_class = candidates_per_level if candidates_per_class is None else candidates_per_class
     cls_levels = outputs["cls_logits"]
     batch = int(cls_levels[0].shape[0])
     height, width = image_size
     decoded: list[dict[str, torch.Tensor]] = []
     for batch_index in range(batch):
+        frame = _frame_for_image(batch_index, batch, letterbox, letterboxes)
+        regions: list[torch.Tensor] = []
+        if ignore_regions is not None and ignore_regions.numel():
+            regions.append(ignore_regions.to(dtype=torch.float32))
+        if frame is not None:
+            pads = pad_rectangles(frame)
+            if pads.numel():
+                regions.append(pads)
+        region_tensor = torch.cat(regions, dim=0) if regions else None
         pieces_boxes: list[torch.Tensor] = []
         pieces_scores: list[torch.Tensor] = []
         pieces_labels: list[torch.Tensor] = []
@@ -78,17 +179,22 @@ def decode_detections(
             flat_scores = scores.permute(1, 2, 0).reshape(-1)
             flat_boxes = boxes[0].permute(1, 2, 0).reshape(rows * cols, 1, 4).expand(rows * cols, classes, 4).reshape(-1, 4)
             labels = torch.arange(classes, device=scores.device).view(1, 1, classes).expand(rows, cols, classes).reshape(-1)
-            valid = torch.isfinite(flat_boxes).all(dim=1) & (flat_boxes[:, 2] > flat_boxes[:, 0]) & (flat_boxes[:, 3] > flat_boxes[:, 1])
+            valid = (
+                torch.isfinite(flat_boxes).all(dim=1)
+                & torch.isfinite(flat_scores)
+                & (flat_boxes[:, 2] > flat_boxes[:, 0])
+                & (flat_boxes[:, 3] > flat_boxes[:, 1])
+            )
             if confidence_threshold is not None:
                 valid = valid & (flat_scores >= confidence_threshold)
-            if ignore_regions is not None and ignore_regions.numel():
+            if region_tensor is not None and region_tensor.numel():
                 centers = torch.stack(((flat_boxes[:, 0] + flat_boxes[:, 2]) * 0.5, (flat_boxes[:, 1] + flat_boxes[:, 3]) * 0.5), dim=1)
-                valid = valid & ~centers_inside(centers, ignore_regions.to(device=centers.device))
+                valid = valid & ~centers_inside(centers, region_tensor.to(device=centers.device))
             flat_boxes = flat_boxes[valid]
             flat_scores = flat_scores[valid]
             labels = labels[valid]
-            if flat_scores.numel() > candidates_per_level:
-                chosen = torch.topk(flat_scores, candidates_per_level).indices
+            if flat_scores.numel():
+                chosen = _retain(flat_scores, labels, per_class, class_aware)
                 flat_boxes = flat_boxes[chosen]
                 flat_scores = flat_scores[chosen]
                 labels = labels[chosen]
@@ -103,25 +209,41 @@ def decode_detections(
             boxes = torch.zeros((0, 4))
             scores = torch.zeros(0)
             labels = torch.zeros(0, dtype=torch.long)
-        if class_aware and labels.numel():
+        if labels.numel() and class_aware:
             kept_boxes = []
             kept_scores = []
             kept_labels = []
-            for class_id in labels.unique():
+            for class_id in labels.unique(sorted=True):
                 selected = labels == class_id
-                keep = _nms(boxes[selected], scores[selected], nms_iou, max_detections)
+                keep = suppress_overlaps(boxes[selected], scores[selected], nms_iou, max_detections)
                 kept_boxes.append(boxes[selected][keep])
                 kept_scores.append(scores[selected][keep])
                 kept_labels.append(labels[selected][keep])
-            boxes = torch.cat(kept_boxes, dim=0)
-            scores = torch.cat(kept_scores, dim=0)
-            labels = torch.cat(kept_labels, dim=0)
-            order = scores.argsort(descending=True)[:max_detections]
+            boxes = torch.cat(kept_boxes, dim=0) if kept_boxes else boxes[:0]
+            scores = torch.cat(kept_scores, dim=0) if kept_scores else scores[:0]
+            labels = torch.cat(kept_labels, dim=0) if kept_labels else labels[:0]
+            order = scores.argsort(descending=True)
             boxes, scores, labels = boxes[order], scores[order], labels[order]
-        else:
-            keep = _nms(boxes, scores, nms_iou, max_detections)
+        elif labels.numel():
+            keep = suppress_overlaps(boxes, scores, nms_iou, max_detections)
             boxes, scores, labels = boxes[keep], scores[keep], labels[keep]
-        if letterbox is not None and boxes.numel():
-            boxes = invert_letterbox(boxes, letterbox)
-        decoded.append({"boxes": boxes, "scores": scores, "labels": labels, "canvas": torch.tensor([height, width])})
+        if clip_to_canvas and boxes.numel():
+            boxes = boxes.clone()
+            boxes[:, 0].clamp_(0, width)
+            boxes[:, 2].clamp_(0, width)
+            boxes[:, 1].clamp_(0, height)
+            boxes[:, 3].clamp_(0, height)
+        coordinate = "canvas"
+        if frame is not None and boxes.numel():
+            boxes = invert_letterbox(boxes, frame)
+            coordinate = "source"
+        decoded.append(
+            {
+                "boxes": boxes,
+                "scores": scores,
+                "labels": labels,
+                "canvas": torch.tensor([height, width]),
+                "coordinate_system": torch.tensor(0 if coordinate == "canvas" else 1),
+            }
+        )
     return decoded

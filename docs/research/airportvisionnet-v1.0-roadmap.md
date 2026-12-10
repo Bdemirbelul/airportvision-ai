@@ -8,31 +8,41 @@ Authorization, when it exists, is still a code switch. `python -m app.research.a
 
 ## What is implemented
 
-- Base, Large, and XL profiles of one detector, in `backend/app/research/airportvisionnet/v1/`.
-- Strides 4, 8, 16, and 32, bidirectional fusion, distributional boxes, half-cell references, task-aligned assignment with a geometric fallback, and one quality-aware classification score.
-- Synthetic tests in `backend/tests/test_airportvisionnet_v1.py`.
+- Base, Large, and XL RGB profiles, in `backend/app/research/airportvisionnet/v1/`. Their parameter counts are unchanged by the temporal module.
+- Strides 4, 8, 16, and 32, bidirectional fusion, distributional boxes, scale-aware center assignment with a half-cell fallback, task-aligned matching, and one classification score.
+- FP32 geometry under FP16 or BF16 feature tensors, four mutually exclusive background strategies, and class-aware decoding with a torchvision NMS path and a reference fallback.
+- Classical image processing, frame differencing, background models, affine camera-motion estimation, Lucas-Kanade flow, an optional causal temporal branch, a research Kalman tracker, and configured zone geometry. Equations and tensor contracts are in `airportvisionnet-v1.0-vision.md`.
+- Synthetic tests in `backend/tests/test_airportvisionnet_v1.py` and `backend/tests/test_airportvisionnet_v1_systems.py`.
 
 ## What is not implemented
 
 - The training loop, mixed-precision measurement, and any checkpoint produced by optimization.
-- Grayscale conversion, frame differencing, morphology, optical flow, temporal fusion, tracking, segmentation, airport-zone geometry, and scene intelligence. Those names are protocols in `contracts.py`. Calling `unavailable` raises. The detector does not depend on motion.
-- Production deployment. The production detector and the v0.2–v0.5.1 research stacks are unchanged.
+- Semantic segmentation.
+- A neural optical-flow network. Flow is classical Lucas-Kanade and does not load pretrained weights.
+- Replacement of production ByteTrack. The research tracker is a separate module.
+
+The RGB detector does not require motion. A stationary aircraft is still a box. The classical pipeline does not emit neural detections.
 
 ## Measured parameter counts
 
 These are instantiations, not trained models.
 
-| Profile | Parameters |
+| Module | Parameters |
 | --- | ---: |
-| Base | 14,358,116 |
-| Large | 23,449,904 |
-| XL | 40,880,624 |
+| RGB Base | 14,358,116 |
+| RGB Large | 23,449,904 |
+| RGB XL | 40,880,624 |
+| TemporalFusion at 160 channels | 256,960 |
+| TemporalFusion at 192 channels | 369,792 |
+| TemporalFusion at 224 channels | 503,104 |
 
-Input resolutions 640, 960, and 1280 are valid contracts. Their VRAM, throughput, and latency have not been measured. Do not invent those numbers.
+The temporal counts are not included in the RGB rows. Input resolutions 640, 960, and 1280 are valid contracts. Their VRAM, throughput, and latency have not been measured. Do not invent those numbers.
 
 ## Order of later work
 
 1. Wait for an explicit training authorization from the project owner.
-2. Add the training loop behind the existing guard. Use the fixed loss weights already in `ModelConfig`. Do not retune them on the validation set as part of standing the loop up.
-3. Keep candidate retention separate from the operational confidence threshold. AP must rank the low-score boxes.
-4. Only after a real training run exists, measure memory and decide which profile fits the 12 GB laptop GPU. Do not resize the architecture in advance of that measurement.
+2. Add the training loop behind the existing guard. Use the fixed loss weights already in `ModelConfig`. Do not retune them on the validation set as part of standing the loop up. Start with the RGB detector alone. Leave `TemporalFusion` out of that first loop. Its gate is initialized near zero so a later run can turn it on without erasing the RGB path on the first step.
+3. Keep candidate retention separate from the operational confidence threshold. AP must rank the low-score boxes. Use `evaluation_decode_config`, not `operational_decode_config`, for that ranking.
+4. Choose one `background_strategy` before a training run. The default is `quality_focal`. Do not add the other three on top of it.
+5. Only after a real training run exists, measure memory and decide which profile fits the 12 GB laptop GPU. Do not resize the architecture in advance of that measurement.
+6. Do not report a physical aircraft speed unless a calibration or ground-plane homography was supplied with the track. Do not label a landing or a takeoff from motion alone.

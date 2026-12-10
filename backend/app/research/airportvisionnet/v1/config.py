@@ -15,6 +15,7 @@ STRIDES: tuple[int, ...] = (4, 8, 16, 32)
 # Nominal max(width, height) handled first at each stride. A box that does not
 # fit a range can still use another level when that level's bins can represent it.
 SIZE_RANGES: tuple[tuple[float, float], ...] = ((0.0, 64.0), (64.0, 128.0), (128.0, 256.0), (256.0, 1.0e9))
+BACKGROUND_STRATEGIES: tuple[str, ...] = ("quality_focal", "balanced", "hard_negative", "focal_background")
 
 
 def norm_groups(channels: int) -> int:
@@ -50,6 +51,11 @@ class ModelConfig:
     assign_alpha: float = 1.0
     assign_beta: float = 6.0
     center_radius: float = 1.5
+    center_fraction: float = 0.5
+    candidate_budget: int = 64
+    assign_pool: int = 32
+    background_strategy: str = "quality_focal"
+    hard_negative_ratio: int = 3
     min_predicted_iou: float = 0.1
     nominal_batch_size: int = 2
     gradient_accumulation_steps: int = 1
@@ -70,6 +76,15 @@ class ModelConfig:
             raise ValueError("The large-kernel size must be an odd integer of at least 3.")
         if self.expansion < 1 or self.fusion_depth < 1 or self.assign_topk < 1:
             raise ValueError("Expansion, fusion depth, and top-k must be positive.")
+        if self.candidate_budget < 1 or self.assign_pool < 1 or self.hard_negative_ratio < 1:
+            raise ValueError("Candidate budget, assignment pool, and hard-negative ratio must be positive.")
+        if not 0 < self.center_fraction <= 1:
+            raise ValueError("The center-region fraction must lie in (0, 1].")
+        if self.background_strategy not in BACKGROUND_STRATEGIES:
+            raise ValueError(
+                f"Background strategy must be one of {BACKGROUND_STRATEGIES}. "
+                "The strategies are alternatives. The default is quality_focal."
+            )
         if self.drop_path_rate < 0 or self.drop_path_rate >= 1:
             raise ValueError("Stochastic depth rate must lie in [0, 1).")
         if not 0 < self.foreground_prior < 1:

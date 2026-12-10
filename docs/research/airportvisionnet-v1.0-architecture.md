@@ -86,27 +86,32 @@ Initialization puts the class bias at `log(0.01 / 0.99)` and a small weight nois
 
 ## Assignment and masks
 
-A cell may represent a box in two ways, and neither one clamps a distance into range:
+Ordinary positives and the half-cell fallback are separate.
 
-- The cell center lies inside the box and within half a stride of the box center. The reference is the cell center and the offset target is 0.
-- The cell is the half-cell neighbor of the box center, including the case where the center falls in no cell. The offset target moves the reference onto the box center, and each component stays in `[-0.5, 0.5]`.
+An ordinary positive is a cell whose center lies inside the ground-truth box and inside a scale-aware radius around the object center. The radius is the larger of `center_radius * stride` and `center_fraction * min(width, height)`, and it is capped at half the longer side so the sample stays in the center region rather than covering the whole box. The reference is the cell center and the offset target is 0. Candidates are a bounded grid of at most `candidate_budget` samples per object per level. The matcher does not allocate a ground-truth by full-map tensor.
 
-Sides are measured from that reference in stride units. A cell is kept only when every side is inside `[0, reg_max]`. If no cell on any level can do that, the object is counted as unrepresentable and left unmatched. A center outside the canvas is counted as outside and left unmatched. The reasons are stored on `AssignmentReport`.
+A half-cell offset is used only when no ordinary cell on any stride can represent the object. The nearest cell may then carry an offset in `[-0.5, 0.5]` so the reference sits on the box center. That is the path for a box that contains no cell center.
 
-Among representable cells, the nominal size ranges are `(0, 64]`, `(64, 128]`, `(128, 256]`, and `(256, ∞)` on `max(width, height)`. If the preferred level cannot host the box, another representable level is used and the report still shows where the positives landed.
+Sides are measured from that reference in stride units. A cell is kept only when every side is inside `[0, reg_max]`. If no cell on any level can do that, the object is counted as unrepresentable, a reason is stored, and its interior is ignore rather than verified background. A center outside the canvas is counted as outside and left unmatched. If two objects want the same cell, the higher score keeps it. The other object is given its next free candidate. If none remains, the report says the cells were claimed.
 
-When predicted boxes are supplied and the best detached IoU is at least 0.1, candidates are ranked by `p^α IoU^β` with `α = 1` and `β = 6`. Otherwise the rank is geometric distance to the center. The predicted tensors are detached before the match. At most 8 cells are kept per object. A cell claimed by two objects counts as a collision and keeps the higher score.
+The nominal size ranges are `(0, 64]`, `(64, 128]`, `(128, 256]`, and `(256, ∞)` on `max(width, height)`. A small bonus prefers that level when scores would otherwise tie. Other representable levels stay eligible, which is the cross-level fallback.
 
-Ignore regions are letterbox pads, quarantine, and any box whose class is not in the supervised mask. Those cells are not negatives. A positive cell is removed from the ignore mask. An empty supervised image is all verified background.
+When predicted boxes are supplied and the best detached IoU across levels is at least 0.1, every level for that object is ranked by `p^α IoU^β` with `α = 1` and `β = 6`. Otherwise the rank is geometric distance to the center. The predicted tensors are detached before the match. At most 8 cells are kept per object.
+
+Ignore regions are letterbox pads, quarantine, unsupervised boxes, and the interior of every supervised object that was not selected as a positive. Those cells are not negatives. A positive cell is removed from the ignore mask. An empty supervised image is all verified background.
 
 ## Decoding
 
-`decode_detections` uses `level_boxes`, the same function as the loss. Scores are `authoritative_score`, the sigmoid of the class logits. Boxes that are non-finite or have a non-positive side are dropped. Optional ignore regions drop boxes whose centers fall inside them. An optional letterbox maps the surviving boxes back to the source image without clipping.
+`decode_detections` uses `level_boxes`, the same function as the loss. Scores are `authoritative_score`, the sigmoid of the class logits, computed in FP32. Boxes that are non-finite or have a non-positive side are dropped, and non-finite scores are dropped with them. Retention is the top `candidates_per_class` scores of each class at each level, so one frequent class cannot fill the list before a rare class is seen. `max_detections` is the per-class cap after NMS, not a global cap applied before NMS.
 
-`confidence_threshold` defaults to `None`. Unset, the decoder keeps the top 1000 scores per level and then runs NMS. Setting the threshold is a separate operational filter. Class-aware NMS is the default, IoU 0.5, and at most 300 boxes remain. Class-independent NMS is a flag.
+NMS uses `torchvision.ops.nms` when that operator imports, and `reference_nms` otherwise. The two agree on the synthetic overlap cases. Class-aware NMS is the default, at IoU 0.5.
 
-## What the forward does not do
+`operational_decode_config` sets the threshold to 0.05 and clips boxes to the canvas. `evaluation_decode_config` leaves the threshold unset and does not clip, so a later AP calculation can rank low scores. When letterbox metadata is passed, either as one frame or as one entry per image, padding strips are removed before retention. Inversion back to the source image happens after the optional clip and does not clip again.
 
-The detector reads one RGB tensor. It does not compute motion, flow, tracks, segments, zones, or a scene description. Those protocols live in `contracts.py` and have no implementations. A stationary aircraft is an ordinary box.
+## What the RGB forward does not do
 
-Batch size, gradient accumulation, and activation checkpointing are config fields for a future trainer. They are not a training loop. No VRAM or latency number is claimed.
+`AirportVisionNetV1.forward` reads one RGB tensor. It does not compute motion, flow, tracks, or zones, and it does not call the temporal module. Those pieces exist beside the detector. A stationary aircraft remains an ordinary box. The temporal fusion is optional, causal, and initialized so its residual is zero.
+
+Batch size, gradient accumulation, and activation checkpointing are config fields for a future trainer. They are not a training loop. No VRAM or latency number is claimed. The classical pipeline in `pipeline.py` returns `detections=None`. It does not run this network and does not present randomly initialized scores as detections.
+
+Image processing, motion, flow, temporal fusion, the research tracker, and zone geometry are specified in `airportvisionnet-v1.0-vision.md`.

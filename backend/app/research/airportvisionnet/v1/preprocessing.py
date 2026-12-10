@@ -1,7 +1,7 @@
 """Letterbox geometry for the network canvas.
 
-Grayscale conversion and frame differencing are not implemented. Those belong
-to the motion contract in ``contracts.py``. The detector consumes RGB.
+The detector consumes RGB. Grayscale conversion and frame differencing live in
+``imaging`` and ``motion`` and are not called from this module.
 """
 
 from __future__ import annotations

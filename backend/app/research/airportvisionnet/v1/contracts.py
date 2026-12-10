@@ -1,7 +1,9 @@
-"""Integration contracts for modules that are not part of this package.
+"""Protocols for modules that sit beside the RGB detector.
 
-The detector does not call these protocols. Stationary aircraft remain
-representable from a single RGB frame. None of these types produce detections.
+Implementations live in ``imaging``, ``motion``, ``temporal``, ``tracking``,
+and ``scene``. ``unavailable`` still raises. The detector does not call these
+protocols, and none of them invent neural detections. A stationary aircraft
+remains representable from a single RGB frame.
 """
 
 from __future__ import annotations

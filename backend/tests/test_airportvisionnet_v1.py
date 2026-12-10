@@ -101,7 +101,7 @@ def test_distribution_round_trip_and_rejects_clamping() -> None:
 
 def test_subcell_box_gets_a_half_cell_reference() -> None:
     config = toy_config()
-    box = torch.tensor([[10.2, 10.2, 12.0, 13.0]])
+    box = torch.tensor([[10.1, 10.1, 11.5, 11.9]])
     levels, report = assign_image(box, torch.zeros(1, dtype=torch.long), torch.zeros((0, 4)), _supervised(), (64, 64), config)
     assert report.placed == 1
     assert report.unmatched == 0

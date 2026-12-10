@@ -16,25 +16,30 @@ def level_centers(stride: int, height: int, width: int, device: torch.device, dt
         raise ValueError("Feature stride must divide the image size.")
     rows = height // stride
     cols = width // stride
-    ys = (torch.arange(rows, device=device, dtype=dtype) + 0.5) * stride
-    xs = (torch.arange(cols, device=device, dtype=dtype) + 0.5) * stride
+    if dtype not in (torch.float16, torch.bfloat16, torch.float32, torch.float64):
+        raise ValueError("Grid coordinates are generated in FP32 from a floating dtype.")
+    # Feature maps may be FP16 or BF16. Cell coordinates stay FP32 so a half-pixel
+    # offset is not quantized onto the low-precision grid.
+    ys = (torch.arange(rows, device=device, dtype=torch.float32) + 0.5) * stride
+    xs = (torch.arange(cols, device=device, dtype=torch.float32) + 0.5) * stride
     grid_y, grid_x = torch.meshgrid(ys, xs, indexing="ij")
     return grid_y, grid_x
 
 
 def expected_bins(logits: torch.Tensor, reg_max: int) -> torch.Tensor:
     """``logits`` is ``(N, 4, reg_max + 1)`` or ``(B, 4 * bins, H, W)``. Returns bin expectations."""
+    logits = logits.float()
     bins = reg_max + 1
     if logits.shape[-3] == 4 * bins and logits.ndim == 4:
         batch, _, height, width = logits.shape
         reshaped = logits.view(batch, 4, bins, height, width)
         prob = reshaped.softmax(dim=2)
-        index = torch.arange(bins, device=logits.device, dtype=logits.dtype).view(1, 1, bins, 1, 1)
+        index = torch.arange(bins, device=logits.device, dtype=torch.float32).view(1, 1, bins, 1, 1)
         return (prob * index).sum(dim=2)
     if logits.ndim != 3 or logits.shape[-1] != bins or logits.shape[-2] != 4:
         raise ValueError(f"Distance logits have shape {tuple(logits.shape)}, expected bins {bins}.")
     prob = logits.softmax(dim=-1)
-    index = torch.arange(bins, device=logits.device, dtype=logits.dtype)
+    index = torch.arange(bins, device=logits.device, dtype=torch.float32)
     return (prob * index).sum(dim=-1)
 
 
@@ -43,6 +48,8 @@ def level_boxes(distance_logits: torch.Tensor, offset_logits: torch.Tensor, stri
 
     Boxes have shape ``(B, 4, H, W)`` in pixel coordinates of the network input.
     """
+    distance_logits = distance_logits.float()
+    offset_logits = offset_logits.float()
     batch, _, height, width = distance_logits.shape
     image_h = height * stride
     image_w = width * stride
@@ -72,6 +79,8 @@ def flat_boxes(boxes: torch.Tensor) -> torch.Tensor:
 
 def box_iou(first: torch.Tensor, second: torch.Tensor) -> torch.Tensor:
     """Pairwise IoU. ``first`` is ``(N, 4)`` and ``second`` is ``(M, 4)``."""
+    first = first.float()
+    second = second.float()
     if first.numel() == 0 or second.numel() == 0:
         return first.new_zeros((first.shape[0], second.shape[0]))
     lt = torch.maximum(first[:, None, :2], second[None, :, :2])
@@ -85,6 +94,8 @@ def box_iou(first: torch.Tensor, second: torch.Tensor) -> torch.Tensor:
 
 def giou_loss(prediction: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
     """Per-box generalized IoU loss. Both arguments are ``(N, 4)``."""
+    prediction = prediction.float()
+    target = target.float()
     if prediction.numel() == 0:
         return prediction.new_zeros((0,))
     lt = torch.maximum(prediction[:, :2], target[:, :2])
@@ -102,10 +113,33 @@ def giou_loss(prediction: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
 
 def sides_from_reference(box: torch.Tensor, ref_x: torch.Tensor, ref_y: torch.Tensor, stride: int) -> torch.Tensor:
     """Left, top, right, bottom distances in bin units. Does not clamp."""
+    box = box.float()
+    ref_x = ref_x.float()
+    ref_y = ref_y.float()
     x1, y1, x2, y2 = box.unbind(-1)
     return torch.stack(((ref_x - x1) / stride, (ref_y - y1) / stride, (x2 - ref_x) / stride, (y2 - ref_y) / stride), dim=-1)
 
 
-def representable(sides: torch.Tensor, reg_max: int) -> torch.Tensor:
+def representable(sides: torch.Tensor, reg_max: int) -> bool:
     """True when every side lies in ``[0, reg_max]`` without clamping."""
     return bool(torch.isfinite(sides).all() and float(sides.min()) >= -1e-4 and float(sides.max()) <= reg_max + 1e-4)
+
+
+def sides_representable(sides: torch.Tensor, reg_max: int) -> torch.Tensor:
+    """Per-row representability. ``sides`` is ``(..., 4)`` and the result has the leading shape."""
+    finite = torch.isfinite(sides).all(dim=-1)
+    return finite & (sides >= -1.0e-4).all(dim=-1) & (sides <= reg_max + 1.0e-4).all(dim=-1)
+
+
+def aligned_iou(first: torch.Tensor, second: torch.Tensor) -> torch.Tensor:
+    """IoU of paired boxes. Both arguments are ``(N, 4)`` in FP32."""
+    first = first.float()
+    second = second.float()
+    if first.numel() == 0:
+        return first.new_zeros((0,))
+    lt = torch.maximum(first[:, :2], second[:, :2])
+    rb = torch.minimum(first[:, 2:], second[:, 2:])
+    inter = (rb - lt).clamp(min=0).prod(dim=-1)
+    area_first = (first[:, 2] - first[:, 0]).clamp(min=0) * (first[:, 3] - first[:, 1]).clamp(min=0)
+    area_second = (second[:, 2] - second[:, 0]).clamp(min=0) * (second[:, 3] - second[:, 1]).clamp(min=0)
+    return inter / (area_first + area_second - inter).clamp(min=1e-6)

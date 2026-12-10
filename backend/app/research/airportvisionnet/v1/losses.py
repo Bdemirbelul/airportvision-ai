@@ -41,22 +41,41 @@ def distribution_focal(logits: torch.Tensor, target: torch.Tensor) -> torch.Tens
     return -(left_term + right_term)
 
 
+def _connected_zero(outputs: dict[str, list[torch.Tensor] | torch.Tensor]) -> torch.Tensor:
+    """A zero that still reaches the heads, for a batch with nothing to supervise."""
+    return (
+        outputs["cls_logits"][0].float().sum()
+        + outputs["distance_logits"][0].float().sum()
+        + outputs["offset_logits"][0].float().sum()
+    ) * 0.0
+
+
 def detection_loss(
     outputs: dict[str, list[torch.Tensor] | torch.Tensor],
     targets: list[list[LevelTarget]],
     config: ModelConfig,
 ) -> dict[str, torch.Tensor | int]:
+    """One background strategy is active. The default is quality focal loss.
+
+    ``balanced`` uses plain BCE with separate positive and negative means.
+    ``hard_negative`` keeps quality focal loss and limits background to the
+    hardest cells. ``focal_background`` applies focal modulation only on
+    verified background. Object interiors, ignore regions, and unsupervised
+    classes never enter the negative set.
+    """
     device = outputs["cls_logits"][0].device
-    cls_pos = torch.zeros((), device=device)
-    cls_neg = torch.zeros((), device=device)
-    localization = torch.zeros((), device=device)
-    distribution = torch.zeros((), device=device)
-    reference = torch.zeros((), device=device)
+    strategy = config.background_strategy
+    cls_pos = torch.zeros((), device=device, dtype=torch.float32)
+    cls_neg = torch.zeros((), device=device, dtype=torch.float32)
+    localization = torch.zeros((), device=device, dtype=torch.float32)
+    distribution = torch.zeros((), device=device, dtype=torch.float32)
+    reference = torch.zeros((), device=device, dtype=torch.float32)
     positives = 0
     negatives = 0
+    hard_negatives: list[torch.Tensor] = []
     for batch_index, levels in enumerate(targets):
         for level_index, target in enumerate(levels):
-            cls_logits = outputs["cls_logits"][level_index][batch_index]
+            cls_logits = outputs["cls_logits"][level_index][batch_index].float()
             boxes, offset, _distances = level_boxes(
                 outputs["distance_logits"][level_index][batch_index : batch_index + 1],
                 outputs["offset_logits"][level_index][batch_index : batch_index + 1],
@@ -76,28 +95,44 @@ def detection_loss(
                 overlap = box_iou(predicted, truth).diag().detach()
                 soft[target.label[rows, cols], rows, cols] = overlap
                 localization = localization + giou_loss(predicted, truth).sum()
-                distance_logits = outputs["distance_logits"][level_index][batch_index]
+                distance_logits = outputs["distance_logits"][level_index][batch_index].float()
                 bins = config.reg_max + 1
                 side_logits = distance_logits.view(4, bins, *distance_logits.shape[-2:])[:, :, rows, cols]
                 side_logits = side_logits.permute(2, 0, 1).reshape(-1, bins)
                 side_target = target.distance[:, rows, cols].transpose(0, 1).reshape(-1)
                 distribution = distribution + distribution_focal(side_logits, side_target).sum()
                 reference = reference + (offset[:, rows, cols] - target.offset[:, rows, cols]).abs().sum()
-            focal = quality_focal(cls_logits, soft, config.focal_gamma)
-            positive_channel = torch.zeros_like(focal, dtype=torch.bool)
+            if strategy == "balanced":
+                positive_point = F.binary_cross_entropy_with_logits(cls_logits, soft, reduction="none")
+                negative_point = positive_point
+            elif strategy == "focal_background":
+                positive_point = F.binary_cross_entropy_with_logits(cls_logits, soft, reduction="none")
+                negative_point = quality_focal(cls_logits, torch.zeros_like(soft), config.focal_gamma)
+            else:
+                positive_point = quality_focal(cls_logits, soft, config.focal_gamma)
+                negative_point = positive_point
+            positive_channel = torch.zeros_like(positive_point, dtype=torch.bool)
             if int(positive.sum()) > 0:
                 rows, cols = positive.nonzero(as_tuple=True)
                 positive_channel[target.label[rows, cols], rows, cols] = True
             positive_channel = positive_channel & supervised.view(-1, 1, 1)
             negative_channel = supervised.view(-1, 1, 1) & ~ignore.unsqueeze(0) & ~positive_channel
             if int(positive_channel.sum()) > 0:
-                cls_pos = cls_pos + focal[positive_channel].sum()
+                cls_pos = cls_pos + positive_point[positive_channel].sum()
                 positives += int(positive_channel.sum())
-            if int(negative_channel.sum()) > 0:
-                cls_neg = cls_neg + focal[negative_channel].sum()
+            if int(negative_channel.sum()) > 0 and strategy == "hard_negative":
+                hard_negatives.append(negative_point[negative_channel])
+            elif int(negative_channel.sum()) > 0:
+                cls_neg = cls_neg + negative_point[negative_channel].sum()
                 negatives += int(negative_channel.sum())
+    if hard_negatives:
+        stacked = torch.cat(hard_negatives)
+        limit = min(int(stacked.numel()), max(config.hard_negative_ratio * max(positives, 1), 1))
+        chosen = torch.topk(stacked.detach(), limit).indices
+        cls_neg = stacked[chosen].sum()
+        negatives = limit
     if positives == 0 and negatives == 0:
-        classification = cls_pos
+        classification = _connected_zero(outputs)
     elif positives == 0:
         classification = cls_neg / negatives
     else:
@@ -117,4 +152,5 @@ def detection_loss(
         "reference": (reference.detach() / normalizer / 2.0),
         "positives": positives,
         "negatives": negatives,
+        "strategy": strategy,
     }

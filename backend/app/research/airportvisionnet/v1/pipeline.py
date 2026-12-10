@@ -13,7 +13,9 @@ from dataclasses import dataclass
 import torch
 
 from app.research.airportvisionnet.v1.motion.background import ExponentialBackground
-from app.research.airportvisionnet.v1.motion.camera import CameraMotion
+from app.research.airportvisionnet.v1.imaging.color import rgb_to_gray
+from app.research.airportvisionnet.v1.motion.camera import CameraMotion, warp_pixels
+from app.research.airportvisionnet.v1.motion.compensate import as_motion_mask, compensated_difference
 from app.research.airportvisionnet.v1.motion.difference import MotionHistory, frame_difference
 from app.research.airportvisionnet.v1.spatial_features import SpatialEvidence, build_spatial_evidence
 
@@ -49,10 +51,24 @@ class VisionPipeline:
         coordinate_system: str = "source",
     ) -> PipelineObservation:
         uncertain = False
-        if camera is not None and (camera.uncertain or not camera.accepted):
-            uncertain = True
         motion = None
-        if self.previous is not None and not uncertain:
+        if self.previous is not None and camera is not None:
+            compensated = compensated_difference(
+                frame,
+                self.previous,
+                camera,
+                timestamp=timestamp,
+                threshold=self.difference_threshold,
+            )
+            motion = as_motion_mask(compensated, coordinate_system)
+            uncertain = not compensated.reliable
+            if motion is not None:
+                self._align_background(frame, camera)
+                self.history.update(motion)
+                self.background.update(frame, motion.mask)
+            else:
+                self.background.reset()
+        elif self.previous is not None and camera is None:
             motion = frame_difference(
                 frame,
                 self.previous,
@@ -67,8 +83,6 @@ class VisionPipeline:
             self.background.update(frame, foreground)
         else:
             self.background.update(frame, None)
-            if camera is not None and uncertain:
-                uncertain = True
         evidence = build_spatial_evidence(
             frame,
             previous=self.previous,
@@ -80,3 +94,14 @@ class VisionPipeline:
         self.previous = frame.detach()
         self.previous_timestamp = timestamp
         return PipelineObservation(evidence, uncertain, None, self.background.updates)
+
+    def _align_background(self, frame: torch.Tensor, camera: CameraMotion) -> None:
+        model = self.background.background
+        if model is None or camera.matrix is None:
+            return
+        aligned, valid = warp_pixels(model, camera.matrix)
+        current = rgb_to_gray(frame)
+        if aligned.shape != current.shape:
+            self.background.reset()
+            return
+        self.background.background = torch.where(valid, aligned, current)

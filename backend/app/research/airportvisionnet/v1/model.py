@@ -25,13 +25,26 @@ class AirportVisionNetV1(nn.Module):
         self.heads = DetectionHeads(config)
         initialize(self, config)
 
-    def forward(self, images: torch.Tensor) -> dict[str, list[torch.Tensor] | torch.Tensor]:
+    def _check_images(self, images: torch.Tensor) -> None:
         if images.ndim != 4 or images.shape[1] != 3:
             raise ValueError("The detector expects an NCHW RGB batch.")
         assert_resolution_divisible(int(images.shape[-2]), int(images.shape[-1]))
-        features = self.backbone(images)
-        fused = self.neck(features)
+
+    def extract_features(self, images: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
+        """Run the backbone once. The result is P2, P3, P4, and P5."""
+        self._check_images(images)
+        return self.backbone(images)
+
+    def fuse_features(self, features: tuple[torch.Tensor, ...]) -> tuple[torch.Tensor, ...]:
+        """Bidirectional neck. Does not run the backbone again."""
+        return self.neck(features)
+
+    def predict_detections(self, fused: tuple[torch.Tensor, ...]) -> dict[str, list[torch.Tensor] | torch.Tensor]:
+        """Detection heads on fused maps. This is the RGB-only prediction."""
         return self.heads(fused)
+
+    def forward(self, images: torch.Tensor) -> dict[str, list[torch.Tensor] | torch.Tensor]:
+        return self.predict_detections(self.fuse_features(self.extract_features(images)))
 
 
 def parameter_count(model: nn.Module) -> int:

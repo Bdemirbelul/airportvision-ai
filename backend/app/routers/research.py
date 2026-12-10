@@ -12,6 +12,7 @@ from app.research.detection.ontology import SOURCE_MAPPINGS, ambiguous_mappings
 from app.schemas.detection_dataset import DetectionDatasetError
 from app.research.unified.readiness import experiment_readiness
 from app.research.unified.review import review_crop, review_rows
+from app.schemas.research_v1 import ResearchFixture, ResearchReadiness, research_fixture
 from app.services.detection_science import dataset_inventory, detection_readiness, split_report
 
 router = APIRouter(prefix="/research", tags=["research"])
@@ -76,6 +77,16 @@ def get_avss_review() -> dict[str, object]:
 @router.get("/avss-review/crop")
 def get_avss_crop(label: str) -> Response:
     return Response(content=review_crop(label), media_type="image/png")
+
+
+@router.get("/v1/readiness", response_model=ResearchReadiness)
+def get_v1_readiness() -> ResearchReadiness:
+    return ResearchReadiness()
+
+
+@router.get("/v1/fixture", response_model=ResearchFixture)
+def get_v1_fixture() -> ResearchFixture:
+    return research_fixture()
 
 
 @router.get("/splits/{dataset_id}")

@@ -8,6 +8,7 @@ import { DatasetStudio } from "./DatasetStudio.tsx";
 import { EvaluationPanel } from "./EvaluationPanel.tsx";
 import { EventHistory } from "./EventHistory.tsx";
 import { PipelineCard } from "./PipelineCard.tsx";
+import { ResearchInspection } from "./ResearchInspection.tsx";
 import { RunwayBoard } from "./RunwayBoard.tsx";
 import { TimelineBar } from "./TimelineBar.tsx";
 import { VideoPanel } from "./VideoPanel.tsx";
@@ -209,6 +210,7 @@ export function Dashboard({
               {simulationWarning ? ` ${simulationWarning}` : ""}
             </p>
             <PipelineCard />
+            <ResearchInspection />
             <RunwayBoard runways={frame.runways} />
           </div>
           <aside className="flex min-h-0 flex-col gap-3 overflow-auto border border-line bg-panel p-3">

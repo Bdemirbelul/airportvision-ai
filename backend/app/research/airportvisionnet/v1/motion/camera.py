@@ -83,29 +83,59 @@ def estimate_camera_motion(
     return CameraMotion(matrix, confidence, True, best_count, count, "affine consensus", False)
 
 
-def register_frame(frame: torch.Tensor, motion: CameraMotion) -> tuple[torch.Tensor | None, bool]:
-    """Warp ``frame`` by the inverse affine. Returns ``(None, True)`` when the fit is uncertain."""
-    if not motion.accepted or motion.matrix is None or motion.uncertain:
-        return None, True
-    matrix = motion.matrix.float()
-    linear = matrix[:, :2]
-    translation = matrix[:, 2]
+def invert_affine(matrix: torch.Tensor) -> torch.Tensor | None:
+    """Inverse of a ``(2, 3)`` map. ``None`` when the linear part is singular."""
+    linear = matrix.float()[:, :2]
+    translation = matrix.float()[:, 2]
     try:
         inverse_linear = torch.linalg.inv(linear)
     except RuntimeError:
-        return None, True
-    inverse_translation = -inverse_linear @ translation
-    inverse = torch.cat((inverse_linear, inverse_translation.view(2, 1)), dim=1)
-    theta = inverse.view(1, 2, 3)
+        return None
+    if not torch.isfinite(inverse_linear).all():
+        return None
+    inverse_translation = -(inverse_linear @ translation)
+    return torch.cat((inverse_linear, inverse_translation.view(2, 1)), dim=1)
+
+
+def warp_pixels(frame: torch.Tensor, matrix: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+    """Resample ``frame`` onto the destination grid.
+
+    ``matrix`` maps source pixel ``(x, y)`` to destination pixel ``(x, y)``.
+    The sample location is the inverse, so this is a backward lookup. The
+    boolean mask is true where that source location lies inside the frame.
+    """
+    inverse = invert_affine(matrix)
     values = frame.float()
-    if values.ndim == 2:
+    squeezed = values.ndim == 2
+    if squeezed:
         values = values.view(1, 1, *values.shape)
     elif values.ndim == 3:
         values = values.unsqueeze(0)
-    grid = F.affine_grid(theta.to(device=values.device), values.shape, align_corners=False)
-    warped = F.grid_sample(values, grid, align_corners=False, padding_mode="zeros")
-    if frame.ndim == 2:
-        return warped[0, 0], False
+    if inverse is None:
+        return torch.zeros_like(values if not squeezed else frame), torch.zeros(frame.shape[-2:], dtype=torch.bool)
+    height, width = values.shape[-2:]
+    ys = torch.arange(height, device=values.device, dtype=torch.float32)
+    xs = torch.arange(width, device=values.device, dtype=torch.float32)
+    grid_y, grid_x = torch.meshgrid(ys, xs, indexing="ij")
+    source_x = inverse[0, 0] * grid_x + inverse[0, 1] * grid_y + inverse[0, 2]
+    source_y = inverse[1, 0] * grid_x + inverse[1, 1] * grid_y + inverse[1, 2]
+    valid = (source_x >= 0) & (source_x <= width - 1) & (source_y >= 0) & (source_y <= height - 1)
+    gx = 2.0 * source_x / max(width - 1, 1) - 1.0
+    gy = 2.0 * source_y / max(height - 1, 1) - 1.0
+    grid = torch.stack((gx, gy), dim=-1).unsqueeze(0).expand(values.shape[0], height, width, 2)
+    warped = F.grid_sample(values, grid, mode="bilinear", padding_mode="zeros", align_corners=True)
+    if squeezed:
+        return warped[0, 0], valid
     if frame.ndim == 3:
-        return warped[0], False
+        return warped[0], valid
+    return warped, valid
+
+
+def register_frame(frame: torch.Tensor, motion: CameraMotion) -> tuple[torch.Tensor | None, bool]:
+    """Warp a source frame onto the destination. ``(None, True)`` when the fit is uncertain."""
+    if not motion.accepted or motion.matrix is None or motion.uncertain:
+        return None, True
+    warped, valid = warp_pixels(frame, motion.matrix)
+    if int(valid.sum()) == 0:
+        return None, True
     return warped, False

@@ -1,4 +1,15 @@
-import type { ResearchFixture } from "../types/researchV1.ts";
+import type { ResearchArchitecture, ResearchFixture } from "../types/researchV1.ts";
+
+export const ARCHITECTURE: ResearchArchitecture = {
+  schema_version: "airportvisionnet-research-v1",
+  readiness: "architecture-only",
+  training_authorized: false,
+  training_control: "disabled",
+  disclaimer: "Architecture-only research description. Not a trained model and not an airport analysis.",
+  rgb_parameters: { base: 14358116, large: 23449904, xl: 40880624 },
+  complete_parameters: { base: 14955189, large: 24168385, xl: 41740993 },
+  branches: ["detection", "segmentation", "spatial-evidence", "temporal-fusion", "tracking", "scene-graph"],
+};
 
 export const SYNTHETIC_FIXTURE: ResearchFixture = {
   schema_version: "airportvisionnet-research-v1",

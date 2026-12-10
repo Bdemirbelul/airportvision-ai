@@ -65,10 +65,12 @@ class MultiTaskModel(nn.Module):
         flows: tuple[torch.Tensor | None, ...] | None,
         valid: bool,
         timestamp: float,
+        motions: tuple[torch.Tensor | None, ...] | None = None,
+        confidence: tuple[torch.Tensor | None, ...] | None = None,
     ) -> tuple[torch.Tensor, ...]:
         if self.temporal is None:
             return fused
-        return self.temporal.step(stream_id, fused, timestamp, flows=flows, valid=valid)
+        return self.temporal.step(stream_id, fused, timestamp, flows=flows, motions=motions, confidence=confidence, valid=valid)
 
     def predict_segmentation(self, fused: tuple[torch.Tensor, ...], output_size: tuple[int, int]):
         if self.segmentation is None:
@@ -83,6 +85,8 @@ class MultiTaskModel(nn.Module):
         evidence: dict[str, torch.Tensor] | None = None,
         stream_id: str = "default",
         flows: tuple[torch.Tensor | None, ...] | None = None,
+        motions: tuple[torch.Tensor | None, ...] | None = None,
+        confidence: tuple[torch.Tensor | None, ...] | None = None,
         temporal_valid: bool = False,
         timestamp: float = 0.0,
     ) -> dict[str, object]:
@@ -91,7 +95,7 @@ class MultiTaskModel(nn.Module):
         if request.spatial_evidence:
             fused = self.apply_spatial_evidence(fused, evidence)
         if request.temporal:
-            fused = self.apply_temporal_features(fused, stream_id, flows, temporal_valid, timestamp)
+            fused = self.apply_temporal_features(fused, stream_id, flows, temporal_valid, timestamp, motions, confidence)
         detections = self.detector.predict_detections(fused) if request.detection else None
         segmentation = self.predict_segmentation(fused, (int(images.shape[-2]), int(images.shape[-1]))) if request.segmentation else None
         return {"features": features, "fused": fused, "detections": detections, "segmentation": segmentation}

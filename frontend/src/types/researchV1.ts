@@ -36,6 +36,17 @@ export interface ResearchReadiness {
   training_authorized: boolean;
 }
 
+export interface ResearchArchitecture {
+  schema_version: string;
+  readiness: "architecture-only";
+  training_authorized: false;
+  training_control: "disabled";
+  disclaimer: string;
+  rgb_parameters: Record<string, number>;
+  complete_parameters: Record<string, number>;
+  branches: string[];
+}
+
 export interface ResearchFixture {
   schema_version: string;
   kind: "synthetic-fixture";

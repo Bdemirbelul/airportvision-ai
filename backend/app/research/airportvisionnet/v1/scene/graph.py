@@ -105,6 +105,6 @@ def build_scene_graph(
                     toward = float(torch.dot(node.velocity_xy.float(), delta))
                     kind = "moving_toward" if toward > 0 else "moving_away"
                     graph.relations.append(SceneRelation(kind, node.track_id, str(other.track_id), distance, coordinate_system, ("image-plane velocity",)))
-                if (node.velocity_xy is None or float(node.velocity_xy.norm()) < 0.5) and distance <= near_px:
+                if node.velocity_xy is not None and float(node.velocity_xy.norm()) < 0.5 and distance <= near_px:
                     graph.relations.append(SceneRelation("stationary_near", node.track_id, str(other.track_id), distance, coordinate_system, ("low image speed",)))
     return graph

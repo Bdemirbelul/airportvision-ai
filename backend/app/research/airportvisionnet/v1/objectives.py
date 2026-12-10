@@ -35,21 +35,54 @@ def detector_only_weights() -> TaskWeights:
     return TaskWeights(detection=1.0, segmentation=0.0, temporal=0.0, auxiliary=1.0)
 
 
-def temporal_consistency(current: list[torch.Tensor] | None, previous: list[torch.Tensor] | None, valid: bool) -> torch.Tensor:
-    """A future temporal term. A single RGB image has ``valid=False`` and no sequence loss."""
+def temporal_consistency(
+    current: list[torch.Tensor] | None,
+    previous: list[torch.Tensor] | None,
+    valid: bool,
+    flows: list[torch.Tensor | None] | None = None,
+    valid_mask: list[torch.Tensor | None] | None = None,
+    confidence: list[torch.Tensor | None] | None = None,
+) -> torch.Tensor:
+    """Masked motion-aligned temporal term.
+
+    A single RGB image has ``valid=False`` and contributes a connected zero.
+    Without a flow field the term is also zero: unaligned features are not
+    treated as a penalty for legitimate object motion. ``flows`` are forward
+    displacements. Sampling ``previous`` at ``current - forward`` is exact for
+    a pure translation and only a small-motion approximation otherwise.
+    """
+    from app.research.airportvisionnet.v1.temporal import warp_features
+
     anchor = current[0] if current else (previous[0] if previous else None)
     if anchor is None:
         raise ValueError("Temporal consistency needs at least one feature tensor to anchor the graph.")
-    if not valid or previous is None or current is None:
+    if not valid or previous is None or current is None or flows is None:
         return anchor.float().sum() * 0.0
-    if len(current) != len(previous):
-        raise ValueError("Temporal consistency compares one previous map per current level.")
+    if len(current) != len(previous) or len(flows) != len(current):
+        raise ValueError("Temporal consistency compares one previous map and one flow per level.")
     total = anchor.float().sum() * 0.0
-    for left, right in zip(current, previous, strict=True):
-        if left.shape != right.shape:
-            raise ValueError("A resolution change is a reset, not a temporal target.")
-        total = total + (left.float() - right.detach().float()).abs().mean()
-    return total / len(current)
+    used = 0
+    for index, (left, right, flow) in enumerate(zip(current, previous, flows, strict=True)):
+        if flow is None or left.shape != right.shape:
+            continue
+        aligned = warp_features(right.detach(), flow)
+        residual = (left.float() - aligned.float()).abs()
+        mask = torch.ones(left.shape[0], 1, left.shape[-2], left.shape[-1], dtype=torch.float32, device=left.device)
+        if valid_mask is not None and valid_mask[index] is not None:
+            region = valid_mask[index]
+            assert region is not None
+            mask = mask * region.float().view(left.shape[0], 1, *left.shape[-2:])
+        if confidence is not None and confidence[index] is not None:
+            weight = confidence[index]
+            assert weight is not None
+            mask = mask * weight.float().view(left.shape[0], 1, *left.shape[-2:]).clamp(0.0, 1.0)
+        if float(mask.sum()) <= 0.0:
+            continue
+        total = total + (residual * mask).sum() / mask.sum().clamp(min=1.0)
+        used += 1
+    if used == 0:
+        return anchor.float().sum() * 0.0
+    return total / used
 
 
 def multitask_loss(
@@ -63,6 +96,9 @@ def multitask_loss(
     segmentation_target: torch.Tensor | None = None,
     current_features: list[torch.Tensor] | None = None,
     previous_features: list[torch.Tensor] | None = None,
+    temporal_flows: list[torch.Tensor | None] | None = None,
+    temporal_valid_mask: list[torch.Tensor | None] | None = None,
+    temporal_confidence: list[torch.Tensor | None] | None = None,
     auxiliary: torch.Tensor | None = None,
 ) -> dict[str, torch.Tensor | int]:
     """Sum the available tasks. Missing supervision is not filled with fake boxes or masks."""
@@ -85,7 +121,14 @@ def multitask_loss(
         report["active_tasks"] = int(report["active_tasks"]) + 1
     if availability.temporal:
         if weights.temporal != 0.0:
-            temporal = temporal_consistency(current_features, previous_features, previous_features is not None)
+            temporal = temporal_consistency(
+                current_features,
+                previous_features,
+                previous_features is not None and temporal_flows is not None,
+                temporal_flows,
+                temporal_valid_mask,
+                temporal_confidence,
+            )
             terms.append(weights.temporal * temporal)
             report["temporal"] = temporal.detach()
             report["active_tasks"] = int(report["active_tasks"]) + 1

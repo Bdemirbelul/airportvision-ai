@@ -20,9 +20,13 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Explicit owner authorization. Still does not run an optimization step.",
     )
+    parser.add_argument("--stage", default="A", choices=("A", "B", "C", "D", "E", "F"))
     args = parser.parse_args(argv)
     require_training_authorization(authorized=args.authorize_training)
-    sys.stderr.write("Training authorization accepted. No optimizer was constructed and no update step ran.\n")
+    sys.stderr.write(
+        f"Training authorization accepted for stage {args.stage}. "
+        "No dataset was loaded, no model was allocated, and no optimizer was constructed.\n"
+    )
     return 0
 
 

@@ -13,8 +13,8 @@ from dataclasses import dataclass, field
 
 @dataclass
 class ActivityObservation:
-    speed_px: float
-    acceleration_px: float
+    speed_px: float | None
+    acceleration_px: float | None
     zone_kind: str | None
     visible: bool
     entered_runway: bool = False
@@ -73,14 +73,16 @@ class ActivityEngine:
 
 
 def _propose(observation: ActivityObservation) -> str:
+    if observation.speed_px is None:
+        return "unknown"
     if observation.zone_kind == "stand" and observation.speed_px <= 0.5:
         return "parked"
     if observation.zone_kind == "taxiway" and observation.speed_px >= 1.5:
         return "taxiing"
     if observation.zone_kind == "runway" and observation.speed_px >= 1.5:
-        if observation.frames >= 5 and observation.entered_runway and observation.acceleration_px < -0.2:
+        if observation.frames >= 5 and observation.entered_runway and observation.acceleration_px is not None and observation.acceleration_px < -0.2:
             return "potential_landing"
-        if observation.frames >= 5 and observation.exited_runway and observation.acceleration_px > 0.2:
+        if observation.frames >= 5 and observation.exited_runway and observation.acceleration_px is not None and observation.acceleration_px > 0.2:
             return "potential_takeoff"
         return "runway_movement"
     if observation.speed_px <= 0.5:

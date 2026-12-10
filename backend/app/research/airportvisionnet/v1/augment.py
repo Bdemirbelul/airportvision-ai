@@ -1,0 +1,173 @@
+"""Synchronized augmentation for one sample or one temporal pair.
+
+Geometry is shared by the image, boxes, mask, flow, ignore mask, and validity
+mask. Categorical masks use nearest-neighbor sampling. Continuous fields use
+bilinear sampling. Photometric changes touch only the RGB image. Aggressive
+blur, noise, and perspective stay off unless the caller sets them.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+import torch
+from torch.nn import functional as F
+
+
+@dataclass(frozen=True)
+class AugmentConfig:
+    horizontal_flip: bool = False
+    scale: float = 1.0
+    translation_xy: tuple[float, float] = (0.0, 0.0)
+    brightness: float = 0.0
+    contrast: float = 1.0
+    color_scale: tuple[float, float, float] = (1.0, 1.0, 1.0)
+    blur_kernel: int = 0
+    noise_std: float = 0.0
+    perspective: torch.Tensor | None = None
+
+    def geometric_key(self) -> tuple[object, ...]:
+        perspective = None if self.perspective is None else tuple(float(value) for value in self.perspective.detach().flatten())
+        return (self.horizontal_flip, self.scale, self.translation_xy, perspective)
+
+
+def apply_synchronized(
+    image: torch.Tensor,
+    boxes: torch.Tensor,
+    config: AugmentConfig,
+    *,
+    mask: torch.Tensor | None = None,
+    flow: torch.Tensor | None = None,
+    ignore_mask: torch.Tensor | None = None,
+    valid_mask: torch.Tensor | None = None,
+    generator: torch.Generator | None = None,
+) -> dict[str, torch.Tensor | None]:
+    """Apply one config. A sequence caller uses the same config on every frame."""
+    if config.scale <= 0:
+        raise ValueError("Scale must be positive.")
+    working = image.float()
+    boxes = boxes.float().clone() if boxes.numel() else boxes.float().reshape(0, 4)
+    height, width = int(working.shape[-2]), int(working.shape[-1])
+    if config.horizontal_flip:
+        working = torch.flip(working, dims=(-1,))
+        boxes = _flip_boxes(boxes, width)
+        mask = _flip_last(mask)
+        ignore_mask = _flip_last(ignore_mask)
+        valid_mask = _flip_last(valid_mask)
+        flow = _flip_flow(flow)
+    working, boxes, mask, flow, ignore_mask, valid_mask = _affine(
+        working, boxes, mask, flow, ignore_mask, valid_mask, config.scale, config.translation_xy, config.perspective
+    )
+    working = (working - working.mean(dim=(-2, -1), keepdim=True)) * config.contrast + working.mean(dim=(-2, -1), keepdim=True)
+    working = working + config.brightness
+    if working.shape[-3] == 3:
+        scale = working.new_tensor(config.color_scale).view(3, 1, 1)
+        working = working * scale
+    if config.blur_kernel >= 3 and config.blur_kernel % 2 == 1:
+        pad = config.blur_kernel // 2
+        weight = working.new_full((working.shape[-3], 1, config.blur_kernel, config.blur_kernel), 1.0 / (config.blur_kernel**2))
+        working = F.conv2d(working.unsqueeze(0) if working.ndim == 3 else working, weight, padding=pad, groups=working.shape[-3])
+        if image.ndim == 3:
+            working = working[0]
+    if config.noise_std > 0:
+        noise = torch.randn(working.shape, generator=generator, dtype=working.dtype)
+        working = working + noise * config.noise_std
+    boxes = _valid_boxes(boxes, int(working.shape[-2]), int(working.shape[-1]))
+    return {"image": working, "boxes": boxes, "mask": mask, "flow": flow, "ignore_mask": ignore_mask, "valid_mask": valid_mask}
+
+
+def _flip_last(mask: torch.Tensor | None) -> torch.Tensor | None:
+    if mask is None:
+        return None
+    return torch.flip(mask, dims=(-1,))
+
+
+def _flip_boxes(boxes: torch.Tensor, width: int) -> torch.Tensor:
+    if boxes.numel() == 0:
+        return boxes
+    x1 = width - boxes[:, 2]
+    x2 = width - boxes[:, 0]
+    return torch.stack((x1, boxes[:, 1], x2, boxes[:, 3]), dim=1)
+
+
+def _flip_flow(flow: torch.Tensor | None) -> torch.Tensor | None:
+    if flow is None:
+        return None
+    flipped = torch.flip(flow, dims=(-1,)).clone()
+    if flipped.ndim == 3:
+        flipped[0] = -flipped[0]
+    else:
+        flipped[:, 0] = -flipped[:, 0]
+    return flipped
+
+
+def _sampling_grid(height: int, width: int, scale: float, translation: tuple[float, float], like: torch.Tensor) -> torch.Tensor:
+    ys = torch.arange(height, device=like.device, dtype=torch.float32)
+    xs = torch.arange(width, device=like.device, dtype=torch.float32)
+    grid_y, grid_x = torch.meshgrid(ys, xs, indexing="ij")
+    center_x = (width - 1) * 0.5
+    center_y = (height - 1) * 0.5
+    source_x = center_x + (grid_x - translation[0] - center_x) / scale
+    source_y = center_y + (grid_y - translation[1] - center_y) / scale
+    gx = 2.0 * source_x / max(width - 1, 1) - 1.0
+    gy = 2.0 * source_y / max(height - 1, 1) - 1.0
+    return torch.stack((gx, gy), dim=-1).unsqueeze(0)
+
+
+def _affine(image, boxes, mask, flow, ignore_mask, valid_mask, scale, translation, perspective):
+    height, width = int(image.shape[-2]), int(image.shape[-1])
+    if perspective is not None:
+        if perspective.shape != (3, 3):
+            raise ValueError("Perspective is a 3×3 matrix.")
+        if float(torch.det(perspective.float())) == 0.0:
+            raise ValueError("The perspective matrix is singular.")
+    if scale == 1.0 and translation == (0.0, 0.0) and perspective is None:
+        return image, boxes, mask, flow, ignore_mask, valid_mask
+    grid = _sampling_grid(height, width, scale, translation, image)
+    image = _sample(image, grid, "bilinear")
+    mask = None if mask is None else _sample(mask, grid, "nearest")
+    ignore_mask = None if ignore_mask is None else _sample(ignore_mask, grid, "nearest")
+    valid_mask = None if valid_mask is None else _sample(valid_mask, grid, "nearest")
+    if flow is not None:
+        warped = _sample(flow, grid, "bilinear")
+        warped = warped.clone()
+        warped[0] = warped[0] * scale
+        warped[1] = warped[1] * scale
+        flow = warped
+    if boxes.numel():
+        center_x = (width - 1) * 0.5
+        center_y = (height - 1) * 0.5
+        moved = boxes.clone()
+        moved[:, [0, 2]] = center_x + (boxes[:, [0, 2]] - center_x) * scale + translation[0]
+        moved[:, [1, 3]] = center_y + (boxes[:, [1, 3]] - center_y) * scale + translation[1]
+        boxes = moved
+    return image, boxes, mask, flow, ignore_mask, valid_mask
+
+
+def _sample(field: torch.Tensor, grid: torch.Tensor, mode: str) -> torch.Tensor:
+    added = 0
+    values = field.float()
+    while values.ndim < 4:
+        values = values.unsqueeze(0)
+        added += 1
+    if values.shape[1] != grid.shape[0] and values.shape[0] == 1:
+        sampled = F.grid_sample(values, grid.expand(values.shape[0], -1, -1, -1), mode=mode, padding_mode="zeros", align_corners=True)
+    else:
+        sampled = F.grid_sample(values, grid, mode=mode, padding_mode="zeros", align_corners=True)
+    for _ in range(added):
+        sampled = sampled[0]
+    if mode == "nearest" and field.dtype in {torch.int32, torch.int64, torch.uint8, torch.long}:
+        return sampled.round().to(dtype=field.dtype)
+    return sampled
+
+
+def _valid_boxes(boxes: torch.Tensor, height: int, width: int) -> torch.Tensor:
+    if boxes.numel() == 0:
+        return boxes
+    x1 = boxes[:, 0].clamp(0, width)
+    y1 = boxes[:, 1].clamp(0, height)
+    x2 = boxes[:, 2].clamp(0, width)
+    y2 = boxes[:, 3].clamp(0, height)
+    kept = torch.stack((torch.minimum(x1, x2), torch.minimum(y1, y2), torch.maximum(x1, x2), torch.maximum(y1, y2)), dim=1)
+    area = (kept[:, 2] - kept[:, 0]) * (kept[:, 3] - kept[:, 1])
+    return kept[area > 1.0]

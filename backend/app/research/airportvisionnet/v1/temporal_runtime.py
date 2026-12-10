@@ -8,6 +8,7 @@ not grow with the length of the video. Streams do not share that map.
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 
 import torch
@@ -62,6 +63,8 @@ class MultiScaleTemporal(nn.Module):
         confidence: tuple[torch.Tensor | None, ...] | None = None,
         valid: bool = True,
     ) -> tuple[torch.Tensor, ...]:
+        if not math.isfinite(timestamp):
+            raise ValueError("A temporal step requires a finite timestamp.")
         if stream_id not in self.streams:
             if len(self.streams) >= self.max_streams:
                 oldest = self.order.pop(0)
@@ -75,6 +78,9 @@ class MultiScaleTemporal(nn.Module):
             flow = None if flows is None else flows[index]
             motion = None if motions is None else motions[index]
             level_confidence = None if confidence is None else confidence[index]
+            if previous is not None and timestamp < previous.timestamp:
+                outputs.append(level)
+                continue
             gap_ok = previous is not None and abs(timestamp - previous.timestamp) <= self.max_gap_s
             shape_ok = previous is not None and previous.shape == tuple(level.shape)
             confident = True

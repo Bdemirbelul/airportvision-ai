@@ -1,0 +1,106 @@
+"""Versioned research checkpoints.
+
+A randomly initialized model can be stored as ``initialized``. It cannot be
+stored as trained, evaluated, or research-approved. Production promotion is
+refused. Existing files are not replaced unless the caller passes
+``allow_existing``.
+"""
+
+from __future__ import annotations
+
+import os
+from pathlib import Path
+
+import torch
+
+SCHEMA = "airportvisionnet-v1-registry-1"
+READINESS_STATES = ("architecture-only", "initialized", "trained-unvalidated", "evaluated", "research-approved")
+TRAINED_STATES = frozenset({"trained-unvalidated", "evaluated", "research-approved"})
+
+
+def save_research_checkpoint(
+    path: str | Path,
+    state_dict: dict[str, torch.Tensor] | None,
+    *,
+    readiness: str,
+    profile: str,
+    stage: str,
+    config: dict[str, object],
+    dataset_fingerprint: str,
+    class_mapping_version: str,
+    git_commit: str,
+    epoch: int = 0,
+    updates: int = 0,
+    rng_state: list[int] | None = None,
+    optimizer_state: dict[str, object] | None = None,
+    scheduler_state: dict[str, object] | None = None,
+    amp_state: dict[str, object] | None = None,
+    task_configuration: dict[str, object] | None = None,
+    allow_existing: bool = False,
+) -> Path:
+    if readiness not in READINESS_STATES:
+        raise ValueError(f"Unknown readiness {readiness!r}.")
+    if readiness in TRAINED_STATES:
+        raise ValueError("A checkpoint written by this package cannot be marked trained or validated. No training ran.")
+    if readiness == "initialized" and not state_dict:
+        raise ValueError("An initialized checkpoint needs a state dict.")
+    destination = Path(path)
+    if destination.exists() and not allow_existing:
+        raise FileExistsError(f"{destination} already exists. Historical checkpoints are not overwritten.")
+    payload = {
+        "schema": SCHEMA,
+        "readiness": readiness,
+        "profile": profile,
+        "stage": stage,
+        "config": config,
+        "task_configuration": task_configuration or {},
+        "dataset_fingerprint": dataset_fingerprint,
+        "class_mapping_version": class_mapping_version,
+        "git_commit": git_commit,
+        "epoch": epoch,
+        "updates": updates,
+        "rng_state": rng_state or [],
+        "optimizer_state": optimizer_state,
+        "scheduler_state": scheduler_state,
+        "amp_state": amp_state,
+        "state_dict": state_dict,
+        "trained": False,
+        "validated": False,
+        "production_approved": False,
+    }
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    temporary = destination.with_suffix(destination.suffix + ".tmp")
+    torch.save(payload, temporary)
+    os.replace(temporary, destination)
+    return destination
+
+
+def load_research_checkpoint(path: str | Path, expected_profile: str | None = None) -> dict[str, object]:
+    payload = torch.load(path, map_location="cpu", weights_only=False)
+    if payload.get("schema") != SCHEMA:
+        raise ValueError("This file is not an AirportVisionNet v1 registry checkpoint.")
+    report = {
+        "readiness": payload.get("readiness"),
+        "trained": False,
+        "validated": False,
+        "production_approved": False,
+        "profile_matches": expected_profile is None or payload.get("profile") == expected_profile,
+        "profile": payload.get("profile"),
+        "updates": payload.get("updates"),
+    }
+    if expected_profile is not None and payload.get("profile") != expected_profile:
+        report["compatibility"] = "profile-mismatch"
+    else:
+        report["compatibility"] = "compatible"
+    payload["load_report"] = report
+    return payload
+
+
+def partial_load_report(checkpoint_keys: list[str], model_keys: list[str]) -> dict[str, list[str]]:
+    left = set(checkpoint_keys)
+    right = set(model_keys)
+    return {"missing": sorted(right - left), "unexpected": sorted(left - right)}
+
+
+def promote_to_production(_path: str | Path) -> None:
+    raise RuntimeError("Production promotion is not implemented. A research checkpoint stays on the research branch.")

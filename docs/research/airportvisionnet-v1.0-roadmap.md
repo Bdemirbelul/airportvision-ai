@@ -2,9 +2,19 @@
 
 Training is prohibited.
 
-The project owner ended the iterative training phase. AirportVisionNet v1.0 is an implemented architecture, not a trained detector. No agent may start v1 training, a GPU training loop, an optimizer step, a seed sweep, a validation AP50 run, or a dataset-scale inference benchmark unless the owner explicitly authorizes that work in a later instruction.
+Readiness levels are separate. See `airportvisionnet-v1.0-readiness.md`.
 
-Authorization, when it exists, is still a code switch. `python -m app.research.airportvisionnet.v1.train` raises `TrainingNotAuthorized` unless `--authorize-training` is passed or `AIRPORTVISIONNET_V1_AUTHORIZE_TRAINING=AUTHORIZED` is set. The current entry constructs no optimizer even after that switch. Adding an optimization loop is future work, and it must keep the guard in front of the first optimizer step.
+| Level | Status |
+| --- | --- |
+| Implemented architecture | Done for detection, segmentation, temporal fusion, data contracts, the locked trainer, checkpoints, evaluation math, and the research runtime. |
+| Software correctness verified | Synthetic tests only. No airport manifest was loaded for this package. |
+| Ready for authorized training | The guard and the stage plan exist. Training has not been authorized and has not been started. |
+| Empirically validated | Not done. No AP, mIoU, latency, or VRAM number was measured for v1. |
+| Production approved | Not done. Production inference is unchanged. |
+
+The project owner ended the iterative training phase. No agent may start v1 training, a GPU training loop, an optimizer step, a seed sweep, a validation AP50 run, or a dataset-scale inference benchmark unless the owner explicitly authorizes that work in a later instruction.
+
+Authorization, when it exists, is still a code switch. `python -m app.research.airportvisionnet.v1.train` raises `TrainingNotAuthorized` unless `--authorize-training` is passed or `AIRPORTVISIONNET_V1_AUTHORIZE_TRAINING=AUTHORIZED` is set. The current entry constructs no optimizer even after that switch. `assemble_optimizer` exists and is not called.
 
 ## What is implemented
 
@@ -13,6 +23,8 @@ Authorization, when it exists, is still a code switch. `python -m app.research.a
 - FP32 geometry under FP16 or BF16 feature tensors, four mutually exclusive background strategies, and class-aware decoding with a torchvision NMS path and a reference fallback.
 - Classical image processing, frame differencing, background models, affine camera-motion estimation, Lucas-Kanade flow, an optional causal temporal branch, a research Kalman tracker, and configured zone geometry. Equations and tensor contracts are in `airportvisionnet-v1.0-vision.md`.
 - Shared multi-task execution, a five-class segmentation decoder, residual evidence adapters, camera-compensated differencing, per-stream temporal memory, a scene graph, a stateful activity engine, stand occupancy, and research event candidates. See `airportvisionnet-v1.0-multitask.md`, `airportvisionnet-v1.0-temporal-runtime.md`, and `airportvisionnet-v1.0-airport-intelligence.md`.
+- Dataset contracts, synchronized augmentation, task batching, stage freezing, a locked AdamW entry, registry checkpoints, and evaluator math. See `airportvisionnet-v1.0-data-intelligence.md`, `airportvisionnet-v1.0-training-engine.md`, `airportvisionnet-v1.0-checkpoints.md`, and `airportvisionnet-v1.0-evaluation-engine.md`.
+- Per-stream runtime, camera contracts, and tracker-backed scene nodes. See `airportvisionnet-v1.0-runtime-completion.md`.
 - A future-trainer config that refuses before any optimizer exists. See `airportvisionnet-v1.0-training-contracts.md`.
 - Synthetic tests in `backend/tests/test_airportvisionnet_v1.py`, `backend/tests/test_airportvisionnet_v1_systems.py`, and `backend/tests/test_airportvisionnet_v1_multitask.py`.
 
@@ -37,9 +49,9 @@ These are instantiations, not trained models.
 | TemporalFusion at 160 channels | 256,960 |
 | TemporalFusion at 192 channels | 369,792 |
 | TemporalFusion at 224 channels | 503,104 |
-| Base plus decoder width 64 depth 2, nine-channel adapter, and temporal fusion | 14,954,869 |
-| Large, same complete configuration | 24,168,001 |
-| XL, same complete configuration | 41,740,545 |
+| Base plus decoder width 64 depth 2, nine-channel adapter, and temporal fusion | 14,955,189 |
+| Large, same complete configuration | 24,168,385 |
+| XL, same complete configuration | 41,740,993 |
 
 The added rows are optional modules. They are not inside the RGB profiles. Input resolutions 640, 960, and 1280 are valid contracts. Their VRAM, throughput, and latency have not been measured. Do not invent those numbers.
 

@@ -1,0 +1,426 @@
+{
+  "half": [
+    {
+      "boxes": 16,
+      "assigned": 16,
+      "unmatched": [],
+      "byStride": {
+        "8": 10,
+        "16": 4,
+        "32": 2
+      }
+    },
+    {
+      "boxes": 5,
+      "assigned": 5,
+      "unmatched": [],
+      "byStride": {
+        "8": 2,
+        "16": 1,
+        "32": 2
+      }
+    },
+    {
+      "boxes": 13,
+      "assigned": 13,
+      "unmatched": [],
+      "byStride": {
+        "8": 8,
+        "16": 4,
+        "32": 1
+      }
+    },
+    {
+      "boxes": 17,
+      "assigned": 16,
+      "unmatched": [
+        10
+      ],
+      "byStride": {
+        "8": 8,
+        "16": 4,
+        "32": 4
+      }
+    }
+  ],
+  "wider": [
+    {
+      "boxes": 16,
+      "assigned": 16,
+      "unmatched": [],
+      "byStride": {
+        "8": 11,
+        "16": 3,
+        "32": 2
+      }
+    },
+    {
+      "boxes": 5,
+      "assigned": 5,
+      "unmatched": [],
+      "byStride": {
+        "8": 3,
+        "16": 0,
+        "32": 2
+      }
+    },
+    {
+      "boxes": 13,
+      "assigned": 13,
+      "unmatched": [],
+      "byStride": {
+        "8": 10,
+        "16": 2,
+        "32": 1
+      }
+    },
+    {
+      "boxes": 17,
+      "assigned": 17,
+      "unmatched": [],
+      "byStride": {
+        "8": 7,
+        "16": 7,
+        "32": 3
+      }
+    }
+  ],
+  "cluster": [
+    {
+      "index": 2,
+      "className": "tug",
+      "center": [
+        273.3499755859375,
+        83.33250427246094
+      ],
+      "width": 33.350006103515625,
+      "height": 17.334999084472656,
+      "halfCell": [
+        {
+          "stride": 8,
+          "row": 10,
+          "column": 34,
+          "dx": -0.3312530517578125,
+          "dy": -0.08343696594238281,
+          "insideHalfCell": true
+        },
+        {
+          "stride": 16,
+          "row": 5,
+          "column": 17,
+          "dx": -0.41562652587890625,
+          "dy": -0.2917184829711914,
+          "insideHalfCell": true
+        },
+        {
+          "stride": 32,
+          "row": 2,
+          "column": 8,
+          "dx": 0.042186737060546875,
+          "dy": 0.1041407585144043,
+          "insideHalfCell": true
+        }
+      ],
+      "wider": [
+        {
+          "stride": 8,
+          "row": 10,
+          "column": 33,
+          "dx": 0.6687469482421875,
+          "dy": -0.08343696594238281,
+          "insideHalfCell": false
+        },
+        {
+          "stride": 8,
+          "row": 10,
+          "column": 34,
+          "dx": -0.3312530517578125,
+          "dy": -0.08343696594238281,
+          "insideHalfCell": true
+        },
+        {
+          "stride": 16,
+          "row": 4,
+          "column": 16,
+          "dx": 0.5843734741210938,
+          "dy": 0.7082815170288086,
+          "insideHalfCell": false
+        },
+        {
+          "stride": 16,
+          "row": 4,
+          "column": 17,
+          "dx": -0.41562652587890625,
+          "dy": 0.7082815170288086,
+          "insideHalfCell": false
+        },
+        {
+          "stride": 16,
+          "row": 5,
+          "column": 16,
+          "dx": 0.5843734741210938,
+          "dy": -0.2917184829711914,
+          "insideHalfCell": false
+        },
+        {
+          "stride": 16,
+          "row": 5,
+          "column": 17,
+          "dx": -0.41562652587890625,
+          "dy": -0.2917184829711914,
+          "insideHalfCell": true
+        },
+        {
+          "stride": 32,
+          "row": 2,
+          "column": 8,
+          "dx": 0.042186737060546875,
+          "dy": 0.1041407585144043,
+          "insideHalfCell": true
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "className": "aircraft",
+      "center": [
+        277.8475036621094,
+        82.00250244140625
+      ],
+      "width": 14.614990234375,
+      "height": 13.334999084472656,
+      "halfCell": [
+        {
+          "stride": 8,
+          "row": 10,
+          "column": 34,
+          "dx": 0.23093795776367188,
+          "dy": -0.24968719482421875,
+          "insideHalfCell": true
+        },
+        {
+          "stride": 16,
+          "row": 5,
+          "column": 17,
+          "dx": -0.13453102111816406,
+          "dy": -0.3748435974121094,
+          "insideHalfCell": true
+        },
+        {
+          "stride": 32,
+          "row": 2,
+          "column": 8,
+          "dx": 0.18273448944091797,
+          "dy": 0.06257820129394531,
+          "insideHalfCell": true
+        }
+      ],
+      "wider": [
+        {
+          "stride": 8,
+          "row": 10,
+          "column": 34,
+          "dx": 0.23093795776367188,
+          "dy": -0.24968719482421875,
+          "insideHalfCell": true
+        },
+        {
+          "stride": 16,
+          "row": 4,
+          "column": 17,
+          "dx": -0.13453102111816406,
+          "dy": 0.6251564025878906,
+          "insideHalfCell": false
+        },
+        {
+          "stride": 16,
+          "row": 5,
+          "column": 17,
+          "dx": -0.13453102111816406,
+          "dy": -0.3748435974121094,
+          "insideHalfCell": true
+        },
+        {
+          "stride": 32,
+          "row": 2,
+          "column": 8,
+          "dx": 0.18273448944091797,
+          "dy": 0.06257820129394531,
+          "insideHalfCell": true
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "className": "aircraft",
+      "center": [
+        272.9749755859375,
+        82.99749755859375
+      ],
+      "width": 32.600006103515625,
+      "height": 16.665000915527344,
+      "halfCell": [
+        {
+          "stride": 8,
+          "row": 10,
+          "column": 34,
+          "dx": -0.3781280517578125,
+          "dy": -0.12531280517578125,
+          "insideHalfCell": true
+        },
+        {
+          "stride": 16,
+          "row": 5,
+          "column": 17,
+          "dx": -0.43906402587890625,
+          "dy": -0.3126564025878906,
+          "insideHalfCell": true
+        },
+        {
+          "stride": 32,
+          "row": 2,
+          "column": 8,
+          "dx": 0.030467987060546875,
+          "dy": 0.09367179870605469,
+          "insideHalfCell": true
+        }
+      ],
+      "wider": [
+        {
+          "stride": 8,
+          "row": 10,
+          "column": 33,
+          "dx": 0.6218719482421875,
+          "dy": -0.12531280517578125,
+          "insideHalfCell": false
+        },
+        {
+          "stride": 8,
+          "row": 10,
+          "column": 34,
+          "dx": -0.3781280517578125,
+          "dy": -0.12531280517578125,
+          "insideHalfCell": true
+        },
+        {
+          "stride": 16,
+          "row": 4,
+          "column": 16,
+          "dx": 0.5609359741210938,
+          "dy": 0.6873435974121094,
+          "insideHalfCell": false
+        },
+        {
+          "stride": 16,
+          "row": 4,
+          "column": 17,
+          "dx": -0.43906402587890625,
+          "dy": 0.6873435974121094,
+          "insideHalfCell": false
+        },
+        {
+          "stride": 16,
+          "row": 5,
+          "column": 16,
+          "dx": 0.5609359741210938,
+          "dy": -0.3126564025878906,
+          "insideHalfCell": false
+        },
+        {
+          "stride": 16,
+          "row": 5,
+          "column": 17,
+          "dx": -0.43906402587890625,
+          "dy": -0.3126564025878906,
+          "insideHalfCell": true
+        },
+        {
+          "stride": 32,
+          "row": 2,
+          "column": 8,
+          "dx": 0.030467987060546875,
+          "dy": 0.09367179870605469,
+          "insideHalfCell": true
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "className": "aircraft",
+      "center": [
+        278.92999267578125,
+        82.00250244140625
+      ],
+      "width": 16.779998779296875,
+      "height": 13.334999084472656,
+      "halfCell": [
+        {
+          "stride": 8,
+          "row": 10,
+          "column": 34,
+          "dx": 0.36624908447265625,
+          "dy": -0.24968719482421875,
+          "insideHalfCell": true
+        },
+        {
+          "stride": 16,
+          "row": 5,
+          "column": 17,
+          "dx": -0.06687545776367188,
+          "dy": -0.3748435974121094,
+          "insideHalfCell": true
+        },
+        {
+          "stride": 32,
+          "row": 2,
+          "column": 8,
+          "dx": 0.21656227111816406,
+          "dy": 0.06257820129394531,
+          "insideHalfCell": true
+        }
+      ],
+      "wider": [
+        {
+          "stride": 8,
+          "row": 10,
+          "column": 34,
+          "dx": 0.36624908447265625,
+          "dy": -0.24968719482421875,
+          "insideHalfCell": true
+        },
+        {
+          "stride": 8,
+          "row": 10,
+          "column": 35,
+          "dx": -0.6337509155273438,
+          "dy": -0.24968719482421875,
+          "insideHalfCell": false
+        },
+        {
+          "stride": 16,
+          "row": 4,
+          "column": 17,
+          "dx": -0.06687545776367188,
+          "dy": 0.6251564025878906,
+          "insideHalfCell": false
+        },
+        {
+          "stride": 16,
+          "row": 5,
+          "column": 17,
+          "dx": -0.06687545776367188,
+          "dy": -0.3748435974121094,
+          "insideHalfCell": true
+        },
+        {
+          "stride": 32,
+          "row": 2,
+          "column": 8,
+          "dx": 0.21656227111816406,
+          "dy": 0.06257820129394531,
+          "insideHalfCell": true
+        }
+      ]
+    }
+  ]
+}

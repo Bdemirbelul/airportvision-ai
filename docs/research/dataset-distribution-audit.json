@@ -1,0 +1,332 @@
+{
+  "files": 9764,
+  "imagesBySourceAndSplit": {
+    "airport-ground-operations|train": 6370,
+    "airport-ground-operations|test": 448,
+    "airport-ground-operations|val": 74,
+    "diploma-2|val": 856,
+    "diploma-2|train": 126,
+    "diploma-2|test": 888,
+    "aircraft-turnaround|val": 535,
+    "aircraft-turnaround|test": 128,
+    "aircraft-turnaround|train": 339
+  },
+  "largeSequences": {
+    "airport-ground-operations|ground:03|train": 3320,
+    "airport-ground-operations|ground:05|train": 2752,
+    "airport-ground-operations|ground:02|test": 448,
+    "airport-ground-operations|ground:04|train": 298,
+    "airport-ground-operations|ground:01|val": 74,
+    "diploma-2|diploma:video:Airberlin-A320-Turnaround-at-Zurich-Airport_mp4|val": 162,
+    "diploma-2|diploma:video:videop_mp4|test": 189,
+    "diploma-2|diploma:video:Ryanair-turnaround-Bratislava_mp4|val": 556,
+    "diploma-2|diploma:video:videoplayba_mp4|test": 78,
+    "diploma-2|diploma:video:videoplayback_mp4|test": 486,
+    "aircraft-turnaround|turnaround:screenshots|val": 388,
+    "aircraft-turnaround|turnaround:video:Paris-CdG-airport-plane-ballet-timelapse-movie-mp4|train": 84,
+    "aircraft-turnaround|turnaround:video:Haneda-Airport-Tokyo-Tilt-Shift-and-Time-Lapse-Video-mp4|train": 122,
+    "aircraft-turnaround|turnaround:video:X2Download-app-Singapore-Airlines-A330-300-Turn-around-Timelapse-720p-mp4|test": 56
+  },
+  "frozenSequencesExcludedFromLoaders": [
+    "ground:02"
+  ],
+  "sourceByClass": {
+    "aircraft-turnaround": {
+      "aircraft": 2746,
+      "tug": 0,
+      "connected-boarding-bridge": 640,
+      "cargo-loading-equipment": 332,
+      "connected-catering-truck": 240,
+      "connected-pushback-tug": 481,
+      "worker": 0,
+      "safety-vest": 0,
+      "cone": 0,
+      "baggage-truck": 0,
+      "catering-truck": 0,
+      "fuel-truck": 0,
+      "ground-power-unit": 0,
+      "jet-bridge": 0,
+      "ramp-loader": 0,
+      "rolling-stairway": 0,
+      "stairway": 0,
+      "tank-hose": 0
+    },
+    "airport-ground-operations": {
+      "aircraft": 17774,
+      "tug": 863,
+      "connected-boarding-bridge": 0,
+      "cargo-loading-equipment": 0,
+      "connected-catering-truck": 0,
+      "connected-pushback-tug": 0,
+      "worker": 18644,
+      "safety-vest": 12296,
+      "cone": 4497,
+      "baggage-truck": 0,
+      "catering-truck": 0,
+      "fuel-truck": 0,
+      "ground-power-unit": 0,
+      "jet-bridge": 0,
+      "ramp-loader": 0,
+      "rolling-stairway": 0,
+      "stairway": 0,
+      "tank-hose": 0
+    },
+    "diploma-2": {
+      "aircraft": 2225,
+      "tug": 679,
+      "connected-boarding-bridge": 0,
+      "cargo-loading-equipment": 0,
+      "connected-catering-truck": 0,
+      "connected-pushback-tug": 0,
+      "worker": 0,
+      "safety-vest": 0,
+      "cone": 0,
+      "baggage-truck": 763,
+      "catering-truck": 291,
+      "fuel-truck": 773,
+      "ground-power-unit": 584,
+      "jet-bridge": 646,
+      "ramp-loader": 1190,
+      "rolling-stairway": 530,
+      "stairway": 757,
+      "tank-hose": 255
+    }
+  },
+  "splitByClass": {
+    "test": {
+      "aircraft": 3317,
+      "tug": 574,
+      "connected-boarding-bridge": 37,
+      "cargo-loading-equipment": 31,
+      "connected-catering-truck": 28,
+      "connected-pushback-tug": 61,
+      "worker": 2413,
+      "safety-vest": 1526,
+      "cone": 814,
+      "baggage-truck": 551,
+      "catering-truck": 105,
+      "fuel-truck": 425,
+      "ground-power-unit": 236,
+      "jet-bridge": 434,
+      "ramp-loader": 817,
+      "rolling-stairway": 253,
+      "stairway": 459,
+      "tank-hose": 95
+    },
+    "train": {
+      "aircraft": 16938,
+      "tug": 700,
+      "connected-boarding-bridge": 242,
+      "cargo-loading-equipment": 174,
+      "connected-catering-truck": 93,
+      "connected-pushback-tug": 179,
+      "worker": 15432,
+      "safety-vest": 10207,
+      "cone": 3394,
+      "baggage-truck": 14,
+      "catering-truck": 21,
+      "fuel-truck": 66,
+      "ground-power-unit": 19,
+      "jet-bridge": 29,
+      "ramp-loader": 4,
+      "rolling-stairway": 33,
+      "stairway": 13,
+      "tank-hose": 36
+    },
+    "val": {
+      "aircraft": 2490,
+      "tug": 268,
+      "connected-boarding-bridge": 361,
+      "cargo-loading-equipment": 127,
+      "connected-catering-truck": 119,
+      "connected-pushback-tug": 241,
+      "worker": 799,
+      "safety-vest": 563,
+      "cone": 289,
+      "baggage-truck": 198,
+      "catering-truck": 165,
+      "fuel-truck": 282,
+      "ground-power-unit": 329,
+      "jet-bridge": 183,
+      "ramp-loader": 369,
+      "rolling-stairway": 244,
+      "stairway": 285,
+      "tank-hose": 124
+    }
+  },
+  "trainingBoxesByClass": {
+    "aircraft": 16938,
+    "tug": 700,
+    "connected-boarding-bridge": 242,
+    "cargo-loading-equipment": 174,
+    "connected-catering-truck": 93,
+    "connected-pushback-tug": 179,
+    "worker": 15432,
+    "safety-vest": 10207,
+    "cone": 3394,
+    "baggage-truck": 14,
+    "catering-truck": 21,
+    "fuel-truck": 66,
+    "ground-power-unit": 19,
+    "jet-bridge": 29,
+    "ramp-loader": 4,
+    "rolling-stairway": 33,
+    "stairway": 13,
+    "tank-hose": 36
+  },
+  "trainingBoxesOnAugmentationMates": {
+    "aircraft": 6491,
+    "tug": 292,
+    "connected-boarding-bridge": 0,
+    "cargo-loading-equipment": 0,
+    "connected-catering-truck": 0,
+    "connected-pushback-tug": 0,
+    "worker": 6348,
+    "safety-vest": 4192,
+    "cone": 1419,
+    "baggage-truck": 8,
+    "catering-truck": 12,
+    "fuel-truck": 39,
+    "ground-power-unit": 10,
+    "jet-bridge": 16,
+    "ramp-loader": 2,
+    "rolling-stairway": 20,
+    "stairway": 8,
+    "tank-hose": 21
+  },
+  "validationRepresentativeBoxesByClass": {
+    "aircraft": 1855,
+    "tug": 109,
+    "connected-boarding-bridge": 361,
+    "cargo-loading-equipment": 127,
+    "connected-catering-truck": 119,
+    "connected-pushback-tug": 241,
+    "worker": 491,
+    "safety-vest": 344,
+    "cone": 174,
+    "baggage-truck": 85,
+    "catering-truck": 70,
+    "fuel-truck": 121,
+    "ground-power-unit": 144,
+    "jet-bridge": 76,
+    "ramp-loader": 163,
+    "rolling-stairway": 107,
+    "stairway": 130,
+    "tank-hose": 56
+  },
+  "letterboxedSizeAt640": {
+    "aircraft": {
+      "small": 9188,
+      "medium": 3507,
+      "large": 10050
+    },
+    "tug": {
+      "small": 570,
+      "medium": 773,
+      "large": 199
+    },
+    "connected-boarding-bridge": {
+      "small": 155,
+      "medium": 464,
+      "large": 21
+    },
+    "cargo-loading-equipment": {
+      "small": 49,
+      "medium": 199,
+      "large": 84
+    },
+    "connected-catering-truck": {
+      "small": 28,
+      "medium": 176,
+      "large": 36
+    },
+    "connected-pushback-tug": {
+      "small": 155,
+      "medium": 258,
+      "large": 68
+    },
+    "worker": {
+      "small": 13731,
+      "medium": 4913,
+      "large": 0
+    },
+    "safety-vest": {
+      "small": 12259,
+      "medium": 37,
+      "large": 0
+    },
+    "cone": {
+      "small": 4497,
+      "medium": 0,
+      "large": 0
+    },
+    "baggage-truck": {
+      "small": 40,
+      "medium": 708,
+      "large": 15
+    },
+    "catering-truck": {
+      "small": 3,
+      "medium": 231,
+      "large": 57
+    },
+    "fuel-truck": {
+      "small": 0,
+      "medium": 395,
+      "large": 378
+    },
+    "ground-power-unit": {
+      "small": 553,
+      "medium": 31,
+      "large": 0
+    },
+    "jet-bridge": {
+      "small": 0,
+      "medium": 62,
+      "large": 584
+    },
+    "ramp-loader": {
+      "small": 0,
+      "medium": 948,
+      "large": 242
+    },
+    "rolling-stairway": {
+      "small": 0,
+      "medium": 441,
+      "large": 89
+    },
+    "stairway": {
+      "small": 0,
+      "medium": 690,
+      "large": 67
+    },
+    "tank-hose": {
+      "small": 230,
+      "medium": 25,
+      "large": 0
+    }
+  },
+  "trainingImages": 6825,
+  "trainingRepresentatives": 4126,
+  "trainingAugmentationMates": 2699,
+  "validationRepresentatives": 930,
+  "validationSources": {
+    "airport-ground-operations": 45,
+    "diploma-2": 350,
+    "aircraft-turnaround": 535
+  },
+  "availableImagesWithNoVerifiedBox": [],
+  "quarantinedBoxes": {
+    "airport-ground-operations|ground support equipment": 12473,
+    "diploma-2|person": 2566
+  },
+  "supervisedClassIdsOutsideHead": [],
+  "supervisedBoxesOutsideSourcePolicy": [],
+  "supervisedBoxesOutsideSourcePolicyCount": 0,
+  "unknownQuarantineClassIds": [],
+  "stems": {
+    "stems": 5802,
+    "stemsCrossingSplits": []
+  },
+  "sizeDefinition": "small is letterboxed area under 32^2, medium under 96^2, otherwise large, at a 640 input"
+}

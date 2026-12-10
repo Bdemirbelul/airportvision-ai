@@ -1,0 +1,1909 @@
+{
+  "audit": [
+    {
+      "role": "cone-anchor",
+      "sha256": "006d3771c2cdb7e5cc3ac1e89e34e46063ef95f547ec9bf2ce082447a8f8d123",
+      "greedyAssigned": 15,
+      "boxes": 16,
+      "globalAssigned": 16,
+      "globalUnmatched": [],
+      "globalByStride": {
+        "8": 10,
+        "16": 4,
+        "32": 2
+      },
+      "objects": [
+        {
+          "index": 9,
+          "className": "worker",
+          "category": "A",
+          "original": {
+            "cx": 0.279296875,
+            "cy": 0.682640625,
+            "normalizedWidth": 0.01796875,
+            "normalizedHeight": 0.05971875000000004,
+            "x1": 173.0,
+            "y1": 417.78,
+            "x2": 184.5,
+            "y2": 456.0,
+            "width": 11.5,
+            "height": 38.22000000000003,
+            "area": 439.5300000000003
+          },
+          "letterbox": {
+            "x1": 86.5,
+            "y1": 208.88999938964844,
+            "x2": 92.25,
+            "y2": 228.0,
+            "width": 5.75,
+            "height": 19.110000610351562,
+            "area": 109.88250350952148
+          },
+          "sourceSize": [
+            640,
+            640
+          ],
+          "resizedSize": [
+            320,
+            320
+          ],
+          "scale": 0.5,
+          "pad": [
+            0,
+            0
+          ],
+          "candidates": [
+            {
+              "stride": 8,
+              "representable": true,
+              "cells": [
+                {
+                  "row": 27,
+                  "column": 11,
+                  "cost": 0.2971892350439457
+                }
+              ]
+            },
+            {
+              "stride": 16,
+              "representable": true,
+              "cells": [
+                {
+                  "row": 13,
+                  "column": 5,
+                  "cost": 0.43642042262781616
+                }
+              ]
+            },
+            {
+              "stride": 32,
+              "representable": true,
+              "cells": [
+                {
+                  "row": 6,
+                  "column": 2,
+                  "cost": 1.15019884174367
+                }
+              ]
+            }
+          ],
+          "competitors": [
+            {
+              "index": 9,
+              "className": "worker",
+              "area": 109.88250732421875
+            },
+            {
+              "index": 13,
+              "className": "safety-vest",
+              "area": 58.65746307373047
+            }
+          ],
+          "greedyWinner": {
+            "index": 13,
+            "className": "safety-vest",
+            "width": 5.5,
+            "height": 10.664993286132812,
+            "area": 58.65746307373047,
+            "stride": 8,
+            "row": 27,
+            "column": 11
+          },
+          "globalSlot": {
+            "stride": 16,
+            "row": 13,
+            "column": 5
+          },
+          "anotherSlotAvailable": true,
+          "capacityLimited": false,
+          "eligible": true
+        }
+      ]
+    },
+    {
+      "role": "large-aircraft",
+      "sha256": "00315ca1df88c3815a516373d13d46c8d956b0dfe5a6e226d8d4649080236d79",
+      "greedyAssigned": 4,
+      "boxes": 5,
+      "globalAssigned": 5,
+      "globalUnmatched": [],
+      "globalByStride": {
+        "8": 2,
+        "16": 1,
+        "32": 2
+      },
+      "objects": [
+        {
+          "index": 0,
+          "className": "aircraft",
+          "category": "A",
+          "original": {
+            "cx": 0.618359375,
+            "cy": 0.66875,
+            "normalizedWidth": 0.00234375,
+            "normalizedHeight": 0.0125,
+            "x1": 395.0,
+            "y1": 424.0,
+            "x2": 396.5,
+            "y2": 432.0,
+            "width": 1.5,
+            "height": 8.0,
+            "area": 12.0
+          },
+          "letterbox": {
+            "x1": 197.5,
+            "y1": 212.0,
+            "x2": 198.25,
+            "y2": 216.0,
+            "width": 0.75,
+            "height": 4.0,
+            "area": 3.0
+          },
+          "sourceSize": [
+            640,
+            640
+          ],
+          "resizedSize": [
+            320,
+            320
+          ],
+          "scale": 0.5,
+          "pad": [
+            0,
+            0
+          ],
+          "candidates": [
+            {
+              "stride": 8,
+              "representable": true,
+              "cells": [
+                {
+                  "row": 26,
+                  "column": 24,
+                  "cost": 1.5551541473457808
+                }
+              ]
+            },
+            {
+              "stride": 16,
+              "representable": true,
+              "cells": [
+                {
+                  "row": 13,
+                  "column": 12,
+                  "cost": 2.237773202905726
+                }
+              ]
+            },
+            {
+              "stride": 32,
+              "representable": true,
+              "cells": [
+                {
+                  "row": 6,
+                  "column": 6,
+                  "cost": 2.944825070965672
+                }
+              ]
+            }
+          ],
+          "competitors": [
+            {
+              "index": 0,
+              "className": "aircraft",
+              "area": 3.0
+            },
+            {
+              "index": 1,
+              "className": "aircraft",
+              "area": 0.125
+            }
+          ],
+          "greedyWinner": {
+            "index": 1,
+            "className": "aircraft",
+            "width": 0.25,
+            "height": 0.5,
+            "area": 0.125,
+            "stride": 8,
+            "row": 26,
+            "column": 24
+          },
+          "globalSlot": {
+            "stride": 16,
+            "row": 13,
+            "column": 12
+          },
+          "anotherSlotAvailable": true,
+          "capacityLimited": false,
+          "eligible": true
+        }
+      ]
+    },
+    {
+      "role": "workers-and-vests",
+      "sha256": "01e251afe0b2f9fbd207e4e9d51cec570a5fa183034151d2c1420b5ab3ecf6cd",
+      "greedyAssigned": 11,
+      "boxes": 13,
+      "globalAssigned": 13,
+      "globalUnmatched": [],
+      "globalByStride": {
+        "8": 8,
+        "16": 4,
+        "32": 1
+      },
+      "objects": [
+        {
+          "index": 5,
+          "className": "worker",
+          "category": "A",
+          "original": {
+            "cx": 0.1953125,
+            "cy": 0.4993046875,
+            "normalizedWidth": 0.0140625,
+            "normalizedHeight": 0.07639062499999998,
+            "x1": 120.5,
+            "y1": 295.11,
+            "x2": 129.5,
+            "y2": 344.0,
+            "width": 9.0,
+            "height": 48.889999999999986,
+            "area": 440.0099999999999
+          },
+          "letterbox": {
+            "x1": 60.25,
+            "y1": 147.55499267578125,
+            "x2": 64.75,
+            "y2": 172.0,
+            "width": 4.5,
+            "height": 24.44500732421875,
+            "area": 110.00253295898438
+          },
+          "sourceSize": [
+            640,
+            640
+          ],
+          "resizedSize": [
+            320,
+            320
+          ],
+          "scale": 0.5,
+          "pad": [
+            0,
+            0
+          ],
+          "candidates": [
+            {
+              "stride": 8,
+              "representable": true,
+              "cells": [
+                {
+                  "row": 19,
+                  "column": 7,
+                  "cost": 0.31084450664556046
+                }
+              ]
+            },
+            {
+              "stride": 16,
+              "representable": true,
+              "cells": [
+                {
+                  "row": 9,
+                  "column": 3,
+                  "cost": 0.46855420208210957
+                }
+              ]
+            },
+            {
+              "stride": 32,
+              "representable": true,
+              "cells": [
+                {
+                  "row": 4,
+                  "column": 1,
+                  "cost": 1.1659927946141009
+                }
+              ]
+            }
+          ],
+          "competitors": [
+            {
+              "index": 5,
+              "className": "worker",
+              "area": 110.00253295898438
+            },
+            {
+              "index": 10,
+              "className": "safety-vest",
+              "area": 30.21750259399414
+            }
+          ],
+          "greedyWinner": {
+            "index": 10,
+            "className": "safety-vest",
+            "width": 4.25,
+            "height": 7.1100006103515625,
+            "area": 30.21750259399414,
+            "stride": 8,
+            "row": 19,
+            "column": 7
+          },
+          "globalSlot": {
+            "stride": 16,
+            "row": 9,
+            "column": 3
+          },
+          "anotherSlotAvailable": true,
+          "capacityLimited": false,
+          "eligible": true
+        },
+        {
+          "index": 7,
+          "className": "worker",
+          "category": "A",
+          "original": {
+            "cx": 0.14375,
+            "cy": 0.49653125,
+            "normalizedWidth": 0.0140625,
+            "normalizedHeight": 0.0819375,
+            "x1": 87.5,
+            "y1": 291.55999999999995,
+            "x2": 96.5,
+            "y2": 344.0,
+            "width": 9.0,
+            "height": 52.44,
+            "area": 471.96
+          },
+          "letterbox": {
+            "x1": 43.75,
+            "y1": 145.77999877929688,
+            "x2": 48.25,
+            "y2": 172.0,
+            "width": 4.5,
+            "height": 26.220001220703125,
+            "area": 117.99000549316406
+          },
+          "sourceSize": [
+            640,
+            640
+          ],
+          "resizedSize": [
+            320,
+            320
+          ],
+          "scale": 0.5,
+          "pad": [
+            0,
+            0
+          ],
+          "candidates": [
+            {
+              "stride": 8,
+              "representable": true,
+              "cells": [
+                {
+                  "row": 19,
+                  "column": 5,
+                  "cost": 0.33722091533947207
+                }
+              ]
+            },
+            {
+              "stride": 16,
+              "representable": true,
+              "cells": [
+                {
+                  "row": 9,
+                  "column": 2,
+                  "cost": 0.42917000949842743
+                }
+              ]
+            },
+            {
+              "stride": 32,
+              "representable": true,
+              "cells": [
+                {
+                  "row": 4,
+                  "column": 1,
+                  "cost": 1.1100265660120472
+                }
+              ]
+            }
+          ],
+          "competitors": [
+            {
+              "index": 7,
+              "className": "worker",
+              "area": 117.99000549316406
+            },
+            {
+              "index": 12,
+              "className": "safety-vest",
+              "area": 25.334976196289062
+            }
+          ],
+          "greedyWinner": {
+            "index": 12,
+            "className": "safety-vest",
+            "width": 3.0,
+            "height": 8.444992065429688,
+            "area": 25.334976196289062,
+            "stride": 8,
+            "row": 19,
+            "column": 5
+          },
+          "globalSlot": {
+            "stride": 16,
+            "row": 9,
+            "column": 2
+          },
+          "anotherSlotAvailable": true,
+          "capacityLimited": false,
+          "eligible": true
+        }
+      ]
+    },
+    {
+      "role": "tug",
+      "sha256": "00517eec2027ecec612c848b4fdd85f95848e7f1d6859373424950c251d56682",
+      "greedyAssigned": 12,
+      "boxes": 17,
+      "globalAssigned": 16,
+      "globalUnmatched": [
+        10
+      ],
+      "globalByStride": {
+        "8": 8,
+        "16": 4,
+        "32": 4
+      },
+      "objects": [
+        {
+          "index": 1,
+          "className": "tug",
+          "category": "A",
+          "original": {
+            "cx": 0.851875,
+            "cy": 0.290625,
+            "normalizedWidth": 0.10421875000000007,
+            "normalizedHeight": 0.11875,
+            "x1": 511.85,
+            "y1": 148.0,
+            "x2": 578.5500000000001,
+            "y2": 224.0,
+            "width": 66.70000000000005,
+            "height": 76.0,
+            "area": 5069.2000000000035
+          },
+          "letterbox": {
+            "x1": 255.9250030517578,
+            "y1": 74.0,
+            "x2": 289.2749938964844,
+            "y2": 112.0,
+            "width": 33.34999084472656,
+            "height": 38.0,
+            "area": 1267.2996520996094
+          },
+          "sourceSize": [
+            640,
+            640
+          ],
+          "resizedSize": [
+            320,
+            320
+          ],
+          "scale": 0.5,
+          "pad": [
+            0,
+            0
+          ],
+          "candidates": [
+            {
+              "stride": 8,
+              "representable": true,
+              "cells": [
+                {
+                  "row": 11,
+                  "column": 34,
+                  "cost": 1.5211802489567108
+                }
+              ]
+            },
+            {
+              "stride": 16,
+              "representable": true,
+              "cells": [
+                {
+                  "row": 5,
+                  "column": 17,
+                  "cost": 0.8400830874702518
+                }
+              ]
+            },
+            {
+              "stride": 32,
+              "representable": true,
+              "cells": [
+                {
+                  "row": 2,
+                  "column": 8,
+                  "cost": 0.13103593552053586
+                }
+              ]
+            }
+          ],
+          "competitors": [
+            {
+              "index": 1,
+              "className": "tug",
+              "area": 1267.2996826171875
+            },
+            {
+              "index": 2,
+              "className": "tug",
+              "area": 578.122314453125
+            }
+          ],
+          "greedyWinner": {
+            "index": 2,
+            "className": "tug",
+            "width": 33.350006103515625,
+            "height": 17.334999084472656,
+            "area": 578.122314453125,
+            "stride": 32,
+            "row": 2,
+            "column": 8
+          },
+          "globalSlot": {
+            "stride": 8,
+            "row": 11,
+            "column": 34
+          },
+          "anotherSlotAvailable": true,
+          "capacityLimited": false,
+          "eligible": true
+        },
+        {
+          "index": 7,
+          "className": "aircraft",
+          "category": "A",
+          "original": {
+            "cx": 0.7423984375,
+            "cy": 0.3145859375,
+            "normalizedWidth": 0.06557812500000004,
+            "normalizedHeight": 0.041671875000000025,
+            "x1": 454.15,
+            "y1": 188.0,
+            "x2": 496.12,
+            "y2": 214.67000000000002,
+            "width": 41.97000000000003,
+            "height": 26.670000000000016,
+            "area": 1119.3399000000013
+          },
+          "letterbox": {
+            "x1": 227.0749969482422,
+            "y1": 94.0,
+            "x2": 248.05999755859375,
+            "y2": 107.33499908447266,
+            "width": 20.985000610351562,
+            "height": 13.334999084472656,
+            "area": 279.8349639266962
+          },
+          "sourceSize": [
+            640,
+            640
+          ],
+          "resizedSize": [
+            320,
+            320
+          ],
+          "scale": 0.5,
+          "pad": [
+            0,
+            0
+          ],
+          "candidates": [
+            {
+              "stride": 8,
+              "representable": true,
+              "cells": [
+                {
+                  "row": 12,
+                  "column": 29,
+                  "cost": 0.7524272195592093
+                }
+              ]
+            },
+            {
+              "stride": 16,
+              "representable": true,
+              "cells": [
+                {
+                  "row": 6,
+                  "column": 14,
+                  "cost": 0.0739238137947961
+                }
+              ]
+            },
+            {
+              "stride": 32,
+              "representable": true,
+              "cells": [
+                {
+                  "row": 3,
+                  "column": 7,
+                  "cost": 0.6733437069217044
+                }
+              ]
+            }
+          ],
+          "competitors": [
+            {
+              "index": 0,
+              "className": "tug",
+              "area": 274.8341369628906
+            },
+            {
+              "index": 7,
+              "className": "aircraft",
+              "area": 279.8349609375
+            }
+          ],
+          "greedyWinner": {
+            "index": 0,
+            "className": "tug",
+            "width": 20.6099853515625,
+            "height": 13.334999084472656,
+            "area": 274.8341369628906,
+            "stride": 16,
+            "row": 6,
+            "column": 14
+          },
+          "globalSlot": {
+            "stride": 32,
+            "row": 3,
+            "column": 7
+          },
+          "anotherSlotAvailable": true,
+          "capacityLimited": false,
+          "eligible": true
+        },
+        {
+          "index": 10,
+          "className": "aircraft",
+          "category": "A",
+          "original": {
+            "cx": 0.8530468750000001,
+            "cy": 0.2593671875,
+            "normalizedWidth": 0.10187500000000008,
+            "normalizedHeight": 0.05207812500000002,
+            "x1": 513.35,
+            "y1": 149.32999999999998,
+            "x2": 578.5500000000001,
+            "y2": 182.66000000000003,
+            "width": 65.20000000000005,
+            "height": 33.33000000000001,
+            "area": 2173.1160000000023
+          },
+          "letterbox": {
+            "x1": 256.67498779296875,
+            "y1": 74.66500091552734,
+            "x2": 289.2749938964844,
+            "y2": 91.33000183105469,
+            "width": 32.600006103515625,
+            "height": 16.665000915527344,
+            "area": 543.2791315612849
+          },
+          "sourceSize": [
+            640,
+            640
+          ],
+          "resizedSize": [
+            320,
+            320
+          ],
+          "scale": 0.5,
+          "pad": [
+            0,
+            0
+          ],
+          "candidates": [
+            {
+              "stride": 8,
+              "representable": true,
+              "cells": [
+                {
+                  "row": 10,
+                  "column": 34,
+                  "cost": 1.095342122313787
+                }
+              ]
+            },
+            {
+              "stride": 16,
+              "representable": true,
+              "cells": [
+                {
+                  "row": 5,
+                  "column": 17,
+                  "cost": 0.4154089203305017
+                }
+              ]
+            },
+            {
+              "stride": 32,
+              "representable": true,
+              "cells": [
+                {
+                  "row": 2,
+                  "column": 8,
+                  "cost": 0.3263312709411136
+                }
+              ]
+            }
+          ],
+          "competitors": [
+            {
+              "index": 5,
+              "className": "aircraft",
+              "area": 194.89088439941406
+            },
+            {
+              "index": 10,
+              "className": "aircraft",
+              "area": 543.2791137695312
+            },
+            {
+              "index": 11,
+              "className": "aircraft",
+              "area": 223.76126098632812
+            }
+          ],
+          "greedyWinner": {
+            "index": 5,
+            "className": "aircraft",
+            "width": 14.614990234375,
+            "height": 13.334999084472656,
+            "area": 194.89088439941406,
+            "stride": 16,
+            "row": 5,
+            "column": 17
+          },
+          "globalSlot": null,
+          "anotherSlotAvailable": false,
+          "capacityLimited": true,
+          "eligible": true
+        },
+        {
+          "index": 11,
+          "className": "aircraft",
+          "category": "A",
+          "original": {
+            "cx": 0.8716562500000002,
+            "cy": 0.2562578125,
+            "normalizedWidth": 0.052437500000000095,
+            "normalizedHeight": 0.04167187499999998,
+            "x1": 541.0800000000002,
+            "y1": 150.67000000000002,
+            "x2": 574.6400000000001,
+            "y2": 177.33999999999997,
+            "width": 33.56000000000006,
+            "height": 26.669999999999987,
+            "area": 895.0452000000012
+          },
+          "letterbox": {
+            "x1": 270.5400085449219,
+            "y1": 75.33499908447266,
+            "x2": 287.32000732421875,
+            "y2": 88.66999816894531,
+            "width": 16.779998779296875,
+            "height": 13.334999084472656,
+            "area": 223.76126835937612
+          },
+          "sourceSize": [
+            640,
+            640
+          ],
+          "resizedSize": [
+            320,
+            320
+          ],
+          "scale": 0.5,
+          "pad": [
+            0,
+            0
+          ],
+          "candidates": [
+            {
+              "stride": 8,
+              "representable": true,
+              "cells": [
+                {
+                  "row": 10,
+                  "column": 34,
+                  "cost": 0.6574451309197878
+                }
+              ]
+            },
+            {
+              "stride": 16,
+              "representable": true,
+              "cells": [
+                {
+                  "row": 5,
+                  "column": 17,
+                  "cost": 0.09098481636379044
+                }
+              ]
+            },
+            {
+              "stride": 32,
+              "representable": true,
+              "cells": [
+                {
+                  "row": 2,
+                  "column": 8,
+                  "cost": 0.7776030677855522
+                }
+              ]
+            }
+          ],
+          "competitors": [
+            {
+              "index": 5,
+              "className": "aircraft",
+              "area": 194.89088439941406
+            },
+            {
+              "index": 10,
+              "className": "aircraft",
+              "area": 543.2791137695312
+            },
+            {
+              "index": 11,
+              "className": "aircraft",
+              "area": 223.76126098632812
+            }
+          ],
+          "greedyWinner": {
+            "index": 5,
+            "className": "aircraft",
+            "width": 14.614990234375,
+            "height": 13.334999084472656,
+            "area": 194.89088439941406,
+            "stride": 16,
+            "row": 5,
+            "column": 17
+          },
+          "globalSlot": {
+            "stride": 16,
+            "row": 5,
+            "column": 17
+          },
+          "anotherSlotAvailable": true,
+          "capacityLimited": false,
+          "eligible": true
+        },
+        {
+          "index": 12,
+          "className": "aircraft",
+          "category": "A",
+          "original": {
+            "cx": 0.9033906249999999,
+            "cy": 0.271921875,
+            "normalizedWidth": 0.012875000000000015,
+            "normalizedHeight": 0.014500000000000002,
+            "x1": 574.05,
+            "y1": 169.39,
+            "x2": 582.29,
+            "y2": 178.66999999999996,
+            "width": 8.240000000000009,
+            "height": 9.280000000000001,
+            "area": 76.46720000000009
+          },
+          "letterbox": {
+            "x1": 287.0249938964844,
+            "y1": 84.69499969482422,
+            "x2": 291.1449890136719,
+            "y2": 89.33499908447266,
+            "width": 4.1199951171875,
+            "height": 4.6399993896484375,
+            "area": 19.116774829104543
+          },
+          "sourceSize": [
+            640,
+            640
+          ],
+          "resizedSize": [
+            320,
+            320
+          ],
+          "scale": 0.5,
+          "pad": [
+            0,
+            0
+          ],
+          "candidates": [
+            {
+              "stride": 8,
+              "representable": true,
+              "cells": [
+                {
+                  "row": 10,
+                  "column": 36,
+                  "cost": 0.6420209848164313
+                }
+              ]
+            },
+            {
+              "stride": 16,
+              "representable": true,
+              "cells": [
+                {
+                  "row": 5,
+                  "column": 18,
+                  "cost": 1.3235931443955418
+                }
+              ]
+            },
+            {
+              "stride": 32,
+              "representable": true,
+              "cells": [
+                {
+                  "row": 2,
+                  "column": 9,
+                  "cost": 2.027918433743024
+                }
+              ]
+            }
+          ],
+          "competitors": [
+            {
+              "index": 6,
+              "className": "aircraft",
+              "area": 15.77735710144043
+            },
+            {
+              "index": 12,
+              "className": "aircraft",
+              "area": 19.116775512695312
+            }
+          ],
+          "greedyWinner": {
+            "index": 6,
+            "className": "aircraft",
+            "width": 3.91497802734375,
+            "height": 4.029998779296875,
+            "area": 15.77735710144043,
+            "stride": 8,
+            "row": 10,
+            "column": 36
+          },
+          "globalSlot": {
+            "stride": 8,
+            "row": 10,
+            "column": 36
+          },
+          "anotherSlotAvailable": true,
+          "capacityLimited": false,
+          "eligible": true
+        }
+      ]
+    }
+  ],
+  "greedy": {
+    "positiveCells": 42,
+    "classificationAccuracy": 1.0,
+    "positiveObjectnessMean": 0.7748702480679467,
+    "negativeObjectnessMean": 0.012443936498326664,
+    "negativeObjectnessMax": 0.04566452279686928,
+    "negativeCellsAboveDecodeGate": 0,
+    "ignoredObjectnessMean": 0.01970623378506961,
+    "ignoredObjectnessMax": 0.030044812709093094,
+    "ignoredCellsAboveDecodeGate": 0,
+    "meanCellIou": 0.76964830669264,
+    "ap50": 0.7992927864214993,
+    "precisionAt50": 0.9047619047619048,
+    "recallAt50": 0.7450980392156863,
+    "groundTruth": 51,
+    "perClass": {
+      "aircraft": {
+        "groundTruth": 22,
+        "ap50": 0.5806223479490806,
+        "ap50To95": 0.37241232364994736,
+        "precisionAt50": 0.7647058823529411,
+        "recallAt50": 0.5909090909090909
+      },
+      "tug": {
+        "groundTruth": 3,
+        "ap50": 0.6633663366336634,
+        "ap50To95": 0.48118811881188117,
+        "precisionAt50": 1.0,
+        "recallAt50": 0.6666666666666666
+      },
+      "worker": {
+        "groundTruth": 12,
+        "ap50": 0.7524752475247525,
+        "ap50To95": 0.5215319031903191,
+        "precisionAt50": 1.0,
+        "recallAt50": 0.75
+      },
+      "safety-vest": {
+        "groundTruth": 10,
+        "ap50": 1.0,
+        "ap50To95": 0.6448231966053748,
+        "precisionAt50": 1.0,
+        "recallAt50": 1.0
+      },
+      "cone": {
+        "groundTruth": 4,
+        "ap50": 1.0,
+        "ap50To95": 0.5752475247524752,
+        "precisionAt50": 1.0,
+        "recallAt50": 1.0
+      }
+    },
+    "protocolAp50IgnoringQuarantineCenters": 0.7121640735502122,
+    "perImage": [
+      {
+        "index": 0,
+        "positiveCells": 15,
+        "classificationAccuracy": 1.0,
+        "meanCellIou": 0.7675580581029257,
+        "decodedBoxes": 15,
+        "decodedInsideIgnore": 1,
+        "decodedClassIndexes": [
+          0,
+          6,
+          7,
+          8
+        ],
+        "decodedClassNames": [
+          "aircraft",
+          "cone",
+          "safety-vest",
+          "worker"
+        ],
+        "ap50": 0.8762376237623762,
+        "precisionAt50": 0.9333333333333333,
+        "recallAt50": 0.875,
+        "groundTruth": 16,
+        "perClass": {
+          "aircraft": {
+            "groundTruth": 4,
+            "ap50": 0.7524752475247525,
+            "ap50To95": 0.5108910891089109,
+            "precisionAt50": 0.75,
+            "recallAt50": 0.75
+          },
+          "worker": {
+            "groundTruth": 4,
+            "ap50": 0.7524752475247525,
+            "ap50To95": 0.5452145214521452,
+            "precisionAt50": 1.0,
+            "recallAt50": 0.75
+          },
+          "safety-vest": {
+            "groundTruth": 4,
+            "ap50": 1.0,
+            "ap50To95": 0.6772277227722772,
+            "precisionAt50": 1.0,
+            "recallAt50": 1.0
+          },
+          "cone": {
+            "groundTruth": 4,
+            "ap50": 1.0,
+            "ap50To95": 0.5752475247524752,
+            "precisionAt50": 1.0,
+            "recallAt50": 1.0
+          }
+        },
+        "overlay": "backend/data/external/runs/sanity/four-image-greedy-logit-prior-10-0.jpg",
+        "assignmentOverlay": "backend/data/external/runs/sanity/four-image-greedy-logit-prior-10-0-assignment.jpg",
+        "sha256": "006d3771c2cdb7e5cc3ac1e89e34e46063ef95f547ec9bf2ce082447a8f8d123"
+      },
+      {
+        "index": 1,
+        "positiveCells": 4,
+        "classificationAccuracy": 1.0,
+        "meanCellIou": 0.663522738032043,
+        "decodedBoxes": 4,
+        "decodedInsideIgnore": 0,
+        "decodedClassIndexes": [
+          0,
+          6,
+          7
+        ],
+        "decodedClassNames": [
+          "aircraft",
+          "safety-vest",
+          "worker"
+        ],
+        "ap50": 0.7227722772277229,
+        "precisionAt50": 0.75,
+        "recallAt50": 0.6,
+        "groundTruth": 5,
+        "perClass": {
+          "aircraft": {
+            "groundTruth": 3,
+            "ap50": 0.16831683168316833,
+            "ap50To95": 0.15148514851485148,
+            "precisionAt50": 0.5,
+            "recallAt50": 0.3333333333333333
+          },
+          "worker": {
+            "groundTruth": 1,
+            "ap50": 1.0,
+            "ap50To95": 0.7,
+            "precisionAt50": 1.0,
+            "recallAt50": 1.0
+          },
+          "safety-vest": {
+            "groundTruth": 1,
+            "ap50": 1.0,
+            "ap50To95": 0.7,
+            "precisionAt50": 1.0,
+            "recallAt50": 1.0
+          }
+        },
+        "overlay": "backend/data/external/runs/sanity/four-image-greedy-logit-prior-10-1.jpg",
+        "assignmentOverlay": "backend/data/external/runs/sanity/four-image-greedy-logit-prior-10-1-assignment.jpg",
+        "sha256": "00315ca1df88c3815a516373d13d46c8d956b0dfe5a6e226d8d4649080236d79"
+      },
+      {
+        "index": 2,
+        "positiveCells": 11,
+        "classificationAccuracy": 1.0,
+        "meanCellIou": 0.6965991041877053,
+        "decodedBoxes": 11,
+        "decodedInsideIgnore": 2,
+        "decodedClassIndexes": [
+          0,
+          6,
+          7
+        ],
+        "decodedClassNames": [
+          "aircraft",
+          "safety-vest",
+          "worker"
+        ],
+        "ap50": 0.702970297029703,
+        "precisionAt50": 0.8181818181818182,
+        "recallAt50": 0.6923076923076923,
+        "groundTruth": 13,
+        "perClass": {
+          "aircraft": {
+            "groundTruth": 5,
+            "ap50": 0.6039603960396039,
+            "ap50To95": 0.2268976897689769,
+            "precisionAt50": 0.6,
+            "recallAt50": 0.6
+          },
+          "worker": {
+            "groundTruth": 4,
+            "ap50": 0.504950495049505,
+            "ap50To95": 0.30396039603960395,
+            "precisionAt50": 1.0,
+            "recallAt50": 0.5
+          },
+          "safety-vest": {
+            "groundTruth": 4,
+            "ap50": 1.0,
+            "ap50To95": 0.6514851485148515,
+            "precisionAt50": 1.0,
+            "recallAt50": 1.0
+          }
+        },
+        "overlay": "backend/data/external/runs/sanity/four-image-greedy-logit-prior-10-2.jpg",
+        "assignmentOverlay": "backend/data/external/runs/sanity/four-image-greedy-logit-prior-10-2-assignment.jpg",
+        "sha256": "01e251afe0b2f9fbd207e4e9d51cec570a5fa183034151d2c1420b5ab3ecf6cd"
+      },
+      {
+        "index": 3,
+        "positiveCells": 12,
+        "classificationAccuracy": 1.0,
+        "meanCellIou": 0.8745980759461721,
+        "decodedBoxes": 12,
+        "decodedInsideIgnore": 0,
+        "decodedClassIndexes": [
+          0,
+          1,
+          6,
+          7
+        ],
+        "decodedClassNames": [
+          "aircraft",
+          "safety-vest",
+          "tug",
+          "worker"
+        ],
+        "ap50": 0.8168316831683169,
+        "precisionAt50": 1.0,
+        "recallAt50": 0.7058823529411765,
+        "groundTruth": 17,
+        "perClass": {
+          "aircraft": {
+            "groundTruth": 10,
+            "ap50": 0.6039603960396039,
+            "ap50To95": 0.46178217821782175,
+            "precisionAt50": 1.0,
+            "recallAt50": 0.6
+          },
+          "tug": {
+            "groundTruth": 3,
+            "ap50": 0.6633663366336634,
+            "ap50To95": 0.48118811881188117,
+            "precisionAt50": 1.0,
+            "recallAt50": 0.6666666666666666
+          },
+          "worker": {
+            "groundTruth": 3,
+            "ap50": 1.0,
+            "ap50To95": 0.7663366336633664,
+            "precisionAt50": 1.0,
+            "recallAt50": 1.0
+          },
+          "safety-vest": {
+            "groundTruth": 1,
+            "ap50": 1.0,
+            "ap50To95": 0.8,
+            "precisionAt50": 1.0,
+            "recallAt50": 1.0
+          }
+        },
+        "overlay": "backend/data/external/runs/sanity/four-image-greedy-logit-prior-10-3.jpg",
+        "assignmentOverlay": "backend/data/external/runs/sanity/four-image-greedy-logit-prior-10-3-assignment.jpg",
+        "sha256": "00517eec2027ecec612c848b4fdd85f95848e7f1d6859373424950c251d56682"
+      }
+    ],
+    "boxEncoding": "center",
+    "assignment": "greedy",
+    "centerParameterL1": 1.0,
+    "ignoreObjectnessPrior": 10.0,
+    "ignorePriorForm": "logit",
+    "ignorePriorBackward": "after-clip",
+    "objectnessTail": 0.0,
+    "inferenceUsesIgnoreMask": false,
+    "steps": 160,
+    "seed": 4101,
+    "scoreThreshold": 0.05,
+    "imagesPerStep": 4,
+    "initialLoss": 12.283859252929688,
+    "finalLoss": 3.0500082969665527,
+    "lossFinite": true,
+    "clipHits": 160,
+    "finalPreclipNorm": 26.23616600036621,
+    "coverage": [
+      {
+        "levels": [
+          {
+            "stride": 8,
+            "positives": 11,
+            "unassigned": 5
+          },
+          {
+            "stride": 16,
+            "positives": 2,
+            "unassigned": 14
+          },
+          {
+            "stride": 32,
+            "positives": 2,
+            "unassigned": 14
+          }
+        ],
+        "boxesSupervised": 15,
+        "boxes": 16,
+        "unmatched": [
+          9
+        ],
+        "maxReconstructionGap": 3.4570693969726562e-06,
+        "supervisedNames": [
+          "aircraft",
+          "tug",
+          "worker",
+          "safety-vest",
+          "cone"
+        ],
+        "sha256": "006d3771c2cdb7e5cc3ac1e89e34e46063ef95f547ec9bf2ce082447a8f8d123"
+      },
+      {
+        "levels": [
+          {
+            "stride": 8,
+            "positives": 2,
+            "unassigned": 3
+          },
+          {
+            "stride": 16,
+            "positives": 1,
+            "unassigned": 4
+          },
+          {
+            "stride": 32,
+            "positives": 1,
+            "unassigned": 4
+          }
+        ],
+        "boxesSupervised": 4,
+        "boxes": 5,
+        "unmatched": [
+          0
+        ],
+        "maxReconstructionGap": 8.940696716308594e-07,
+        "supervisedNames": [
+          "aircraft",
+          "tug",
+          "worker",
+          "safety-vest",
+          "cone"
+        ],
+        "sha256": "00315ca1df88c3815a516373d13d46c8d956b0dfe5a6e226d8d4649080236d79"
+      },
+      {
+        "levels": [
+          {
+            "stride": 8,
+            "positives": 8,
+            "unassigned": 5
+          },
+          {
+            "stride": 16,
+            "positives": 2,
+            "unassigned": 11
+          },
+          {
+            "stride": 32,
+            "positives": 1,
+            "unassigned": 12
+          }
+        ],
+        "boxesSupervised": 11,
+        "boxes": 13,
+        "unmatched": [
+          5,
+          7
+        ],
+        "maxReconstructionGap": 1.71661376953125e-05,
+        "supervisedNames": [
+          "aircraft",
+          "tug",
+          "worker",
+          "safety-vest",
+          "cone"
+        ],
+        "sha256": "01e251afe0b2f9fbd207e4e9d51cec570a5fa183034151d2c1420b5ab3ecf6cd"
+      },
+      {
+        "levels": [
+          {
+            "stride": 8,
+            "positives": 7,
+            "unassigned": 10
+          },
+          {
+            "stride": 16,
+            "positives": 2,
+            "unassigned": 15
+          },
+          {
+            "stride": 32,
+            "positives": 3,
+            "unassigned": 14
+          }
+        ],
+        "boxesSupervised": 12,
+        "boxes": 17,
+        "unmatched": [
+          1,
+          7,
+          10,
+          11,
+          12
+        ],
+        "maxReconstructionGap": 3.7550926208496094e-06,
+        "supervisedNames": [
+          "aircraft",
+          "tug",
+          "worker",
+          "safety-vest",
+          "cone"
+        ],
+        "sha256": "00517eec2027ecec612c848b4fdd85f95848e7f1d6859373424950c251d56682"
+      }
+    ],
+    "sanityGate": "FAIL",
+    "gateReasons": [
+      "A representable ground-truth box received no positive cell."
+    ],
+    "frozenTestUsed": false,
+    "counts": {
+      "truePositives": 38,
+      "falsePositives": 4,
+      "falseNegatives": 13
+    }
+  },
+  "global": {
+    "positiveCells": 50,
+    "classificationAccuracy": 1.0,
+    "positiveObjectnessMean": 0.7209868741035461,
+    "negativeObjectnessMean": 0.0130317263580308,
+    "negativeObjectnessMax": 0.03626478835940361,
+    "negativeCellsAboveDecodeGate": 0,
+    "ignoredObjectnessMean": 0.019710265221383194,
+    "ignoredObjectnessMax": 0.026780130341649055,
+    "ignoredCellsAboveDecodeGate": 0,
+    "meanCellIou": 0.8033930326998234,
+    "ap50": 0.9280168958191366,
+    "precisionAt50": 0.9166666666666666,
+    "recallAt50": 0.8627450980392157,
+    "groundTruth": 51,
+    "perClass": {
+      "aircraft": {
+        "groundTruth": 22,
+        "ap50": 0.6400844790956828,
+        "ap50To95": 0.413713533802773,
+        "precisionAt50": 0.7894736842105263,
+        "recallAt50": 0.6818181818181818
+      },
+      "tug": {
+        "groundTruth": 3,
+        "ap50": 1.0,
+        "ap50To95": 0.7326732673267327,
+        "precisionAt50": 1.0,
+        "recallAt50": 1.0
+      },
+      "worker": {
+        "groundTruth": 12,
+        "ap50": 1.0,
+        "ap50To95": 0.6935761433286186,
+        "precisionAt50": 1.0,
+        "recallAt50": 1.0
+      },
+      "safety-vest": {
+        "groundTruth": 10,
+        "ap50": 1.0,
+        "ap50To95": 0.7502828854314003,
+        "precisionAt50": 1.0,
+        "recallAt50": 1.0
+      },
+      "cone": {
+        "groundTruth": 4,
+        "ap50": 1.0,
+        "ap50To95": 0.7143564356435643,
+        "precisionAt50": 1.0,
+        "recallAt50": 1.0
+      }
+    },
+    "protocolAp50IgnoringQuarantineCenters": 0.8408881829478494,
+    "perImage": [
+      {
+        "index": 0,
+        "positiveCells": 16,
+        "classificationAccuracy": 1.0,
+        "meanCellIou": 0.8154442142695189,
+        "decodedBoxes": 16,
+        "decodedInsideIgnore": 1,
+        "decodedClassIndexes": [
+          0,
+          6,
+          7,
+          8
+        ],
+        "decodedClassNames": [
+          "aircraft",
+          "cone",
+          "safety-vest",
+          "worker"
+        ],
+        "ap50": 0.9226485148514851,
+        "precisionAt50": 0.9375,
+        "recallAt50": 0.9375,
+        "groundTruth": 16,
+        "perClass": {
+          "aircraft": {
+            "groundTruth": 4,
+            "ap50": 0.6905940594059405,
+            "ap50To95": 0.5777227722772277,
+            "precisionAt50": 0.75,
+            "recallAt50": 0.75
+          },
+          "worker": {
+            "groundTruth": 4,
+            "ap50": 1.0,
+            "ap50To95": 0.635973597359736,
+            "precisionAt50": 1.0,
+            "recallAt50": 1.0
+          },
+          "safety-vest": {
+            "groundTruth": 4,
+            "ap50": 1.0,
+            "ap50To95": 0.8128712871287128,
+            "precisionAt50": 1.0,
+            "recallAt50": 1.0
+          },
+          "cone": {
+            "groundTruth": 4,
+            "ap50": 1.0,
+            "ap50To95": 0.7143564356435643,
+            "precisionAt50": 1.0,
+            "recallAt50": 1.0
+          }
+        },
+        "overlay": "backend/data/external/runs/sanity/four-image-global-logit-prior-10-0.jpg",
+        "assignmentOverlay": "backend/data/external/runs/sanity/four-image-global-logit-prior-10-0-assignment.jpg",
+        "sha256": "006d3771c2cdb7e5cc3ac1e89e34e46063ef95f547ec9bf2ce082447a8f8d123"
+      },
+      {
+        "index": 1,
+        "positiveCells": 5,
+        "classificationAccuracy": 1.0,
+        "meanCellIou": 0.5886561825871468,
+        "decodedBoxes": 5,
+        "decodedInsideIgnore": 0,
+        "decodedClassIndexes": [
+          0,
+          6,
+          7
+        ],
+        "decodedClassNames": [
+          "aircraft",
+          "safety-vest",
+          "worker"
+        ],
+        "ap50": 0.7788778877887789,
+        "precisionAt50": 0.6,
+        "recallAt50": 0.6,
+        "groundTruth": 5,
+        "perClass": {
+          "aircraft": {
+            "groundTruth": 3,
+            "ap50": 0.33663366336633666,
+            "ap50To95": 0.30297029702970296,
+            "precisionAt50": 0.3333333333333333,
+            "recallAt50": 0.3333333333333333
+          },
+          "worker": {
+            "groundTruth": 1,
+            "ap50": 1.0,
+            "ap50To95": 0.7,
+            "precisionAt50": 1.0,
+            "recallAt50": 1.0
+          },
+          "safety-vest": {
+            "groundTruth": 1,
+            "ap50": 1.0,
+            "ap50To95": 0.9,
+            "precisionAt50": 1.0,
+            "recallAt50": 1.0
+          }
+        },
+        "overlay": "backend/data/external/runs/sanity/four-image-global-logit-prior-10-1.jpg",
+        "assignmentOverlay": "backend/data/external/runs/sanity/four-image-global-logit-prior-10-1-assignment.jpg",
+        "sha256": "00315ca1df88c3815a516373d13d46c8d956b0dfe5a6e226d8d4649080236d79"
+      },
+      {
+        "index": 2,
+        "positiveCells": 13,
+        "classificationAccuracy": 1.0,
+        "meanCellIou": 0.7856109188153193,
+        "decodedBoxes": 13,
+        "decodedInsideIgnore": 2,
+        "decodedClassIndexes": [
+          0,
+          6,
+          7
+        ],
+        "decodedClassNames": [
+          "aircraft",
+          "safety-vest",
+          "worker"
+        ],
+        "ap50": 0.9075907590759075,
+        "precisionAt50": 0.9230769230769231,
+        "recallAt50": 0.9230769230769231,
+        "groundTruth": 13,
+        "perClass": {
+          "aircraft": {
+            "groundTruth": 5,
+            "ap50": 0.7227722772277227,
+            "ap50To95": 0.3301980198019802,
+            "precisionAt50": 0.8,
+            "recallAt50": 0.8
+          },
+          "worker": {
+            "groundTruth": 4,
+            "ap50": 1.0,
+            "ap50To95": 0.7193069306930693,
+            "precisionAt50": 1.0,
+            "recallAt50": 1.0
+          },
+          "safety-vest": {
+            "groundTruth": 4,
+            "ap50": 1.0,
+            "ap50To95": 0.6762376237623762,
+            "precisionAt50": 1.0,
+            "recallAt50": 1.0
+          }
+        },
+        "overlay": "backend/data/external/runs/sanity/four-image-global-logit-prior-10-2.jpg",
+        "assignmentOverlay": "backend/data/external/runs/sanity/four-image-global-logit-prior-10-2-assignment.jpg",
+        "sha256": "01e251afe0b2f9fbd207e4e9d51cec570a5fa183034151d2c1420b5ab3ecf6cd"
+      },
+      {
+        "index": 3,
+        "positiveCells": 16,
+        "classificationAccuracy": 1.0,
+        "meanCellIou": 0.8728950843214989,
+        "decodedBoxes": 14,
+        "decodedInsideIgnore": 0,
+        "decodedClassIndexes": [
+          0,
+          1,
+          6,
+          7
+        ],
+        "decodedClassNames": [
+          "aircraft",
+          "safety-vest",
+          "tug",
+          "worker"
+        ],
+        "ap50": 0.9257425742574257,
+        "precisionAt50": 1.0,
+        "recallAt50": 0.8235294117647058,
+        "groundTruth": 17,
+        "perClass": {
+          "aircraft": {
+            "groundTruth": 10,
+            "ap50": 0.7029702970297029,
+            "ap50To95": 0.47995049504950493,
+            "precisionAt50": 1.0,
+            "recallAt50": 0.7
+          },
+          "tug": {
+            "groundTruth": 3,
+            "ap50": 1.0,
+            "ap50To95": 0.7326732673267327,
+            "precisionAt50": 1.0,
+            "recallAt50": 1.0
+          },
+          "worker": {
+            "groundTruth": 3,
+            "ap50": 1.0,
+            "ap50To95": 0.8326732673267326,
+            "precisionAt50": 1.0,
+            "recallAt50": 1.0
+          },
+          "safety-vest": {
+            "groundTruth": 1,
+            "ap50": 1.0,
+            "ap50To95": 0.7,
+            "precisionAt50": 1.0,
+            "recallAt50": 1.0
+          }
+        },
+        "overlay": "backend/data/external/runs/sanity/four-image-global-logit-prior-10-3.jpg",
+        "assignmentOverlay": "backend/data/external/runs/sanity/four-image-global-logit-prior-10-3-assignment.jpg",
+        "sha256": "00517eec2027ecec612c848b4fdd85f95848e7f1d6859373424950c251d56682"
+      }
+    ],
+    "boxEncoding": "center",
+    "assignment": "global",
+    "centerParameterL1": 1.0,
+    "ignoreObjectnessPrior": 10.0,
+    "ignorePriorForm": "logit",
+    "ignorePriorBackward": "after-clip",
+    "objectnessTail": 0.0,
+    "inferenceUsesIgnoreMask": false,
+    "steps": 160,
+    "seed": 4101,
+    "scoreThreshold": 0.05,
+    "imagesPerStep": 4,
+    "initialLoss": 11.590399742126465,
+    "finalLoss": 2.7856552600860596,
+    "lossFinite": true,
+    "clipHits": 160,
+    "finalPreclipNorm": 23.21217155456543,
+    "coverage": [
+      {
+        "levels": [
+          {
+            "stride": 8,
+            "positives": 10,
+            "unassigned": 6
+          },
+          {
+            "stride": 16,
+            "positives": 4,
+            "unassigned": 12
+          },
+          {
+            "stride": 32,
+            "positives": 2,
+            "unassigned": 14
+          }
+        ],
+        "boxesSupervised": 16,
+        "boxes": 16,
+        "unmatched": [],
+        "maxReconstructionGap": 3.4570693969726562e-06,
+        "supervisedNames": [
+          "aircraft",
+          "tug",
+          "worker",
+          "safety-vest",
+          "cone"
+        ],
+        "sha256": "006d3771c2cdb7e5cc3ac1e89e34e46063ef95f547ec9bf2ce082447a8f8d123"
+      },
+      {
+        "levels": [
+          {
+            "stride": 8,
+            "positives": 2,
+            "unassigned": 3
+          },
+          {
+            "stride": 16,
+            "positives": 1,
+            "unassigned": 4
+          },
+          {
+            "stride": 32,
+            "positives": 2,
+            "unassigned": 3
+          }
+        ],
+        "boxesSupervised": 5,
+        "boxes": 5,
+        "unmatched": [],
+        "maxReconstructionGap": 8.940696716308594e-07,
+        "supervisedNames": [
+          "aircraft",
+          "tug",
+          "worker",
+          "safety-vest",
+          "cone"
+        ],
+        "sha256": "00315ca1df88c3815a516373d13d46c8d956b0dfe5a6e226d8d4649080236d79"
+      },
+      {
+        "levels": [
+          {
+            "stride": 8,
+            "positives": 8,
+            "unassigned": 5
+          },
+          {
+            "stride": 16,
+            "positives": 4,
+            "unassigned": 9
+          },
+          {
+            "stride": 32,
+            "positives": 1,
+            "unassigned": 12
+          }
+        ],
+        "boxesSupervised": 13,
+        "boxes": 13,
+        "unmatched": [],
+        "maxReconstructionGap": 1.71661376953125e-05,
+        "supervisedNames": [
+          "aircraft",
+          "tug",
+          "worker",
+          "safety-vest",
+          "cone"
+        ],
+        "sha256": "01e251afe0b2f9fbd207e4e9d51cec570a5fa183034151d2c1420b5ab3ecf6cd"
+      },
+      {
+        "levels": [
+          {
+            "stride": 8,
+            "positives": 8,
+            "unassigned": 9
+          },
+          {
+            "stride": 16,
+            "positives": 4,
+            "unassigned": 13
+          },
+          {
+            "stride": 32,
+            "positives": 4,
+            "unassigned": 13
+          }
+        ],
+        "boxesSupervised": 16,
+        "boxes": 17,
+        "unmatched": [
+          10
+        ],
+        "maxReconstructionGap": 3.7550926208496094e-06,
+        "supervisedNames": [
+          "aircraft",
+          "tug",
+          "worker",
+          "safety-vest",
+          "cone"
+        ],
+        "sha256": "00517eec2027ecec612c848b4fdd85f95848e7f1d6859373424950c251d56682"
+      }
+    ],
+    "sanityGate": "FAIL",
+    "gateReasons": [
+      "A representable ground-truth box received no positive cell."
+    ],
+    "frozenTestUsed": false,
+    "counts": {
+      "truePositives": 44,
+      "falsePositives": 4,
+      "falseNegatives": 7
+    }
+  },
+  "oneImage": {
+    "assignment": "global",
+    "unmatched": [],
+    "maxReconstructionGap": 2.1457672119140625e-06,
+    "boxes": 4,
+    "coneAp50": 1.0,
+    "meanCellIou": 0.6679980605840683,
+    "decodedBoxes": 4,
+    "decodedClassNames": [
+      "cone"
+    ],
+    "precisionAt50": 1.0,
+    "recallAt50": 1.0,
+    "ignoredObjectnessMean": 0.021310409807323755,
+    "sanityGate": "FAIL"
+  },
+  "frozenTestUsed": false,
+  "oneImageRepeat": {
+    "assignment": "global",
+    "unmatched": [],
+    "maxReconstructionGap": 2.1457672119140625e-06,
+    "boxes": 4,
+    "coneAp50": 1.0,
+    "meanCellIou": 0.7285622805356979,
+    "decodedBoxes": 4,
+    "decodedClassNames": [
+      "cone"
+    ],
+    "precisionAt50": 1.0,
+    "recallAt50": 1.0,
+    "ignoredObjectnessMean": 0.02162016990625269,
+    "sanityGate": "FAIL"
+  },
+  "gates": {
+    "assignment": "FAIL",
+    "fourImageLearning": "FAIL",
+    "sixteenImage": "NO-GO",
+    "fullDataset": "NO-GO"
+  }
+}

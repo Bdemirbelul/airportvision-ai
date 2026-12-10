@@ -1,0 +1,1699 @@
+{
+  "audit": {
+    "half": [
+      {
+        "boxes": 16,
+        "assigned": 16,
+        "unmatched": [],
+        "byStride": {
+          "8": 10,
+          "16": 4,
+          "32": 2
+        }
+      },
+      {
+        "boxes": 5,
+        "assigned": 5,
+        "unmatched": [],
+        "byStride": {
+          "8": 2,
+          "16": 1,
+          "32": 2
+        }
+      },
+      {
+        "boxes": 13,
+        "assigned": 13,
+        "unmatched": [],
+        "byStride": {
+          "8": 8,
+          "16": 4,
+          "32": 1
+        }
+      },
+      {
+        "boxes": 17,
+        "assigned": 16,
+        "unmatched": [
+          10
+        ],
+        "byStride": {
+          "8": 8,
+          "16": 4,
+          "32": 4
+        }
+      }
+    ],
+    "wider": [
+      {
+        "boxes": 16,
+        "assigned": 16,
+        "unmatched": [],
+        "byStride": {
+          "8": 10,
+          "16": 4,
+          "32": 2
+        }
+      },
+      {
+        "boxes": 5,
+        "assigned": 5,
+        "unmatched": [],
+        "byStride": {
+          "8": 2,
+          "16": 1,
+          "32": 2
+        }
+      },
+      {
+        "boxes": 13,
+        "assigned": 13,
+        "unmatched": [],
+        "byStride": {
+          "8": 8,
+          "16": 4,
+          "32": 1
+        }
+      },
+      {
+        "boxes": 17,
+        "assigned": 17,
+        "unmatched": [],
+        "byStride": {
+          "8": 8,
+          "16": 5,
+          "32": 4
+        }
+      }
+    ],
+    "cluster": [
+      {
+        "index": 2,
+        "className": "tug",
+        "center": [
+          273.3499755859375,
+          83.33250427246094
+        ],
+        "width": 33.350006103515625,
+        "height": 17.334999084472656,
+        "halfCell": [
+          {
+            "stride": 8,
+            "row": 10,
+            "column": 34,
+            "dx": -0.3312530517578125,
+            "dy": -0.08343696594238281,
+            "insideHalfCell": true
+          },
+          {
+            "stride": 16,
+            "row": 5,
+            "column": 17,
+            "dx": -0.41562652587890625,
+            "dy": -0.2917184829711914,
+            "insideHalfCell": true
+          },
+          {
+            "stride": 32,
+            "row": 2,
+            "column": 8,
+            "dx": 0.042186737060546875,
+            "dy": 0.1041407585144043,
+            "insideHalfCell": true
+          }
+        ],
+        "wider": [
+          {
+            "stride": 8,
+            "row": 10,
+            "column": 33,
+            "dx": 0.6687469482421875,
+            "dy": -0.08343696594238281,
+            "insideHalfCell": false
+          },
+          {
+            "stride": 8,
+            "row": 10,
+            "column": 34,
+            "dx": -0.3312530517578125,
+            "dy": -0.08343696594238281,
+            "insideHalfCell": true
+          },
+          {
+            "stride": 16,
+            "row": 4,
+            "column": 16,
+            "dx": 0.5843734741210938,
+            "dy": 0.7082815170288086,
+            "insideHalfCell": false
+          },
+          {
+            "stride": 16,
+            "row": 4,
+            "column": 17,
+            "dx": -0.41562652587890625,
+            "dy": 0.7082815170288086,
+            "insideHalfCell": false
+          },
+          {
+            "stride": 16,
+            "row": 5,
+            "column": 16,
+            "dx": 0.5843734741210938,
+            "dy": -0.2917184829711914,
+            "insideHalfCell": false
+          },
+          {
+            "stride": 16,
+            "row": 5,
+            "column": 17,
+            "dx": -0.41562652587890625,
+            "dy": -0.2917184829711914,
+            "insideHalfCell": true
+          },
+          {
+            "stride": 32,
+            "row": 2,
+            "column": 8,
+            "dx": 0.042186737060546875,
+            "dy": 0.1041407585144043,
+            "insideHalfCell": true
+          }
+        ]
+      },
+      {
+        "index": 5,
+        "className": "aircraft",
+        "center": [
+          277.8475036621094,
+          82.00250244140625
+        ],
+        "width": 14.614990234375,
+        "height": 13.334999084472656,
+        "halfCell": [
+          {
+            "stride": 8,
+            "row": 10,
+            "column": 34,
+            "dx": 0.23093795776367188,
+            "dy": -0.24968719482421875,
+            "insideHalfCell": true
+          },
+          {
+            "stride": 16,
+            "row": 5,
+            "column": 17,
+            "dx": -0.13453102111816406,
+            "dy": -0.3748435974121094,
+            "insideHalfCell": true
+          },
+          {
+            "stride": 32,
+            "row": 2,
+            "column": 8,
+            "dx": 0.18273448944091797,
+            "dy": 0.06257820129394531,
+            "insideHalfCell": true
+          }
+        ],
+        "wider": [
+          {
+            "stride": 8,
+            "row": 10,
+            "column": 34,
+            "dx": 0.23093795776367188,
+            "dy": -0.24968719482421875,
+            "insideHalfCell": true
+          },
+          {
+            "stride": 16,
+            "row": 4,
+            "column": 17,
+            "dx": -0.13453102111816406,
+            "dy": 0.6251564025878906,
+            "insideHalfCell": false
+          },
+          {
+            "stride": 16,
+            "row": 5,
+            "column": 17,
+            "dx": -0.13453102111816406,
+            "dy": -0.3748435974121094,
+            "insideHalfCell": true
+          },
+          {
+            "stride": 32,
+            "row": 2,
+            "column": 8,
+            "dx": 0.18273448944091797,
+            "dy": 0.06257820129394531,
+            "insideHalfCell": true
+          }
+        ]
+      },
+      {
+        "index": 10,
+        "className": "aircraft",
+        "center": [
+          272.9749755859375,
+          82.99749755859375
+        ],
+        "width": 32.600006103515625,
+        "height": 16.665000915527344,
+        "halfCell": [
+          {
+            "stride": 8,
+            "row": 10,
+            "column": 34,
+            "dx": -0.3781280517578125,
+            "dy": -0.12531280517578125,
+            "insideHalfCell": true
+          },
+          {
+            "stride": 16,
+            "row": 5,
+            "column": 17,
+            "dx": -0.43906402587890625,
+            "dy": -0.3126564025878906,
+            "insideHalfCell": true
+          },
+          {
+            "stride": 32,
+            "row": 2,
+            "column": 8,
+            "dx": 0.030467987060546875,
+            "dy": 0.09367179870605469,
+            "insideHalfCell": true
+          }
+        ],
+        "wider": [
+          {
+            "stride": 8,
+            "row": 10,
+            "column": 33,
+            "dx": 0.6218719482421875,
+            "dy": -0.12531280517578125,
+            "insideHalfCell": false
+          },
+          {
+            "stride": 8,
+            "row": 10,
+            "column": 34,
+            "dx": -0.3781280517578125,
+            "dy": -0.12531280517578125,
+            "insideHalfCell": true
+          },
+          {
+            "stride": 16,
+            "row": 4,
+            "column": 16,
+            "dx": 0.5609359741210938,
+            "dy": 0.6873435974121094,
+            "insideHalfCell": false
+          },
+          {
+            "stride": 16,
+            "row": 4,
+            "column": 17,
+            "dx": -0.43906402587890625,
+            "dy": 0.6873435974121094,
+            "insideHalfCell": false
+          },
+          {
+            "stride": 16,
+            "row": 5,
+            "column": 16,
+            "dx": 0.5609359741210938,
+            "dy": -0.3126564025878906,
+            "insideHalfCell": false
+          },
+          {
+            "stride": 16,
+            "row": 5,
+            "column": 17,
+            "dx": -0.43906402587890625,
+            "dy": -0.3126564025878906,
+            "insideHalfCell": true
+          },
+          {
+            "stride": 32,
+            "row": 2,
+            "column": 8,
+            "dx": 0.030467987060546875,
+            "dy": 0.09367179870605469,
+            "insideHalfCell": true
+          }
+        ]
+      },
+      {
+        "index": 11,
+        "className": "aircraft",
+        "center": [
+          278.92999267578125,
+          82.00250244140625
+        ],
+        "width": 16.779998779296875,
+        "height": 13.334999084472656,
+        "halfCell": [
+          {
+            "stride": 8,
+            "row": 10,
+            "column": 34,
+            "dx": 0.36624908447265625,
+            "dy": -0.24968719482421875,
+            "insideHalfCell": true
+          },
+          {
+            "stride": 16,
+            "row": 5,
+            "column": 17,
+            "dx": -0.06687545776367188,
+            "dy": -0.3748435974121094,
+            "insideHalfCell": true
+          },
+          {
+            "stride": 32,
+            "row": 2,
+            "column": 8,
+            "dx": 0.21656227111816406,
+            "dy": 0.06257820129394531,
+            "insideHalfCell": true
+          }
+        ],
+        "wider": [
+          {
+            "stride": 8,
+            "row": 10,
+            "column": 34,
+            "dx": 0.36624908447265625,
+            "dy": -0.24968719482421875,
+            "insideHalfCell": true
+          },
+          {
+            "stride": 8,
+            "row": 10,
+            "column": 35,
+            "dx": -0.6337509155273438,
+            "dy": -0.24968719482421875,
+            "insideHalfCell": false
+          },
+          {
+            "stride": 16,
+            "row": 4,
+            "column": 17,
+            "dx": -0.06687545776367188,
+            "dy": 0.6251564025878906,
+            "insideHalfCell": false
+          },
+          {
+            "stride": 16,
+            "row": 5,
+            "column": 17,
+            "dx": -0.06687545776367188,
+            "dy": -0.3748435974121094,
+            "insideHalfCell": true
+          },
+          {
+            "stride": 32,
+            "row": 2,
+            "column": 8,
+            "dx": 0.21656227111816406,
+            "dy": 0.06257820129394531,
+            "insideHalfCell": true
+          }
+        ]
+      }
+    ]
+  },
+  "baseline": {
+    "positiveCells": 50,
+    "classificationAccuracy": 1.0,
+    "positiveObjectnessMean": 0.7179132604598999,
+    "negativeObjectnessMean": 0.0127556882386343,
+    "negativeObjectnessMax": 0.030831830576062202,
+    "negativeCellsAboveDecodeGate": 0,
+    "ignoredObjectnessMean": 0.019000218296202864,
+    "ignoredObjectnessMax": 0.029352335259318352,
+    "ignoredCellsAboveDecodeGate": 0,
+    "meanCellIou": 0.8124198820441961,
+    "ap50": 0.9420462046204621,
+    "precisionAt50": 0.9375,
+    "recallAt50": 0.8823529411764706,
+    "groundTruth": 51,
+    "perClass": {
+      "aircraft": {
+        "groundTruth": 22,
+        "ap50": 0.7102310231023102,
+        "ap50To95": 0.42655157823474654,
+        "precisionAt50": 0.8421052631578947,
+        "recallAt50": 0.7272727272727273
+      },
+      "tug": {
+        "groundTruth": 3,
+        "ap50": 1.0,
+        "ap50To95": 0.643894389438944,
+        "precisionAt50": 1.0,
+        "recallAt50": 1.0
+      },
+      "worker": {
+        "groundTruth": 12,
+        "ap50": 1.0,
+        "ap50To95": 0.7486798679867988,
+        "precisionAt50": 1.0,
+        "recallAt50": 1.0
+      },
+      "safety-vest": {
+        "groundTruth": 10,
+        "ap50": 1.0,
+        "ap50To95": 0.7668866886688669,
+        "precisionAt50": 1.0,
+        "recallAt50": 1.0
+      },
+      "cone": {
+        "groundTruth": 4,
+        "ap50": 1.0,
+        "ap50To95": 0.6607260726072608,
+        "precisionAt50": 1.0,
+        "recallAt50": 1.0
+      }
+    },
+    "protocolAp50IgnoringQuarantineCenters": 0.8549174917491749,
+    "perImage": [
+      {
+        "index": 0,
+        "positiveCells": 16,
+        "classificationAccuracy": 1.0,
+        "meanCellIou": 0.8245387524366379,
+        "decodedBoxes": 16,
+        "decodedInsideIgnore": 1,
+        "decodedClassIndexes": [
+          0,
+          6,
+          7,
+          8
+        ],
+        "decodedClassNames": [
+          "aircraft",
+          "cone",
+          "safety-vest",
+          "worker"
+        ],
+        "ap50": 0.9071782178217822,
+        "precisionAt50": 0.9375,
+        "recallAt50": 0.9375,
+        "groundTruth": 16,
+        "perClass": {
+          "aircraft": {
+            "groundTruth": 4,
+            "ap50": 0.6287128712871287,
+            "ap50To95": 0.4653465346534653,
+            "precisionAt50": 0.75,
+            "recallAt50": 0.75
+          },
+          "worker": {
+            "groundTruth": 4,
+            "ap50": 1.0,
+            "ap50To95": 0.7762376237623763,
+            "precisionAt50": 1.0,
+            "recallAt50": 1.0
+          },
+          "safety-vest": {
+            "groundTruth": 4,
+            "ap50": 1.0,
+            "ap50To95": 0.8085808580858085,
+            "precisionAt50": 1.0,
+            "recallAt50": 1.0
+          },
+          "cone": {
+            "groundTruth": 4,
+            "ap50": 1.0,
+            "ap50To95": 0.6607260726072608,
+            "precisionAt50": 1.0,
+            "recallAt50": 1.0
+          }
+        },
+        "overlay": "backend/data/external/runs/sanity/four-image-global-offset-0.5-logit-prior-10-0.jpg",
+        "assignmentOverlay": "backend/data/external/runs/sanity/four-image-global-offset-0.5-logit-prior-10-0-assignment.jpg",
+        "sha256": "006d3771c2cdb7e5cc3ac1e89e34e46063ef95f547ec9bf2ce082447a8f8d123"
+      },
+      {
+        "index": 1,
+        "positiveCells": 5,
+        "classificationAccuracy": 1.0,
+        "meanCellIou": 0.5734453938901425,
+        "decodedBoxes": 5,
+        "decodedInsideIgnore": 0,
+        "decodedClassIndexes": [
+          0,
+          6,
+          7
+        ],
+        "decodedClassNames": [
+          "aircraft",
+          "safety-vest",
+          "worker"
+        ],
+        "ap50": 0.7788778877887789,
+        "precisionAt50": 0.6,
+        "recallAt50": 0.6,
+        "groundTruth": 5,
+        "perClass": {
+          "aircraft": {
+            "groundTruth": 3,
+            "ap50": 0.33663366336633666,
+            "ap50To95": 0.30297029702970296,
+            "precisionAt50": 0.3333333333333333,
+            "recallAt50": 0.3333333333333333
+          },
+          "worker": {
+            "groundTruth": 1,
+            "ap50": 1.0,
+            "ap50To95": 0.8,
+            "precisionAt50": 1.0,
+            "recallAt50": 1.0
+          },
+          "safety-vest": {
+            "groundTruth": 1,
+            "ap50": 1.0,
+            "ap50To95": 1.0,
+            "precisionAt50": 1.0,
+            "recallAt50": 1.0
+          }
+        },
+        "overlay": "backend/data/external/runs/sanity/four-image-global-offset-0.5-logit-prior-10-1.jpg",
+        "assignmentOverlay": "backend/data/external/runs/sanity/four-image-global-offset-0.5-logit-prior-10-1-assignment.jpg",
+        "sha256": "00315ca1df88c3815a516373d13d46c8d956b0dfe5a6e226d8d4649080236d79"
+      },
+      {
+        "index": 2,
+        "positiveCells": 13,
+        "classificationAccuracy": 1.0,
+        "meanCellIou": 0.8188892373671899,
+        "decodedBoxes": 13,
+        "decodedInsideIgnore": 2,
+        "decodedClassIndexes": [
+          0,
+          6,
+          7
+        ],
+        "decodedClassNames": [
+          "aircraft",
+          "safety-vest",
+          "worker"
+        ],
+        "ap50": 1.0,
+        "precisionAt50": 1.0,
+        "recallAt50": 1.0,
+        "groundTruth": 13,
+        "perClass": {
+          "aircraft": {
+            "groundTruth": 5,
+            "ap50": 1.0,
+            "ap50To95": 0.39574257425742576,
+            "precisionAt50": 1.0,
+            "recallAt50": 1.0
+          },
+          "worker": {
+            "groundTruth": 4,
+            "ap50": 1.0,
+            "ap50To95": 0.6757425742574258,
+            "precisionAt50": 1.0,
+            "recallAt50": 1.0
+          },
+          "safety-vest": {
+            "groundTruth": 4,
+            "ap50": 1.0,
+            "ap50To95": 0.7338283828382839,
+            "precisionAt50": 1.0,
+            "recallAt50": 1.0
+          }
+        },
+        "overlay": "backend/data/external/runs/sanity/four-image-global-offset-0.5-logit-prior-10-2.jpg",
+        "assignmentOverlay": "backend/data/external/runs/sanity/four-image-global-offset-0.5-logit-prior-10-2-assignment.jpg",
+        "sha256": "01e251afe0b2f9fbd207e4e9d51cec570a5fa183034151d2c1420b5ab3ecf6cd"
+      },
+      {
+        "index": 3,
+        "positiveCells": 16,
+        "classificationAccuracy": 1.0,
+        "meanCellIou": 0.8697241879999638,
+        "decodedBoxes": 14,
+        "decodedInsideIgnore": 0,
+        "decodedClassIndexes": [
+          0,
+          1,
+          6,
+          7
+        ],
+        "decodedClassNames": [
+          "aircraft",
+          "safety-vest",
+          "tug",
+          "worker"
+        ],
+        "ap50": 0.9257425742574257,
+        "precisionAt50": 1.0,
+        "recallAt50": 0.8235294117647058,
+        "groundTruth": 17,
+        "perClass": {
+          "aircraft": {
+            "groundTruth": 10,
+            "ap50": 0.7029702970297029,
+            "ap50To95": 0.5125766148043376,
+            "precisionAt50": 1.0,
+            "recallAt50": 0.7
+          },
+          "tug": {
+            "groundTruth": 3,
+            "ap50": 1.0,
+            "ap50To95": 0.643894389438944,
+            "precisionAt50": 1.0,
+            "recallAt50": 1.0
+          },
+          "worker": {
+            "groundTruth": 3,
+            "ap50": 1.0,
+            "ap50To95": 0.9,
+            "precisionAt50": 1.0,
+            "recallAt50": 1.0
+          },
+          "safety-vest": {
+            "groundTruth": 1,
+            "ap50": 1.0,
+            "ap50To95": 0.7,
+            "precisionAt50": 1.0,
+            "recallAt50": 1.0
+          }
+        },
+        "overlay": "backend/data/external/runs/sanity/four-image-global-offset-0.5-logit-prior-10-3.jpg",
+        "assignmentOverlay": "backend/data/external/runs/sanity/four-image-global-offset-0.5-logit-prior-10-3-assignment.jpg",
+        "sha256": "00517eec2027ecec612c848b4fdd85f95848e7f1d6859373424950c251d56682"
+      }
+    ],
+    "boxEncoding": "center",
+    "centerOffsetLimit": 0.5,
+    "parameterCount": 414138,
+    "peakGpuBytes": 128706560,
+    "latencyMs": 14.357875002315268,
+    "assignment": "global",
+    "centerParameterL1": 1.0,
+    "ignoreObjectnessPrior": 10.0,
+    "ignorePriorForm": "logit",
+    "ignorePriorBackward": "after-clip",
+    "objectnessTail": 0.0,
+    "inferenceUsesIgnoreMask": false,
+    "steps": 160,
+    "seed": 4101,
+    "scoreThreshold": 0.05,
+    "imagesPerStep": 4,
+    "initialLoss": 11.590399742126465,
+    "finalLoss": 2.742969274520874,
+    "lossFinite": true,
+    "clipHits": 160,
+    "finalPreclipNorm": 20.335695266723633,
+    "coverage": [
+      {
+        "levels": [
+          {
+            "stride": 8,
+            "positives": 10,
+            "unassigned": 6
+          },
+          {
+            "stride": 16,
+            "positives": 4,
+            "unassigned": 12
+          },
+          {
+            "stride": 32,
+            "positives": 2,
+            "unassigned": 14
+          }
+        ],
+        "boxesSupervised": 16,
+        "boxes": 16,
+        "unmatched": [],
+        "maxReconstructionGap": 3.4570693969726562e-06,
+        "supervisedNames": [
+          "aircraft",
+          "tug",
+          "worker",
+          "safety-vest",
+          "cone"
+        ],
+        "sha256": "006d3771c2cdb7e5cc3ac1e89e34e46063ef95f547ec9bf2ce082447a8f8d123"
+      },
+      {
+        "levels": [
+          {
+            "stride": 8,
+            "positives": 2,
+            "unassigned": 3
+          },
+          {
+            "stride": 16,
+            "positives": 1,
+            "unassigned": 4
+          },
+          {
+            "stride": 32,
+            "positives": 2,
+            "unassigned": 3
+          }
+        ],
+        "boxesSupervised": 5,
+        "boxes": 5,
+        "unmatched": [],
+        "maxReconstructionGap": 8.940696716308594e-07,
+        "supervisedNames": [
+          "aircraft",
+          "tug",
+          "worker",
+          "safety-vest",
+          "cone"
+        ],
+        "sha256": "00315ca1df88c3815a516373d13d46c8d956b0dfe5a6e226d8d4649080236d79"
+      },
+      {
+        "levels": [
+          {
+            "stride": 8,
+            "positives": 8,
+            "unassigned": 5
+          },
+          {
+            "stride": 16,
+            "positives": 4,
+            "unassigned": 9
+          },
+          {
+            "stride": 32,
+            "positives": 1,
+            "unassigned": 12
+          }
+        ],
+        "boxesSupervised": 13,
+        "boxes": 13,
+        "unmatched": [],
+        "maxReconstructionGap": 1.71661376953125e-05,
+        "supervisedNames": [
+          "aircraft",
+          "tug",
+          "worker",
+          "safety-vest",
+          "cone"
+        ],
+        "sha256": "01e251afe0b2f9fbd207e4e9d51cec570a5fa183034151d2c1420b5ab3ecf6cd"
+      },
+      {
+        "levels": [
+          {
+            "stride": 8,
+            "positives": 8,
+            "unassigned": 9
+          },
+          {
+            "stride": 16,
+            "positives": 4,
+            "unassigned": 13
+          },
+          {
+            "stride": 32,
+            "positives": 4,
+            "unassigned": 13
+          }
+        ],
+        "boxesSupervised": 16,
+        "boxes": 17,
+        "unmatched": [
+          10
+        ],
+        "maxReconstructionGap": 3.7550926208496094e-06,
+        "supervisedNames": [
+          "aircraft",
+          "tug",
+          "worker",
+          "safety-vest",
+          "cone"
+        ],
+        "sha256": "00517eec2027ecec612c848b4fdd85f95848e7f1d6859373424950c251d56682"
+      }
+    ],
+    "sanityGate": "FAIL",
+    "gateReasons": [
+      "A representable ground-truth box received no positive cell."
+    ],
+    "frozenTestUsed": false,
+    "counts": {
+      "truePositives": 45,
+      "falsePositives": 3,
+      "falseNegatives": 6
+    }
+  },
+  "widerOffset": {
+    "positiveCells": 51,
+    "classificationAccuracy": 1.0,
+    "positiveObjectnessMean": 0.6006098155881844,
+    "negativeObjectnessMean": 0.012970717004436298,
+    "negativeObjectnessMax": 0.03364725783467293,
+    "negativeCellsAboveDecodeGate": 0,
+    "ignoredObjectnessMean": 0.018797750185327648,
+    "ignoredObjectnessMax": 0.0275681484490633,
+    "ignoredCellsAboveDecodeGate": 0,
+    "meanCellIou": 0.7550853519316982,
+    "ap50": 0.866602019811412,
+    "precisionAt50": 0.8775510204081632,
+    "recallAt50": 0.8431372549019608,
+    "groundTruth": 51,
+    "perClass": {
+      "aircraft": {
+        "groundTruth": 22,
+        "ap50": 0.6424160396511193,
+        "ap50To95": 0.40989847777007143,
+        "precisionAt50": 0.75,
+        "recallAt50": 0.6818181818181818
+      },
+      "tug": {
+        "groundTruth": 3,
+        "ap50": 1.0,
+        "ap50To95": 0.7884488448844884,
+        "precisionAt50": 1.0,
+        "recallAt50": 1.0
+      },
+      "worker": {
+        "groundTruth": 12,
+        "ap50": 1.0,
+        "ap50To95": 0.6350480048004801,
+        "precisionAt50": 1.0,
+        "recallAt50": 1.0
+      },
+      "safety-vest": {
+        "groundTruth": 10,
+        "ap50": 1.0,
+        "ap50To95": 0.704983498349835,
+        "precisionAt50": 1.0,
+        "recallAt50": 1.0
+      },
+      "cone": {
+        "groundTruth": 4,
+        "ap50": 0.6905940594059405,
+        "ap50To95": 0.297029702970297,
+        "precisionAt50": 0.75,
+        "recallAt50": 0.75
+      }
+    },
+    "protocolAp50IgnoringQuarantineCenters": 0.7918495445638872,
+    "perImage": [
+      {
+        "index": 0,
+        "positiveCells": 16,
+        "classificationAccuracy": 1.0,
+        "meanCellIou": 0.7213934988249093,
+        "decodedBoxes": 16,
+        "decodedInsideIgnore": 1,
+        "decodedClassIndexes": [
+          0,
+          6,
+          7,
+          8
+        ],
+        "decodedClassNames": [
+          "aircraft",
+          "cone",
+          "safety-vest",
+          "worker"
+        ],
+        "ap50": 0.8452970297029703,
+        "precisionAt50": 0.875,
+        "recallAt50": 0.875,
+        "groundTruth": 16,
+        "perClass": {
+          "aircraft": {
+            "groundTruth": 4,
+            "ap50": 0.6905940594059405,
+            "ap50To95": 0.5415841584158415,
+            "precisionAt50": 0.75,
+            "recallAt50": 0.75
+          },
+          "worker": {
+            "groundTruth": 4,
+            "ap50": 1.0,
+            "ap50To95": 0.6782178217821782,
+            "precisionAt50": 1.0,
+            "recallAt50": 1.0
+          },
+          "safety-vest": {
+            "groundTruth": 4,
+            "ap50": 1.0,
+            "ap50To95": 0.5886138613861386,
+            "precisionAt50": 1.0,
+            "recallAt50": 1.0
+          },
+          "cone": {
+            "groundTruth": 4,
+            "ap50": 0.6905940594059405,
+            "ap50To95": 0.297029702970297,
+            "precisionAt50": 0.75,
+            "recallAt50": 0.75
+          }
+        },
+        "overlay": "backend/data/external/runs/sanity/four-image-global-offset-0.75-logit-prior-10-0.jpg",
+        "assignmentOverlay": "backend/data/external/runs/sanity/four-image-global-offset-0.75-logit-prior-10-0-assignment.jpg",
+        "sha256": "006d3771c2cdb7e5cc3ac1e89e34e46063ef95f547ec9bf2ce082447a8f8d123"
+      },
+      {
+        "index": 1,
+        "positiveCells": 5,
+        "classificationAccuracy": 1.0,
+        "meanCellIou": 0.5555890575051308,
+        "decodedBoxes": 5,
+        "decodedInsideIgnore": 0,
+        "decodedClassIndexes": [
+          0,
+          6,
+          7
+        ],
+        "decodedClassNames": [
+          "aircraft",
+          "safety-vest",
+          "worker"
+        ],
+        "ap50": 0.7788778877887789,
+        "precisionAt50": 0.6,
+        "recallAt50": 0.6,
+        "groundTruth": 5,
+        "perClass": {
+          "aircraft": {
+            "groundTruth": 3,
+            "ap50": 0.33663366336633666,
+            "ap50To95": 0.30297029702970296,
+            "precisionAt50": 0.3333333333333333,
+            "recallAt50": 0.3333333333333333
+          },
+          "worker": {
+            "groundTruth": 1,
+            "ap50": 1.0,
+            "ap50To95": 0.6,
+            "precisionAt50": 1.0,
+            "recallAt50": 1.0
+          },
+          "safety-vest": {
+            "groundTruth": 1,
+            "ap50": 1.0,
+            "ap50To95": 0.7,
+            "precisionAt50": 1.0,
+            "recallAt50": 1.0
+          }
+        },
+        "overlay": "backend/data/external/runs/sanity/four-image-global-offset-0.75-logit-prior-10-1.jpg",
+        "assignmentOverlay": "backend/data/external/runs/sanity/four-image-global-offset-0.75-logit-prior-10-1-assignment.jpg",
+        "sha256": "00315ca1df88c3815a516373d13d46c8d956b0dfe5a6e226d8d4649080236d79"
+      },
+      {
+        "index": 2,
+        "positiveCells": 13,
+        "classificationAccuracy": 1.0,
+        "meanCellIou": 0.7427099782686967,
+        "decodedBoxes": 13,
+        "decodedInsideIgnore": 2,
+        "decodedClassIndexes": [
+          0,
+          6,
+          7
+        ],
+        "decodedClassNames": [
+          "aircraft",
+          "safety-vest",
+          "worker"
+        ],
+        "ap50": 0.8514851485148515,
+        "precisionAt50": 0.8461538461538461,
+        "recallAt50": 0.8461538461538461,
+        "groundTruth": 13,
+        "perClass": {
+          "aircraft": {
+            "groundTruth": 5,
+            "ap50": 0.5544554455445545,
+            "ap50To95": 0.23564356435643563,
+            "precisionAt50": 0.6,
+            "recallAt50": 0.6
+          },
+          "worker": {
+            "groundTruth": 4,
+            "ap50": 1.0,
+            "ap50To95": 0.5133663366336634,
+            "precisionAt50": 1.0,
+            "recallAt50": 1.0
+          },
+          "safety-vest": {
+            "groundTruth": 4,
+            "ap50": 1.0,
+            "ap50To95": 0.8514851485148516,
+            "precisionAt50": 1.0,
+            "recallAt50": 1.0
+          }
+        },
+        "overlay": "backend/data/external/runs/sanity/four-image-global-offset-0.75-logit-prior-10-2.jpg",
+        "assignmentOverlay": "backend/data/external/runs/sanity/four-image-global-offset-0.75-logit-prior-10-2-assignment.jpg",
+        "sha256": "01e251afe0b2f9fbd207e4e9d51cec570a5fa183034151d2c1420b5ab3ecf6cd"
+      },
+      {
+        "index": 3,
+        "positiveCells": 17,
+        "classificationAccuracy": 1.0,
+        "meanCellIou": 0.8549342330764321,
+        "decodedBoxes": 15,
+        "decodedInsideIgnore": 0,
+        "decodedClassIndexes": [
+          0,
+          1,
+          6,
+          7
+        ],
+        "decodedClassNames": [
+          "aircraft",
+          "safety-vest",
+          "tug",
+          "worker"
+        ],
+        "ap50": 0.9504950495049505,
+        "precisionAt50": 1.0,
+        "recallAt50": 0.8823529411764706,
+        "groundTruth": 17,
+        "perClass": {
+          "aircraft": {
+            "groundTruth": 10,
+            "ap50": 0.801980198019802,
+            "ap50To95": 0.5421499292786421,
+            "precisionAt50": 1.0,
+            "recallAt50": 0.8
+          },
+          "tug": {
+            "groundTruth": 3,
+            "ap50": 1.0,
+            "ap50To95": 0.7884488448844884,
+            "precisionAt50": 1.0,
+            "recallAt50": 1.0
+          },
+          "worker": {
+            "groundTruth": 3,
+            "ap50": 1.0,
+            "ap50To95": 0.8336633663366337,
+            "precisionAt50": 1.0,
+            "recallAt50": 1.0
+          },
+          "safety-vest": {
+            "groundTruth": 1,
+            "ap50": 1.0,
+            "ap50To95": 0.9,
+            "precisionAt50": 1.0,
+            "recallAt50": 1.0
+          }
+        },
+        "overlay": "backend/data/external/runs/sanity/four-image-global-offset-0.75-logit-prior-10-3.jpg",
+        "assignmentOverlay": "backend/data/external/runs/sanity/four-image-global-offset-0.75-logit-prior-10-3-assignment.jpg",
+        "sha256": "00517eec2027ecec612c848b4fdd85f95848e7f1d6859373424950c251d56682"
+      }
+    ],
+    "boxEncoding": "center",
+    "centerOffsetLimit": 0.75,
+    "parameterCount": 414138,
+    "peakGpuBytes": 128706560,
+    "latencyMs": 14.631109999027103,
+    "assignment": "global",
+    "centerParameterL1": 1.0,
+    "ignoreObjectnessPrior": 10.0,
+    "ignorePriorForm": "logit",
+    "ignorePriorBackward": "after-clip",
+    "objectnessTail": 0.0,
+    "inferenceUsesIgnoreMask": false,
+    "steps": 160,
+    "seed": 4101,
+    "scoreThreshold": 0.05,
+    "imagesPerStep": 4,
+    "initialLoss": 11.624768257141113,
+    "finalLoss": 2.93585467338562,
+    "lossFinite": true,
+    "clipHits": 160,
+    "finalPreclipNorm": 20.346689224243164,
+    "coverage": [
+      {
+        "levels": [
+          {
+            "stride": 8,
+            "positives": 10,
+            "unassigned": 6
+          },
+          {
+            "stride": 16,
+            "positives": 4,
+            "unassigned": 12
+          },
+          {
+            "stride": 32,
+            "positives": 2,
+            "unassigned": 14
+          }
+        ],
+        "boxesSupervised": 16,
+        "boxes": 16,
+        "unmatched": [],
+        "maxReconstructionGap": 3.4570693969726562e-06,
+        "supervisedNames": [
+          "aircraft",
+          "tug",
+          "worker",
+          "safety-vest",
+          "cone"
+        ],
+        "sha256": "006d3771c2cdb7e5cc3ac1e89e34e46063ef95f547ec9bf2ce082447a8f8d123"
+      },
+      {
+        "levels": [
+          {
+            "stride": 8,
+            "positives": 2,
+            "unassigned": 3
+          },
+          {
+            "stride": 16,
+            "positives": 1,
+            "unassigned": 4
+          },
+          {
+            "stride": 32,
+            "positives": 2,
+            "unassigned": 3
+          }
+        ],
+        "boxesSupervised": 5,
+        "boxes": 5,
+        "unmatched": [],
+        "maxReconstructionGap": 8.940696716308594e-07,
+        "supervisedNames": [
+          "aircraft",
+          "tug",
+          "worker",
+          "safety-vest",
+          "cone"
+        ],
+        "sha256": "00315ca1df88c3815a516373d13d46c8d956b0dfe5a6e226d8d4649080236d79"
+      },
+      {
+        "levels": [
+          {
+            "stride": 8,
+            "positives": 8,
+            "unassigned": 5
+          },
+          {
+            "stride": 16,
+            "positives": 4,
+            "unassigned": 9
+          },
+          {
+            "stride": 32,
+            "positives": 1,
+            "unassigned": 12
+          }
+        ],
+        "boxesSupervised": 13,
+        "boxes": 13,
+        "unmatched": [],
+        "maxReconstructionGap": 1.71661376953125e-05,
+        "supervisedNames": [
+          "aircraft",
+          "tug",
+          "worker",
+          "safety-vest",
+          "cone"
+        ],
+        "sha256": "01e251afe0b2f9fbd207e4e9d51cec570a5fa183034151d2c1420b5ab3ecf6cd"
+      },
+      {
+        "levels": [
+          {
+            "stride": 8,
+            "positives": 8,
+            "unassigned": 9
+          },
+          {
+            "stride": 16,
+            "positives": 5,
+            "unassigned": 12
+          },
+          {
+            "stride": 32,
+            "positives": 4,
+            "unassigned": 13
+          }
+        ],
+        "boxesSupervised": 17,
+        "boxes": 17,
+        "unmatched": [],
+        "maxReconstructionGap": 3.7550926208496094e-06,
+        "supervisedNames": [
+          "aircraft",
+          "tug",
+          "worker",
+          "safety-vest",
+          "cone"
+        ],
+        "sha256": "00517eec2027ecec612c848b4fdd85f95848e7f1d6859373424950c251d56682"
+      }
+    ],
+    "sanityGate": "PASS",
+    "gateReasons": [],
+    "frozenTestUsed": false,
+    "counts": {
+      "truePositives": 43,
+      "falsePositives": 6,
+      "falseNegatives": 8
+    }
+  },
+  "frozenTestUsed": false,
+  "secondSlot": {
+    "positiveCells": 51,
+    "classificationAccuracy": 1.0,
+    "positiveObjectnessMean": 0.8410309623269474,
+    "negativeObjectnessMean": 0.014116874657181902,
+    "negativeObjectnessMax": 0.06327816843986511,
+    "negativeCellsAboveDecodeGate": 1,
+    "ignoredObjectnessMean": 0.022636861659400823,
+    "ignoredObjectnessMax": 0.12429939210414886,
+    "ignoredCellsAboveDecodeGate": 6,
+    "meanCellIou": 0.720246440493593,
+    "ap50": 0.9188768368212319,
+    "precisionAt50": 0.7962962962962963,
+    "recallAt50": 0.8431372549019608,
+    "groundTruth": 51,
+    "perClass": {
+      "aircraft": {
+        "groundTruth": 22,
+        "ap50": 0.5943841841061595,
+        "ap50To95": 0.36132742310055865,
+        "precisionAt50": 0.6363636363636364,
+        "recallAt50": 0.6363636363636364
+      },
+      "tug": {
+        "groundTruth": 3,
+        "ap50": 1.0,
+        "ap50To95": 0.6326732673267327,
+        "precisionAt50": 1.0,
+        "recallAt50": 1.0
+      },
+      "worker": {
+        "groundTruth": 12,
+        "ap50": 1.0,
+        "ap50To95": 0.6222929435800724,
+        "precisionAt50": 1.0,
+        "recallAt50": 1.0
+      },
+      "safety-vest": {
+        "groundTruth": 10,
+        "ap50": 1.0,
+        "ap50To95": 0.5317491749174917,
+        "precisionAt50": 0.9090909090909091,
+        "recallAt50": 1.0
+      },
+      "cone": {
+        "groundTruth": 4,
+        "ap50": 1.0,
+        "ap50To95": 0.567986798679868,
+        "precisionAt50": 0.6666666666666666,
+        "recallAt50": 1.0
+      }
+    },
+    "protocolAp50IgnoringQuarantineCenters": 0.8317481239499447,
+    "perImage": [
+      {
+        "index": 0,
+        "positiveCells": 16,
+        "classificationAccuracy": 1.0,
+        "meanCellIou": 0.7163497759029269,
+        "decodedBoxes": 18,
+        "decodedInsideIgnore": 3,
+        "decodedClassIndexes": [
+          0,
+          6,
+          7,
+          8
+        ],
+        "decodedClassNames": [
+          "aircraft",
+          "cone",
+          "safety-vest",
+          "worker"
+        ],
+        "ap50": 0.8762376237623762,
+        "precisionAt50": 0.7777777777777778,
+        "recallAt50": 0.875,
+        "groundTruth": 16,
+        "perClass": {
+          "aircraft": {
+            "groundTruth": 4,
+            "ap50": 0.504950495049505,
+            "ap50To95": 0.3801980198019802,
+            "precisionAt50": 0.5,
+            "recallAt50": 0.5
+          },
+          "worker": {
+            "groundTruth": 4,
+            "ap50": 1.0,
+            "ap50To95": 0.6086633663366336,
+            "precisionAt50": 1.0,
+            "recallAt50": 1.0
+          },
+          "safety-vest": {
+            "groundTruth": 4,
+            "ap50": 1.0,
+            "ap50To95": 0.5153465346534654,
+            "precisionAt50": 1.0,
+            "recallAt50": 1.0
+          },
+          "cone": {
+            "groundTruth": 4,
+            "ap50": 1.0,
+            "ap50To95": 0.567986798679868,
+            "precisionAt50": 0.6666666666666666,
+            "recallAt50": 1.0
+          }
+        },
+        "overlay": "backend/data/external/runs/sanity/four-image-global-offset-0.5-slots-2-logit-prior-10-0.jpg",
+        "assignmentOverlay": "backend/data/external/runs/sanity/four-image-global-offset-0.5-slots-2-logit-prior-10-0-assignment.jpg",
+        "sha256": "006d3771c2cdb7e5cc3ac1e89e34e46063ef95f547ec9bf2ce082447a8f8d123"
+      },
+      {
+        "index": 1,
+        "positiveCells": 5,
+        "classificationAccuracy": 1.0,
+        "meanCellIou": 0.5598156556487084,
+        "decodedBoxes": 6,
+        "decodedInsideIgnore": 0,
+        "decodedClassIndexes": [
+          0,
+          6,
+          7
+        ],
+        "decodedClassNames": [
+          "aircraft",
+          "safety-vest",
+          "worker"
+        ],
+        "ap50": 0.7788778877887789,
+        "precisionAt50": 0.5,
+        "recallAt50": 0.6,
+        "groundTruth": 5,
+        "perClass": {
+          "aircraft": {
+            "groundTruth": 3,
+            "ap50": 0.33663366336633666,
+            "ap50To95": 0.2693069306930693,
+            "precisionAt50": 0.25,
+            "recallAt50": 0.3333333333333333
+          },
+          "worker": {
+            "groundTruth": 1,
+            "ap50": 1.0,
+            "ap50To95": 0.9,
+            "precisionAt50": 1.0,
+            "recallAt50": 1.0
+          },
+          "safety-vest": {
+            "groundTruth": 1,
+            "ap50": 1.0,
+            "ap50To95": 0.6,
+            "precisionAt50": 1.0,
+            "recallAt50": 1.0
+          }
+        },
+        "overlay": "backend/data/external/runs/sanity/four-image-global-offset-0.5-slots-2-logit-prior-10-1.jpg",
+        "assignmentOverlay": "backend/data/external/runs/sanity/four-image-global-offset-0.5-slots-2-logit-prior-10-1-assignment.jpg",
+        "sha256": "00315ca1df88c3815a516373d13d46c8d956b0dfe5a6e226d8d4649080236d79"
+      },
+      {
+        "index": 2,
+        "positiveCells": 13,
+        "classificationAccuracy": 1.0,
+        "meanCellIou": 0.6446361301036981,
+        "decodedBoxes": 14,
+        "decodedInsideIgnore": 3,
+        "decodedClassIndexes": [
+          0,
+          6,
+          7
+        ],
+        "decodedClassNames": [
+          "aircraft",
+          "safety-vest",
+          "worker"
+        ],
+        "ap50": 0.7343234323432344,
+        "precisionAt50": 0.7142857142857143,
+        "recallAt50": 0.7692307692307693,
+        "groundTruth": 13,
+        "perClass": {
+          "aircraft": {
+            "groundTruth": 5,
+            "ap50": 0.20297029702970298,
+            "ap50To95": 0.05148514851485149,
+            "precisionAt50": 0.4,
+            "recallAt50": 0.4
+          },
+          "worker": {
+            "groundTruth": 4,
+            "ap50": 1.0,
+            "ap50To95": 0.6762376237623762,
+            "precisionAt50": 1.0,
+            "recallAt50": 1.0
+          },
+          "safety-vest": {
+            "groundTruth": 4,
+            "ap50": 1.0,
+            "ap50To95": 0.5643564356435643,
+            "precisionAt50": 0.8,
+            "recallAt50": 1.0
+          }
+        },
+        "overlay": "backend/data/external/runs/sanity/four-image-global-offset-0.5-slots-2-logit-prior-10-2.jpg",
+        "assignmentOverlay": "backend/data/external/runs/sanity/four-image-global-offset-0.5-slots-2-logit-prior-10-2-assignment.jpg",
+        "sha256": "01e251afe0b2f9fbd207e4e9d51cec570a5fa183034151d2c1420b5ab3ecf6cd"
+      },
+      {
+        "index": 3,
+        "positiveCells": 17,
+        "classificationAccuracy": 1.0,
+        "meanCellIou": 0.8289190635961645,
+        "decodedBoxes": 16,
+        "decodedInsideIgnore": 0,
+        "decodedClassIndexes": [
+          0,
+          1,
+          6,
+          7
+        ],
+        "decodedClassNames": [
+          "aircraft",
+          "safety-vest",
+          "tug",
+          "worker"
+        ],
+        "ap50": 0.9752475247524752,
+        "precisionAt50": 1.0,
+        "recallAt50": 0.9411764705882353,
+        "groundTruth": 17,
+        "perClass": {
+          "aircraft": {
+            "groundTruth": 10,
+            "ap50": 0.900990099009901,
+            "ap50To95": 0.5748074807480749,
+            "precisionAt50": 1.0,
+            "recallAt50": 0.9
+          },
+          "tug": {
+            "groundTruth": 3,
+            "ap50": 1.0,
+            "ap50To95": 0.6326732673267327,
+            "precisionAt50": 1.0,
+            "recallAt50": 1.0
+          },
+          "worker": {
+            "groundTruth": 3,
+            "ap50": 1.0,
+            "ap50To95": 0.7,
+            "precisionAt50": 1.0,
+            "recallAt50": 1.0
+          },
+          "safety-vest": {
+            "groundTruth": 1,
+            "ap50": 1.0,
+            "ap50To95": 0.7,
+            "precisionAt50": 1.0,
+            "recallAt50": 1.0
+          }
+        },
+        "overlay": "backend/data/external/runs/sanity/four-image-global-offset-0.5-slots-2-logit-prior-10-3.jpg",
+        "assignmentOverlay": "backend/data/external/runs/sanity/four-image-global-offset-0.5-slots-2-logit-prior-10-3-assignment.jpg",
+        "sha256": "00517eec2027ecec612c848b4fdd85f95848e7f1d6859373424950c251d56682"
+      }
+    ],
+    "boxEncoding": "center",
+    "centerOffsetLimit": 0.5,
+    "predictionSlots": 2,
+    "parameterCount": 416415,
+    "peakGpuBytes": 136157184,
+    "latencyMs": 19.821309996768832,
+    "assignment": "global",
+    "centerParameterL1": 1.0,
+    "ignoreObjectnessPrior": 10.0,
+    "ignorePriorForm": "logit",
+    "ignorePriorBackward": "after-clip",
+    "objectnessTail": 0.0,
+    "inferenceUsesIgnoreMask": false,
+    "steps": 160,
+    "seed": 4101,
+    "scoreThreshold": 0.05,
+    "imagesPerStep": 4,
+    "initialLoss": 15.333613395690918,
+    "finalLoss": 5.795955181121826,
+    "lossFinite": true,
+    "clipHits": 160,
+    "finalPreclipNorm": 16.569820404052734,
+    "coverage": [
+      {
+        "levels": [
+          {
+            "stride": 8,
+            "positives": 10,
+            "unassigned": 6
+          },
+          {
+            "stride": 16,
+            "positives": 4,
+            "unassigned": 12
+          },
+          {
+            "stride": 32,
+            "positives": 2,
+            "unassigned": 14
+          }
+        ],
+        "boxesSupervised": 16,
+        "boxes": 16,
+        "unmatched": [],
+        "maxReconstructionGap": 3.4570693969726562e-06,
+        "supervisedNames": [
+          "aircraft",
+          "tug",
+          "worker",
+          "safety-vest",
+          "cone"
+        ],
+        "sha256": "006d3771c2cdb7e5cc3ac1e89e34e46063ef95f547ec9bf2ce082447a8f8d123"
+      },
+      {
+        "levels": [
+          {
+            "stride": 8,
+            "positives": 2,
+            "unassigned": 3
+          },
+          {
+            "stride": 16,
+            "positives": 1,
+            "unassigned": 4
+          },
+          {
+            "stride": 32,
+            "positives": 2,
+            "unassigned": 3
+          }
+        ],
+        "boxesSupervised": 5,
+        "boxes": 5,
+        "unmatched": [],
+        "maxReconstructionGap": 8.940696716308594e-07,
+        "supervisedNames": [
+          "aircraft",
+          "tug",
+          "worker",
+          "safety-vest",
+          "cone"
+        ],
+        "sha256": "00315ca1df88c3815a516373d13d46c8d956b0dfe5a6e226d8d4649080236d79"
+      },
+      {
+        "levels": [
+          {
+            "stride": 8,
+            "positives": 8,
+            "unassigned": 5
+          },
+          {
+            "stride": 16,
+            "positives": 4,
+            "unassigned": 9
+          },
+          {
+            "stride": 32,
+            "positives": 1,
+            "unassigned": 12
+          }
+        ],
+        "boxesSupervised": 13,
+        "boxes": 13,
+        "unmatched": [],
+        "maxReconstructionGap": 1.71661376953125e-05,
+        "supervisedNames": [
+          "aircraft",
+          "tug",
+          "worker",
+          "safety-vest",
+          "cone"
+        ],
+        "sha256": "01e251afe0b2f9fbd207e4e9d51cec570a5fa183034151d2c1420b5ab3ecf6cd"
+      },
+      {
+        "levels": [
+          {
+            "stride": 8,
+            "positives": 8,
+            "unassigned": 9
+          },
+          {
+            "stride": 16,
+            "positives": 4,
+            "unassigned": 13
+          },
+          {
+            "stride": 32,
+            "positives": 5,
+            "unassigned": 12
+          }
+        ],
+        "boxesSupervised": 17,
+        "boxes": 17,
+        "unmatched": [],
+        "maxReconstructionGap": 3.7550926208496094e-06,
+        "supervisedNames": [
+          "aircraft",
+          "tug",
+          "worker",
+          "safety-vest",
+          "cone"
+        ],
+        "sha256": "00517eec2027ecec612c848b4fdd85f95848e7f1d6859373424950c251d56682"
+      }
+    ],
+    "sanityGate": "FAIL",
+    "gateReasons": [
+      "Aggregate positive-cell IoU is below 0.75."
+    ],
+    "frozenTestUsed": false,
+    "counts": {
+      "truePositives": 43,
+      "falsePositives": 11,
+      "falseNegatives": 8
+    }
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "trainedEncoder": {
+    "rgb8": {
+      "offsetMaePx": 0.601266,
+      "within1px": 0.885417,
+      "chanceOffsetMaePx": 1.5,
+      "medianWidthRatio": 1.19192,
+      "logWidthMae": 0.169239,
+      "chanceLogWidthMae": 0.182322,
+      "finite": true
+    },
+    "stride2": {
+      "offsetMaePx": 0.214522,
+      "within1px": 0.989583,
+      "chanceOffsetMaePx": 1.5,
+      "medianWidthRatio": 1.17306,
+      "logWidthMae": 0.16149,
+      "chanceLogWidthMae": 0.182322,
+      "finite": true
+    },
+    "raw4Packed": {
+      "offsetMaePx": 0.323359,
+      "within1px": 0.9375,
+      "chanceOffsetMaePx": 1.5,
+      "medianWidthRatio": 1.18625,
+      "logWidthMae": 0.168857,
+      "chanceLogWidthMae": 0.182322,
+      "finite": true
+    },
+    "fused8": {
+      "offsetMaePx": 0.817783,
+      "within1px": 0.677083,
+      "chanceOffsetMaePx": 1.5,
+      "medianWidthRatio": 1.14381,
+      "logWidthMae": 0.156281,
+      "chanceLogWidthMae": 0.182322,
+      "finite": true
+    },
+    "rgbShiftDeltaPx": 0.741876
+  },
+  "randomEncoder": {
+    "rgb8": {
+      "offsetMaePx": 1.2126,
+      "within1px": 0.5,
+      "chanceOffsetMaePx": 1.5,
+      "medianWidthRatio": 1.16134,
+      "logWidthMae": 0.159662,
+      "chanceLogWidthMae": 0.182322,
+      "finite": true
+    },
+    "stride2": {
+      "offsetMaePx": 0.282901,
+      "within1px": 1.0,
+      "chanceOffsetMaePx": 1.5,
+      "medianWidthRatio": 1.12452,
+      "logWidthMae": 0.117611,
+      "chanceLogWidthMae": 0.182322,
+      "finite": true
+    },
+    "raw4Packed": {
+      "offsetMaePx": 0.366324,
+      "within1px": 0.96875,
+      "chanceOffsetMaePx": 1.5,
+      "medianWidthRatio": 1.16005,
+      "logWidthMae": 0.162029,
+      "chanceLogWidthMae": 0.182322,
+      "finite": true
+    },
+    "fused8": {
+      "offsetMaePx": 0.974769,
+      "within1px": 0.59375,
+      "chanceOffsetMaePx": 1.5,
+      "medianWidthRatio": 1.10937,
+      "logWidthMae": 0.158385,
+      "chanceLogWidthMae": 0.182322,
+      "finite": true
+    },
+    "rgbShiftDeltaPx": 0.439259
+  },
+  "realNarrowLeaveOneImage": {
+    "folds": [
+      {
+        "heldOutImage": 0,
+        "levels": {
+          "rgb8": {
+            "offsetMaePx": 2.13875,
+            "within1px": 0.178571,
+            "chanceOffsetMaePx": 2.10714,
+            "medianWidthRatio": 0.835747,
+            "logWidthMae": 0.548502,
+            "chanceLogWidthMae": 0.596472,
+            "finite": true
+          },
+          "stride2": {
+            "offsetMaePx": 3.59489,
+            "within1px": 0.267857,
+            "chanceOffsetMaePx": 2.10714,
+            "medianWidthRatio": 2.35565,
+            "logWidthMae": 1.08651,
+            "chanceLogWidthMae": 0.596472,
+            "finite": true
+          },
+          "raw4Packed": {
+            "offsetMaePx": 2.90629,
+            "within1px": 0.125,
+            "chanceOffsetMaePx": 2.10714,
+            "medianWidthRatio": 1.61648,
+            "logWidthMae": 0.756241,
+            "chanceLogWidthMae": 0.596472,
+            "finite": true
+          },
+          "fused8": {
+            "offsetMaePx": 2.05851,
+            "within1px": 0.303571,
+            "chanceOffsetMaePx": 2.10714,
+            "medianWidthRatio": 0.964477,
+            "logWidthMae": 0.827858,
+            "chanceLogWidthMae": 0.596472,
+            "finite": true
+          }
+        }
+      },
+      {
+        "heldOutImage": 1,
+        "levels": {
+          "rgb8": {
+            "offsetMaePx": 1.98314,
+            "within1px": 0.416667,
+            "chanceOffsetMaePx": 2.04167,
+            "medianWidthRatio": 4.78607,
+            "logWidthMae": 1.62151,
+            "chanceLogWidthMae": 1.6408,
+            "finite": true
+          },
+          "stride2": {
+            "offsetMaePx": 1.52727,
+            "within1px": 0.416667,
+            "chanceOffsetMaePx": 2.04167,
+            "medianWidthRatio": 4.47782,
+            "logWidthMae": 1.52602,
+            "chanceLogWidthMae": 1.6408,
+            "finite": true
+          },
+          "raw4Packed": {
+            "offsetMaePx": 2.17127,
+            "within1px": 0.25,
+            "chanceOffsetMaePx": 2.04167,
+            "medianWidthRatio": 2.95021,
+            "logWidthMae": 1.33218,
+            "chanceLogWidthMae": 1.6408,
+            "finite": true
+          },
+          "fused8": {
+            "offsetMaePx": 2.25881,
+            "within1px": 0.25,
+            "chanceOffsetMaePx": 2.04167,
+            "medianWidthRatio": 3.00837,
+            "logWidthMae": 1.17667,
+            "chanceLogWidthMae": 1.6408,
+            "finite": true
+          }
+        }
+      },
+      {
+        "heldOutImage": 2,
+        "levels": {
+          "rgb8": {
+            "offsetMaePx": 1.87206,
+            "within1px": 0.35,
+            "chanceOffsetMaePx": 1.9125,
+            "medianWidthRatio": 0.923637,
+            "logWidthMae": 0.502069,
+            "chanceLogWidthMae": 0.527338,
+            "finite": true
+          },
+          "stride2": {
+            "offsetMaePx": 1.54606,
+            "within1px": 0.45,
+            "chanceOffsetMaePx": 1.9125,
+            "medianWidthRatio": 0.83878,
+            "logWidthMae": 0.614643,
+            "chanceLogWidthMae": 0.527338,
+            "finite": true
+          },
+          "raw4Packed": {
+            "offsetMaePx": 2.10686,
+            "within1px": 0.125,
+            "chanceOffsetMaePx": 1.9125,
+            "medianWidthRatio": 0.711161,
+            "logWidthMae": 0.68192,
+            "chanceLogWidthMae": 0.527338,
+            "finite": true
+          },
+          "fused8": {
+            "offsetMaePx": 2.75144,
+            "within1px": 0.275,
+            "chanceOffsetMaePx": 1.9125,
+            "medianWidthRatio": 1.13864,
+            "logWidthMae": 0.626895,
+            "chanceLogWidthMae": 0.527338,
+            "finite": true
+          }
+        }
+      },
+      {
+        "heldOutImage": 3,
+        "levels": {
+          "rgb8": {
+            "offsetMaePx": 2.27513,
+            "within1px": 0.214286,
+            "chanceOffsetMaePx": 2.26464,
+            "medianWidthRatio": 0.475258,
+            "logWidthMae": 0.746586,
+            "chanceLogWidthMae": 0.13794,
+            "finite": true
+          },
+          "stride2": {
+            "offsetMaePx": 1.83553,
+            "within1px": 0.214286,
+            "chanceOffsetMaePx": 2.26464,
+            "medianWidthRatio": 0.543864,
+            "logWidthMae": 0.59603,
+            "chanceLogWidthMae": 0.13794,
+            "finite": true
+          },
+          "raw4Packed": {
+            "offsetMaePx": 2.21097,
+            "within1px": 0.321429,
+            "chanceOffsetMaePx": 2.26464,
+            "medianWidthRatio": 0.652327,
+            "logWidthMae": 0.51837,
+            "chanceLogWidthMae": 0.13794,
+            "finite": true
+          },
+          "fused8": {
+            "offsetMaePx": 2.27649,
+            "within1px": 0.214286,
+            "chanceOffsetMaePx": 2.26464,
+            "medianWidthRatio": 0.440543,
+            "logWidthMae": 0.794647,
+            "chanceLogWidthMae": 0.13794,
+            "finite": true
+          }
+        }
+      }
+    ]
+  },
+  "positiveControl": "A CNN on an 8x8 RGB cell reads a 3 px rectangle offset to about 0.2 px. Feature readouts use the same labels."
+}

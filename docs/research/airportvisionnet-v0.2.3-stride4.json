@@ -1,0 +1,832 @@
+{
+  "version": "0.2.3",
+  "recipe": "matched background, Gaussian attention weight 1 sigma 0.02, residual size head, stride-4 tokens added",
+  "parameters": 826759,
+  "descriptions": [
+    {
+      "sha256": "006d3771c2cdb7e5cc3ac1e89e34e46063ef95f547ec9bf2ce082447a8f8d123",
+      "sequence": "ground:05",
+      "source": "airport-ground-operations",
+      "image": "C:\\Users\\bdemi\\source\\repos\\airportvision-ai\\backend\\data\\external\\sources\\airport-ground-operations\\train\\05_sample_000148_jpg.rf.cea4c7a7b352e748302e7e02136b55b0.jpg",
+      "counts": {
+        "cone": 4,
+        "aircraft": 4,
+        "worker": 4,
+        "safety-vest": 4
+      },
+      "boxes": 16,
+      "small": 15,
+      "medium": 0,
+      "large": 1,
+      "maxSide": 215.55499267578125,
+      "meanCenter": [
+        101.77609372138977,
+        196.8698444366455
+      ],
+      "quarantine": 6,
+      "role": "cone-anchor"
+    },
+    {
+      "sha256": "00315ca1df88c3815a516373d13d46c8d956b0dfe5a6e226d8d4649080236d79",
+      "sequence": "ground:03",
+      "source": "airport-ground-operations",
+      "image": "C:\\Users\\bdemi\\source\\repos\\airportvision-ai\\backend\\data\\external\\sources\\airport-ground-operations\\train\\03_sample_001788_jpg.rf.128c31b05b06641714943152911d561c.jpg",
+      "counts": {
+        "aircraft": 3,
+        "worker": 1,
+        "safety-vest": 1
+      },
+      "boxes": 5,
+      "small": 4,
+      "medium": 0,
+      "large": 1,
+      "maxSide": 223.75,
+      "meanCenter": [
+        183.45,
+        196.01100072860717
+      ],
+      "quarantine": 3,
+      "role": "large-aircraft"
+    },
+    {
+      "sha256": "01e251afe0b2f9fbd207e4e9d51cec570a5fa183034151d2c1420b5ab3ecf6cd",
+      "sequence": "ground:03",
+      "source": "airport-ground-operations",
+      "image": "C:\\Users\\bdemi\\source\\repos\\airportvision-ai\\backend\\data\\external\\sources\\airport-ground-operations\\test\\03_sample_000727_jpg.rf.5ed9e190202f67fc8dd18657ba3ab2d9.jpg",
+      "counts": {
+        "aircraft": 5,
+        "worker": 4,
+        "safety-vest": 4
+      },
+      "boxes": 13,
+      "small": 12,
+      "medium": 0,
+      "large": 1,
+      "maxSide": 223.0,
+      "meanCenter": [
+        97.45192307692308,
+        168.6499997285696
+      ],
+      "quarantine": 1,
+      "role": "workers-and-vests"
+    },
+    {
+      "sha256": "00517eec2027ecec612c848b4fdd85f95848e7f1d6859373424950c251d56682",
+      "sequence": "ground:04",
+      "source": "airport-ground-operations",
+      "image": "C:\\Users\\bdemi\\source\\repos\\airportvision-ai\\backend\\data\\external\\sources\\airport-ground-operations\\train\\04_sample_000019_jpg.rf.d7c3ab0273d4caae0b1da32070a94759.jpg",
+      "counts": {
+        "tug": 3,
+        "aircraft": 10,
+        "worker": 3,
+        "safety-vest": 1
+      },
+      "boxes": 17,
+      "small": 15,
+      "medium": 1,
+      "large": 1,
+      "maxSide": 158.21499633789062,
+      "meanCenter": [
+        238.17676476871267,
+        116.03985303990981
+      ],
+      "quarantine": 3,
+      "role": "tug"
+    }
+  ],
+  "runs": {
+    "one-image-stride4-seed-4101": {
+      "name": "one-image-stride4",
+      "seed": 4101,
+      "attentionWeight": 1.0,
+      "attentionSigma": 0.02,
+      "parameters": 826759,
+      "steps": 300,
+      "seconds": 33.4879,
+      "peakGpuBytes": 154764288,
+      "switches": 22,
+      "trace": [
+        {
+          "step": 0,
+          "loss": 20.2951,
+          "classification": 2.19628,
+          "boxL1": 1.35683,
+          "giou": 1.10879,
+          "attention": 9.09709,
+          "switches": 0,
+          "finite": true
+        },
+        {
+          "step": 40,
+          "loss": 8.08663,
+          "classification": 0.0840465,
+          "boxL1": 0.176412,
+          "giou": 0.972813,
+          "attention": 5.1749,
+          "switches": 22,
+          "finite": true
+        },
+        {
+          "step": 80,
+          "loss": 5.73166,
+          "classification": 0.113828,
+          "boxL1": 0.0148277,
+          "giou": 0.534083,
+          "attention": 4.47553,
+          "switches": 22,
+          "finite": true
+        },
+        {
+          "step": 120,
+          "loss": 5.28903,
+          "classification": 0.0402719,
+          "boxL1": 0.00893639,
+          "giou": 0.411832,
+          "attention": 4.38042,
+          "switches": 22,
+          "finite": true
+        },
+        {
+          "step": 160,
+          "loss": 5.44684,
+          "classification": 0.0297669,
+          "boxL1": 0.00721675,
+          "giou": 0.533162,
+          "attention": 4.31467,
+          "switches": 22,
+          "finite": true
+        },
+        {
+          "step": 200,
+          "loss": 4.87312,
+          "classification": 0.0280968,
+          "boxL1": 0.00308023,
+          "giou": 0.28196,
+          "attention": 4.2657,
+          "switches": 22,
+          "finite": true
+        },
+        {
+          "step": 240,
+          "loss": 4.62454,
+          "classification": 0.026887,
+          "boxL1": 0.00172922,
+          "giou": 0.17483,
+          "attention": 4.23934,
+          "switches": 22,
+          "finite": true
+        },
+        {
+          "step": 280,
+          "loss": 4.55461,
+          "classification": 0.0220481,
+          "boxL1": 0.00168597,
+          "giou": 0.15094,
+          "attention": 4.22225,
+          "switches": 22,
+          "finite": true
+        },
+        {
+          "step": 299,
+          "loss": 4.67732,
+          "classification": 0.0158482,
+          "boxL1": 0.00242621,
+          "giou": 0.219812,
+          "attention": 4.20971,
+          "switches": 22,
+          "finite": true
+        }
+      ],
+      "gradients": {
+        "step0": {
+          "classificationNorm": 33.3584,
+          "localizationNorm": 18.4261,
+          "attentionNorm": 6.72369,
+          "classificationLocalizationCosine": -0.00380932,
+          "attentionLocalizationCosine": 0.145868
+        },
+        "final": {
+          "classificationNorm": 0.515365,
+          "localizationNorm": 56.9118,
+          "attentionNorm": 1.07826,
+          "classificationLocalizationCosine": 0.0931459,
+          "attentionLocalizationCosine": 0.224739
+        }
+      },
+      "scores": {
+        "ap50": 1.0,
+        "precisionAt50": 1.0,
+        "recallAt50": 1.0,
+        "meanMatchedIou": 0.850657,
+        "smallAp50": 1.0,
+        "groundTruth": 4,
+        "perClass": {
+          "cone": {
+            "groundTruth": 4,
+            "ap50": 1.0,
+            "precisionAt50": 1.0,
+            "recallAt50": 1.0
+          }
+        },
+        "decodedClassIndexes": [
+          8
+        ],
+        "decodedBoxes": 4,
+        "assignmentMatched": 4,
+        "assignmentEligible": 4,
+        "assignmentCoverage": 1.0
+      },
+      "f1": 1.0,
+      "counts": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0
+      },
+      "assignment": [
+        {
+          "matchedIou": [
+            0.93719,
+            0.739766,
+            0.800888,
+            0.924783
+          ],
+          "centerPixels": [
+            0.103654,
+            0.266541,
+            0.40804,
+            0.103422
+          ],
+          "sizeL1": [
+            0.000156594,
+            0.000475214,
+            0.000226662,
+            0.000271427
+          ],
+          "assignmentRecall50": 1.0,
+          "meanCenterPixels": 0.220414,
+          "matchedAttentionEntropy": 0.380589,
+          "decoded": 4,
+          "decodedPairwise": {
+            "pairs": 6,
+            "meanIou": 0.0,
+            "over50": 0
+          },
+          "duplicatesAt50": {
+            "perTruth": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "maxPerTruth": 1
+          }
+        }
+      ],
+      "minimumAssignmentIou": 0.739766,
+      "decodedClasses": [
+        "cone"
+      ],
+      "unsupervisedDecoded": [],
+      "queryCosine": 0.00461984,
+      "visual": {
+        "original": {
+          "centerPixels": 0.220414,
+          "matchedIou": 0.850657,
+          "bestIou": 0.850657,
+          "meanSize": 0.019509,
+          "loss": 0.310688
+        },
+        "blankPermutationL1": 0.0937037,
+        "flipCenterPixels": 133.692,
+        "spatialMeanCenterPixels": 90.1689,
+        "spatialMeanPermutationL1": 0.106963,
+        "heldOut": [
+          {
+            "name": "shift-+8-+36",
+            "centerPixels": 52.7723,
+            "matchedIou": 0.0,
+            "bestIou": 0.00126761,
+            "meanSize": 0.0807019,
+            "loss": 4.75232
+          },
+          {
+            "name": "shift--8-+28",
+            "centerPixels": 18.7107,
+            "matchedIou": 0.0235488,
+            "bestIou": 0.0241927,
+            "meanSize": 0.0794858,
+            "loss": 3.50379
+          },
+          {
+            "name": "shift-+18--12",
+            "centerPixels": 79.5272,
+            "matchedIou": 0.00349336,
+            "bestIou": 0.00467234,
+            "meanSize": 0.117978,
+            "loss": 5.80585
+          }
+        ],
+        "attention": {
+          "entropy": 8.04538,
+          "uniformEntropy": 9.04782,
+          "entropyFraction": 0.889206,
+          "maxWeight": 0.0145681,
+          "top10Mass": 0.0828085,
+          "queryMapDiversity": 0.495298,
+          "coneNeighborhoodMass": 0.00100477
+        }
+      },
+      "checkpoint": "backend/data/external/runs/sanity/v2/stride4/one-image-stride4-seed-4101.pt",
+      "gate1": true
+    },
+    "one-image-stride4-seed-4102": {
+      "name": "one-image-stride4",
+      "seed": 4102,
+      "attentionWeight": 1.0,
+      "attentionSigma": 0.02,
+      "parameters": 826759,
+      "steps": 300,
+      "seconds": 31.6541,
+      "peakGpuBytes": 154763264,
+      "switches": 10,
+      "trace": [
+        {
+          "step": 0,
+          "loss": 19.8874,
+          "classification": 2.16069,
+          "boxL1": 1.3124,
+          "giou": 1.09505,
+          "attention": 8.97461,
+          "switches": 0,
+          "finite": true
+        },
+        {
+          "step": 40,
+          "loss": 7.91869,
+          "classification": 0.131008,
+          "boxL1": 0.1619,
+          "giou": 0.963354,
+          "attention": 5.05147,
+          "switches": 10,
+          "finite": true
+        },
+        {
+          "step": 80,
+          "loss": 6.00928,
+          "classification": 0.0982902,
+          "boxL1": 0.0201052,
+          "giou": 0.667724,
+          "attention": 4.47502,
+          "switches": 10,
+          "finite": true
+        },
+        {
+          "step": 120,
+          "loss": 5.1805,
+          "classification": 0.049086,
+          "boxL1": 0.00544757,
+          "giou": 0.357617,
+          "attention": 4.38894,
+          "switches": 10,
+          "finite": true
+        },
+        {
+          "step": 160,
+          "loss": 5.1517,
+          "classification": 0.0357475,
+          "boxL1": 0.00586469,
+          "giou": 0.368989,
+          "attention": 4.34865,
+          "switches": 10,
+          "finite": true
+        },
+        {
+          "step": 200,
+          "loss": 4.88576,
+          "classification": 0.026742,
+          "boxL1": 0.00552404,
+          "giou": 0.260875,
+          "attention": 4.30965,
+          "switches": 10,
+          "finite": true
+        },
+        {
+          "step": 240,
+          "loss": 4.957,
+          "classification": 0.0221895,
+          "boxL1": 0.00298742,
+          "giou": 0.318098,
+          "attention": 4.28368,
+          "switches": 10,
+          "finite": true
+        },
+        {
+          "step": 280,
+          "loss": 4.5926,
+          "classification": 0.0292986,
+          "boxL1": 0.00190727,
+          "giou": 0.153493,
+          "attention": 4.24678,
+          "switches": 10,
+          "finite": true
+        },
+        {
+          "step": 299,
+          "loss": 4.82848,
+          "classification": 0.0233209,
+          "boxL1": 0.00239061,
+          "giou": 0.280645,
+          "attention": 4.23192,
+          "switches": 10,
+          "finite": true
+        }
+      ],
+      "gradients": {
+        "step0": {
+          "classificationNorm": 31.4574,
+          "localizationNorm": 24.1515,
+          "attentionNorm": 7.1219,
+          "classificationLocalizationCosine": 0.00149161,
+          "attentionLocalizationCosine": 0.108709
+        },
+        "final": {
+          "classificationNorm": 0.909546,
+          "localizationNorm": 59.5358,
+          "attentionNorm": 1.72316,
+          "classificationLocalizationCosine": 0.23133,
+          "attentionLocalizationCosine": 0.383095
+        }
+      },
+      "scores": {
+        "ap50": 0.752475,
+        "precisionAt50": 0.75,
+        "recallAt50": 0.75,
+        "meanMatchedIou": 0.701585,
+        "smallAp50": 0.752475,
+        "groundTruth": 4,
+        "perClass": {
+          "cone": {
+            "groundTruth": 4,
+            "ap50": 0.752475,
+            "precisionAt50": 0.75,
+            "recallAt50": 0.75
+          }
+        },
+        "decodedClassIndexes": [
+          8
+        ],
+        "decodedBoxes": 4,
+        "assignmentMatched": 4,
+        "assignmentEligible": 4,
+        "assignmentCoverage": 1.0
+      },
+      "f1": 0.75,
+      "counts": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 1
+      },
+      "assignment": [
+        {
+          "matchedIou": [
+            0.754433,
+            0.947923,
+            0.179645,
+            0.924335
+          ],
+          "centerPixels": [
+            0.33185,
+            0.157937,
+            1.32457,
+            0.113638
+          ],
+          "sizeL1": [
+            0.000221364,
+            0.000210353,
+            0.000598511,
+            0.000595512
+          ],
+          "assignmentRecall50": 0.75,
+          "meanCenterPixels": 0.482,
+          "matchedAttentionEntropy": 0.406555,
+          "decoded": 4,
+          "decodedPairwise": {
+            "pairs": 6,
+            "meanIou": 0.0,
+            "over50": 0
+          },
+          "duplicatesAt50": {
+            "perTruth": [
+              1,
+              1,
+              1,
+              0
+            ],
+            "maxPerTruth": 1
+          }
+        }
+      ],
+      "minimumAssignmentIou": 0.179645,
+      "decodedClasses": [
+        "cone"
+      ],
+      "unsupervisedDecoded": [],
+      "queryCosine": 0.00244673,
+      "visual": {
+        "original": {
+          "centerPixels": 0.482,
+          "matchedIou": 0.701585,
+          "bestIou": 0.701585,
+          "meanSize": 0.0191793,
+          "loss": 0.644387
+        },
+        "blankPermutationL1": 0.173178,
+        "flipCenterPixels": 138.225,
+        "spatialMeanCenterPixels": 93.5867,
+        "spatialMeanPermutationL1": 0.16401,
+        "heldOut": [
+          {
+            "name": "shift-+8-+36",
+            "centerPixels": 53.3857,
+            "matchedIou": 0.0,
+            "bestIou": 0.00162342,
+            "meanSize": 0.0942954,
+            "loss": 4.82218
+          },
+          {
+            "name": "shift--8-+28",
+            "centerPixels": 35.4976,
+            "matchedIou": 0.0,
+            "bestIou": 0.00389774,
+            "meanSize": 0.0881638,
+            "loss": 4.32001
+          },
+          {
+            "name": "shift-+18--12",
+            "centerPixels": 99.9515,
+            "matchedIou": 0.0,
+            "bestIou": 0.000302877,
+            "meanSize": 0.0899237,
+            "loss": 6.2852
+          }
+        ],
+        "attention": {
+          "entropy": 7.53149,
+          "uniformEntropy": 9.04782,
+          "entropyFraction": 0.832409,
+          "maxWeight": 0.0225139,
+          "top10Mass": 0.111542,
+          "queryMapDiversity": 0.489698,
+          "coneNeighborhoodMass": 0.000667388
+        }
+      },
+      "checkpoint": "backend/data/external/runs/sanity/v2/stride4/one-image-stride4-seed-4102.pt",
+      "gate1": false
+    },
+    "one-image-stride4-seed-4103": {
+      "name": "one-image-stride4",
+      "seed": 4103,
+      "attentionWeight": 1.0,
+      "attentionSigma": 0.02,
+      "parameters": 826759,
+      "steps": 300,
+      "seconds": 31.8507,
+      "peakGpuBytes": 154764288,
+      "switches": 18,
+      "trace": [
+        {
+          "step": 0,
+          "loss": 21.2128,
+          "classification": 2.62707,
+          "boxL1": 1.41201,
+          "giou": 1.11434,
+          "attention": 9.29702,
+          "switches": 0,
+          "finite": true
+        },
+        {
+          "step": 40,
+          "loss": 8.54751,
+          "classification": 0.105787,
+          "boxL1": 0.248923,
+          "giou": 0.982163,
+          "attention": 5.23279,
+          "switches": 18,
+          "finite": true
+        },
+        {
+          "step": 80,
+          "loss": 6.29375,
+          "classification": 0.0720406,
+          "boxL1": 0.0435533,
+          "giou": 0.832328,
+          "attention": 4.33929,
+          "switches": 18,
+          "finite": true
+        },
+        {
+          "step": 120,
+          "loss": 5.27234,
+          "classification": 0.0170868,
+          "boxL1": 0.00763208,
+          "giou": 0.503181,
+          "attention": 4.21073,
+          "switches": 18,
+          "finite": true
+        },
+        {
+          "step": 160,
+          "loss": 4.74098,
+          "classification": 0.0197971,
+          "boxL1": 0.00291506,
+          "giou": 0.268458,
+          "attention": 4.16969,
+          "switches": 18,
+          "finite": true
+        },
+        {
+          "step": 200,
+          "loss": 4.56294,
+          "classification": 0.0175915,
+          "boxL1": 0.00199204,
+          "giou": 0.186892,
+          "attention": 4.1616,
+          "switches": 18,
+          "finite": true
+        },
+        {
+          "step": 240,
+          "loss": 4.4728,
+          "classification": 0.0128156,
+          "boxL1": 0.00167012,
+          "giou": 0.148427,
+          "attention": 4.15478,
+          "switches": 18,
+          "finite": true
+        },
+        {
+          "step": 280,
+          "loss": 4.42054,
+          "classification": 0.00925163,
+          "boxL1": 0.00176714,
+          "giou": 0.127814,
+          "attention": 4.14683,
+          "switches": 18,
+          "finite": true
+        },
+        {
+          "step": 299,
+          "loss": 4.49623,
+          "classification": 0.0109808,
+          "boxL1": 0.00211344,
+          "giou": 0.164585,
+          "attention": 4.14552,
+          "switches": 18,
+          "finite": true
+        }
+      ],
+      "gradients": {
+        "step0": {
+          "classificationNorm": 31.4731,
+          "localizationNorm": 16.3896,
+          "attentionNorm": 8.46486,
+          "classificationLocalizationCosine": 0.0941715,
+          "attentionLocalizationCosine": 0.165295
+        },
+        "final": {
+          "classificationNorm": 0.464009,
+          "localizationNorm": 54.6058,
+          "attentionNorm": 1.44759,
+          "classificationLocalizationCosine": 0.0755285,
+          "attentionLocalizationCosine": 0.169921
+        }
+      },
+      "scores": {
+        "ap50": 1.0,
+        "precisionAt50": 1.0,
+        "recallAt50": 1.0,
+        "meanMatchedIou": 0.904704,
+        "smallAp50": 1.0,
+        "groundTruth": 4,
+        "perClass": {
+          "cone": {
+            "groundTruth": 4,
+            "ap50": 1.0,
+            "precisionAt50": 1.0,
+            "recallAt50": 1.0
+          }
+        },
+        "decodedClassIndexes": [
+          8
+        ],
+        "decodedBoxes": 4,
+        "assignmentMatched": 4,
+        "assignmentEligible": 4,
+        "assignmentCoverage": 1.0
+      },
+      "f1": 1.0,
+      "counts": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0
+      },
+      "assignment": [
+        {
+          "matchedIou": [
+            0.911665,
+            0.927631,
+            0.87134,
+            0.908179
+          ],
+          "centerPixels": [
+            0.126884,
+            0.173928,
+            0.387877,
+            0.101645
+          ],
+          "sizeL1": [
+            0.000446256,
+            0.000242806,
+            0.00156757,
+            0.000133823
+          ],
+          "assignmentRecall50": 1.0,
+          "meanCenterPixels": 0.197583,
+          "matchedAttentionEntropy": 0.367436,
+          "decoded": 4,
+          "decodedPairwise": {
+            "pairs": 6,
+            "meanIou": 0.0,
+            "over50": 0
+          },
+          "duplicatesAt50": {
+            "perTruth": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "maxPerTruth": 1
+          }
+        }
+      ],
+      "minimumAssignmentIou": 0.87134,
+      "decodedClasses": [
+        "cone"
+      ],
+      "unsupervisedDecoded": [],
+      "queryCosine": 0.00239277,
+      "visual": {
+        "original": {
+          "centerPixels": 0.197583,
+          "matchedIou": 0.904704,
+          "bestIou": 0.904704,
+          "meanSize": 0.0191396,
+          "loss": 0.202078
+        },
+        "blankPermutationL1": 0.0638211,
+        "flipCenterPixels": 117.186,
+        "spatialMeanCenterPixels": 90.4181,
+        "spatialMeanPermutationL1": 0.0757592,
+        "heldOut": [
+          {
+            "name": "shift-+8-+36",
+            "centerPixels": 50.592,
+            "matchedIou": 0.0,
+            "bestIou": 0.00150746,
+            "meanSize": 0.0430804,
+            "loss": 4.80749
+          },
+          {
+            "name": "shift--8-+28",
+            "centerPixels": 38.198,
+            "matchedIou": 0.0,
+            "bestIou": 0.00150257,
+            "meanSize": 0.0454459,
+            "loss": 4.47571
+          },
+          {
+            "name": "shift-+18--12",
+            "centerPixels": 121.663,
+            "matchedIou": 0.0,
+            "bestIou": 0.000143598,
+            "meanSize": 0.0459876,
+            "loss": 6.66598
+          }
+        ],
+        "attention": {
+          "entropy": 8.10101,
+          "uniformEntropy": 9.04782,
+          "entropyFraction": 0.895354,
+          "maxWeight": 0.0145115,
+          "top10Mass": 0.0798174,
+          "queryMapDiversity": 0.531784,
+          "coneNeighborhoodMass": 0.000979356
+        }
+      },
+      "checkpoint": "backend/data/external/runs/sanity/v2/stride4/one-image-stride4-seed-4103.pt",
+      "gate1": true
+    }
+  },
+  "decision": "Gate 1 failed for the local size readout. Four-image training was not started."
+}

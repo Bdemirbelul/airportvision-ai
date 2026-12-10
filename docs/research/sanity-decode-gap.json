@@ -1,0 +1,56 @@
+{
+  "runs": [
+    {
+      "image": "one representative training image containing cones",
+      "classPrior": 0.0,
+      "steps": 160,
+      "positiveCells": 12,
+      "positiveCellsPassingDecodeGate": 12,
+      "meanPositiveCellIou": 0.5247834059797848,
+      "meanPositiveObjectness": 0.9992158462603887,
+      "meanNegativeObjectness": 0.04174575505216634,
+      "decodedBoxes": 74,
+      "decodedClassIndexes": [
+        2,
+        8,
+        13,
+        15
+      ],
+      "frozenTestUsed": false
+    },
+    {
+      "image": "one representative training image containing cones",
+      "classPrior": 1.0,
+      "steps": 160,
+      "positiveCells": 12,
+      "positiveCellsPassingDecodeGate": 12,
+      "meanPositiveCellIou": 0.7802554368972778,
+      "meanPositiveObjectness": 0.9994265933831533,
+      "meanNegativeObjectness": 0.04163254707671659,
+      "decodedBoxes": 46,
+      "decodedClassIndexes": [
+        1,
+        8,
+        9
+      ],
+      "frozenTestUsed": false
+    },
+    {
+      "image": "one representative training image containing cones",
+      "classPrior": 100.0,
+      "steps": 160,
+      "positiveCells": 12,
+      "positiveCellsPassingDecodeGate": 12,
+      "meanPositiveCellIou": 0.7204220166119436,
+      "meanPositiveObjectness": 0.9974290678898493,
+      "meanNegativeObjectness": 0.037899450881703725,
+      "decodedBoxes": 47,
+      "decodedClassIndexes": [
+        1,
+        7,
+        8
+      ],
+      "frozenTestUsed": false
+    }
+  ]
+}

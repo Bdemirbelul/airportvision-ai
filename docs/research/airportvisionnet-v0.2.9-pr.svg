@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="280">
+<rect width="100%" height="100%" fill="white"/>
+<polyline fill="none" stroke="#1f4e79" stroke-width="2" points="517.6,40.0 540.4,43.5 563.1,46.5 563.1,46.5 563.1,46.5 563.1,46.5 563.1,46.5 563.1,46.5 563.1,42.5 563.1,42.5"/>
+<text x="40" y="16" font-size="12">Diagnostic precision-recall at fixed NMS 0.5. The official point remains threshold 0.05.</text>
+</svg>

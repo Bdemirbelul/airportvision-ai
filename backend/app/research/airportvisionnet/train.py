@@ -19,7 +19,7 @@ from app.research.airportvisionnet import MODEL_VERSION
 from app.research.airportvisionnet.decode import decode_detections
 from app.research.airportvisionnet.loss import airportvision_loss
 from app.research.airportvisionnet.metrics import summarize_detections
-from app.research.airportvisionnet.model import AirportVisionNet, AirportVisionNetConfig
+from app.research.airportvisionnet.model import AirportVisionNet, AirportVisionNetConfig, load_detection_state
 from app.research.airportvisionnet.records import development_samples, load_manifest, prepare_detection
 from app.research.airportvisionnet.vocabulary import DETECTION_CLASSES
 from app.research.unified import ONTOLOGY_VERSION, UNIFIED_RELEASE
@@ -73,7 +73,7 @@ def execute(config: TrainConfig, prepared: dict[str, list] | None = None) -> dic
     best_loss = float("inf")
     if config.resume:
         payload = torch.load(latest, map_location=device, weights_only=False)
-        model.load_state_dict(payload["model"])
+        load_detection_state(model, payload)
         optimizer.load_state_dict(payload["optimizer"])
         scheduler.load_state_dict(payload["scheduler"])
         if payload.get("scaler"):
@@ -234,6 +234,7 @@ def _save(path: Path, model, optimizer, scheduler, scaler, epoch: int, history: 
             "dataset": UNIFIED_RELEASE,
             "ontology": ONTOLOGY_VERSION,
             "modelVersion": MODEL_VERSION,
+            "sizeTransform": model.config.size_transform,
         },
         path,
     )

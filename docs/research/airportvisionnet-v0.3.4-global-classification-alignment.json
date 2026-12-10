@@ -1,0 +1,557 @@
+{
+  "sprint": "v0.3.4",
+  "baseline": {
+    "step": 32000,
+    "parameters": 822407,
+    "fingerprint": "fcf5198c081f8524ce2e8077d21478b6f9885b6212fd7fbb1bc99c54a0351be6",
+    "checkpoint": "backend/data/external/runs/sanity/v2/intermediate-scale-learning/seed-4101-step-32000.pt",
+    "unrestrictedAp50": 0.579692,
+    "unrestrictedAp50To95": 0.491748,
+    "precisionAt50": 0.682519,
+    "recallAt50": 0.667925,
+    "sourceMaskedAp50": 0.991645,
+    "foreignWinnerRate": 0.296855,
+    "matchedClassificationAccuracy": 0.703145,
+    "sourceMaskedClassificationAccuracy": 1.0,
+    "medianCenterPx": 0.482143,
+    "classOracleAp50": 0.990947,
+    "geometryOracleAp50": 0.584026,
+    "centerOracleAp50": 0.579168,
+    "sizeOracleAp50": 0.580844
+  },
+  "alignmentTrained": false,
+  "verifiedNegativeRelations": 0,
+  "validation": {
+    "images": 1439,
+    "sequences": 63,
+    "objects": 7436,
+    "hashFailures": 0,
+    "duplicateShaGroups": 0,
+    "trainSequenceOverlap": [],
+    "trainHashOverlap": [],
+    "testOpened": false,
+    "unrestricted": {
+      "ap50": 0.0122572,
+      "ap50To95": 0.00663726,
+      "precisionAt50": 0.229008,
+      "recallAt50": 0.0161377,
+      "smallAp50": 0.00924092,
+      "smallAp50To95": 0.00550022,
+      "groundTruth": 7436
+    },
+    "truePositives": 120,
+    "falsePositives": 404,
+    "falseNegatives": 7316,
+    "annotationAwareAp50": 0.013858,
+    "annotationAwarePrecision": 0.326975,
+    "unknownClassPredictionsExcluded": 165,
+    "sourceMaskedAp50": 0.0182277,
+    "matched": {
+      "matched": 7436,
+      "classificationAccuracy": 0.271651,
+      "sourceMaskedClassificationAccuracy": 0.452394,
+      "foreignWinners": 3981,
+      "foreignWinnerRate": 0.535368,
+      "medianCenterPx": 99.6181,
+      "centerP90Px": 252.724,
+      "centerP95Px": 306.332,
+      "medianWidthRatio": 1.62831,
+      "medianHeightRatio": 1.72568,
+      "narrowObjects": 2115,
+      "narrowRecall": 0.00945626,
+      "smallObjects": 2395,
+      "smallRecall": 0.00835073,
+      "meanUnmatchedForeground": 0.000818795,
+      "focus": {
+        "safety-vest": {
+          "objects": 563,
+          "foreignWinners": 562
+        },
+        "tug": {
+          "objects": 268,
+          "foreignWinners": 165
+        },
+        "connected-catering-truck": {
+          "objects": 119,
+          "foreignWinners": 27
+        },
+        "baggage-truck": {
+          "objects": 198,
+          "foreignWinners": 91
+        },
+        "connected-boarding-bridge": {
+          "objects": 361,
+          "foreignWinners": 184
+        },
+        "cargo-loading-equipment": {
+          "objects": 127,
+          "foreignWinners": 20
+        }
+      }
+    },
+    "perClass": {
+      "aircraft": {
+        "groundTruth": 2490,
+        "ap50": 0.0192862,
+        "recallAt50": 0.0257028,
+        "maskedAp50": 0.0232183
+      },
+      "tug": {
+        "groundTruth": 268,
+        "ap50": 0.0,
+        "recallAt50": 0.0,
+        "maskedAp50": 0.0
+      },
+      "connected-boarding-bridge": {
+        "groundTruth": 361,
+        "ap50": 0.000990099,
+        "recallAt50": 0.00554017,
+        "maskedAp50": 0.00141443
+      },
+      "cargo-loading-equipment": {
+        "groundTruth": 127,
+        "ap50": 0.0,
+        "recallAt50": 0.0,
+        "maskedAp50": 0.0
+      },
+      "connected-catering-truck": {
+        "groundTruth": 119,
+        "ap50": 0.0,
+        "recallAt50": 0.0,
+        "maskedAp50": 0.0
+      },
+      "connected-pushback-tug": {
+        "groundTruth": 241,
+        "ap50": 0.000143493,
+        "recallAt50": 0.00414938,
+        "maskedAp50": 0.00330033
+      },
+      "worker": {
+        "groundTruth": 799,
+        "ap50": 0.0,
+        "recallAt50": 0.0,
+        "maskedAp50": 0.0
+      },
+      "safety-vest": {
+        "groundTruth": 563,
+        "ap50": 0.0,
+        "recallAt50": 0.0,
+        "maskedAp50": 0.0
+      },
+      "cone": {
+        "groundTruth": 289,
+        "ap50": 0.0,
+        "recallAt50": 0.0,
+        "maskedAp50": 0.0
+      },
+      "baggage-truck": {
+        "groundTruth": 198,
+        "ap50": 0.049505,
+        "recallAt50": 0.040404,
+        "maskedAp50": 0.0594059
+      },
+      "catering-truck": {
+        "groundTruth": 165,
+        "ap50": 0.0,
+        "recallAt50": 0.0,
+        "maskedAp50": 0.0
+      },
+      "fuel-truck": {
+        "groundTruth": 282,
+        "ap50": 0.00715734,
+        "recallAt50": 0.0425532,
+        "maskedAp50": 0.0132013
+      },
+      "ground-power-unit": {
+        "groundTruth": 329,
+        "ap50": 0.0118812,
+        "recallAt50": 0.0273556,
+        "maskedAp50": 0.0237624
+      },
+      "jet-bridge": {
+        "groundTruth": 183,
+        "ap50": 0.0425572,
+        "recallAt50": 0.0710383,
+        "maskedAp50": 0.0579208
+      },
+      "ramp-loader": {
+        "groundTruth": 369,
+        "ap50": 0.0,
+        "recallAt50": 0.0,
+        "maskedAp50": 0.0
+      },
+      "rolling-stairway": {
+        "groundTruth": 244,
+        "ap50": 0.0,
+        "recallAt50": 0.0,
+        "maskedAp50": 0.0567657
+      },
+      "stairway": {
+        "groundTruth": 285,
+        "ap50": 0.0,
+        "recallAt50": 0.0,
+        "maskedAp50": 0.0
+      },
+      "tank-hose": {
+        "groundTruth": 124,
+        "ap50": 0.0891089,
+        "recallAt50": 0.0887097,
+        "maskedAp50": 0.0891089
+      }
+    },
+    "perSource": {
+      "aircraft-turnaround": {
+        "ap50": 0.00227775,
+        "precisionAt50": 0.0829493,
+        "recallAt50": 0.00819299,
+        "groundTruth": 2197
+      },
+      "airport-ground-operations": {
+        "ap50": 0.00585059,
+        "precisionAt50": 0.172414,
+        "recallAt50": 0.00277316,
+        "groundTruth": 1803
+      },
+      "diploma-2": {
+        "ap50": 0.0242644,
+        "precisionAt50": 0.348921,
+        "recallAt50": 0.0282305,
+        "groundTruth": 3436
+      }
+    },
+    "sequencesAtZeroAp50": 46,
+    "highestSequences": [
+      {
+        "sequence": "diploma:still:2022-04-05_15-18_png_jpg",
+        "images": 1,
+        "ap50": 0.833333,
+        "precisionAt50": 0.857143,
+        "recallAt50": 0.857143,
+        "groundTruth": 7
+      },
+      {
+        "sequence": "diploma:still:2022-04-05_15-20_png_jpg",
+        "images": 3,
+        "ap50": 0.833333,
+        "precisionAt50": 0.857143,
+        "recallAt50": 0.857143,
+        "groundTruth": 21
+      },
+      {
+        "sequence": "diploma:still:2022-04-05_15-24_2_png_jpg",
+        "images": 1,
+        "ap50": 0.833333,
+        "precisionAt50": 0.857143,
+        "recallAt50": 0.857143,
+        "groundTruth": 7
+      },
+      {
+        "sequence": "diploma:still:2022-04-05_15-18_1_png_jpg",
+        "images": 3,
+        "ap50": 0.722772,
+        "precisionAt50": 0.761905,
+        "recallAt50": 0.761905,
+        "groundTruth": 21
+      },
+      {
+        "sequence": "diploma:still:2022-04-05_15-25_png_jpg",
+        "images": 3,
+        "ap50": 0.629263,
+        "precisionAt50": 0.714286,
+        "recallAt50": 0.714286,
+        "groundTruth": 21
+      }
+    ],
+    "confusionTops": {
+      "aircraft": [
+        {
+          "class": "aircraft",
+          "queries": 1201
+        },
+        {
+          "class": "connected-catering-truck",
+          "queries": 569
+        },
+        {
+          "class": "jet-bridge",
+          "queries": 207
+        }
+      ],
+      "tug": [
+        {
+          "class": "connected-catering-truck",
+          "queries": 85
+        },
+        {
+          "class": "connected-pushback-tug",
+          "queries": 52
+        },
+        {
+          "class": "tank-hose",
+          "queries": 44
+        }
+      ],
+      "connected-boarding-bridge": [
+        {
+          "class": "cone",
+          "queries": 138
+        },
+        {
+          "class": "connected-boarding-bridge",
+          "queries": 115
+        },
+        {
+          "class": "connected-pushback-tug",
+          "queries": 31
+        }
+      ],
+      "cargo-loading-equipment": [
+        {
+          "class": "connected-catering-truck",
+          "queries": 78
+        },
+        {
+          "class": "cargo-loading-equipment",
+          "queries": 13
+        },
+        {
+          "class": "cone",
+          "queries": 9
+        }
+      ],
+      "connected-catering-truck": [
+        {
+          "class": "connected-catering-truck",
+          "queries": 65
+        },
+        {
+          "class": "connected-pushback-tug",
+          "queries": 21
+        },
+        {
+          "class": "fuel-truck",
+          "queries": 15
+        }
+      ],
+      "connected-pushback-tug": [
+        {
+          "class": "connected-pushback-tug",
+          "queries": 129
+        },
+        {
+          "class": "connected-catering-truck",
+          "queries": 55
+        },
+        {
+          "class": "fuel-truck",
+          "queries": 21
+        }
+      ],
+      "worker": [
+        {
+          "class": "ramp-loader",
+          "queries": 303
+        },
+        {
+          "class": "connected-catering-truck",
+          "queries": 302
+        },
+        {
+          "class": "tank-hose",
+          "queries": 129
+        }
+      ],
+      "safety-vest": [
+        {
+          "class": "tank-hose",
+          "queries": 312
+        },
+        {
+          "class": "ramp-loader",
+          "queries": 87
+        },
+        {
+          "class": "ground-power-unit",
+          "queries": 76
+        }
+      ],
+      "cone": [
+        {
+          "class": "connected-catering-truck",
+          "queries": 154
+        },
+        {
+          "class": "cone",
+          "queries": 51
+        },
+        {
+          "class": "tank-hose",
+          "queries": 35
+        }
+      ],
+      "baggage-truck": [
+        {
+          "class": "tank-hose",
+          "queries": 57
+        },
+        {
+          "class": "connected-catering-truck",
+          "queries": 32
+        },
+        {
+          "class": "connected-pushback-tug",
+          "queries": 25
+        }
+      ],
+      "catering-truck": [
+        {
+          "class": "connected-catering-truck",
+          "queries": 63
+        },
+        {
+          "class": "catering-truck",
+          "queries": 53
+        },
+        {
+          "class": "fuel-truck",
+          "queries": 17
+        }
+      ],
+      "fuel-truck": [
+        {
+          "class": "catering-truck",
+          "queries": 132
+        },
+        {
+          "class": "connected-catering-truck",
+          "queries": 53
+        },
+        {
+          "class": "fuel-truck",
+          "queries": 53
+        }
+      ],
+      "ground-power-unit": [
+        {
+          "class": "tank-hose",
+          "queries": 96
+        },
+        {
+          "class": "connected-boarding-bridge",
+          "queries": 72
+        },
+        {
+          "class": "cone",
+          "queries": 43
+        }
+      ],
+      "jet-bridge": [
+        {
+          "class": "jet-bridge",
+          "queries": 176
+        },
+        {
+          "class": "connected-boarding-bridge",
+          "queries": 5
+        },
+        {
+          "class": "aircraft",
+          "queries": 1
+        }
+      ],
+      "ramp-loader": [
+        {
+          "class": "connected-catering-truck",
+          "queries": 107
+        },
+        {
+          "class": "connected-pushback-tug",
+          "queries": 80
+        },
+        {
+          "class": "cone",
+          "queries": 54
+        }
+      ],
+      "rolling-stairway": [
+        {
+          "class": "connected-catering-truck",
+          "queries": 85
+        },
+        {
+          "class": "jet-bridge",
+          "queries": 75
+        },
+        {
+          "class": "aircraft",
+          "queries": 35
+        }
+      ],
+      "stairway": [
+        {
+          "class": "cone",
+          "queries": 156
+        },
+        {
+          "class": "connected-boarding-bridge",
+          "queries": 118
+        },
+        {
+          "class": "tank-hose",
+          "queries": 6
+        }
+      ],
+      "tank-hose": [
+        {
+          "class": "tank-hose",
+          "queries": 108
+        },
+        {
+          "class": "connected-pushback-tug",
+          "queries": 5
+        },
+        {
+          "class": "cone",
+          "queries": 5
+        }
+      ]
+    },
+    "visual": {
+      "images": [
+        0,
+        179,
+        358,
+        537,
+        716,
+        895,
+        1074,
+        1253
+      ],
+      "blankL1": 0.0687527,
+      "flipCenterPx": 59.7687
+    }
+  },
+  "hardware": {
+    "device": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+    "parameters": 822407,
+    "forwardMs": 47.0421,
+    "backwardMs": 179.989,
+    "optimizerMs": 8.2496,
+    "singleImageInferenceMs": 42.7136,
+    "profilePeakAllocated": 575446528,
+    "profilePeakReserved": 706740224,
+    "protocol": "Three warmup steps, then one synchronized forward, backward, and optimizer step on four 640 px random images. Inference is one image after three warmup forwards. The profile updates the weights and must run before the checkpoint is loaded.",
+    "evaluationPeakAllocated": 322954240,
+    "evaluationPeakReserved": 706740224,
+    "elapsedSeconds": 539.789,
+    "imagesPerSecond": 2.66586
+  },
+  "familyParameters": {
+    "nano": 822407,
+    "small": 2077943,
+    "medium": 5301735,
+    "s1-classifier-small": 2080135,
+    "s2-visual-small": 3016695
+  },
+  "fullRecord": "backend/data/external/runs/sanity/v2/global-classification-alignment/validation.json"
+}

@@ -1,9 +1,18 @@
 """Detection metrics on verified boxes.
 
-Matching is per image. A prediction whose center lies in a quarantined box is
-omitted: it is not a false positive and it is not a true positive. A prediction
-outside those boxes can still be a false positive when the source is not
-exhaustive, so these scores are not a complete-scene AP.
+Matching is per image and per class. Valid ground truth is matched first, in
+descending score order, at the requested IoU. A prediction that wins a valid
+box is a true positive even when its center also lies in a quarantined region.
+An unmatched prediction whose center lies in a quarantined region is omitted:
+it is neither a true positive nor a false positive. Any other unmatched
+prediction is a false positive. Quarantined annotations are not ground truth
+and never leave the recall denominator short of the verified boxes. A
+prediction outside those regions can still be a false positive when the source
+is not exhaustive, so these scores are not a complete-scene AP.
+
+``ignore_policy="suppress-before-match"`` is the previous order, retained so a
+run can be scored both ways. It removes center-in-quarantine predictions
+before matching.
 """
 
 from __future__ import annotations
@@ -84,20 +93,58 @@ def match_class(
     return matched, scores, matched_index
 
 
+def _class_pairs(prediction: dict[str, torch.Tensor], truth: dict[str, torch.Tensor], class_index: int) -> tuple[list[tuple[float, torch.Tensor, bool]], list[torch.Tensor]]:
+    selected = prediction["labels"] == class_index
+    boxes = prediction["boxes"][selected]
+    scores = prediction["scores"][selected]
+    inside = center_inside(boxes, truth["ignore"]) if boxes.numel() else torch.zeros(0, dtype=torch.bool)
+    pairs = [
+        (float(score), box, bool(flag))
+        for score, box, flag in zip(scores, boxes, inside, strict=True)
+    ]
+    ground_truth = [box for box in truth["boxes"][truth["labels"] == class_index]]
+    return pairs, ground_truth
+
+
+def _decisions(
+    pairs: list[tuple[float, torch.Tensor, bool]],
+    truths: list[torch.Tensor],
+    threshold: float,
+    ignore_policy: str,
+) -> list[tuple[bool, float, torch.Tensor, int]]:
+    """Return scored predictions after the ignore policy. Each row is flag, score, box, gt index."""
+    if ignore_policy == "suppress-before-match":
+        candidates = [pair for pair in pairs if not pair[2]]
+    elif ignore_policy == "match-then-suppress":
+        candidates = list(pairs)
+    else:
+        raise ValueError(f"Unknown ignore policy {ignore_policy}.")
+    flags, scores, indices = match_class([(score, box) for score, box, _inside in candidates], truths, threshold)
+    kept: list[tuple[bool, float, torch.Tensor, int]] = []
+    for flag, score, (_raw_score, box, inside), gt_index in zip(flags, scores, candidates, indices, strict=True):
+        if ignore_policy == "match-then-suppress" and not flag and inside:
+            continue
+        kept.append((flag, score, box, gt_index))
+    return kept
+
+
 def summarize_detections(
     predictions: list[dict[str, torch.Tensor]],
     truths: list[dict[str, torch.Tensor]],
     class_names: list[str],
     small_area: float = 32 * 32,
+    ignore_policy: str = "match-then-suppress",
 ) -> dict[str, object]:
     """Score decoded boxes against verified boxes in the same image.
 
-    ``meanMatchedIou`` is the mean, over verified boxes, of the best same-class
-    prediction IoU in that image. A miss contributes 0. ``precisionAt50`` and
-    ``recallAt50`` use greedy one-to-one matching at IoU 0.5. Small-object AP
-    keeps only ground truth under ``small_area`` and drops a prediction that
-    matches a larger box of the same class, so that box is neither a true
-    positive nor a false positive for the small-object score.
+    ``meanMatchedIou`` is the mean, over verified boxes, of the best IoU among
+    same-class predictions that remain after ``ignore_policy``. A miss
+    contributes 0. ``precisionAt50`` and ``recallAt50`` use greedy one-to-one
+    matching at IoU 0.5. Small-object AP keeps only ground truth under
+    ``small_area`` and drops a prediction that matches a larger box of the
+    same class, so that box is neither a true positive nor a false positive
+    for the small-object score. Verified boxes stay in the recall denominator
+    whether or not a prediction was omitted.
     """
     per_class: dict[str, dict[str, float | int | None]] = {}
     matched_ious: list[float] = []
@@ -107,43 +154,40 @@ def summarize_detections(
     small_ap50_values: list[float] = []
     small_ap_values: list[float] = []
     for name_index, name in enumerate(class_names):
-        image_predictions: list[list[tuple[float, torch.Tensor]]] = []
+        image_predictions: list[list[tuple[float, torch.Tensor, bool]]] = []
         image_truths: list[list[torch.Tensor]] = []
         class_truths = 0
         class_true = 0
         class_false = 0
         for prediction, truth in zip(predictions, truths, strict=True):
-            ignore = truth["ignore"]
-            keep = ~center_inside(prediction["boxes"], ignore) if prediction["boxes"].numel() else torch.zeros(prediction["boxes"].shape[0], dtype=torch.bool)
-            selected = (prediction["labels"] == name_index) & keep
-            pairs = [
-                (float(score), box)
-                for score, box in zip(prediction["scores"][selected], prediction["boxes"][selected], strict=True)
-            ]
-            boxes = [box for box in truth["boxes"][truth["labels"] == name_index]]
+            pairs, boxes = _class_pairs(prediction, truth, name_index)
             image_predictions.append(pairs)
             image_truths.append(boxes)
             class_truths += len(boxes)
-            if boxes and pairs:
-                best = box_iou(torch.stack(boxes), torch.stack([box for _score, box in pairs])).max(dim=1).values
+            kept = _decisions(pairs, boxes, 0.5, ignore_policy)
+            if boxes and kept:
+                best = box_iou(torch.stack(boxes), torch.stack([item[2] for item in kept])).max(dim=1).values
             elif boxes:
                 best = torch.zeros(len(boxes))
             else:
                 best = torch.zeros(0)
             matched_ious.extend(float(value) for value in best)
-            flags, _scores, _indices = match_class(pairs, boxes, 0.5)
-            class_true += sum(1 for flag in flags if flag)
-            class_false += sum(1 for flag in flags if not flag)
+            class_true += sum(1 for flag, _score, _box, _index in kept if flag)
+            class_false += sum(1 for flag, _score, _box, _index in kept if not flag)
         total += class_truths
         true_positive += class_true
         false_positive += class_false
-        ap50 = _ap_images(image_predictions, image_truths, 0.5)
-        ap_thresholds = [_ap_images(image_predictions, image_truths, 0.5 + 0.05 * step) for step in range(10)]
+        ap50 = _ap_images(image_predictions, image_truths, 0.5, ignore_policy)
+        ap_thresholds = [
+            _ap_images(image_predictions, image_truths, 0.5 + 0.05 * step, ignore_policy) for step in range(10)
+        ]
         ap_values = [value for value in ap_thresholds if value is not None]
-        small_ap50 = _ap_small(image_predictions, image_truths, 0.5, small_area)
+        small_ap50 = _ap_small(image_predictions, image_truths, 0.5, small_area, ignore_policy)
         if small_ap50 is not None:
             small_ap50_values.append(small_ap50)
-            small_curve = [_ap_small(image_predictions, image_truths, 0.5 + 0.05 * step, small_area) for step in range(10)]
+            small_curve = [
+                _ap_small(image_predictions, image_truths, 0.5 + 0.05 * step, small_area, ignore_policy) for step in range(10)
+            ]
             small_curve_values = [value for value in small_curve if value is not None]
             if small_curve_values:
                 small_ap_values.append(sum(small_curve_values) / len(small_curve_values))
@@ -167,35 +211,41 @@ def summarize_detections(
         "smallAp50": None if not small_ap50_values else sum(small_ap50_values) / len(small_ap50_values),
         "smallAp50To95": None if not small_ap_values else sum(small_ap_values) / len(small_ap_values),
         "groundTruth": total,
+        "truePositive": true_positive,
+        "falsePositive": false_positive,
         "protocol": (
             "per-image greedy matching at the decoded score threshold; "
-            "quarantined centers omitted; small AP drops predictions matched to larger boxes; "
+            f"ignore policy {ignore_policy}; valid matches precede quarantine suppression; "
+            "verified boxes remain in the recall denominator; "
+            "small AP drops predictions matched to larger boxes; "
             "meanMatchedIou counts a miss as 0; not a frozen-test score and not a complete-scene AP"
         ),
     }
 
 
 def _ap_images(
-    predictions: list[list[tuple[float, torch.Tensor]]],
+    predictions: list[list[tuple[float, torch.Tensor, bool]]],
     truths: list[list[torch.Tensor]],
     threshold: float,
+    ignore_policy: str,
 ) -> float | None:
     matched: list[bool] = []
     scores: list[float] = []
     ground_truth = 0
     for image_predictions, image_truths in zip(predictions, truths, strict=True):
-        flags, image_scores, _indices = match_class(image_predictions, image_truths, threshold)
-        matched.extend(flags)
-        scores.extend(image_scores)
+        kept = _decisions(image_predictions, image_truths, threshold, ignore_policy)
+        matched.extend(flag for flag, _score, _box, _index in kept)
+        scores.extend(score for _flag, score, _box, _index in kept)
         ground_truth += len(image_truths)
     return average_precision(matched, scores, ground_truth)
 
 
 def _ap_small(
-    predictions: list[list[tuple[float, torch.Tensor]]],
+    predictions: list[list[tuple[float, torch.Tensor, bool]]],
     truths: list[list[torch.Tensor]],
     threshold: float,
     small_area: float,
+    ignore_policy: str,
 ) -> float | None:
     matched: list[bool] = []
     scores: list[float] = []
@@ -210,10 +260,53 @@ def _ap_small(
             else:
                 large.append(box)
         ground_truth += len(small)
-        flags, image_scores, indices = match_class(image_predictions, small + large, threshold)
-        for flag, score, gt_index in zip(flags, image_scores, indices, strict=True):
+        kept = _decisions(image_predictions, small + large, threshold, ignore_policy)
+        for flag, score, _box, gt_index in kept:
             if flag and gt_index >= len(small):
                 continue
             matched.append(flag)
             scores.append(score)
     return average_precision(matched, scores, ground_truth)
+
+
+def ap50_for_area_band(
+    predictions: list[dict[str, torch.Tensor]],
+    truths: list[dict[str, torch.Tensor]],
+    class_names: list[str],
+    min_area: float,
+    max_area: float,
+    ignore_policy: str = "match-then-suppress",
+) -> float | None:
+    """Macro AP50 for ground truth whose area is in ``[min_area, max_area)``.
+
+    A prediction matched to a box outside the band is omitted, matching the
+    small-object rule. This does not change unrestricted AP.
+    """
+    values: list[float] = []
+    for name_index, _name in enumerate(class_names):
+        matched: list[bool] = []
+        scores: list[float] = []
+        ground_truth = 0
+        for prediction, truth in zip(predictions, truths, strict=True):
+            pairs, boxes = _class_pairs(prediction, truth, name_index)
+            band: list[torch.Tensor] = []
+            other: list[torch.Tensor] = []
+            for box in boxes:
+                area = float((box[2] - box[0]).clamp(min=0) * (box[3] - box[1]).clamp(min=0))
+                if min_area <= area < max_area:
+                    band.append(box)
+                else:
+                    other.append(box)
+            ground_truth += len(band)
+            kept = _decisions(pairs, band + other, 0.5, ignore_policy)
+            for flag, score, _box, gt_index in kept:
+                if flag and gt_index >= len(band):
+                    continue
+                matched.append(flag)
+                scores.append(score)
+        score = average_precision(matched, scores, ground_truth)
+        if score is not None:
+            values.append(score)
+    if not values:
+        return None
+    return sum(values) / len(values)

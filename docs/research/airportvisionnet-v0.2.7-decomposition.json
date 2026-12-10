@@ -1,0 +1,1426 @@
+{
+  "baselineBelow50": 17,
+  "recovered": 9,
+  "stillMissed": 8,
+  "newlyIncorrect": 2,
+  "e0Below50": 10,
+  "e0Kinds": {
+    "correct": 41,
+    "combined": 5,
+    "width-height": 2,
+    "center": 3
+  },
+  "e0NarrowRecall": 0.75,
+  "e0WideRecall": 0.9333333333333333,
+  "e0NarrowMedianCenter": 1.36104,
+  "e0WideMedianCenter": 1.51784,
+  "tracked": [
+    {
+      "before": {
+        "image": 0,
+        "targetIndex": 3,
+        "className": "cone",
+        "bin": "narrow",
+        "kind": "width-height",
+        "iou": 0.305769,
+        "centerPx": 3.26248,
+        "widthRatio": 2.29033,
+        "heightRatio": 1.05857,
+        "gtWhPx": [
+          3.5,
+          14.22
+        ],
+        "predWhPx": [
+          8.01616,
+          15.0528
+        ],
+        "confidence": 0.496092,
+        "iouWithGroundTruthCenter": 0.412457,
+        "iouWithGroundTruthSize": 0.51122
+      },
+      "after": {
+        "image": 0,
+        "targetIndex": 3,
+        "className": "cone",
+        "bin": "narrow",
+        "kind": "correct",
+        "iou": 0.508646,
+        "centerPx": 1.36104,
+        "widthRatio": 1.77714,
+        "heightRatio": 1.10627,
+        "gtWhPx": [
+          3.5,
+          14.22
+        ],
+        "predWhPx": [
+          6.21999,
+          15.7312
+        ],
+        "confidence": 0.649309,
+        "iouWithGroundTruthCenter": 0.508648,
+        "iouWithGroundTruthSize": 0.441182
+      },
+      "recovered": true
+    },
+    {
+      "before": {
+        "image": 0,
+        "targetIndex": 2,
+        "className": "cone",
+        "bin": "narrow",
+        "kind": "combined",
+        "iou": 0.0,
+        "centerPx": 45.1202,
+        "widthRatio": 9.41767,
+        "heightRatio": 1.85136,
+        "gtWhPx": [
+          6.5,
+          24.89
+        ],
+        "predWhPx": [
+          61.2148,
+          46.0803
+        ],
+        "confidence": 0.514366,
+        "iouWithGroundTruthCenter": 0.0573543,
+        "iouWithGroundTruthSize": 0.0
+      },
+      "after": {
+        "image": 0,
+        "targetIndex": 2,
+        "className": "cone",
+        "bin": "narrow",
+        "kind": "combined",
+        "iou": 0.0784333,
+        "centerPx": 17.1096,
+        "widthRatio": 5.27795,
+        "heightRatio": 1.27611,
+        "gtWhPx": [
+          6.5,
+          24.89
+        ],
+        "predWhPx": [
+          34.3067,
+          31.7624
+        ],
+        "confidence": 0.654298,
+        "iouWithGroundTruthCenter": 0.148472,
+        "iouWithGroundTruthSize": 0.0
+      },
+      "recovered": false
+    },
+    {
+      "before": {
+        "image": 0,
+        "targetIndex": 4,
+        "className": "aircraft",
+        "bin": "narrow",
+        "kind": "combined",
+        "iou": 0.00379592,
+        "centerPx": 21.488,
+        "widthRatio": 7.48159,
+        "heightRatio": 3.37939,
+        "gtWhPx": [
+          4.5,
+          8.88998
+        ],
+        "predWhPx": [
+          33.6671,
+          30.0428
+        ],
+        "confidence": 0.85685,
+        "iouWithGroundTruthCenter": 0.0395517,
+        "iouWithGroundTruthSize": 0.0
+      },
+      "after": {
+        "image": 0,
+        "targetIndex": 4,
+        "className": "aircraft",
+        "bin": "narrow",
+        "kind": "combined",
+        "iou": 0.141793,
+        "centerPx": 6.55525,
+        "widthRatio": 3.22001,
+        "heightRatio": 1.70795,
+        "gtWhPx": [
+          4.5,
+          8.88998
+        ],
+        "predWhPx": [
+          14.49,
+          15.1837
+        ],
+        "confidence": 0.880355,
+        "iouWithGroundTruthCenter": 0.18183,
+        "iouWithGroundTruthSize": 0.0
+      },
+      "recovered": false
+    },
+    {
+      "before": {
+        "image": 0,
+        "targetIndex": 1,
+        "className": "cone",
+        "bin": "narrow",
+        "kind": "center",
+        "iou": 0.139101,
+        "centerPx": 4.19579,
+        "widthRatio": 1.10341,
+        "heightRatio": 0.706356,
+        "gtWhPx": [
+          5.5,
+          22.22
+        ],
+        "predWhPx": [
+          6.06878,
+          15.6952
+        ],
+        "confidence": 0.44257,
+        "iouWithGroundTruthCenter": 0.658274,
+        "iouWithGroundTruthSize": 0.139768
+      },
+      "after": {
+        "image": 0,
+        "targetIndex": 1,
+        "className": "cone",
+        "bin": "narrow",
+        "kind": "correct",
+        "iou": 0.8363,
+        "centerPx": 1.07127,
+        "widthRatio": 1.09088,
+        "heightRatio": 0.988724,
+        "gtWhPx": [
+          5.5,
+          22.22
+        ],
+        "predWhPx": [
+          5.99986,
+          21.9695
+        ],
+        "confidence": 0.669582,
+        "iouWithGroundTruthCenter": 0.907201,
+        "iouWithGroundTruthSize": 0.861926
+      },
+      "recovered": true
+    },
+    {
+      "before": {
+        "image": 0,
+        "targetIndex": 5,
+        "className": "aircraft",
+        "bin": "narrow",
+        "kind": "combined",
+        "iou": 0.00263088,
+        "centerPx": 2.15979,
+        "widthRatio": 28.7926,
+        "heightRatio": 13.2009,
+        "gtWhPx": [
+          0.5,
+          1.0
+        ],
+        "predWhPx": [
+          14.3963,
+          13.2009
+        ],
+        "confidence": 0.766719,
+        "iouWithGroundTruthCenter": 0.00263089,
+        "iouWithGroundTruthSize": 0.0
+      },
+      "after": {
+        "image": 0,
+        "targetIndex": 5,
+        "className": "aircraft",
+        "bin": "narrow",
+        "kind": "combined",
+        "iou": 0.00708586,
+        "centerPx": 3.09088,
+        "widthRatio": 16.9824,
+        "heightRatio": 8.30989,
+        "gtWhPx": [
+          0.5,
+          1.0
+        ],
+        "predWhPx": [
+          8.4912,
+          8.30989
+        ],
+        "confidence": 0.826537,
+        "iouWithGroundTruthCenter": 0.00708586,
+        "iouWithGroundTruthSize": 0.0
+      },
+      "recovered": false
+    },
+    {
+      "before": {
+        "image": 0,
+        "targetIndex": 11,
+        "className": "worker",
+        "bin": "narrow",
+        "kind": "center",
+        "iou": 0.206111,
+        "centerPx": 35.1387,
+        "widthRatio": 0.911003,
+        "heightRatio": 1.31349,
+        "gtWhPx": [
+          15.5,
+          48.0
+        ],
+        "predWhPx": [
+          14.1205,
+          63.0474
+        ],
+        "confidence": 0.787629,
+        "iouWithGroundTruthCenter": 0.708628,
+        "iouWithGroundTruthSize": 0.142134
+      },
+      "after": {
+        "image": 0,
+        "targetIndex": 11,
+        "className": "worker",
+        "bin": "narrow",
+        "kind": "correct",
+        "iou": 0.554095,
+        "centerPx": 12.7855,
+        "widthRatio": 0.898024,
+        "heightRatio": 1.13855,
+        "gtWhPx": [
+          15.5,
+          48.0
+        ],
+        "predWhPx": [
+          13.9194,
+          54.6503
+        ],
+        "confidence": 0.810617,
+        "iouWithGroundTruthCenter": 0.798656,
+        "iouWithGroundTruthSize": 0.564588
+      },
+      "recovered": true
+    },
+    {
+      "before": {
+        "image": 1,
+        "targetIndex": 0,
+        "className": "aircraft",
+        "bin": "narrow",
+        "kind": "center",
+        "iou": 0.427038,
+        "centerPx": 0.784182,
+        "widthRatio": 1.70124,
+        "heightRatio": 1.04861,
+        "gtWhPx": [
+          1.5,
+          8.0
+        ],
+        "predWhPx": [
+          2.55186,
+          8.3889
+        ],
+        "confidence": 0.542683,
+        "iouWithGroundTruthCenter": 0.560553,
+        "iouWithGroundTruthSize": 0.312139
+      },
+      "after": {
+        "image": 1,
+        "targetIndex": 0,
+        "className": "aircraft",
+        "bin": "narrow",
+        "kind": "correct",
+        "iou": 0.847413,
+        "centerPx": 0.152809,
+        "widthRatio": 1.09654,
+        "heightRatio": 0.988999,
+        "gtWhPx": [
+          1.5,
+          8.0
+        ],
+        "predWhPx": [
+          1.64481,
+          7.91199
+        ],
+        "confidence": 0.650167,
+        "iouWithGroundTruthCenter": 0.9028,
+        "iouWithGroundTruthSize": 0.841435
+      },
+      "recovered": true
+    },
+    {
+      "before": {
+        "image": 1,
+        "targetIndex": 1,
+        "className": "aircraft",
+        "bin": "narrow",
+        "kind": "combined",
+        "iou": 0.0117252,
+        "centerPx": 1.75515,
+        "widthRatio": 9.73122,
+        "heightRatio": 8.76431,
+        "gtWhPx": [
+          0.5,
+          1.0
+        ],
+        "predWhPx": [
+          4.86561,
+          8.76431
+        ],
+        "confidence": 0.760753,
+        "iouWithGroundTruthCenter": 0.0117253,
+        "iouWithGroundTruthSize": 0.0
+      },
+      "after": {
+        "image": 1,
+        "targetIndex": 1,
+        "className": "aircraft",
+        "bin": "narrow",
+        "kind": "combined",
+        "iou": 0.0241532,
+        "centerPx": 0.979449,
+        "widthRatio": 6.08254,
+        "heightRatio": 6.80687,
+        "gtWhPx": [
+          0.5,
+          1.0
+        ],
+        "predWhPx": [
+          3.04127,
+          6.80687
+        ],
+        "confidence": 0.823225,
+        "iouWithGroundTruthCenter": 0.0241534,
+        "iouWithGroundTruthSize": 0.0
+      },
+      "recovered": false
+    },
+    {
+      "before": {
+        "image": 2,
+        "targetIndex": 1,
+        "className": "aircraft",
+        "bin": "narrow",
+        "kind": "combined",
+        "iou": 0.113815,
+        "centerPx": 3.38481,
+        "widthRatio": 4.95855,
+        "heightRatio": 1.31463,
+        "gtWhPx": [
+          1.5,
+          8.0
+        ],
+        "predWhPx": [
+          7.43783,
+          10.517
+        ],
+        "confidence": 0.767379,
+        "iouWithGroundTruthCenter": 0.15341,
+        "iouWithGroundTruthSize": 0.0
+      },
+      "after": {
+        "image": 2,
+        "targetIndex": 1,
+        "className": "aircraft",
+        "bin": "narrow",
+        "kind": "width-height",
+        "iou": 0.412499,
+        "centerPx": 0.324602,
+        "widthRatio": 2.33942,
+        "heightRatio": 0.921764,
+        "gtWhPx": [
+          1.5,
+          8.0
+        ],
+        "predWhPx": [
+          3.50913,
+          7.37411
+        ],
+        "confidence": 0.833923,
+        "iouWithGroundTruthCenter": 0.412499,
+        "iouWithGroundTruthSize": 0.737237
+      },
+      "recovered": false
+    },
+    {
+      "before": {
+        "image": 2,
+        "targetIndex": 12,
+        "className": "safety-vest",
+        "bin": "narrow",
+        "kind": "center",
+        "iou": 0.27859,
+        "centerPx": 3.65692,
+        "widthRatio": 1.18005,
+        "heightRatio": 0.984122,
+        "gtWhPx": [
+          6.0,
+          16.89
+        ],
+        "predWhPx": [
+          7.08027,
+          16.6218
+        ],
+        "confidence": 0.708896,
+        "iouWithGroundTruthCenter": 0.835997,
+        "iouWithGroundTruthSize": 0.242691
+      },
+      "after": {
+        "image": 2,
+        "targetIndex": 12,
+        "className": "safety-vest",
+        "bin": "narrow",
+        "kind": "correct",
+        "iou": 0.8669,
+        "centerPx": 0.397346,
+        "widthRatio": 0.925314,
+        "heightRatio": 0.967378,
+        "gtWhPx": [
+          6.0,
+          16.89
+        ],
+        "predWhPx": [
+          5.55188,
+          16.339
+        ],
+        "confidence": 0.745316,
+        "iouWithGroundTruthCenter": 0.895127,
+        "iouWithGroundTruthSize": 0.875569
+      },
+      "recovered": true
+    },
+    {
+      "before": {
+        "image": 2,
+        "targetIndex": 0,
+        "className": "aircraft",
+        "bin": "narrow",
+        "kind": "combined",
+        "iou": 0.0310874,
+        "centerPx": 5.66544,
+        "widthRatio": 4.74516,
+        "heightRatio": 6.77898,
+        "gtWhPx": [
+          2.5,
+          1.78
+        ],
+        "predWhPx": [
+          11.8629,
+          12.0666
+        ],
+        "confidence": 0.860039,
+        "iouWithGroundTruthCenter": 0.0310875,
+        "iouWithGroundTruthSize": 0.0
+      },
+      "after": {
+        "image": 2,
+        "targetIndex": 0,
+        "className": "aircraft",
+        "bin": "narrow",
+        "kind": "combined",
+        "iou": 0.110972,
+        "centerPx": 2.89983,
+        "widthRatio": 2.18862,
+        "heightRatio": 4.1131,
+        "gtWhPx": [
+          2.5,
+          1.78
+        ],
+        "predWhPx": [
+          5.47155,
+          7.3213
+        ],
+        "confidence": 0.911845,
+        "iouWithGroundTruthCenter": 0.111085,
+        "iouWithGroundTruthSize": 0.0
+      },
+      "recovered": false
+    },
+    {
+      "before": {
+        "image": 2,
+        "targetIndex": 2,
+        "className": "aircraft",
+        "bin": "narrow",
+        "kind": "width-height",
+        "iou": 0.235139,
+        "centerPx": 0.600632,
+        "widthRatio": 1.5409,
+        "heightRatio": 2.75994,
+        "gtWhPx": [
+          4.0,
+          2.67001
+        ],
+        "predWhPx": [
+          6.16359,
+          7.36908
+        ],
+        "confidence": 0.683765,
+        "iouWithGroundTruthCenter": 0.235138,
+        "iouWithGroundTruthSize": 0.595374
+      },
+      "after": {
+        "image": 2,
+        "targetIndex": 2,
+        "className": "aircraft",
+        "bin": "narrow",
+        "kind": "correct",
+        "iou": 0.50447,
+        "centerPx": 0.522357,
+        "widthRatio": 0.850596,
+        "heightRatio": 1.80663,
+        "gtWhPx": [
+          4.0,
+          2.67001
+        ],
+        "predWhPx": [
+          3.40238,
+          4.82372
+        ],
+        "confidence": 0.744282,
+        "iouWithGroundTruthCenter": 0.504473,
+        "iouWithGroundTruthSize": 0.664204
+      },
+      "recovered": true
+    },
+    {
+      "before": {
+        "image": 2,
+        "targetIndex": 9,
+        "className": "safety-vest",
+        "bin": "narrow",
+        "kind": "combined",
+        "iou": 0.214991,
+        "centerPx": 6.58173,
+        "widthRatio": 1.78562,
+        "heightRatio": 1.18514,
+        "gtWhPx": [
+          7.5,
+          17.78
+        ],
+        "predWhPx": [
+          13.3922,
+          21.0717
+        ],
+        "confidence": 0.615816,
+        "iouWithGroundTruthCenter": 0.472544,
+        "iouWithGroundTruthSize": 0.0860594
+      },
+      "after": {
+        "image": 2,
+        "targetIndex": 9,
+        "className": "safety-vest",
+        "bin": "narrow",
+        "kind": "correct",
+        "iou": 0.602879,
+        "centerPx": 1.8941,
+        "widthRatio": 1.14581,
+        "heightRatio": 0.927762,
+        "gtWhPx": [
+          7.5,
+          17.78
+        ],
+        "predWhPx": [
+          8.59354,
+          16.4956
+        ],
+        "confidence": 0.703932,
+        "iouWithGroundTruthCenter": 0.817213,
+        "iouWithGroundTruthSize": 0.583606
+      },
+      "recovered": true
+    },
+    {
+      "before": {
+        "image": 2,
+        "targetIndex": 3,
+        "className": "aircraft",
+        "bin": "narrow",
+        "kind": "combined",
+        "iou": 0.0463552,
+        "centerPx": 5.59617,
+        "widthRatio": 3.141,
+        "heightRatio": 6.86812,
+        "gtWhPx": [
+          5.0,
+          1.78
+        ],
+        "predWhPx": [
+          15.705,
+          12.2252
+        ],
+        "confidence": 0.719383,
+        "iouWithGroundTruthCenter": 0.0463551,
+        "iouWithGroundTruthSize": 0.0
+      },
+      "after": {
+        "image": 2,
+        "targetIndex": 3,
+        "className": "aircraft",
+        "bin": "narrow",
+        "kind": "width-height",
+        "iou": 0.356318,
+        "centerPx": 0.437802,
+        "widthRatio": 0.957019,
+        "heightRatio": 2.76158,
+        "gtWhPx": [
+          5.0,
+          1.78
+        ],
+        "predWhPx": [
+          4.7851,
+          4.91561
+        ],
+        "confidence": 0.7341,
+        "iouWithGroundTruthCenter": 0.356319,
+        "iouWithGroundTruthSize": 0.594853
+      },
+      "recovered": false
+    },
+    {
+      "before": {
+        "image": 3,
+        "targetIndex": 13,
+        "className": "worker",
+        "bin": "narrow",
+        "kind": "combined",
+        "iou": 0.354162,
+        "centerPx": 6.7025,
+        "widthRatio": 1.24118,
+        "heightRatio": 1.71304,
+        "gtWhPx": [
+          7.48999,
+          20.0
+        ],
+        "predWhPx": [
+          9.29646,
+          34.2609
+        ],
+        "confidence": 0.711512,
+        "iouWithGroundTruthCenter": 0.470325,
+        "iouWithGroundTruthSize": 0.313394
+      },
+      "after": {
+        "image": 3,
+        "targetIndex": 13,
+        "className": "worker",
+        "bin": "narrow",
+        "kind": "correct",
+        "iou": 0.551363,
+        "centerPx": 2.05278,
+        "widthRatio": 0.897158,
+        "heightRatio": 1.14291,
+        "gtWhPx": [
+          7.48999,
+          20.0
+        ],
+        "predWhPx": [
+          6.7197,
+          22.8582
+        ],
+        "confidence": 0.724054,
+        "iouWithGroundTruthCenter": 0.7952,
+        "iouWithGroundTruthSize": 0.57189
+      },
+      "recovered": true
+    },
+    {
+      "before": {
+        "image": 3,
+        "targetIndex": 15,
+        "className": "worker",
+        "bin": "narrow",
+        "kind": "center",
+        "iou": 0.0167938,
+        "centerPx": 44.7566,
+        "widthRatio": 1.2134,
+        "heightRatio": 0.939442,
+        "gtWhPx": [
+          9.74002,
+          53.33
+        ],
+        "predWhPx": [
+          11.8185,
+          50.1005
+        ],
+        "confidence": 0.718046,
+        "iouWithGroundTruthCenter": 0.782556,
+        "iouWithGroundTruthSize": 0.0121216
+      },
+      "after": {
+        "image": 3,
+        "targetIndex": 15,
+        "className": "worker",
+        "bin": "narrow",
+        "kind": "correct",
+        "iou": 0.544406,
+        "centerPx": 10.4318,
+        "widthRatio": 0.819471,
+        "heightRatio": 0.851158,
+        "gtWhPx": [
+          9.74002,
+          53.33
+        ],
+        "predWhPx": [
+          7.98167,
+          45.3923
+        ],
+        "confidence": 0.720952,
+        "iouWithGroundTruthCenter": 0.697501,
+        "iouWithGroundTruthSize": 0.617454
+      },
+      "recovered": true
+    },
+    {
+      "before": {
+        "image": 3,
+        "targetIndex": 6,
+        "className": "aircraft",
+        "bin": "narrow",
+        "kind": "center",
+        "iou": 0.443694,
+        "centerPx": 2.47861,
+        "widthRatio": 1.0534,
+        "heightRatio": 1.0329,
+        "gtWhPx": [
+          7.82996,
+          8.06
+        ],
+        "predWhPx": [
+          8.24804,
+          8.32518
+        ],
+        "confidence": 0.75473,
+        "iouWithGroundTruthCenter": 0.91907,
+        "iouWithGroundTruthSize": 0.436236
+      },
+      "after": {
+        "image": 3,
+        "targetIndex": 6,
+        "className": "aircraft",
+        "bin": "narrow",
+        "kind": "center",
+        "iou": 0.372506,
+        "centerPx": 3.10176,
+        "widthRatio": 1.01019,
+        "heightRatio": 1.13177,
+        "gtWhPx": [
+          7.82996,
+          8.06
+        ],
+        "predWhPx": [
+          7.90974,
+          9.12208
+        ],
+        "confidence": 0.857944,
+        "iouWithGroundTruthCenter": 0.874652,
+        "iouWithGroundTruthSize": 0.36483
+      },
+      "recovered": false
+    }
+  ],
+  "regressed": [
+    {
+      "before": {
+        "image": 3,
+        "targetIndex": 0,
+        "className": "tug",
+        "bin": "wide",
+        "kind": "correct",
+        "iou": 0.521084,
+        "centerPx": 8.00165,
+        "widthRatio": 0.877199,
+        "heightRatio": 0.996309,
+        "gtWhPx": [
+          41.22,
+          26.67
+        ],
+        "predWhPx": [
+          36.1581,
+          26.5716
+        ],
+        "confidence": 0.6719,
+        "iouWithGroundTruthCenter": 0.873964,
+        "iouWithGroundTruthSize": 0.531321
+      },
+      "after": {
+        "image": 3,
+        "targetIndex": 0,
+        "className": "tug",
+        "bin": "wide",
+        "kind": "center",
+        "iou": 0.478689,
+        "centerPx": 9.06813,
+        "widthRatio": 0.948791,
+        "heightRatio": 1.0071,
+        "gtWhPx": [
+          41.22,
+          26.67
+        ],
+        "predWhPx": [
+          39.1091,
+          26.8595
+        ],
+        "confidence": 0.794419,
+        "iouWithGroundTruthCenter": 0.942438,
+        "iouWithGroundTruthSize": 0.481738
+      }
+    },
+    {
+      "before": {
+        "image": 3,
+        "targetIndex": 12,
+        "className": "aircraft",
+        "bin": "narrow",
+        "kind": "correct",
+        "iou": 0.53372,
+        "centerPx": 2.02291,
+        "widthRatio": 0.941491,
+        "heightRatio": 0.849955,
+        "gtWhPx": [
+          8.23999,
+          9.28
+        ],
+        "predWhPx": [
+          7.75787,
+          7.88758
+        ],
+        "confidence": 0.739606,
+        "iouWithGroundTruthCenter": 0.800221,
+        "iouWithGroundTruthSize": 0.54928
+      },
+      "after": {
+        "image": 3,
+        "targetIndex": 12,
+        "className": "aircraft",
+        "bin": "narrow",
+        "kind": "center",
+        "iou": 0.306801,
+        "centerPx": 3.73474,
+        "widthRatio": 0.940732,
+        "heightRatio": 0.91563,
+        "gtWhPx": [
+          8.23999,
+          9.28
+        ],
+        "predWhPx": [
+          7.75162,
+          8.49705
+        ],
+        "confidence": 0.865878,
+        "iouWithGroundTruthCenter": 0.861355,
+        "iouWithGroundTruthSize": 0.320589
+      }
+    }
+  ],
+  "remainingMisses": [
+    {
+      "image": 0,
+      "targetIndex": 2,
+      "className": "cone",
+      "bin": "narrow",
+      "kind": "combined",
+      "iou": 0.0784333,
+      "centerPx": 17.1096,
+      "widthRatio": 5.27795,
+      "heightRatio": 1.27611,
+      "gtWhPx": [
+        6.5,
+        24.89
+      ],
+      "predWhPx": [
+        34.3067,
+        31.7624
+      ],
+      "confidence": 0.654298,
+      "iouWithGroundTruthCenter": 0.148472,
+      "iouWithGroundTruthSize": 0.0
+    },
+    {
+      "image": 0,
+      "targetIndex": 4,
+      "className": "aircraft",
+      "bin": "narrow",
+      "kind": "combined",
+      "iou": 0.141793,
+      "centerPx": 6.55525,
+      "widthRatio": 3.22001,
+      "heightRatio": 1.70795,
+      "gtWhPx": [
+        4.5,
+        8.88998
+      ],
+      "predWhPx": [
+        14.49,
+        15.1837
+      ],
+      "confidence": 0.880355,
+      "iouWithGroundTruthCenter": 0.18183,
+      "iouWithGroundTruthSize": 0.0
+    },
+    {
+      "image": 0,
+      "targetIndex": 5,
+      "className": "aircraft",
+      "bin": "narrow",
+      "kind": "combined",
+      "iou": 0.00708586,
+      "centerPx": 3.09088,
+      "widthRatio": 16.9824,
+      "heightRatio": 8.30989,
+      "gtWhPx": [
+        0.5,
+        1.0
+      ],
+      "predWhPx": [
+        8.4912,
+        8.30989
+      ],
+      "confidence": 0.826537,
+      "iouWithGroundTruthCenter": 0.00708586,
+      "iouWithGroundTruthSize": 0.0
+    },
+    {
+      "image": 1,
+      "targetIndex": 1,
+      "className": "aircraft",
+      "bin": "narrow",
+      "kind": "combined",
+      "iou": 0.0241532,
+      "centerPx": 0.979449,
+      "widthRatio": 6.08254,
+      "heightRatio": 6.80687,
+      "gtWhPx": [
+        0.5,
+        1.0
+      ],
+      "predWhPx": [
+        3.04127,
+        6.80687
+      ],
+      "confidence": 0.823225,
+      "iouWithGroundTruthCenter": 0.0241534,
+      "iouWithGroundTruthSize": 0.0
+    },
+    {
+      "image": 2,
+      "targetIndex": 1,
+      "className": "aircraft",
+      "bin": "narrow",
+      "kind": "width-height",
+      "iou": 0.412499,
+      "centerPx": 0.324602,
+      "widthRatio": 2.33942,
+      "heightRatio": 0.921764,
+      "gtWhPx": [
+        1.5,
+        8.0
+      ],
+      "predWhPx": [
+        3.50913,
+        7.37411
+      ],
+      "confidence": 0.833923,
+      "iouWithGroundTruthCenter": 0.412499,
+      "iouWithGroundTruthSize": 0.737237
+    },
+    {
+      "image": 2,
+      "targetIndex": 0,
+      "className": "aircraft",
+      "bin": "narrow",
+      "kind": "combined",
+      "iou": 0.110972,
+      "centerPx": 2.89983,
+      "widthRatio": 2.18862,
+      "heightRatio": 4.1131,
+      "gtWhPx": [
+        2.5,
+        1.78
+      ],
+      "predWhPx": [
+        5.47155,
+        7.3213
+      ],
+      "confidence": 0.911845,
+      "iouWithGroundTruthCenter": 0.111085,
+      "iouWithGroundTruthSize": 0.0
+    },
+    {
+      "image": 2,
+      "targetIndex": 3,
+      "className": "aircraft",
+      "bin": "narrow",
+      "kind": "width-height",
+      "iou": 0.356318,
+      "centerPx": 0.437802,
+      "widthRatio": 0.957019,
+      "heightRatio": 2.76158,
+      "gtWhPx": [
+        5.0,
+        1.78
+      ],
+      "predWhPx": [
+        4.7851,
+        4.91561
+      ],
+      "confidence": 0.7341,
+      "iouWithGroundTruthCenter": 0.356319,
+      "iouWithGroundTruthSize": 0.594853
+    },
+    {
+      "image": 3,
+      "targetIndex": 0,
+      "className": "tug",
+      "bin": "wide",
+      "kind": "center",
+      "iou": 0.478689,
+      "centerPx": 9.06813,
+      "widthRatio": 0.948791,
+      "heightRatio": 1.0071,
+      "gtWhPx": [
+        41.22,
+        26.67
+      ],
+      "predWhPx": [
+        39.1091,
+        26.8595
+      ],
+      "confidence": 0.794419,
+      "iouWithGroundTruthCenter": 0.942438,
+      "iouWithGroundTruthSize": 0.481738
+    },
+    {
+      "image": 3,
+      "targetIndex": 6,
+      "className": "aircraft",
+      "bin": "narrow",
+      "kind": "center",
+      "iou": 0.372506,
+      "centerPx": 3.10176,
+      "widthRatio": 1.01019,
+      "heightRatio": 1.13177,
+      "gtWhPx": [
+        7.82996,
+        8.06
+      ],
+      "predWhPx": [
+        7.90974,
+        9.12208
+      ],
+      "confidence": 0.857944,
+      "iouWithGroundTruthCenter": 0.874652,
+      "iouWithGroundTruthSize": 0.36483
+    },
+    {
+      "image": 3,
+      "targetIndex": 12,
+      "className": "aircraft",
+      "bin": "narrow",
+      "kind": "center",
+      "iou": 0.306801,
+      "centerPx": 3.73474,
+      "widthRatio": 0.940732,
+      "heightRatio": 0.91563,
+      "gtWhPx": [
+        8.23999,
+        9.28
+      ],
+      "predWhPx": [
+        7.75162,
+        8.49705
+      ],
+      "confidence": 0.865878,
+      "iouWithGroundTruthCenter": 0.861355,
+      "iouWithGroundTruthSize": 0.320589
+    }
+  ],
+  "oracle": {
+    "groundTruthCenter": {
+      "ap50": 0.840585,
+      "ap50To95": 0.632057,
+      "precisionAt50": 0.777778,
+      "recallAt50": 0.823529,
+      "meanMatchedIou": 0.771709,
+      "decoded": 55,
+      "perClass": {
+        "aircraft": {
+          "groundTruth": 22,
+          "ap50": 0.45045,
+          "ap50To95": 0.342713,
+          "precisionAt50": 0.636364,
+          "recallAt50": 0.636364
+        },
+        "tug": {
+          "groundTruth": 3,
+          "ap50": 1.0,
+          "ap50To95": 0.955446,
+          "precisionAt50": 1.0,
+          "recallAt50": 1.0
+        },
+        "worker": {
+          "groundTruth": 12,
+          "ap50": 1.0,
+          "ap50To95": 0.784074,
+          "precisionAt50": 0.923077,
+          "recallAt50": 1.0
+        },
+        "safety-vest": {
+          "groundTruth": 10,
+          "ap50": 1.0,
+          "ap50To95": 0.74934,
+          "precisionAt50": 0.769231,
+          "recallAt50": 1.0
+        },
+        "cone": {
+          "groundTruth": 4,
+          "ap50": 0.752475,
+          "ap50To95": 0.328713,
+          "precisionAt50": 1.0,
+          "recallAt50": 0.75
+        }
+      }
+    },
+    "groundTruthSize": {
+      "ap50": 0.711341,
+      "ap50To95": 0.453416,
+      "precisionAt50": 0.745455,
+      "recallAt50": 0.803922,
+      "meanMatchedIou": 0.710801,
+      "decoded": 55,
+      "perClass": {
+        "aircraft": {
+          "groundTruth": 22,
+          "ap50": 0.4973,
+          "ap50To95": 0.305662,
+          "precisionAt50": 0.681818,
+          "recallAt50": 0.681818
+        },
+        "tug": {
+          "groundTruth": 3,
+          "ap50": 0.554455,
+          "ap50To95": 0.366337,
+          "precisionAt50": 0.666667,
+          "recallAt50": 0.666667
+        },
+        "worker": {
+          "groundTruth": 12,
+          "ap50": 1.0,
+          "ap50To95": 0.651897,
+          "precisionAt50": 0.923077,
+          "recallAt50": 1.0
+        },
+        "safety-vest": {
+          "groundTruth": 10,
+          "ap50": 1.0,
+          "ap50To95": 0.689722,
+          "precisionAt50": 0.769231,
+          "recallAt50": 1.0
+        },
+        "cone": {
+          "groundTruth": 4,
+          "ap50": 0.50495,
+          "ap50To95": 0.253465,
+          "precisionAt50": 0.5,
+          "recallAt50": 0.5
+        }
+      }
+    },
+    "groundTruthGeometry": {
+      "ap50": 0.965617,
+      "ap50To95": 0.965617,
+      "precisionAt50": 0.890909,
+      "recallAt50": 0.960784,
+      "meanMatchedIou": 0.99404,
+      "decoded": 55,
+      "perClass": {
+        "aircraft": {
+          "groundTruth": 22,
+          "ap50": 0.828083,
+          "ap50To95": 0.828083,
+          "precisionAt50": 0.909091,
+          "recallAt50": 0.909091
+        },
+        "tug": {
+          "groundTruth": 3,
+          "ap50": 1.0,
+          "ap50To95": 1.0,
+          "precisionAt50": 1.0,
+          "recallAt50": 1.0
+        },
+        "worker": {
+          "groundTruth": 12,
+          "ap50": 1.0,
+          "ap50To95": 1.0,
+          "precisionAt50": 0.923077,
+          "recallAt50": 1.0
+        },
+        "safety-vest": {
+          "groundTruth": 10,
+          "ap50": 1.0,
+          "ap50To95": 1.0,
+          "precisionAt50": 0.769231,
+          "recallAt50": 1.0
+        },
+        "cone": {
+          "groundTruth": 4,
+          "ap50": 1.0,
+          "ap50To95": 1.0,
+          "precisionAt50": 1.0,
+          "recallAt50": 1.0
+        }
+      }
+    },
+    "groundTruthClass": {
+      "ap50": 0.679175,
+      "ap50To95": 0.367652,
+      "precisionAt50": 0.727273,
+      "recallAt50": 0.784314,
+      "meanMatchedIou": 0.686395,
+      "decoded": 55,
+      "perClass": {
+        "aircraft": {
+          "groundTruth": 22,
+          "ap50": 0.389274,
+          "ap50To95": 0.241477,
+          "precisionAt50": 0.590909,
+          "recallAt50": 0.590909
+        },
+        "tug": {
+          "groundTruth": 3,
+          "ap50": 0.442244,
+          "ap50To95": 0.315842,
+          "precisionAt50": 0.666667,
+          "recallAt50": 0.666667
+        },
+        "worker": {
+          "groundTruth": 12,
+          "ap50": 1.0,
+          "ap50To95": 0.54475,
+          "precisionAt50": 0.923077,
+          "recallAt50": 1.0
+        },
+        "safety-vest": {
+          "groundTruth": 10,
+          "ap50": 1.0,
+          "ap50To95": 0.560946,
+          "precisionAt50": 0.769231,
+          "recallAt50": 1.0
+        },
+        "cone": {
+          "groundTruth": 4,
+          "ap50": 0.564356,
+          "ap50To95": 0.175248,
+          "precisionAt50": 0.75,
+          "recallAt50": 0.75
+        }
+      }
+    }
+  },
+  "counts": {
+    "baseline": {
+      "tp": 33,
+      "fp": 23,
+      "fn": 18
+    },
+    "e0": {
+      "tp": 40,
+      "fp": 15,
+      "fn": 11
+    }
+  },
+  "visual": {
+    "baseline": {
+      "original": {
+        "centerPixels": 8.91064,
+        "matchedIou": 0.474966,
+        "bestIou": 0.478368,
+        "meanSize": 0.0754437,
+        "loss": 1.34011
+      },
+      "blankPermutationL1": 0.173744,
+      "flipCenterPixels": 118.607,
+      "spatialMeanCenterPixels": 165.903,
+      "spatialMeanPermutationL1": 0.132637,
+      "heldOut": [
+        {
+          "name": "shift-+8-+36",
+          "centerPixels": 95.3996,
+          "matchedIou": 0.0522971,
+          "bestIou": 0.0585677,
+          "meanSize": 0.157355,
+          "loss": 4.53254
+        },
+        {
+          "name": "shift--8-+28",
+          "centerPixels": 92.8853,
+          "matchedIou": 0.0523101,
+          "bestIou": 0.0592945,
+          "meanSize": 0.185723,
+          "loss": 4.60414
+        },
+        {
+          "name": "shift-+18--12",
+          "centerPixels": 205.99,
+          "matchedIou": 0.0389113,
+          "bestIou": 0.0414828,
+          "meanSize": 0.150412,
+          "loss": 6.25074
+        }
+      ],
+      "attention": {
+        "entropy": 5.80664,
+        "uniformEntropy": 9.03599,
+        "entropyFraction": 0.642613,
+        "maxWeight": 0.0896392,
+        "top10Mass": 0.345815,
+        "queryMapDiversity": 0.66522,
+        "coneNeighborhoodMass": 0.382619
+      }
+    },
+    "e0": {
+      "original": {
+        "centerPixels": 3.39152,
+        "matchedIou": 0.645053,
+        "bestIou": 0.645053,
+        "meanSize": 0.0713318,
+        "loss": 0.812962
+      },
+      "blankPermutationL1": 0.173711,
+      "flipCenterPixels": 119.247,
+      "spatialMeanCenterPixels": 164.026,
+      "spatialMeanPermutationL1": 0.143754,
+      "heldOut": [
+        {
+          "name": "shift-+8-+36",
+          "centerPixels": 107.41,
+          "matchedIou": 0.0565343,
+          "bestIou": 0.0619103,
+          "meanSize": 0.132174,
+          "loss": 4.57986
+        },
+        {
+          "name": "shift--8-+28",
+          "centerPixels": 92.4241,
+          "matchedIou": 0.050061,
+          "bestIou": 0.0539969,
+          "meanSize": 0.159823,
+          "loss": 4.49415
+        },
+        {
+          "name": "shift-+18--12",
+          "centerPixels": 197.513,
+          "matchedIou": 0.0392467,
+          "bestIou": 0.0420894,
+          "meanSize": 0.132503,
+          "loss": 6.04505
+        }
+      ],
+      "attention": {
+        "entropy": 5.22668,
+        "uniformEntropy": 9.03599,
+        "entropyFraction": 0.578429,
+        "maxWeight": 0.109865,
+        "top10Mass": 0.418012,
+        "queryMapDiversity": 0.698524,
+        "coneNeighborhoodMass": 0.467662
+      }
+    }
+  }
+}

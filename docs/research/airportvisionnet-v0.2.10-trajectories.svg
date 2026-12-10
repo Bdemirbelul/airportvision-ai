@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="280">
+<rect width="100%" height="100%" fill="white"/>
+<polyline fill="none" stroke="#1f4e79" stroke-width="2" points="40.0,30.4 127.5,30.6 215.0,29.5 302.5,31.1 390.0,29.0 477.5,29.1 565.0,26.5 652.5,28.7 740.0,28.7"/><polyline fill="none" stroke="#b85c38" stroke-width="2" points="40.0,37.1 127.5,63.2 215.0,34.5 302.5,29.4 390.0,28.8 477.5,29.9 565.0,31.8 652.5,29.2 740.0,29.0"/><polyline fill="none" stroke="#2e7d32" stroke-width="2" points="40.0,69.6 127.5,65.0 215.0,48.6 302.5,47.0 390.0,32.2 477.5,32.1 565.0,31.7 652.5,29.9 740.0,31.6"/>
+<text x="40" y="16" font-size="12">AP50 from the common step-600 state to step 1000. The official point is 1000.</text>
+<text x="500" y="20" font-size="12" fill="#1f4e79">4101</text><text x="570" y="20" font-size="12" fill="#b85c38">4102</text><text x="640" y="20" font-size="12" fill="#2e7d32">4103</text>
+</svg>

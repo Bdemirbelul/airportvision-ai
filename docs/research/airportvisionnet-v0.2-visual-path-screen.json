@@ -1,0 +1,499 @@
+{
+  "steps": 160,
+  "seed": 4101,
+  "shift": {
+    "dy": -12,
+    "dx": 16
+  },
+  "modes": [
+    {
+      "mode": "baseline",
+      "trace": [
+        {
+          "step": 0,
+          "centerPixels": 79.6544,
+          "matchedIou": 0.000507774,
+          "bestIou": 0.00050923,
+          "meanSize": 0.456889,
+          "loss": 8.17116
+        },
+        {
+          "step": 40,
+          "centerPixels": 16.9695,
+          "matchedIou": 0.0156909,
+          "bestIou": 0.0156909,
+          "meanSize": 0.105014,
+          "loss": 3.25801
+        },
+        {
+          "step": 80,
+          "centerPixels": 3.11892,
+          "matchedIou": 0.115421,
+          "bestIou": 0.115421,
+          "meanSize": 0.047531,
+          "loss": 2.11743
+        },
+        {
+          "step": 120,
+          "centerPixels": 4.04749,
+          "matchedIou": 0.156503,
+          "bestIou": 0.15718,
+          "meanSize": 0.0376982,
+          "loss": 2.02331
+        },
+        {
+          "step": 159,
+          "centerPixels": 2.85752,
+          "matchedIou": 0.254224,
+          "bestIou": 0.254224,
+          "meanSize": 0.0301406,
+          "loss": 1.74892
+        }
+      ],
+      "sensitivity": {
+        "blankPermutationL1": 0.000891402,
+        "flipFollowL1": 0.151708,
+        "flipRawL1": 0.000138415,
+        "shiftFollowL1": 0.0219855,
+        "shiftRawL1": 0.000196293,
+        "shiftedCenterPixels": 21.2103,
+        "flippedCenterPixels": 167.276,
+        "attention": null
+      }
+    },
+    {
+      "mode": "centroid",
+      "trace": [
+        {
+          "step": 0,
+          "centerPixels": 106.226,
+          "matchedIou": 0.000158106,
+          "bestIou": 0.000158864,
+          "meanSize": 0.438313,
+          "loss": 8.71801
+        },
+        {
+          "step": 40,
+          "centerPixels": 23.4354,
+          "matchedIou": 0.0149532,
+          "bestIou": 0.014992,
+          "meanSize": 0.0855525,
+          "loss": 3.45081
+        },
+        {
+          "step": 80,
+          "centerPixels": 10.1459,
+          "matchedIou": 0.0436542,
+          "bestIou": 0.0436961,
+          "meanSize": 0.0776197,
+          "loss": 2.71002
+        },
+        {
+          "step": 120,
+          "centerPixels": 6.49364,
+          "matchedIou": 0.178295,
+          "bestIou": 0.178295,
+          "meanSize": 0.0308456,
+          "loss": 2.28835
+        },
+        {
+          "step": 159,
+          "centerPixels": 6.54199,
+          "matchedIou": 0.125143,
+          "bestIou": 0.125143,
+          "meanSize": 0.028519,
+          "loss": 2.48712
+        }
+      ],
+      "sensitivity": {
+        "blankPermutationL1": 0.0237236,
+        "flipFollowL1": 0.0403037,
+        "flipRawL1": 0.0155346,
+        "shiftFollowL1": 0.0146243,
+        "shiftRawL1": 0.012726,
+        "shiftedCenterPixels": 27.0359,
+        "flippedCenterPixels": 113.484,
+        "attention": {
+          "entropy": 7.11323,
+          "uniformEntropy": 7.64969,
+          "entropyFraction": 0.929871,
+          "maxWeight": 0.0111039,
+          "top10Mass": 0.081271,
+          "queryMapDiversity": 0.340733
+        }
+      }
+    },
+    {
+      "mode": "identity",
+      "trace": [
+        {
+          "step": 0,
+          "centerPixels": 76.9309,
+          "matchedIou": 0.00051325,
+          "bestIou": 0.00051648,
+          "meanSize": 0.455838,
+          "loss": 8.08563
+        },
+        {
+          "step": 40,
+          "centerPixels": 7.53857,
+          "matchedIou": 0.0206817,
+          "bestIou": 0.0216956,
+          "meanSize": 0.109673,
+          "loss": 2.99133
+        },
+        {
+          "step": 80,
+          "centerPixels": 2.82274,
+          "matchedIou": 0.122193,
+          "bestIou": 0.123147,
+          "meanSize": 0.044381,
+          "loss": 2.12259
+        },
+        {
+          "step": 120,
+          "centerPixels": 2.96243,
+          "matchedIou": 0.178663,
+          "bestIou": 0.178663,
+          "meanSize": 0.0356329,
+          "loss": 1.93152
+        },
+        {
+          "step": 159,
+          "centerPixels": 1.26233,
+          "matchedIou": 0.350317,
+          "bestIou": 0.350317,
+          "meanSize": 0.0277157,
+          "loss": 1.43124
+        }
+      ],
+      "sensitivity": {
+        "blankPermutationL1": 0.00267638,
+        "flipFollowL1": 0.158704,
+        "flipRawL1": 0.000198341,
+        "shiftFollowL1": 0.0220343,
+        "shiftRawL1": 0.000498934,
+        "shiftedCenterPixels": 14.8926,
+        "flippedCenterPixels": 173.791,
+        "attention": {
+          "entropy": 7.37951,
+          "uniformEntropy": 7.64969,
+          "entropyFraction": 0.96468,
+          "maxWeight": 0.00232313,
+          "top10Mass": 0.0209801,
+          "queryMapDiversity": 0.304646
+        }
+      }
+    },
+    {
+      "mode": "content-mlp",
+      "trace": [
+        {
+          "step": 0,
+          "centerPixels": 71.2971,
+          "matchedIou": 0.000619165,
+          "bestIou": 0.000627497,
+          "meanSize": 0.412812,
+          "loss": 7.3873
+        },
+        {
+          "step": 40,
+          "centerPixels": 13.8886,
+          "matchedIou": 0.0259201,
+          "bestIou": 0.0261971,
+          "meanSize": 0.0817458,
+          "loss": 2.99818
+        },
+        {
+          "step": 80,
+          "centerPixels": 4.94467,
+          "matchedIou": 0.119803,
+          "bestIou": 0.119803,
+          "meanSize": 0.0419704,
+          "loss": 2.28985
+        },
+        {
+          "step": 120,
+          "centerPixels": 3.46162,
+          "matchedIou": 0.213243,
+          "bestIou": 0.213243,
+          "meanSize": 0.0319934,
+          "loss": 1.92075
+        },
+        {
+          "step": 159,
+          "centerPixels": 4.19927,
+          "matchedIou": 0.20975,
+          "bestIou": 0.20975,
+          "meanSize": 0.0357525,
+          "loss": 1.93046
+        }
+      ],
+      "sensitivity": {
+        "blankPermutationL1": 0.0256163,
+        "flipFollowL1": 0.157969,
+        "flipRawL1": 0.000323075,
+        "shiftFollowL1": 0.021849,
+        "shiftRawL1": 0.00134849,
+        "shiftedCenterPixels": 15.5551,
+        "flippedCenterPixels": 164.023,
+        "attention": {
+          "entropy": 7.58988,
+          "uniformEntropy": 7.64969,
+          "entropyFraction": 0.992182,
+          "maxWeight": 0.00120015,
+          "top10Mass": 0.0106364,
+          "queryMapDiversity": 0.0876163
+        }
+      }
+    },
+    {
+      "mode": "readout-no-identity",
+      "trace": [
+        {
+          "step": 0,
+          "centerPixels": 102.849,
+          "matchedIou": 0.000209091,
+          "bestIou": 0.000217774,
+          "meanSize": 0.373514,
+          "loss": 8.0697
+        },
+        {
+          "step": 40,
+          "centerPixels": 19.16,
+          "matchedIou": 0.0159842,
+          "bestIou": 0.0204045,
+          "meanSize": 0.0814989,
+          "loss": 3.08088
+        },
+        {
+          "step": 80,
+          "centerPixels": 5.08579,
+          "matchedIou": 0.127218,
+          "bestIou": 0.128167,
+          "meanSize": 0.0475552,
+          "loss": 2.17776
+        },
+        {
+          "step": 120,
+          "centerPixels": 5.03783,
+          "matchedIou": 0.179222,
+          "bestIou": 0.179222,
+          "meanSize": 0.0269331,
+          "loss": 2.06121
+        },
+        {
+          "step": 159,
+          "centerPixels": 5.18437,
+          "matchedIou": 0.132253,
+          "bestIou": 0.136659,
+          "meanSize": 0.0250676,
+          "loss": 2.15505
+        }
+      ],
+      "sensitivity": {
+        "blankPermutationL1": 0.0866523,
+        "flipFollowL1": 0.138568,
+        "flipRawL1": 0.0315028,
+        "shiftFollowL1": 0.00894687,
+        "shiftRawL1": 0.0158786,
+        "shiftedCenterPixels": 12.2435,
+        "flippedCenterPixels": 137.024,
+        "attention": {
+          "entropy": 6.25689,
+          "uniformEntropy": 7.64969,
+          "entropyFraction": 0.817926,
+          "maxWeight": 0.00836006,
+          "top10Mass": 0.0776818,
+          "queryMapDiversity": 0.0668942
+        }
+      }
+    },
+    {
+      "mode": "readout",
+      "trace": [
+        {
+          "step": 0,
+          "centerPixels": 101.207,
+          "matchedIou": 0.000198863,
+          "bestIou": 0.000224336,
+          "meanSize": 0.368899,
+          "loss": 7.9683
+        },
+        {
+          "step": 40,
+          "centerPixels": 1.83998,
+          "matchedIou": 0.10555,
+          "bestIou": 0.106064,
+          "meanSize": 0.0497149,
+          "loss": 2.13002
+        },
+        {
+          "step": 80,
+          "centerPixels": 1.39683,
+          "matchedIou": 0.398304,
+          "bestIou": 0.398304,
+          "meanSize": 0.026944,
+          "loss": 1.32438
+        },
+        {
+          "step": 120,
+          "centerPixels": 2.54374,
+          "matchedIou": 0.307553,
+          "bestIou": 0.307553,
+          "meanSize": 0.0242265,
+          "loss": 1.72495
+        },
+        {
+          "step": 159,
+          "centerPixels": 3.8812,
+          "matchedIou": 0.0965509,
+          "bestIou": 0.0965509,
+          "meanSize": 0.0237447,
+          "loss": 2.36811
+        }
+      ],
+      "sensitivity": {
+        "blankPermutationL1": 0.04068,
+        "flipFollowL1": 0.153702,
+        "flipRawL1": 0.0161569,
+        "shiftFollowL1": 0.0114046,
+        "shiftRawL1": 0.0110982,
+        "shiftedCenterPixels": 6.18004,
+        "flippedCenterPixels": 144.864,
+        "attention": {
+          "entropy": 6.29708,
+          "uniformEntropy": 7.64969,
+          "entropyFraction": 0.82318,
+          "maxWeight": 0.008713,
+          "top10Mass": 0.0778264,
+          "queryMapDiversity": 0.144384
+        }
+      }
+    },
+    {
+      "mode": "readout-balanced",
+      "trace": [
+        {
+          "step": 0,
+          "centerPixels": 98.9709,
+          "matchedIou": 0.000171126,
+          "bestIou": 0.000215027,
+          "meanSize": 0.374995,
+          "loss": 7.95622
+        },
+        {
+          "step": 40,
+          "centerPixels": 4.04882,
+          "matchedIou": 0.0979932,
+          "bestIou": 0.0979932,
+          "meanSize": 0.0507407,
+          "loss": 2.21496
+        },
+        {
+          "step": 80,
+          "centerPixels": 2.12979,
+          "matchedIou": 0.312087,
+          "bestIou": 0.312087,
+          "meanSize": 0.0272039,
+          "loss": 1.57445
+        },
+        {
+          "step": 120,
+          "centerPixels": 4.55379,
+          "matchedIou": 0.322934,
+          "bestIou": 0.336507,
+          "meanSize": 0.0224505,
+          "loss": 1.58464
+        },
+        {
+          "step": 159,
+          "centerPixels": 1.68876,
+          "matchedIou": 0.456721,
+          "bestIou": 0.456721,
+          "meanSize": 0.022503,
+          "loss": 1.28462
+        }
+      ],
+      "sensitivity": {
+        "blankPermutationL1": 0.0517356,
+        "flipFollowL1": 0.122399,
+        "flipRawL1": 0.0227851,
+        "shiftFollowL1": 0.00760494,
+        "shiftRawL1": 0.0153895,
+        "shiftedCenterPixels": 5.35924,
+        "flippedCenterPixels": 128.719,
+        "attention": {
+          "entropy": 6.51137,
+          "uniformEntropy": 7.64969,
+          "entropyFraction": 0.851194,
+          "maxWeight": 0.012254,
+          "top10Mass": 0.0939154,
+          "queryMapDiversity": 0.327505
+        }
+      }
+    },
+    {
+      "mode": "readout-mean",
+      "trace": [
+        {
+          "step": 0,
+          "centerPixels": 105.488,
+          "matchedIou": 0.000225049,
+          "bestIou": 0.000225049,
+          "meanSize": 0.370663,
+          "loss": 8.097
+        },
+        {
+          "step": 40,
+          "centerPixels": 105.488,
+          "matchedIou": 0.0,
+          "bestIou": 0.0,
+          "meanSize": 0.0423051,
+          "loss": 6.34139
+        },
+        {
+          "step": 80,
+          "centerPixels": 105.488,
+          "matchedIou": 0.0,
+          "bestIou": 0.0,
+          "meanSize": 0.0199957,
+          "loss": 6.1804
+        },
+        {
+          "step": 120,
+          "centerPixels": 105.488,
+          "matchedIou": 0.0,
+          "bestIou": 0.0,
+          "meanSize": 0.0197216,
+          "loss": 6.18068
+        },
+        {
+          "step": 159,
+          "centerPixels": 105.488,
+          "matchedIou": 0.0,
+          "bestIou": 0.0,
+          "meanSize": 0.0191813,
+          "loss": 6.18174
+        }
+      ],
+      "sensitivity": {
+        "blankPermutationL1": 0.000126306,
+        "flipFollowL1": 8.48269e-06,
+        "flipRawL1": 8.4799e-06,
+        "shiftFollowL1": 0.0218936,
+        "shiftRawL1": 1.86983e-05,
+        "shiftedCenterPixels": 85.9715,
+        "flippedCenterPixels": 105.488,
+        "attention": {
+          "entropy": 7.59089,
+          "uniformEntropy": 7.64969,
+          "entropyFraction": 0.992313,
+          "maxWeight": 0.000711567,
+          "top10Mass": 0.00711567,
+          "queryMapDiversity": 0.0676532
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "sprint": "v0.3.5",
+  "git": {
+    "commit": "76abe07a8237c307e18c754dea238d77bbb17bae",
+    "dirty": true
+  },
+  "baselineReproduction": {
+    "checkpoint": "backend/data/external/runs/sanity/v2/intermediate-scale-learning/seed-4101-step-32000.pt",
+    "ap50": 0.579692,
+    "absoluteDelta": 0.0,
+    "reproductionOk": true,
+    "tolerance": 0.01
+  },
+  "probe128": {
+    "images": 48,
+    "selection": "smallest validation SHA-256",
+    "groundTruthClassAp50": 0.0111855,
+    "groundTruthCenterAp50": 0.0,
+    "groundTruthSizeAp50": 0.0,
+    "groundTruthGeometryAp50": 0.0176018,
+    "rankMatchedFirstAp50": 0.0,
+    "attentionEntropy": 4.52214,
+    "maxTokenMass": 0.125941
+  },
+  "manifest": {
+    "rule": "v0.3.5-coverage-1024-v1",
+    "fingerprint": "8b5aeac1df33e7a69df46604c1d2f820474af40746f6d6175f328f932e4e9843",
+    "pool": 4126,
+    "selected": 1024,
+    "sources": {
+      "airport-ground-operations": 638,
+      "aircraft-turnaround": 339,
+      "diploma-2": 47
+    },
+    "sequences": 62,
+    "objects": 9119,
+    "maxObjects": 46,
+    "quarantinedBoxes": 1443,
+    "overlapWith128": 112,
+    "validationHashOverlap": 0,
+    "validationSequenceOverlap": 0,
+    "baggageTruckImages": 6,
+    "cameraField": null
+  },
+  "budget": {
+    "declaredEpochs": 50,
+    "declaredUpdates": 12800,
+    "stoppedEpoch": 30,
+    "stoppedStep": 7680,
+    "stopReason": "plateau",
+    "exposuresPerImageAtStop": 30,
+    "resetStep": 300,
+    "resets": 1,
+    "elapsedSeconds": 9751.38,
+    "initialization": "random",
+    "augmentation": "none"
+  },
+  "trajectory": [
+    {"epoch": 0, "step": 0, "ap50": 0.0, "ap50To95": 0.0, "recallAt50": 0.0, "medianCenterPx": 128.049},
+    {"epoch": 5, "step": 1280, "ap50": 0.00361287, "ap50To95": 0.000804341, "precisionAt50": 0.06681, "recallAt50": 0.108661, "medianCenterPx": 79.1406, "sourceMaskedAp50": 0.0054891},
+    {"epoch": 10, "step": 2560, "ap50": 0.00969557, "ap50To95": 0.00204011, "precisionAt50": 0.135593, "recallAt50": 0.103281, "medianCenterPx": 83.2677, "sourceMaskedAp50": 0.00975249},
+    {"epoch": 20, "step": 5120, "ap50": 0.00901842, "ap50To95": 0.00171608, "precisionAt50": 0.139041, "recallAt50": 0.0923884, "medianCenterPx": 80.9164, "sourceMaskedAp50": 0.0216474},
+    {"epoch": 30, "step": 7680, "ap50": 0.00779141, "ap50To95": 0.00159321, "precisionAt50": 0.128292, "recallAt50": 0.0714094, "medianCenterPx": 81.4263, "sourceMaskedAp50": 0.00963281}
+  ],
+  "selectedCheckpoint": {
+    "path": "backend/data/external/runs/sanity/v2/generalization-recovery/seed-4101-epoch-10.pt",
+    "epoch": 10,
+    "step": 2560,
+    "rule": "highest validation AP50-95, then AP50, then earlier step"
+  },
+  "trainingScoreAtSelected": {
+    "ap50": 0.148828,
+    "ap50To95": 0.0614102,
+    "precisionAt50": 0.275207,
+    "recallAt50": 0.416054,
+    "truePositive": 3794,
+    "falsePositive": 9992,
+    "groundTruth": 9119,
+    "sourceMaskedAp50": 0.171259,
+    "foreignWinnerRate": 0.0369558,
+    "classificationAccuracy": 0.957013,
+    "medianCenterPx": 7.40561,
+    "classAgnosticRecall": 0.426582
+  },
+  "validationAtSelected": {
+    "ap50": 0.00969557,
+    "ap50To95": 0.00204011,
+    "precisionAt50": 0.135593,
+    "recallAt50": 0.103281,
+    "truePositive": 768,
+    "falsePositive": 4896,
+    "falseNegative": 6668,
+    "groundTruth": 7436,
+    "classAgnosticRecall": 0.116326,
+    "foreignWinnerRate": 0.323292,
+    "classificationAccuracy": 0.50269,
+    "sourceMaskedClassificationAccuracy": 0.628967,
+    "sourceMaskedAp50": 0.00975249,
+    "annotationAwareAp50": 0.0100306,
+    "medianCenterPx": 83.2677,
+    "centerP90Px": 277.672,
+    "centerP95Px": 377.635,
+    "smallAp50": 8.33417e-07,
+    "sequences": 63,
+    "sequencesAtAp50Zero": 35,
+    "aircraftAp50": 0.169058
+  },
+  "oracleProbeEpoch10": {
+    "images": 48,
+    "groundTruthClassAp50": 0.0715952,
+    "groundTruthCenterAp50": 0.0198844,
+    "groundTruthSizeAp50": 0.0169346,
+    "groundTruthGeometryAp50": 0.0319574,
+    "rankMatchedFirstAp50": 0.0170517,
+    "attentionEntropy": 4.23615,
+    "meanMaxTokenMass": 0.117304,
+    "blankL1": 0.128404,
+    "flipCenterPx": 70.6576
+  },
+  "previousValidationBaseline": {
+    "ap50": 0.012257,
+    "ap50To95": 0.006637,
+    "recall": 0.016138,
+    "medianCenterPx": 99.618
+  },
+  "hardware": {
+    "device": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+    "forwardMs": 40.3486,
+    "backwardMs": 156.927,
+    "optimizerMs": 8.8847,
+    "singleImageInferenceMs": 39.7145,
+    "profilePeakAllocated": 575446528,
+    "profilePeakReserved": 706740224,
+    "checkpointBytes": 53494598
+  },
+  "notRun": [
+    "phase H augmentation",
+    "phase H optimization change",
+    "S1",
+    "S2",
+    "Small",
+    "Medium",
+    "airport context",
+    "full dataset training",
+    "verified-negative alignment",
+    "final test split"
+  ],
+  "bottleneck": "H",
+  "status": {
+    "gate2QualificationPreserved": "GO",
+    "baselineReproduction": "GO",
+    "preprocessingCorrectness": "GO",
+    "evaluatorCorrectness": "GO",
+    "dataset1024": "GO",
+    "dataLeakageAudit": "INCONCLUSIVE",
+    "largerSubsetNanoTraining": "COMPLETE",
+    "independentValidation": "COMPLETE",
+    "generalizationImprovement": "REJECTED",
+    "localizationTransfer": "NO-GO",
+    "crossSourceClassificationConsistency": "NO-GO",
+    "verifiedNegativeSupervision": "NO-GO",
+    "representationCapacityLimitation": "UNCONFIRMED",
+    "capacityScalingEligibility": "NO-GO",
+    "largerModelTraining": "NOT RUN",
+    "airportContextIntegration": "NOT RUN",
+    "fullDatasetTrainingEligibility": "NO-GO",
+    "fullDatasetTraining": "NOT RUN",
+    "finalTestSplit": "UNTOUCHED",
+    "productionDeployment": "NO-GO"
+  }
+}

@@ -26,22 +26,23 @@ def decode_detections(
     batch = levels[0]["objectness"].shape[0]
     collected: list[list[torch.Tensor]] = [[] for _ in range(batch)]
     for level, stride in zip(levels, strides, strict=True):
-        boxes = _level_boxes(level["box"], int(stride))
-        scores = level["objectness"].sigmoid()
-        classes = level["logits"].sigmoid()
-        for image_index in range(batch):
-            objectness = scores[image_index, 0]
-            keep = objectness > score_threshold
-            if not bool(keep.any()):
-                continue
-            class_score, class_index = classes[image_index].max(dim=0)
-            selected = keep & (class_score > score_threshold)
-            if not bool(selected.any()):
-                continue
-            chosen_boxes = boxes[image_index][:, selected].permute(1, 0)
-            chosen_scores = (objectness[selected] * class_score[selected]).unsqueeze(1)
-            chosen_class = class_index[selected].to(dtype=torch.float32).unsqueeze(1)
-            collected[image_index].append(torch.cat((chosen_boxes, chosen_scores, chosen_class), dim=1))
+        for box, objectness, logits in _slot_views(level):
+            boxes = _level_boxes(box, int(stride), str(outputs.get("box_encoding", "ltrb")))
+            scores = objectness.sigmoid()
+            classes = logits.sigmoid()
+            for image_index in range(batch):
+                image_objectness = scores[image_index, 0]
+                keep = image_objectness > score_threshold
+                if not bool(keep.any()):
+                    continue
+                class_score, class_index = classes[image_index].max(dim=0)
+                selected = keep & (class_score > score_threshold)
+                if not bool(selected.any()):
+                    continue
+                chosen_boxes = boxes[image_index][:, selected].permute(1, 0)
+                chosen_scores = (image_objectness[selected] * class_score[selected]).unsqueeze(1)
+                chosen_class = class_index[selected].to(dtype=torch.float32).unsqueeze(1)
+                collected[image_index].append(torch.cat((chosen_boxes, chosen_scores, chosen_class), dim=1))
     decoded: list[torch.Tensor] = []
     for image_boxes in collected:
         if not image_boxes:
@@ -64,12 +65,32 @@ def decode_detections(
     return decoded
 
 
-def _level_boxes(prediction: torch.Tensor, stride: int) -> torch.Tensor:
+def _slot_views(level: dict[str, torch.Tensor]):
+    """Yield ``(box, objectness, logits)`` with one slot and the single-slot ranks."""
+    box = level["box"]
+    objectness = level["objectness"]
+    logits = level["logits"]
+    if box.ndim == 4:
+        yield box, objectness, logits
+        return
+    for slot in range(box.shape[1]):
+        yield box[:, slot], objectness[:, slot : slot + 1], logits[:, slot]
+
+
+def _level_boxes(prediction: torch.Tensor, stride: int, encoding: str = "ltrb") -> torch.Tensor:
     _batch, _channels, height, width = prediction.shape
     device = prediction.device
     ys = (torch.arange(height, device=device) + 0.5) * stride
     xs = (torch.arange(width, device=device) + 0.5) * stride
     grid_y, grid_x = torch.meshgrid(ys, xs, indexing="ij")
+    if encoding == "center":
+        center_x = grid_x + prediction[:, 0] * stride
+        center_y = grid_y + prediction[:, 1] * stride
+        half_w = prediction[:, 2] * stride * 0.5
+        half_h = prediction[:, 3] * stride * 0.5
+        return torch.stack((center_x - half_w, center_y - half_h, center_x + half_w, center_y + half_h), dim=1)
+    if encoding != "ltrb":
+        raise ValueError(f"Unknown box encoding {encoding}.")
     left = grid_x - prediction[:, 0] * stride
     top = grid_y - prediction[:, 1] * stride
     right = grid_x + prediction[:, 2] * stride

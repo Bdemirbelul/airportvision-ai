@@ -1,0 +1,150 @@
+{
+  "4101": {
+    "summary": {
+      "objects": 51,
+      "below50": 22,
+      "kinds": {
+        "combined": 18,
+        "correct": 29,
+        "center": 3,
+        "either-component": 1
+      },
+      "meanIou": 0.518346,
+      "meanIouWithGroundTruthSize": 0.536328,
+      "meanIouWithGroundTruthCenter": 0.562564,
+      "assignedIsBest": 45,
+      "classMismatch": 0,
+      "centerOverShortSideAboveHalf": 21,
+      "widthRatioMedianOnMisses": 2.85184
+    },
+    "fixed": {
+      "groundTruthSize": {
+        "meanIou": 0.5363,
+        "recall50": 0.5882
+      },
+      "groundTruthCenter": {
+        "meanIou": 0.5626,
+        "recall50": 0.6471
+      },
+      "groundTruthGeometry": {
+        "meanIou": 1.0,
+        "recall50": 1.0
+      }
+    },
+    "narrow": {
+      "n": 36,
+      "below50": 21,
+      "meanIou": 0.403,
+      "meanWidthRatio": 3.884,
+      "meanCenterPx": 3.994,
+      "meanMassInside": 0.119
+    },
+    "wide": {
+      "n": 15,
+      "below50": 1,
+      "meanIou": 0.794,
+      "meanWidthRatio": 1.035,
+      "meanCenterPx": 2.128,
+      "meanMassInside": 0.608
+    }
+  },
+  "4102": {
+    "summary": {
+      "objects": 51,
+      "below50": 25,
+      "kinds": {
+        "correct": 26,
+        "either-component": 1,
+        "width-height": 4,
+        "combined": 18,
+        "center": 2
+      },
+      "meanIou": 0.481676,
+      "meanIouWithGroundTruthSize": 0.522898,
+      "meanIouWithGroundTruthCenter": 0.52955,
+      "assignedIsBest": 47,
+      "classMismatch": 0,
+      "centerOverShortSideAboveHalf": 20,
+      "widthRatioMedianOnMisses": 2.9267
+    },
+    "fixed": {
+      "groundTruthSize": {
+        "meanIou": 0.5229,
+        "recall50": 0.5882
+      },
+      "groundTruthCenter": {
+        "meanIou": 0.5296,
+        "recall50": 0.5686
+      },
+      "groundTruthGeometry": {
+        "meanIou": 1.0,
+        "recall50": 1.0
+      }
+    },
+    "narrow": {
+      "n": 36,
+      "below50": 23,
+      "meanIou": 0.36,
+      "meanWidthRatio": 3.897,
+      "meanCenterPx": 2.473,
+      "meanMassInside": 0.11
+    },
+    "wide": {
+      "n": 15,
+      "below50": 2,
+      "meanIou": 0.775,
+      "meanWidthRatio": 1.031,
+      "meanCenterPx": 2.323,
+      "meanMassInside": 0.616
+    }
+  },
+  "4103": {
+    "summary": {
+      "objects": 51,
+      "below50": 22,
+      "kinds": {
+        "correct": 29,
+        "combined": 15,
+        "width-height": 5,
+        "center": 2
+      },
+      "meanIou": 0.542924,
+      "meanIouWithGroundTruthSize": 0.597206,
+      "meanIouWithGroundTruthCenter": 0.584773,
+      "assignedIsBest": 43,
+      "classMismatch": 0,
+      "centerOverShortSideAboveHalf": 15,
+      "widthRatioMedianOnMisses": 2.49875
+    },
+    "fixed": {
+      "groundTruthSize": {
+        "meanIou": 0.5972,
+        "recall50": 0.6471
+      },
+      "groundTruthCenter": {
+        "meanIou": 0.5848,
+        "recall50": 0.6078
+      },
+      "groundTruthGeometry": {
+        "meanIou": 1.0,
+        "recall50": 1.0
+      }
+    },
+    "narrow": {
+      "n": 36,
+      "below50": 21,
+      "meanIou": 0.423,
+      "meanWidthRatio": 3.4,
+      "meanCenterPx": 1.945,
+      "meanMassInside": 0.128
+    },
+    "wide": {
+      "n": 15,
+      "below50": 1,
+      "meanIou": 0.831,
+      "meanWidthRatio": 1.0,
+      "meanCenterPx": 1.615,
+      "meanMassInside": 0.663
+    }
+  }
+}

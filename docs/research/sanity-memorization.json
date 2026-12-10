@@ -1,0 +1,268 @@
+{
+  "cases": [
+    {
+      "classificationAccuracy": 1.0,
+      "positiveCells": 12,
+      "ap50": 0.3564356435643564,
+      "precisionAt50": 0.047619047619047616,
+      "recallAt50": 0.5,
+      "meanMatchedIou": 0.3789868943858892,
+      "classesWithGroundTruth": 1,
+      "classesWithNonzeroAp50": 1,
+      "perClass": {
+        "cone": {
+          "groundTruth": 4,
+          "ap50": 0.3564356435643564,
+          "ap50To95": 0.056237623762376246,
+          "precisionAt50": 0.16666666666666666,
+          "recallAt50": 0.5
+        }
+      },
+      "name": "one-image-cone",
+      "images": 1,
+      "steps": 160,
+      "stopped": "budget",
+      "initialLoss": 9.372748374938965,
+      "finalLoss": 1.1632198095321655,
+      "augmentation": false,
+      "split": "train",
+      "frozenTestUsed": false,
+      "overlay": "backend/data/external/runs/sanity/one-image-cone.jpg"
+    },
+    {
+      "classificationAccuracy": 0.9772727272727273,
+      "positiveCells": 44,
+      "ap50": 0.40693069306930696,
+      "precisionAt50": 0.23529411764705882,
+      "recallAt50": 0.8,
+      "meanMatchedIou": 0.5675578594207764,
+      "classesWithGroundTruth": 1,
+      "classesWithNonzeroAp50": 1,
+      "perClass": {
+        "cone": {
+          "groundTruth": 15,
+          "ap50": 0.40693069306930696,
+          "ap50To95": 0.16904785478547857,
+          "precisionAt50": 0.34285714285714286,
+          "recallAt50": 0.8
+        }
+      },
+      "name": "four-image-cone",
+      "images": 4,
+      "steps": 200,
+      "stopped": "budget",
+      "initialLoss": 9.70750904083252,
+      "finalLoss": 0.777981162071228,
+      "augmentation": false,
+      "split": "train",
+      "frozenTestUsed": false,
+      "overlay": "backend/data/external/runs/sanity/four-image-cone.jpg"
+    },
+    {
+      "classificationAccuracy": 0.9760765550239234,
+      "positiveCells": 11286,
+      "ap50": 0.013901415441941966,
+      "precisionAt50": 0.01968503937007874,
+      "recallAt50": 0.11278195488721804,
+      "meanMatchedIou": 0.10813979890357094,
+      "classesWithGroundTruth": 5,
+      "classesWithNonzeroAp50": 1,
+      "perClass": {
+        "aircraft": {
+          "groundTruth": 55,
+          "ap50": 0.06950707720970983,
+          "ap50To95": 0.023469821966743024,
+          "precisionAt50": 0.01984126984126984,
+          "recallAt50": 0.2727272727272727
+        },
+        "tug": {
+          "groundTruth": 4,
+          "ap50": 0.0,
+          "ap50To95": 0.0,
+          "precisionAt50": null,
+          "recallAt50": 0.0
+        },
+        "worker": {
+          "groundTruth": 38,
+          "ap50": 0.0,
+          "ap50To95": 0.0,
+          "precisionAt50": 0.0,
+          "recallAt50": 0.0
+        },
+        "safety-vest": {
+          "groundTruth": 25,
+          "ap50": 0.0,
+          "ap50To95": 0.0,
+          "precisionAt50": 0.0,
+          "recallAt50": 0.0
+        },
+        "cone": {
+          "groundTruth": 11,
+          "ap50": 0.0,
+          "ap50To95": 0.0,
+          "precisionAt50": null,
+          "recallAt50": 0.0
+        }
+      },
+      "name": "sixteen-image-ground",
+      "images": 16,
+      "steps": 200,
+      "stopped": "budget",
+      "initialLoss": 5.902848720550537,
+      "finalLoss": 0.6023654341697693,
+      "augmentation": false,
+      "split": "train",
+      "frozenTestUsed": false,
+      "overlay": "backend/data/external/runs/sanity/sixteen-image-ground.jpg"
+    },
+    {
+      "classificationAccuracy": 0.7445598800847677,
+      "positiveCells": 19347,
+      "ap50": 0.00409500545214115,
+      "precisionAt50": 0.010309278350515464,
+      "recallAt50": 0.1443850267379679,
+      "meanMatchedIou": 0.14717245476497295,
+      "classesWithGroundTruth": 18,
+      "classesWithNonzeroAp50": 1,
+      "perClass": {
+        "aircraft": {
+          "groundTruth": 82,
+          "ap50": 0.0737100981385407,
+          "ap50To95": 0.015822303769957302,
+          "precisionAt50": 0.010360706062931695,
+          "recallAt50": 0.32926829268292684
+        },
+        "tug": {
+          "groundTruth": 3,
+          "ap50": 0.0,
+          "ap50To95": 0.0,
+          "precisionAt50": null,
+          "recallAt50": 0.0
+        },
+        "connected-boarding-bridge": {
+          "groundTruth": 10,
+          "ap50": 0.0,
+          "ap50To95": 0.0,
+          "precisionAt50": null,
+          "recallAt50": 0.0
+        },
+        "cargo-loading-equipment": {
+          "groundTruth": 7,
+          "ap50": 0.0,
+          "ap50To95": 0.0,
+          "precisionAt50": null,
+          "recallAt50": 0.0
+        },
+        "connected-catering-truck": {
+          "groundTruth": 3,
+          "ap50": 0.0,
+          "ap50To95": 0.0,
+          "precisionAt50": null,
+          "recallAt50": 0.0
+        },
+        "connected-pushback-tug": {
+          "groundTruth": 3,
+          "ap50": 0.0,
+          "ap50To95": 0.0,
+          "precisionAt50": null,
+          "recallAt50": 0.0
+        },
+        "worker": {
+          "groundTruth": 16,
+          "ap50": 0.0,
+          "ap50To95": 0.0,
+          "precisionAt50": null,
+          "recallAt50": 0.0
+        },
+        "safety-vest": {
+          "groundTruth": 10,
+          "ap50": 0.0,
+          "ap50To95": 0.0,
+          "precisionAt50": 0.0,
+          "recallAt50": 0.0
+        },
+        "cone": {
+          "groundTruth": 8,
+          "ap50": 0.0,
+          "ap50To95": 0.0,
+          "precisionAt50": null,
+          "recallAt50": 0.0
+        },
+        "baggage-truck": {
+          "groundTruth": 5,
+          "ap50": 0.0,
+          "ap50To95": 0.0,
+          "precisionAt50": null,
+          "recallAt50": 0.0
+        },
+        "catering-truck": {
+          "groundTruth": 3,
+          "ap50": 0.0,
+          "ap50To95": 0.0,
+          "precisionAt50": null,
+          "recallAt50": 0.0
+        },
+        "fuel-truck": {
+          "groundTruth": 10,
+          "ap50": 0.0,
+          "ap50To95": 0.0,
+          "precisionAt50": 0.0,
+          "recallAt50": 0.0
+        },
+        "ground-power-unit": {
+          "groundTruth": 4,
+          "ap50": 0.0,
+          "ap50To95": 0.0,
+          "precisionAt50": null,
+          "recallAt50": 0.0
+        },
+        "jet-bridge": {
+          "groundTruth": 6,
+          "ap50": 0.0,
+          "ap50To95": 0.0,
+          "precisionAt50": null,
+          "recallAt50": 0.0
+        },
+        "ramp-loader": {
+          "groundTruth": 2,
+          "ap50": 0.0,
+          "ap50To95": 0.0,
+          "precisionAt50": 0.0,
+          "recallAt50": 0.0
+        },
+        "rolling-stairway": {
+          "groundTruth": 7,
+          "ap50": 0.0,
+          "ap50To95": 0.0,
+          "precisionAt50": null,
+          "recallAt50": 0.0
+        },
+        "stairway": {
+          "groundTruth": 2,
+          "ap50": 0.0,
+          "ap50To95": 0.0,
+          "precisionAt50": null,
+          "recallAt50": 0.0
+        },
+        "tank-hose": {
+          "groundTruth": 6,
+          "ap50": 0.0,
+          "ap50To95": 0.0,
+          "precisionAt50": null,
+          "recallAt50": 0.0
+        }
+      },
+      "name": "thirty-two-image-balanced",
+      "images": 32,
+      "steps": 200,
+      "stopped": "budget",
+      "initialLoss": 5.881493091583252,
+      "finalLoss": 1.6862149238586426,
+      "augmentation": false,
+      "split": "train",
+      "frozenTestUsed": false,
+      "overlay": "backend/data/external/runs/sanity/thirty-two-image-balanced.jpg"
+    }
+  ],
+  "claim": "training-image memorization, not a test score"
+}

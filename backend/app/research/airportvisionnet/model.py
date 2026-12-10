@@ -12,6 +12,7 @@ from dataclasses import dataclass
 import torch
 from torch import nn
 
+from app.research.airportvisionnet.geometry import SIZE_TRANSFORMS, decode_size
 from app.research.airportvisionnet.vocabulary import DETECTION_CLASSES, SEGMENTATION_CLASSES
 
 
@@ -21,6 +22,14 @@ class AirportVisionNetConfig:
     stage_channels: tuple[int, int, int] = (32, 64, 96)
     residual_depth: int = 1
     fused_channels: int = 32
+    box_encoding: str = "ltrb"
+    center_offset_limit: float = 0.5
+    prediction_slots: int = 1
+    size_transform: str = "exp_clamp"
+
+    def __post_init__(self) -> None:
+        if self.size_transform not in SIZE_TRANSFORMS:
+            raise ValueError(f"Unknown size transform {self.size_transform}.")
 
     @property
     def detection_classes(self) -> int:
@@ -83,19 +92,87 @@ class FeaturePyramid(nn.Module):
 
 
 class DetectionHead(nn.Module):
-    def __init__(self, channels: int, classes: int) -> None:
+    def __init__(
+        self,
+        channels: int,
+        classes: int,
+        box_encoding: str = "ltrb",
+        center_offset_limit: float = 0.5,
+        prediction_slots: int = 1,
+        size_transform: str = "exp_clamp",
+    ) -> None:
         super().__init__()
+        if box_encoding not in {"ltrb", "center"}:
+            raise ValueError(f"Unknown box encoding {box_encoding}.")
+        if center_offset_limit <= 0:
+            raise ValueError("The center offset limit must be positive.")
+        if prediction_slots < 1:
+            raise ValueError("A detection head needs at least one slot.")
+        if size_transform not in SIZE_TRANSFORMS:
+            raise ValueError(f"Unknown size transform {size_transform}.")
+        self.box_encoding = box_encoding
+        self.center_offset_limit = float(center_offset_limit)
+        self.prediction_slots = int(prediction_slots)
+        self.size_transform = size_transform
         self.stem = ConvBNAct(channels, channels)
-        self.box = nn.Conv2d(channels, 4, 1)
-        self.objectness = nn.Conv2d(channels, 1, 1)
-        self.logits = nn.Conv2d(channels, classes, 1)
+        self.box = nn.Conv2d(channels, 4 * self.prediction_slots, 1)
+        self.objectness = nn.Conv2d(channels, self.prediction_slots, 1)
+        self.logits = nn.Conv2d(channels, classes * self.prediction_slots, 1)
         nn.init.constant_(self.objectness.bias, -4.0)
         nn.init.constant_(self.logits.bias, -4.0)
 
+    def _decode_box(self, raw: torch.Tensor) -> torch.Tensor:
+        if self.prediction_slots == 1:
+            if self.box_encoding == "center":
+                # Half-cell offset reaches every image point from its nearest cell.
+                # Width and height stay positive and are measured in stride units.
+                limit = self.center_offset_limit
+                return torch.cat(
+                    (
+                        torch.tanh(raw[:, 0:1]) * limit,
+                        torch.tanh(raw[:, 1:2]) * limit,
+                        decode_size(raw[:, 2:4], self.size_transform),
+                    ),
+                    dim=1,
+                )
+            return decode_size(raw, self.size_transform)
+        batch, _channels, height, width = raw.shape
+        raw = raw.view(batch, self.prediction_slots, 4, height, width)
+        if self.box_encoding == "center":
+            limit = self.center_offset_limit
+            return torch.cat(
+                (
+                    torch.tanh(raw[:, :, 0:1]) * limit,
+                    torch.tanh(raw[:, :, 1:2]) * limit,
+                    decode_size(raw[:, :, 2:4], self.size_transform),
+                ),
+                dim=2,
+            )
+        return decode_size(raw, self.size_transform)
+
     def forward(self, features: torch.Tensor) -> dict[str, torch.Tensor]:
         hidden = self.stem(features)
-        distances = self.box(hidden).clamp(-4.0, 4.0).exp()
-        return {"box": distances, "objectness": self.objectness(hidden), "logits": self.logits(hidden)}
+        logit = self.box(hidden)
+        distances = self._decode_box(logit)
+        # Same weights, detached features. An overlap loss on this tensor updates
+        # the box convolution and does not step the stem or the backbone.
+        stopped = self._decode_box(self.box(hidden.detach()))
+        objectness = self.objectness(hidden)
+        objectness_head = self.objectness(hidden.detach())
+        logits = self.logits(hidden)
+        if self.prediction_slots > 1:
+            batch, _channels, height, width = logits.shape
+            logits = logits.view(batch, self.prediction_slots, -1, height, width)
+        # The detached objectness copy lets a quarantine prior update this conv
+        # without sending that gradient through the shared stem and backbone.
+        return {
+            "box": distances,
+            "box_stopped": stopped,
+            "box_logit": logit,
+            "objectness": objectness,
+            "objectness_head": objectness_head,
+            "logits": logits,
+        }
 
 
 class AirportVisionNet(nn.Module):
@@ -111,7 +188,15 @@ class AirportVisionNet(nn.Module):
         self.stride32 = Stage(c4, c5, self.config.residual_depth)
         self.pyramid = FeaturePyramid((stem, c3, c4, c5), self.config.fused_channels)
         self.detection_heads = nn.ModuleList(
-            DetectionHead(self.config.fused_channels, self.config.detection_classes) for _ in range(3)
+            DetectionHead(
+                self.config.fused_channels,
+                self.config.detection_classes,
+                self.config.box_encoding,
+                self.config.center_offset_limit,
+                self.config.prediction_slots,
+                self.config.size_transform,
+            )
+            for _ in range(3)
         )
         self.segmentation_head = nn.Conv2d(self.config.fused_channels, self.config.segmentation_classes, 1)
 
@@ -131,6 +216,10 @@ class AirportVisionNet(nn.Module):
         ]
         return {
             "strides": (8, 16, 32),
+            "box_encoding": self.config.box_encoding,
+            "center_offset_limit": self.config.center_offset_limit,
+            "prediction_slots": self.config.prediction_slots,
+            "size_transform": self.config.size_transform,
             "detection": detection,
             "segmentation": self.segmentation_head(fused4),
             "segmentation_stride": 4,
@@ -166,3 +255,29 @@ def convolution_flops(model: nn.Module, images: torch.Tensor) -> int:
     for handle in handles:
         handle.remove()
     return total
+
+
+def load_detection_state(model: AirportVisionNet, payload: dict) -> None:
+    """Load a detection checkpoint only when its size transform matches.
+
+    A payload without ``sizeTransform`` is the historical ``exp_clamp`` head.
+    Bare weight tensors have no metadata and are refused, so an initialization
+    tensor is not treated as a trained head.
+    """
+    if not isinstance(payload, dict):
+        raise TypeError("A detection checkpoint must be a mapping.")
+    if payload and all(torch.is_tensor(value) for value in payload.values()):
+        raise ValueError(
+            "Bare weight tensors have no sizeTransform. Refusing to load a detection head without that metadata."
+        )
+    recorded = str(payload.get("sizeTransform", "exp_clamp"))
+    expected = model.config.size_transform
+    if recorded != expected:
+        raise ValueError(f"Checkpoint size transform is {recorded}, model is {expected}.")
+    if isinstance(payload.get("model"), dict):
+        state = payload["model"]
+    elif isinstance(payload.get("state"), dict):
+        state = payload["state"]
+    else:
+        raise ValueError("Checkpoint has no model or state weights.")
+    model.load_state_dict(state)

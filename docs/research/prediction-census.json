@@ -1,0 +1,254 @@
+{
+  "checkpoint": "backend/data/external/runs/airportvisionnet/experiment-a-640/best.pt",
+  "epoch": 3,
+  "images": 930,
+  "frozenTestUsed": false,
+  "decodedLabels": {
+    "aircraft-turnaround": {
+      "aircraft": 3959,
+      "stairway": 27089,
+      "baggage-truck": 18935,
+      "worker": 3042,
+      "connected-catering-truck": 12,
+      "safety-vest": 58,
+      "connected-pushback-tug": 2,
+      "fuel-truck": 35,
+      "catering-truck": 1
+    },
+    "airport-ground-operations": {
+      "aircraft": 314,
+      "jet-bridge": 7,
+      "worker": 169,
+      "stairway": 51,
+      "connected-boarding-bridge": 1,
+      "connected-pushback-tug": 1
+    },
+    "diploma-2": {
+      "aircraft": 1976,
+      "stairway": 18468,
+      "baggage-truck": 12833,
+      "worker": 1588,
+      "connected-catering-truck": 13,
+      "safety-vest": 38,
+      "fuel-truck": 68,
+      "connected-pushback-tug": 1
+    }
+  },
+  "predictionsOmittedInsideQuarantine": {
+    "airport-ground-operations": 182,
+    "diploma-2": 15,
+    "aircraft-turnaround": 0
+  },
+  "crossClassPairsAbove50": {
+    "aircraft-turnaround": 73,
+    "airport-ground-operations": 4,
+    "diploma-2": 28
+  },
+  "perClass": {
+    "aircraft-turnaround": {
+      "aircraft": {
+        "truePositive": 618,
+        "localization": 3091,
+        "noOverlap": 250,
+        "miss": 1040,
+        "smallGroundTruth": 237,
+        "smallMiss": 237
+      },
+      "baggage-truck": {
+        "noOverlap": 18935,
+        "miss": 0
+      },
+      "cargo-loading-equipment": {
+        "noOverlap": 0,
+        "miss": 127,
+        "smallGroundTruth": 0,
+        "smallMiss": 0
+      },
+      "catering-truck": {
+        "noOverlap": 1,
+        "miss": 0
+      },
+      "connected-boarding-bridge": {
+        "noOverlap": 0,
+        "miss": 361,
+        "smallGroundTruth": 96,
+        "smallMiss": 96
+      },
+      "connected-catering-truck": {
+        "noOverlap": 12,
+        "miss": 119,
+        "smallGroundTruth": 22,
+        "smallMiss": 22
+      },
+      "connected-pushback-tug": {
+        "noOverlap": 1,
+        "miss": 241,
+        "smallGroundTruth": 59,
+        "smallMiss": 59,
+        "truePositive": 0,
+        "localization": 1
+      },
+      "fuel-truck": {
+        "noOverlap": 35,
+        "miss": 0
+      },
+      "safety-vest": {
+        "noOverlap": 58,
+        "miss": 0
+      },
+      "stairway": {
+        "noOverlap": 27089,
+        "miss": 0
+      },
+      "worker": {
+        "noOverlap": 3042,
+        "miss": 0
+      }
+    },
+    "airport-ground-operations": {
+      "aircraft": {
+        "truePositive": 60,
+        "localization": 252,
+        "noOverlap": 2,
+        "miss": 53,
+        "smallGroundTruth": 29,
+        "smallMiss": 29
+      },
+      "cone": {
+        "noOverlap": 0,
+        "miss": 174,
+        "smallGroundTruth": 174,
+        "smallMiss": 174
+      },
+      "connected-boarding-bridge": {
+        "noOverlap": 1,
+        "miss": 0
+      },
+      "connected-pushback-tug": {
+        "noOverlap": 1,
+        "miss": 0
+      },
+      "jet-bridge": {
+        "noOverlap": 7,
+        "miss": 0
+      },
+      "safety-vest": {
+        "noOverlap": 0,
+        "miss": 344,
+        "smallGroundTruth": 344,
+        "smallMiss": 344
+      },
+      "stairway": {
+        "noOverlap": 51,
+        "miss": 0
+      },
+      "worker": {
+        "truePositive": 0,
+        "localization": 23,
+        "noOverlap": 146,
+        "miss": 491,
+        "smallGroundTruth": 376,
+        "smallMiss": 376
+      }
+    },
+    "diploma-2": {
+      "aircraft": {
+        "truePositive": 481,
+        "localization": 1298,
+        "noOverlap": 197,
+        "miss": 199,
+        "smallGroundTruth": 6,
+        "smallMiss": 6
+      },
+      "baggage-truck": {
+        "truePositive": 0,
+        "localization": 0,
+        "noOverlap": 12833,
+        "miss": 85,
+        "smallGroundTruth": 5,
+        "smallMiss": 5
+      },
+      "catering-truck": {
+        "noOverlap": 0,
+        "miss": 70,
+        "smallGroundTruth": 1,
+        "smallMiss": 1
+      },
+      "connected-catering-truck": {
+        "noOverlap": 13,
+        "miss": 0
+      },
+      "connected-pushback-tug": {
+        "noOverlap": 1,
+        "miss": 0
+      },
+      "fuel-truck": {
+        "noOverlap": 68,
+        "miss": 121,
+        "smallGroundTruth": 0,
+        "smallMiss": 0,
+        "truePositive": 0,
+        "localization": 0
+      },
+      "ground-power-unit": {
+        "noOverlap": 0,
+        "miss": 144,
+        "smallGroundTruth": 139,
+        "smallMiss": 139
+      },
+      "jet-bridge": {
+        "noOverlap": 0,
+        "miss": 76,
+        "smallGroundTruth": 0,
+        "smallMiss": 0
+      },
+      "ramp-loader": {
+        "noOverlap": 0,
+        "miss": 163,
+        "smallGroundTruth": 0,
+        "smallMiss": 0
+      },
+      "rolling-stairway": {
+        "noOverlap": 0,
+        "miss": 107,
+        "smallGroundTruth": 0,
+        "smallMiss": 0
+      },
+      "safety-vest": {
+        "noOverlap": 38,
+        "miss": 0
+      },
+      "stairway": {
+        "noOverlap": 18468,
+        "miss": 130,
+        "truePositive": 0,
+        "localization": 0,
+        "smallGroundTruth": 0,
+        "smallMiss": 0
+      },
+      "tank-hose": {
+        "noOverlap": 0,
+        "miss": 56,
+        "smallGroundTruth": 54,
+        "smallMiss": 54
+      },
+      "tug": {
+        "noOverlap": 0,
+        "miss": 109,
+        "smallGroundTruth": 6,
+        "smallMiss": 6
+      },
+      "worker": {
+        "noOverlap": 1588,
+        "miss": 0
+      }
+    }
+  },
+  "definitions": {
+    "truePositive": "decoded box of the class with IoU >= 0.5 against a same-class verified box",
+    "localization": "same-class overlap exists and the best IoU is below 0.5",
+    "noOverlap": "decoded box of the class does not overlap a same-class verified box",
+    "miss": "verified box whose best same-class decoded IoU is below 0.5",
+    "omitted": "decoded box whose center lies in a quarantined region; excluded from the other counts"
+  }
+}

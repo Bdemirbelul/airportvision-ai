@@ -1,0 +1,898 @@
+{
+  "descriptions": [
+    {
+      "sha256": "006d3771c2cdb7e5cc3ac1e89e34e46063ef95f547ec9bf2ce082447a8f8d123",
+      "sequence": "ground:05",
+      "source": "airport-ground-operations",
+      "image": "C:\\Users\\bdemi\\source\\repos\\airportvision-ai\\backend\\data\\external\\sources\\airport-ground-operations\\train\\05_sample_000148_jpg.rf.cea4c7a7b352e748302e7e02136b55b0.jpg",
+      "counts": {
+        "cone": 4,
+        "aircraft": 4,
+        "worker": 4,
+        "safety-vest": 4
+      },
+      "boxes": 16,
+      "small": 15,
+      "medium": 0,
+      "large": 1,
+      "maxSide": 215.55499267578125,
+      "meanCenter": [
+        101.77609372138977,
+        196.8698444366455
+      ],
+      "quarantine": 6,
+      "role": "cone-anchor"
+    },
+    {
+      "sha256": "00315ca1df88c3815a516373d13d46c8d956b0dfe5a6e226d8d4649080236d79",
+      "sequence": "ground:03",
+      "source": "airport-ground-operations",
+      "image": "C:\\Users\\bdemi\\source\\repos\\airportvision-ai\\backend\\data\\external\\sources\\airport-ground-operations\\train\\03_sample_001788_jpg.rf.128c31b05b06641714943152911d561c.jpg",
+      "counts": {
+        "aircraft": 3,
+        "worker": 1,
+        "safety-vest": 1
+      },
+      "boxes": 5,
+      "small": 4,
+      "medium": 0,
+      "large": 1,
+      "maxSide": 223.75,
+      "meanCenter": [
+        183.45,
+        196.01100072860717
+      ],
+      "quarantine": 3,
+      "role": "large-aircraft"
+    },
+    {
+      "sha256": "01e251afe0b2f9fbd207e4e9d51cec570a5fa183034151d2c1420b5ab3ecf6cd",
+      "sequence": "ground:03",
+      "source": "airport-ground-operations",
+      "image": "C:\\Users\\bdemi\\source\\repos\\airportvision-ai\\backend\\data\\external\\sources\\airport-ground-operations\\test\\03_sample_000727_jpg.rf.5ed9e190202f67fc8dd18657ba3ab2d9.jpg",
+      "counts": {
+        "aircraft": 5,
+        "worker": 4,
+        "safety-vest": 4
+      },
+      "boxes": 13,
+      "small": 12,
+      "medium": 0,
+      "large": 1,
+      "maxSide": 223.0,
+      "meanCenter": [
+        97.45192307692308,
+        168.6499997285696
+      ],
+      "quarantine": 1,
+      "role": "workers-and-vests"
+    },
+    {
+      "sha256": "00517eec2027ecec612c848b4fdd85f95848e7f1d6859373424950c251d56682",
+      "sequence": "ground:04",
+      "source": "airport-ground-operations",
+      "image": "C:\\Users\\bdemi\\source\\repos\\airportvision-ai\\backend\\data\\external\\sources\\airport-ground-operations\\train\\04_sample_000019_jpg.rf.d7c3ab0273d4caae0b1da32070a94759.jpg",
+      "counts": {
+        "tug": 3,
+        "aircraft": 10,
+        "worker": 3,
+        "safety-vest": 1
+      },
+      "boxes": 17,
+      "small": 15,
+      "medium": 1,
+      "large": 1,
+      "maxSide": 158.21499633789062,
+      "meanCenter": [
+        238.17676476871267,
+        116.03985303990981
+      ],
+      "quarantine": 3,
+      "role": "tug"
+    }
+  ],
+  "learningRate": 0.0001,
+  "steps": 300,
+  "imageSize": 320,
+  "queries": 64,
+  "oneImage": [
+    {
+      "split": "one-image",
+      "seed": 4101,
+      "steps": 300,
+      "nonfiniteSteps": 0,
+      "initialLoss": 10.3739,
+      "finalLoss": 1.49705,
+      "trace": [
+        {
+          "step": 0,
+          "loss": 10.3739,
+          "classification": 1.4433,
+          "boxL1": 1.35274,
+          "giou": 1.08344,
+          "matched": 4,
+          "eligible": 4,
+          "finite": true
+        },
+        {
+          "step": 40,
+          "loss": 3.73911,
+          "classification": 0.342952,
+          "boxL1": 0.241752,
+          "giou": 1.0937,
+          "matched": 4,
+          "eligible": 4,
+          "finite": true
+        },
+        {
+          "step": 80,
+          "loss": 2.48587,
+          "classification": 0.335204,
+          "boxL1": 0.0734636,
+          "giou": 0.891676,
+          "matched": 4,
+          "eligible": 4,
+          "finite": true
+        },
+        {
+          "step": 120,
+          "loss": 2.35564,
+          "classification": 0.331478,
+          "boxL1": 0.0427845,
+          "giou": 0.905119,
+          "matched": 4,
+          "eligible": 4,
+          "finite": true
+        },
+        {
+          "step": 160,
+          "loss": 1.93621,
+          "classification": 0.329173,
+          "boxL1": 0.02922,
+          "giou": 0.730471,
+          "matched": 4,
+          "eligible": 4,
+          "finite": true
+        },
+        {
+          "step": 200,
+          "loss": 2.63074,
+          "classification": 0.328709,
+          "boxL1": 0.0324845,
+          "giou": 1.0698,
+          "matched": 4,
+          "eligible": 4,
+          "finite": true
+        },
+        {
+          "step": 240,
+          "loss": 1.88515,
+          "classification": 0.326457,
+          "boxL1": 0.0207368,
+          "giou": 0.727504,
+          "matched": 4,
+          "eligible": 4,
+          "finite": true
+        },
+        {
+          "step": 280,
+          "loss": 2.76293,
+          "classification": 0.306315,
+          "boxL1": 0.0301192,
+          "giou": 1.15301,
+          "matched": 4,
+          "eligible": 4,
+          "finite": true
+        }
+      ],
+      "scores": {
+        "ap50": 0.150495,
+        "precisionAt50": 0.0967742,
+        "recallAt50": 0.75,
+        "meanMatchedIou": 0.52858,
+        "smallAp50": 0.150495,
+        "groundTruth": 4,
+        "perClass": {
+          "cone": {
+            "groundTruth": 4,
+            "ap50": 0.150495,
+            "precisionAt50": 0.0967742,
+            "recallAt50": 0.75
+          }
+        },
+        "decodedClassIndexes": [
+          8
+        ],
+        "decodedBoxes": 32,
+        "assignmentMatched": 4,
+        "assignmentEligible": 4,
+        "assignmentCoverage": 1.0
+      },
+      "peakGpuBytes": 67564544,
+      "checkpoint": "backend/data/external/runs/sanity/v2/one-image-seed-4101.pt",
+      "parameters": 822407
+    },
+    {
+      "split": "one-image",
+      "seed": 4102,
+      "steps": 300,
+      "nonfiniteSteps": 0,
+      "initialLoss": 11.9143,
+      "finalLoss": 1.77824,
+      "trace": [
+        {
+          "step": 0,
+          "loss": 11.9143,
+          "classification": 2.39132,
+          "boxL1": 1.48043,
+          "giou": 1.06041,
+          "matched": 4,
+          "eligible": 4,
+          "finite": true
+        },
+        {
+          "step": 40,
+          "loss": 3.14525,
+          "classification": 0.374433,
+          "boxL1": 0.16755,
+          "giou": 0.966535,
+          "matched": 4,
+          "eligible": 4,
+          "finite": true
+        },
+        {
+          "step": 80,
+          "loss": 2.39039,
+          "classification": 0.341739,
+          "boxL1": 0.0605612,
+          "giou": 0.872921,
+          "matched": 4,
+          "eligible": 4,
+          "finite": true
+        },
+        {
+          "step": 120,
+          "loss": 2.18404,
+          "classification": 0.330013,
+          "boxL1": 0.0408866,
+          "giou": 0.824795,
+          "matched": 4,
+          "eligible": 4,
+          "finite": true
+        },
+        {
+          "step": 160,
+          "loss": 2.04276,
+          "classification": 0.331177,
+          "boxL1": 0.0300841,
+          "giou": 0.780584,
+          "matched": 4,
+          "eligible": 4,
+          "finite": true
+        },
+        {
+          "step": 200,
+          "loss": 2.15181,
+          "classification": 0.314206,
+          "boxL1": 0.0258788,
+          "giou": 0.854104,
+          "matched": 4,
+          "eligible": 4,
+          "finite": true
+        },
+        {
+          "step": 240,
+          "loss": 2.09221,
+          "classification": 0.319987,
+          "boxL1": 0.0206914,
+          "giou": 0.834385,
+          "matched": 4,
+          "eligible": 4,
+          "finite": true
+        },
+        {
+          "step": 280,
+          "loss": 1.98929,
+          "classification": 0.328055,
+          "boxL1": 0.020604,
+          "giou": 0.779108,
+          "matched": 4,
+          "eligible": 4,
+          "finite": true
+        }
+      ],
+      "scores": {
+        "ap50": 0.0531527,
+        "precisionAt50": 0.105263,
+        "recallAt50": 0.5,
+        "meanMatchedIou": 0.33191,
+        "smallAp50": 0.0531527,
+        "groundTruth": 4,
+        "perClass": {
+          "cone": {
+            "groundTruth": 4,
+            "ap50": 0.0531527,
+            "precisionAt50": 0.105263,
+            "recallAt50": 0.5
+          }
+        },
+        "decodedClassIndexes": [
+          8
+        ],
+        "decodedBoxes": 33,
+        "assignmentMatched": 4,
+        "assignmentEligible": 4,
+        "assignmentCoverage": 1.0
+      },
+      "peakGpuBytes": 67564544,
+      "checkpoint": "backend/data/external/runs/sanity/v2/one-image-seed-4102.pt",
+      "parameters": 822407
+    },
+    {
+      "split": "one-image",
+      "seed": 4103,
+      "steps": 300,
+      "nonfiniteSteps": 0,
+      "initialLoss": 11.5514,
+      "finalLoss": 2.18044,
+      "trace": [
+        {
+          "step": 0,
+          "loss": 11.5514,
+          "classification": 1.85159,
+          "boxL1": 1.49459,
+          "giou": 1.11345,
+          "matched": 4,
+          "eligible": 4,
+          "finite": true
+        },
+        {
+          "step": 40,
+          "loss": 3.52941,
+          "classification": 0.330492,
+          "boxL1": 0.21798,
+          "giou": 1.05451,
+          "matched": 4,
+          "eligible": 4,
+          "finite": true
+        },
+        {
+          "step": 80,
+          "loss": 2.83977,
+          "classification": 0.317969,
+          "boxL1": 0.0981368,
+          "giou": 1.01556,
+          "matched": 4,
+          "eligible": 4,
+          "finite": true
+        },
+        {
+          "step": 120,
+          "loss": 2.30521,
+          "classification": 0.295028,
+          "boxL1": 0.0531464,
+          "giou": 0.872226,
+          "matched": 4,
+          "eligible": 4,
+          "finite": true
+        },
+        {
+          "step": 160,
+          "loss": 1.98258,
+          "classification": 0.255439,
+          "boxL1": 0.0345,
+          "giou": 0.777321,
+          "matched": 4,
+          "eligible": 4,
+          "finite": true
+        },
+        {
+          "step": 200,
+          "loss": 1.81191,
+          "classification": 0.211067,
+          "boxL1": 0.0208369,
+          "giou": 0.74833,
+          "matched": 4,
+          "eligible": 4,
+          "finite": true
+        },
+        {
+          "step": 240,
+          "loss": 2.28602,
+          "classification": 0.190628,
+          "boxL1": 0.0245123,
+          "giou": 0.986415,
+          "matched": 4,
+          "eligible": 4,
+          "finite": true
+        },
+        {
+          "step": 280,
+          "loss": 2.13154,
+          "classification": 0.262428,
+          "boxL1": 0.0302686,
+          "giou": 0.858882,
+          "matched": 4,
+          "eligible": 4,
+          "finite": true
+        }
+      ],
+      "scores": {
+        "ap50": 0.0,
+        "precisionAt50": 0.0,
+        "recallAt50": 0.0,
+        "meanMatchedIou": 0.154228,
+        "smallAp50": 0.0,
+        "groundTruth": 4,
+        "perClass": {
+          "cone": {
+            "groundTruth": 4,
+            "ap50": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          }
+        },
+        "decodedClassIndexes": [
+          8
+        ],
+        "decodedBoxes": 32,
+        "assignmentMatched": 4,
+        "assignmentEligible": 4,
+        "assignmentCoverage": 1.0
+      },
+      "peakGpuBytes": 67564544,
+      "checkpoint": "backend/data/external/runs/sanity/v2/one-image-seed-4103.pt",
+      "parameters": 822407
+    }
+  ],
+  "fourImage": [
+    {
+      "split": "four-image",
+      "seed": 4101,
+      "steps": 300,
+      "nonfiniteSteps": 0,
+      "initialLoss": 10.6387,
+      "finalLoss": 2.31938,
+      "trace": [
+        {
+          "step": 0,
+          "loss": 10.6387,
+          "classification": 2.42731,
+          "boxL1": 1.22712,
+          "giou": 1.03791,
+          "matched": 51,
+          "eligible": 51,
+          "finite": true
+        },
+        {
+          "step": 40,
+          "loss": 5.80499,
+          "classification": 1.31456,
+          "boxL1": 0.428373,
+          "giou": 1.17428,
+          "matched": 51,
+          "eligible": 51,
+          "finite": true
+        },
+        {
+          "step": 80,
+          "loss": 3.42388,
+          "classification": 0.762892,
+          "boxL1": 0.18364,
+          "giou": 0.871396,
+          "matched": 51,
+          "eligible": 51,
+          "finite": true
+        },
+        {
+          "step": 120,
+          "loss": 2.92018,
+          "classification": 0.666602,
+          "boxL1": 0.126339,
+          "giou": 0.810943,
+          "matched": 51,
+          "eligible": 51,
+          "finite": true
+        },
+        {
+          "step": 160,
+          "loss": 2.73087,
+          "classification": 0.590649,
+          "boxL1": 0.104777,
+          "giou": 0.808166,
+          "matched": 51,
+          "eligible": 51,
+          "finite": true
+        },
+        {
+          "step": 200,
+          "loss": 2.40787,
+          "classification": 0.56211,
+          "boxL1": 0.0837871,
+          "giou": 0.713414,
+          "matched": 51,
+          "eligible": 51,
+          "finite": true
+        },
+        {
+          "step": 240,
+          "loss": 2.56324,
+          "classification": 0.504829,
+          "boxL1": 0.0899005,
+          "giou": 0.804454,
+          "matched": 51,
+          "eligible": 51,
+          "finite": true
+        },
+        {
+          "step": 280,
+          "loss": 2.31539,
+          "classification": 0.474962,
+          "boxL1": 0.0760492,
+          "giou": 0.730091,
+          "matched": 51,
+          "eligible": 51,
+          "finite": true
+        }
+      ],
+      "scores": {
+        "ap50": 0.0472267,
+        "precisionAt50": 0.0441989,
+        "recallAt50": 0.156863,
+        "meanMatchedIou": 0.24247,
+        "smallAp50": 0.00639686,
+        "groundTruth": 51,
+        "perClass": {
+          "aircraft": {
+            "groundTruth": 22,
+            "ap50": 0.221122,
+            "precisionAt50": 0.117647,
+            "recallAt50": 0.272727
+          },
+          "tug": {
+            "groundTruth": 3,
+            "ap50": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "worker": {
+            "groundTruth": 12,
+            "ap50": 0.0150112,
+            "precisionAt50": 0.0344828,
+            "recallAt50": 0.166667
+          },
+          "safety-vest": {
+            "groundTruth": 10,
+            "ap50": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "cone": {
+            "groundTruth": 4,
+            "ap50": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          }
+        },
+        "decodedClassIndexes": [
+          0,
+          1,
+          2,
+          4,
+          6,
+          7,
+          8,
+          15
+        ],
+        "decodedBoxes": 200,
+        "assignmentMatched": 51,
+        "assignmentEligible": 51,
+        "assignmentCoverage": 1.0
+      },
+      "peakGpuBytes": 146912768,
+      "checkpoint": "backend/data/external/runs/sanity/v2/four-image-seed-4101.pt",
+      "parameters": 822407
+    },
+    {
+      "split": "four-image",
+      "seed": 4102,
+      "steps": 300,
+      "nonfiniteSteps": 0,
+      "initialLoss": 11.4726,
+      "finalLoss": 2.52585,
+      "trace": [
+        {
+          "step": 0,
+          "loss": 11.4726,
+          "classification": 2.81565,
+          "boxL1": 1.32569,
+          "giou": 1.01425,
+          "matched": 51,
+          "eligible": 51,
+          "finite": true
+        },
+        {
+          "step": 40,
+          "loss": 5.23986,
+          "classification": 1.19304,
+          "boxL1": 0.403889,
+          "giou": 1.01369,
+          "matched": 51,
+          "eligible": 51,
+          "finite": true
+        },
+        {
+          "step": 80,
+          "loss": 3.65649,
+          "classification": 0.899461,
+          "boxL1": 0.200829,
+          "giou": 0.876439,
+          "matched": 51,
+          "eligible": 51,
+          "finite": true
+        },
+        {
+          "step": 120,
+          "loss": 3.13615,
+          "classification": 0.804837,
+          "boxL1": 0.140182,
+          "giou": 0.815201,
+          "matched": 51,
+          "eligible": 51,
+          "finite": true
+        },
+        {
+          "step": 160,
+          "loss": 2.72646,
+          "classification": 0.741392,
+          "boxL1": 0.100197,
+          "giou": 0.74204,
+          "matched": 51,
+          "eligible": 51,
+          "finite": true
+        },
+        {
+          "step": 200,
+          "loss": 2.47807,
+          "classification": 0.680343,
+          "boxL1": 0.0814511,
+          "giou": 0.695237,
+          "matched": 51,
+          "eligible": 51,
+          "finite": true
+        },
+        {
+          "step": 240,
+          "loss": 2.66193,
+          "classification": 0.64076,
+          "boxL1": 0.0942564,
+          "giou": 0.774942,
+          "matched": 51,
+          "eligible": 51,
+          "finite": true
+        },
+        {
+          "step": 280,
+          "loss": 2.51453,
+          "classification": 0.570494,
+          "boxL1": 0.0816877,
+          "giou": 0.767796,
+          "matched": 51,
+          "eligible": 51,
+          "finite": true
+        }
+      ],
+      "scores": {
+        "ap50": 0.105856,
+        "precisionAt50": 0.0353535,
+        "recallAt50": 0.137255,
+        "meanMatchedIou": 0.186336,
+        "smallAp50": 0.00249677,
+        "groundTruth": 51,
+        "perClass": {
+          "aircraft": {
+            "groundTruth": 22,
+            "ap50": 0.192645,
+            "precisionAt50": 0.0714286,
+            "recallAt50": 0.272727
+          },
+          "tug": {
+            "groundTruth": 3,
+            "ap50": 0.336634,
+            "precisionAt50": 0.2,
+            "recallAt50": 0.333333
+          },
+          "worker": {
+            "groundTruth": 12,
+            "ap50": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "safety-vest": {
+            "groundTruth": 10,
+            "ap50": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "cone": {
+            "groundTruth": 4,
+            "ap50": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          }
+        },
+        "decodedClassIndexes": [
+          0,
+          1,
+          6,
+          7,
+          8,
+          13
+        ],
+        "decodedBoxes": 219,
+        "assignmentMatched": 51,
+        "assignmentEligible": 51,
+        "assignmentCoverage": 1.0
+      },
+      "peakGpuBytes": 146912768,
+      "checkpoint": "backend/data/external/runs/sanity/v2/four-image-seed-4102.pt",
+      "parameters": 822407
+    },
+    {
+      "split": "four-image",
+      "seed": 4103,
+      "steps": 300,
+      "nonfiniteSteps": 0,
+      "initialLoss": 10.9823,
+      "finalLoss": 2.32895,
+      "trace": [
+        {
+          "step": 0,
+          "loss": 10.9823,
+          "classification": 2.47058,
+          "boxL1": 1.28843,
+          "giou": 1.03478,
+          "matched": 51,
+          "eligible": 51,
+          "finite": true
+        },
+        {
+          "step": 40,
+          "loss": 5.24836,
+          "classification": 1.27183,
+          "boxL1": 0.388804,
+          "giou": 1.01626,
+          "matched": 51,
+          "eligible": 51,
+          "finite": true
+        },
+        {
+          "step": 80,
+          "loss": 3.68551,
+          "classification": 1.1124,
+          "boxL1": 0.175443,
+          "giou": 0.847947,
+          "matched": 51,
+          "eligible": 51,
+          "finite": true
+        },
+        {
+          "step": 120,
+          "loss": 3.35956,
+          "classification": 0.905457,
+          "boxL1": 0.140394,
+          "giou": 0.876065,
+          "matched": 51,
+          "eligible": 51,
+          "finite": true
+        },
+        {
+          "step": 160,
+          "loss": 3.02217,
+          "classification": 0.763995,
+          "boxL1": 0.116153,
+          "giou": 0.838704,
+          "matched": 51,
+          "eligible": 51,
+          "finite": true
+        },
+        {
+          "step": 200,
+          "loss": 2.63424,
+          "classification": 0.676829,
+          "boxL1": 0.0924247,
+          "giou": 0.747642,
+          "matched": 51,
+          "eligible": 51,
+          "finite": true
+        },
+        {
+          "step": 240,
+          "loss": 2.56692,
+          "classification": 0.653379,
+          "boxL1": 0.0802251,
+          "giou": 0.75621,
+          "matched": 51,
+          "eligible": 51,
+          "finite": true
+        },
+        {
+          "step": 280,
+          "loss": 2.47252,
+          "classification": 0.613405,
+          "boxL1": 0.0788134,
+          "giou": 0.732523,
+          "matched": 51,
+          "eligible": 51,
+          "finite": true
+        }
+      ],
+      "scores": {
+        "ap50": 0.0527337,
+        "precisionAt50": 0.0555556,
+        "recallAt50": 0.215686,
+        "meanMatchedIou": 0.257217,
+        "smallAp50": 0.0362756,
+        "groundTruth": 51,
+        "perClass": {
+          "aircraft": {
+            "groundTruth": 22,
+            "ap50": 0.0958596,
+            "precisionAt50": 0.127273,
+            "recallAt50": 0.318182
+          },
+          "tug": {
+            "groundTruth": 3,
+            "ap50": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "worker": {
+            "groundTruth": 12,
+            "ap50": 0.167809,
+            "precisionAt50": 0.0449438,
+            "recallAt50": 0.333333
+          },
+          "safety-vest": {
+            "groundTruth": 10,
+            "ap50": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "cone": {
+            "groundTruth": 4,
+            "ap50": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          }
+        },
+        "decodedClassIndexes": [
+          0,
+          1,
+          6,
+          7,
+          8,
+          17
+        ],
+        "decodedBoxes": 216,
+        "assignmentMatched": 51,
+        "assignmentEligible": 51,
+        "assignmentCoverage": 1.0
+      },
+      "peakGpuBytes": 146912768,
+      "checkpoint": "backend/data/external/runs/sanity/v2/four-image-seed-4103.pt",
+      "parameters": 822407
+    }
+  ],
+  "profile": {
+    "320": {
+      "milliseconds": 34.5275,
+      "peakGpuBytes": 48236544
+    },
+    "640": {
+      "milliseconds": 33.4973,
+      "peakGpuBytes": 72536064
+    },
+    "parameters": 822407
+  }
+}

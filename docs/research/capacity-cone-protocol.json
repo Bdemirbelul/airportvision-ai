@@ -1,0 +1,107 @@
+[
+  {
+    "tag": "stochastic-1",
+    "deterministic": false,
+    "coneAp50": 0.33663366336633666,
+    "meanCellIou": 0.6688378229737282,
+    "decodedBoxes": 4,
+    "decodedClassIndexes": [
+      8
+    ],
+    "positiveCells": 4,
+    "perStride": [
+      {
+        "stride": 8,
+        "positives": 4,
+        "unassigned": 0,
+        "meanCellIou": 0.6688377857208252
+      },
+      {
+        "stride": 16,
+        "positives": 0,
+        "unassigned": 4,
+        "meanCellIou": null
+      },
+      {
+        "stride": 32,
+        "positives": 0,
+        "unassigned": 4,
+        "meanCellIou": null
+      }
+    ],
+    "ignoredObjectnessMean": 0.02106853101689082,
+    "precision": 0.6666666666666666,
+    "recall": 0.5,
+    "gate": "FAIL"
+  },
+  {
+    "tag": "stochastic-2",
+    "deterministic": false,
+    "coneAp50": 0.504950495049505,
+    "meanCellIou": 0.7146544456481934,
+    "decodedBoxes": 4,
+    "decodedClassIndexes": [
+      8
+    ],
+    "positiveCells": 4,
+    "perStride": [
+      {
+        "stride": 8,
+        "positives": 4,
+        "unassigned": 0,
+        "meanCellIou": 0.7146544456481934
+      },
+      {
+        "stride": 16,
+        "positives": 0,
+        "unassigned": 4,
+        "meanCellIou": null
+      },
+      {
+        "stride": 32,
+        "positives": 0,
+        "unassigned": 4,
+        "meanCellIou": null
+      }
+    ],
+    "ignoredObjectnessMean": 0.021467197338467116,
+    "precision": 0.6666666666666666,
+    "recall": 0.5,
+    "gate": "FAIL"
+  },
+  {
+    "tag": "deterministic",
+    "deterministic": true,
+    "coneAp50": 0.504950495049505,
+    "meanCellIou": 0.7486306726932526,
+    "decodedBoxes": 4,
+    "decodedClassIndexes": [
+      8
+    ],
+    "positiveCells": 4,
+    "perStride": [
+      {
+        "stride": 8,
+        "positives": 4,
+        "unassigned": 0,
+        "meanCellIou": 0.7486306428909302
+      },
+      {
+        "stride": 16,
+        "positives": 0,
+        "unassigned": 4,
+        "meanCellIou": null
+      },
+      {
+        "stride": 32,
+        "positives": 0,
+        "unassigned": 4,
+        "meanCellIou": null
+      }
+    ],
+    "ignoredObjectnessMean": 0.022209482093515632,
+    "precision": 0.6666666666666666,
+    "recall": 0.5,
+    "gate": "FAIL"
+  }
+]

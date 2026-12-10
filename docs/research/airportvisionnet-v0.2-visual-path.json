@@ -1,0 +1,697 @@
+{
+  "device": "cuda",
+  "image": [
+    1,
+    3,
+    320,
+    320
+  ],
+  "groundTruth": {
+    "count": 4,
+    "cxcywh": [
+      [
+        0.179688,
+        0.618062,
+        0.0078125,
+        0.0277812
+      ],
+      [
+        0.250391,
+        0.657641,
+        0.00859375,
+        0.0347188
+      ],
+      [
+        0.0761719,
+        0.666664,
+        0.0101563,
+        0.0388906
+      ],
+      [
+        0.316797,
+        0.633328,
+        0.00546875,
+        0.0222188
+      ]
+    ]
+  },
+  "checks": {
+    "attentionMatchesModule": false,
+    "positionAxes": {
+      "verticalChangesWithRow": true,
+      "verticalConstantAcrossColumns": true,
+      "horizontalChangesWithColumn": true,
+      "horizontalConstantAcrossRows": true
+    }
+  },
+  "queryEmbed": {
+    "mean": 0.00026173,
+    "std": 0.0199896,
+    "rms": 0.0199913,
+    "l2": 1.8094
+  },
+  "scoreVariation": {
+    "fullStd": 0.436419,
+    "contentStd": 0.0747465,
+    "positionStd": 0.437565,
+    "contentOverPosition": 0.170824
+  },
+  "blank": {
+    "features": {
+      "stride8": {
+        "activation": {
+          "mean": 0.0024286,
+          "std": 0.505963,
+          "rms": 0.505969,
+          "l2": 114.488
+        },
+        "meanAbsDelta": 0.367793,
+        "relativeL2": 1.0
+      },
+      "stride16": {
+        "activation": {
+          "mean": -0.0336898,
+          "std": 0.401976,
+          "rms": 0.403386,
+          "l2": 45.6379
+        },
+        "meanAbsDelta": 0.28609,
+        "relativeL2": 1.0
+      },
+      "stride32": {
+        "activation": {
+          "mean": 0.0230716,
+          "std": 0.314745,
+          "rms": 0.315589,
+          "l2": 17.8524
+        },
+        "meanAbsDelta": 0.220838,
+        "relativeL2": 1.0
+      }
+    },
+    "stride8Projection": {
+      "activation": {
+        "mean": -0.0107649,
+        "std": 0.292179,
+        "rms": 0.292377,
+        "l2": 132.315
+      },
+      "position": {
+        "mean": 0.404316,
+        "std": 0.580111,
+        "rms": 0.707107,
+        "l2": 320.0
+      },
+      "scale": {
+        "mean": -0.00488323,
+        "std": 1.00021,
+        "rms": 1.00022,
+        "l2": 452.649
+      },
+      "meanAbsDelta": 0.203804,
+      "positionMeanAbs": 0.0
+    },
+    "queryEmbedStd": 0.0,
+    "layers": [
+      {
+        "crossOut": {
+          "mean": -0.00949818,
+          "std": 0.329923,
+          "rms": 0.33006,
+          "l2": 29.8736
+        },
+        "crossOutMeanAbsDelta": 0.0341121,
+        "crossOutCosine": 0.992061,
+        "stateDiversity": 0.00583422,
+        "stateMeanAbsDelta": 0.0407302,
+        "stateCosine": 0.992506,
+        "attention": {
+          "entropy": 7.62483,
+          "uniformEntropy": 7.64969,
+          "entropyFraction": 0.99675,
+          "maxWeight": 0.000810104,
+          "top10Mass": 0.00763664,
+          "queryMapDiversity": 0.0390331
+        },
+        "attentionCosine": 0.997542
+      },
+      {
+        "crossOut": {
+          "mean": 0.0313247,
+          "std": 0.312746,
+          "rms": 0.314311,
+          "l2": 28.4481
+        },
+        "crossOutMeanAbsDelta": 0.0319844,
+        "crossOutCosine": 0.991368,
+        "stateDiversity": 0.00282913,
+        "stateMeanAbsDelta": 0.0630127,
+        "stateCosine": 0.99191,
+        "attention": {
+          "entropy": 7.58409,
+          "uniformEntropy": 7.64969,
+          "entropyFraction": 0.991424,
+          "maxWeight": 0.00098348,
+          "top10Mass": 0.00948185,
+          "queryMapDiversity": 0.101814
+        },
+        "attentionCosine": 0.995729
+      }
+    ],
+    "hidden": {
+      "activation": {
+        "mean": -2.79397e-09,
+        "std": 0.999987,
+        "rms": 0.999987,
+        "l2": 90.5085
+      },
+      "diversity": 0.00280446,
+      "meanAbsDelta": 0.0996618,
+      "cosine": 0.991973
+    },
+    "logitsMeanAbsDelta": 0.0530635,
+    "boxes": {
+      "std": 0.0249037,
+      "alignedMeanAbs": 0.00508556,
+      "permutationMeanAbs": 0.00508556
+    }
+  },
+  "flip": {
+    "features": {
+      "stride8": {
+        "activation": {
+          "mean": 0.0024286,
+          "std": 0.505963,
+          "rms": 0.505969,
+          "l2": 114.488
+        },
+        "meanAbsDelta": 0.346704,
+        "relativeL2": 0.947423
+      },
+      "stride16": {
+        "activation": {
+          "mean": -0.0336898,
+          "std": 0.401976,
+          "rms": 0.403386,
+          "l2": 45.6379
+        },
+        "meanAbsDelta": 0.276682,
+        "relativeL2": 0.958214
+      },
+      "stride32": {
+        "activation": {
+          "mean": 0.0230716,
+          "std": 0.314745,
+          "rms": 0.315589,
+          "l2": 17.8524
+        },
+        "meanAbsDelta": 0.190091,
+        "relativeL2": 0.848237
+      }
+    },
+    "stride8Projection": {
+      "activation": {
+        "mean": -0.0107649,
+        "std": 0.292179,
+        "rms": 0.292377,
+        "l2": 132.315
+      },
+      "position": {
+        "mean": 0.404316,
+        "std": 0.580111,
+        "rms": 0.707107,
+        "l2": 320.0
+      },
+      "scale": {
+        "mean": -0.00488323,
+        "std": 1.00021,
+        "rms": 1.00022,
+        "l2": 452.649
+      },
+      "meanAbsDelta": 0.200923,
+      "positionMeanAbs": 0.0
+    },
+    "queryEmbedStd": 0.0,
+    "layers": [
+      {
+        "crossOut": {
+          "mean": -0.00949818,
+          "std": 0.329923,
+          "rms": 0.33006,
+          "l2": 29.8736
+        },
+        "crossOutMeanAbsDelta": 0.00207015,
+        "crossOutCosine": 0.999967,
+        "stateDiversity": 0.00583422,
+        "stateMeanAbsDelta": 0.00260653,
+        "stateCosine": 0.999969,
+        "attention": {
+          "entropy": 7.62483,
+          "uniformEntropy": 7.64969,
+          "entropyFraction": 0.99675,
+          "maxWeight": 0.000810104,
+          "top10Mass": 0.00763664,
+          "queryMapDiversity": 0.0390331
+        },
+        "attentionCosine": 0.996162
+      },
+      {
+        "crossOut": {
+          "mean": 0.0313247,
+          "std": 0.312746,
+          "rms": 0.314311,
+          "l2": 28.4481
+        },
+        "crossOutMeanAbsDelta": 0.0018033,
+        "crossOutCosine": 0.999971,
+        "stateDiversity": 0.00282913,
+        "stateMeanAbsDelta": 0.00356838,
+        "stateCosine": 0.999971,
+        "attention": {
+          "entropy": 7.58409,
+          "uniformEntropy": 7.64969,
+          "entropyFraction": 0.991424,
+          "maxWeight": 0.00098348,
+          "top10Mass": 0.00948185,
+          "queryMapDiversity": 0.101814
+        },
+        "attentionCosine": 0.996243
+      }
+    ],
+    "hidden": {
+      "activation": {
+        "mean": -2.79397e-09,
+        "std": 0.999987,
+        "rms": 0.999987,
+        "l2": 90.5085
+      },
+      "diversity": 0.00280446,
+      "meanAbsDelta": 0.0056633,
+      "cosine": 0.999971
+    },
+    "logitsMeanAbsDelta": 0.00416217,
+    "boxes": {
+      "std": 0.0249037,
+      "alignedMeanAbs": 0.00034541,
+      "permutationMeanAbs": 0.00034541
+    }
+  },
+  "shift": {
+    "features": {
+      "stride8": {
+        "activation": {
+          "mean": 0.0024286,
+          "std": 0.505963,
+          "rms": 0.505969,
+          "l2": 114.488
+        },
+        "meanAbsDelta": 0.386659,
+        "relativeL2": 1.01999
+      },
+      "stride16": {
+        "activation": {
+          "mean": -0.0336898,
+          "std": 0.401976,
+          "rms": 0.403386,
+          "l2": 45.6379
+        },
+        "meanAbsDelta": 0.305376,
+        "relativeL2": 1.01672
+      },
+      "stride32": {
+        "activation": {
+          "mean": 0.0230716,
+          "std": 0.314745,
+          "rms": 0.315589,
+          "l2": 17.8524
+        },
+        "meanAbsDelta": 0.212699,
+        "relativeL2": 0.930643
+      }
+    },
+    "stride8Projection": {
+      "activation": {
+        "mean": -0.0107649,
+        "std": 0.292179,
+        "rms": 0.292377,
+        "l2": 132.315
+      },
+      "position": {
+        "mean": 0.404316,
+        "std": 0.580111,
+        "rms": 0.707107,
+        "l2": 320.0
+      },
+      "scale": {
+        "mean": -0.00488323,
+        "std": 1.00021,
+        "rms": 1.00022,
+        "l2": 452.649
+      },
+      "meanAbsDelta": 0.223256,
+      "positionMeanAbs": 0.0
+    },
+    "queryEmbedStd": 0.0,
+    "layers": [
+      {
+        "crossOut": {
+          "mean": -0.00949818,
+          "std": 0.329923,
+          "rms": 0.33006,
+          "l2": 29.8736
+        },
+        "crossOutMeanAbsDelta": 0.00383409,
+        "crossOutCosine": 0.999894,
+        "stateDiversity": 0.00583422,
+        "stateMeanAbsDelta": 0.00456138,
+        "stateCosine": 0.999911,
+        "attention": {
+          "entropy": 7.62483,
+          "uniformEntropy": 7.64969,
+          "entropyFraction": 0.99675,
+          "maxWeight": 0.000810104,
+          "top10Mass": 0.00763664,
+          "queryMapDiversity": 0.0390331
+        },
+        "attentionCosine": 0.99563
+      },
+      {
+        "crossOut": {
+          "mean": 0.0313247,
+          "std": 0.312746,
+          "rms": 0.314311,
+          "l2": 28.4481
+        },
+        "crossOutMeanAbsDelta": 0.00444401,
+        "crossOutCosine": 0.999842,
+        "stateDiversity": 0.00282913,
+        "stateMeanAbsDelta": 0.0078369,
+        "stateCosine": 0.999879,
+        "attention": {
+          "entropy": 7.58409,
+          "uniformEntropy": 7.64969,
+          "entropyFraction": 0.991424,
+          "maxWeight": 0.00098348,
+          "top10Mass": 0.00948185,
+          "queryMapDiversity": 0.101814
+        },
+        "attentionCosine": 0.995901
+      }
+    ],
+    "hidden": {
+      "activation": {
+        "mean": -2.79397e-09,
+        "std": 0.999987,
+        "rms": 0.999987,
+        "l2": 90.5085
+      },
+      "diversity": 0.00280446,
+      "meanAbsDelta": 0.0124727,
+      "cosine": 0.999879
+    },
+    "logitsMeanAbsDelta": 0.00679285,
+    "boxes": {
+      "std": 0.0249037,
+      "alignedMeanAbs": 0.00100067,
+      "permutationMeanAbs": 0.00100067
+    }
+  },
+  "shuffle": {
+    "features": {
+      "stride8": {
+        "activation": {
+          "mean": 0.0024286,
+          "std": 0.505963,
+          "rms": 0.505969,
+          "l2": 114.488
+        },
+        "meanAbsDelta": 0.427286,
+        "relativeL2": 1.11589
+      },
+      "stride16": {
+        "activation": {
+          "mean": -0.0336898,
+          "std": 0.401976,
+          "rms": 0.403386,
+          "l2": 45.6379
+        },
+        "meanAbsDelta": 0.354531,
+        "relativeL2": 1.15945
+      },
+      "stride32": {
+        "activation": {
+          "mean": 0.0230716,
+          "std": 0.314745,
+          "rms": 0.315589,
+          "l2": 17.8524
+        },
+        "meanAbsDelta": 0.267149,
+        "relativeL2": 1.15598
+      }
+    },
+    "stride8Projection": {
+      "activation": {
+        "mean": -0.0107649,
+        "std": 0.292179,
+        "rms": 0.292377,
+        "l2": 132.315
+      },
+      "position": {
+        "mean": 0.404316,
+        "std": 0.580111,
+        "rms": 0.707107,
+        "l2": 320.0
+      },
+      "scale": {
+        "mean": -0.00488323,
+        "std": 1.00021,
+        "rms": 1.00022,
+        "l2": 452.649
+      },
+      "meanAbsDelta": 0.24416,
+      "positionMeanAbs": 0.0
+    },
+    "queryEmbedStd": 0.0,
+    "layers": [
+      {
+        "crossOut": {
+          "mean": -0.00949818,
+          "std": 0.329923,
+          "rms": 0.33006,
+          "l2": 29.8736
+        },
+        "crossOutMeanAbsDelta": 0.00131539,
+        "crossOutCosine": 0.999988,
+        "stateDiversity": 0.00583422,
+        "stateMeanAbsDelta": 0.00163004,
+        "stateCosine": 0.999988,
+        "attention": {
+          "entropy": 7.62483,
+          "uniformEntropy": 7.64969,
+          "entropyFraction": 0.99675,
+          "maxWeight": 0.000810104,
+          "top10Mass": 0.00763664,
+          "queryMapDiversity": 0.0390331
+        },
+        "attentionCosine": 0.995278
+      },
+      {
+        "crossOut": {
+          "mean": 0.0313247,
+          "std": 0.312746,
+          "rms": 0.314311,
+          "l2": 28.4481
+        },
+        "crossOutMeanAbsDelta": 0.00148716,
+        "crossOutCosine": 0.999983,
+        "stateDiversity": 0.00282913,
+        "stateMeanAbsDelta": 0.0028214,
+        "stateCosine": 0.999985,
+        "attention": {
+          "entropy": 7.58409,
+          "uniformEntropy": 7.64969,
+          "entropyFraction": 0.991424,
+          "maxWeight": 0.00098348,
+          "top10Mass": 0.00948185,
+          "queryMapDiversity": 0.101814
+        },
+        "attentionCosine": 0.994287
+      }
+    ],
+    "hidden": {
+      "activation": {
+        "mean": -2.79397e-09,
+        "std": 0.999987,
+        "rms": 0.999987,
+        "l2": 90.5085
+      },
+      "diversity": 0.00280446,
+      "meanAbsDelta": 0.00450009,
+      "cosine": 0.999985
+    },
+    "logitsMeanAbsDelta": 0.00252984,
+    "boxes": {
+      "std": 0.0249037,
+      "alignedMeanAbs": 0.000170382,
+      "permutationMeanAbs": 0.000170382
+    }
+  },
+  "differentImage": {
+    "features": {
+      "stride8": {
+        "activation": {
+          "mean": 0.0024286,
+          "std": 0.505963,
+          "rms": 0.505969,
+          "l2": 114.488
+        },
+        "meanAbsDelta": 0.406724,
+        "relativeL2": 1.06045
+      },
+      "stride16": {
+        "activation": {
+          "mean": -0.0336898,
+          "std": 0.401976,
+          "rms": 0.403386,
+          "l2": 45.6379
+        },
+        "meanAbsDelta": 0.340269,
+        "relativeL2": 1.10422
+      },
+      "stride32": {
+        "activation": {
+          "mean": 0.0230716,
+          "std": 0.314745,
+          "rms": 0.315589,
+          "l2": 17.8524
+        },
+        "meanAbsDelta": 0.247391,
+        "relativeL2": 1.04525
+      }
+    },
+    "stride8Projection": {
+      "activation": {
+        "mean": -0.0107649,
+        "std": 0.292179,
+        "rms": 0.292377,
+        "l2": 132.315
+      },
+      "position": {
+        "mean": 0.404316,
+        "std": 0.580111,
+        "rms": 0.707107,
+        "l2": 320.0
+      },
+      "scale": {
+        "mean": -0.00488323,
+        "std": 1.00021,
+        "rms": 1.00022,
+        "l2": 452.649
+      },
+      "meanAbsDelta": 0.236517,
+      "positionMeanAbs": 0.0
+    },
+    "queryEmbedStd": 0.0,
+    "layers": [
+      {
+        "crossOut": {
+          "mean": -0.00949818,
+          "std": 0.329923,
+          "rms": 0.33006,
+          "l2": 29.8736
+        },
+        "crossOutMeanAbsDelta": 0.00451765,
+        "crossOutCosine": 0.999859,
+        "stateDiversity": 0.00583422,
+        "stateMeanAbsDelta": 0.00589674,
+        "stateCosine": 0.999854,
+        "attention": {
+          "entropy": 7.62483,
+          "uniformEntropy": 7.64969,
+          "entropyFraction": 0.99675,
+          "maxWeight": 0.000810104,
+          "top10Mass": 0.00763664,
+          "queryMapDiversity": 0.0390331
+        },
+        "attentionCosine": 0.995656
+      },
+      {
+        "crossOut": {
+          "mean": 0.0313247,
+          "std": 0.312746,
+          "rms": 0.314311,
+          "l2": 28.4481
+        },
+        "crossOutMeanAbsDelta": 0.00590577,
+        "crossOutCosine": 0.999738,
+        "stateDiversity": 0.00282913,
+        "stateMeanAbsDelta": 0.00977488,
+        "stateCosine": 0.999801,
+        "attention": {
+          "entropy": 7.58409,
+          "uniformEntropy": 7.64969,
+          "entropyFraction": 0.991424,
+          "maxWeight": 0.00098348,
+          "top10Mass": 0.00948185,
+          "queryMapDiversity": 0.101814
+        },
+        "attentionCosine": 0.994623
+      }
+    ],
+    "hidden": {
+      "activation": {
+        "mean": -2.79397e-09,
+        "std": 0.999987,
+        "rms": 0.999987,
+        "l2": 90.5085
+      },
+      "diversity": 0.00280446,
+      "meanAbsDelta": 0.0156272,
+      "cosine": 0.999802
+    },
+    "logitsMeanAbsDelta": 0.00849183,
+    "boxes": {
+      "std": 0.0249037,
+      "alignedMeanAbs": 0.00090416,
+      "permutationMeanAbs": 0.00090416
+    }
+  },
+  "contributions": {
+    "fullVersusQueryOnlyBoxes": 0.0236691,
+    "fullVersusPositionOnlyBoxes": 0.00436133,
+    "fullVersusContentOnlyBoxes": 0.0172999,
+    "hiddenCommonModeFractionOfBlankDelta": 0.063232,
+    "crossOutCommonModeFractionOfBlankDelta": 0.141222
+  },
+  "gradients": {
+    "loss": 8.92934,
+    "encoder": {
+      "stem": 0.229526,
+      "stride8": 0.731224,
+      "stride32": 1.60089,
+      "pyramid": 1.85838
+    },
+    "featureGradL2": {
+      "stride8": 0.00549836,
+      "stride16": 0.00278546,
+      "stride32": 0.0013176
+    },
+    "memoryGradL2": 0.0126757,
+    "projection": [
+      0.852441,
+      0.207413,
+      0.0294643
+    ],
+    "crossAttention": [
+      13.5912,
+      7.1644
+    ],
+    "selfAttention": [
+      3.03066,
+      7.78906
+    ],
+    "boxHead": 13.697,
+    "queryEmbed": 3.28487,
+    "classHead": null
+  }
+}

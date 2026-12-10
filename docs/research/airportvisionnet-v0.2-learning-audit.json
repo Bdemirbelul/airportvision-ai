@@ -1,0 +1,2863 @@
+{
+  "steps": 300,
+  "learningRate": 0.0001,
+  "checkpointAudit": [
+    {
+      "queries": 64,
+      "eligible": 4,
+      "positive": 4,
+      "verifiedBackground": 59,
+      "ignoredRegion": 1,
+      "matchedAlsoBackground": 0,
+      "positiveInsideIgnore": 1,
+      "inferenceFiring": 64,
+      "trainingDistributionFiring": 64,
+      "firingOutsideBackground": 5,
+      "backgroundFiringInference": 59,
+      "backgroundFiringTrainingDistribution": 59,
+      "ignoredFiringInference": 1,
+      "decodedBoxes": 32,
+      "decodedClasses": [
+        8
+      ],
+      "unsupportedDecoded": [],
+      "meanInferenceNoObject": {
+        "positive": 0.0400802,
+        "background": 0.052835,
+        "ignored": 0.0449828
+      },
+      "meanTrainingNoObject": {
+        "positive": 0.0909687,
+        "background": 0.119271,
+        "ignored": 0.102836
+      },
+      "classBias": {
+        "supervisedMean": -1.99224,
+        "unsupervisedMean": -2.0,
+        "noObject": -0.00776203
+      },
+      "logitGradientNorm": {
+        "positiveMean": 0.0321623,
+        "backgroundMean": 0.00211108,
+        "positiveOverBackground": 15.235
+      },
+      "positiveNll": 0.0955673,
+      "backgroundNll": 2.12935,
+      "assignment": [
+        12,
+        10,
+        35,
+        56
+      ],
+      "classAccuracy": 1.0,
+      "meanTrainClassProb": 0.909031,
+      "meanNoObject": 0.0909687,
+      "matched": 4,
+      "meanL1": 0.0143095,
+      "meanGiouLoss": 0.476165,
+      "meanIou": 0.52858,
+      "seed": 4101,
+      "split": "one-image",
+      "features": {
+        "blankVersusReal": 0.000629526,
+        "flipRestoredVersusReal": 0.177612,
+        "flipRawVersusReal": 7.10117e-05,
+        "queryIdentityVersusReal": 0.087534
+      }
+    },
+    {
+      "queries": 64,
+      "eligible": 4,
+      "positive": 4,
+      "verifiedBackground": 32,
+      "ignoredRegion": 28,
+      "matchedAlsoBackground": 0,
+      "positiveInsideIgnore": 1,
+      "inferenceFiring": 64,
+      "trainingDistributionFiring": 64,
+      "firingOutsideBackground": 32,
+      "backgroundFiringInference": 32,
+      "backgroundFiringTrainingDistribution": 32,
+      "ignoredFiringInference": 28,
+      "decodedBoxes": 33,
+      "decodedClasses": [
+        8
+      ],
+      "unsupportedDecoded": [],
+      "meanInferenceNoObject": {
+        "positive": 0.0331045,
+        "background": 0.0354748,
+        "ignored": 0.0379732
+      },
+      "meanTrainingNoObject": {
+        "positive": 0.101839,
+        "background": 0.106141,
+        "ignored": 0.116571
+      },
+      "classBias": {
+        "supervisedMean": -1.99264,
+        "unsupervisedMean": -2.0,
+        "noObject": -0.0073581
+      },
+      "logitGradientNorm": {
+        "positiveMean": 0.0360057,
+        "backgroundMean": 0.00395034,
+        "positiveOverBackground": 9.11458
+      },
+      "positiveNll": 0.107819,
+      "backgroundNll": 2.25133,
+      "assignment": [
+        23,
+        57,
+        48,
+        39
+      ],
+      "classAccuracy": 1.0,
+      "meanTrainClassProb": 0.898161,
+      "meanNoObject": 0.101839,
+      "matched": 4,
+      "meanL1": 0.0224986,
+      "meanGiouLoss": 0.737128,
+      "meanIou": 0.33191,
+      "seed": 4102,
+      "split": "one-image",
+      "features": {
+        "blankVersusReal": 0.0014597,
+        "flipRestoredVersusReal": 0.136609,
+        "flipRawVersusReal": 4.57464e-05,
+        "queryIdentityVersusReal": 0.113741
+      }
+    },
+    {
+      "queries": 64,
+      "eligible": 4,
+      "positive": 4,
+      "verifiedBackground": 60,
+      "ignoredRegion": 0,
+      "matchedAlsoBackground": 0,
+      "positiveInsideIgnore": 1,
+      "inferenceFiring": 64,
+      "trainingDistributionFiring": 64,
+      "firingOutsideBackground": 4,
+      "backgroundFiringInference": 60,
+      "backgroundFiringTrainingDistribution": 60,
+      "ignoredFiringInference": 0,
+      "decodedBoxes": 32,
+      "decodedClasses": [
+        8
+      ],
+      "unsupportedDecoded": [],
+      "meanInferenceNoObject": {
+        "positive": 0.0314841,
+        "background": 0.0757859,
+        "ignored": null
+      },
+      "meanTrainingNoObject": {
+        "positive": 0.0604716,
+        "background": 0.170451,
+        "ignored": null
+      },
+      "classBias": {
+        "supervisedMean": -1.99283,
+        "unsupervisedMean": -2.0,
+        "noObject": -0.00717402
+      },
+      "logitGradientNorm": {
+        "positiveMean": 0.02138,
+        "backgroundMean": 0.00195527,
+        "positiveOverBackground": 10.9345
+      },
+      "positiveNll": 0.0624791,
+      "backgroundNll": 1.9914,
+      "assignment": [
+        31,
+        38,
+        63,
+        35
+      ],
+      "classAccuracy": 1.0,
+      "meanTrainClassProb": 0.939528,
+      "meanNoObject": 0.0604716,
+      "matched": 4,
+      "meanL1": 0.0263423,
+      "meanGiouLoss": 0.892288,
+      "meanIou": 0.254067,
+      "seed": 4103,
+      "split": "one-image",
+      "features": {
+        "blankVersusReal": 0.000308019,
+        "flipRestoredVersusReal": 0.164166,
+        "flipRawVersusReal": 5.1231e-05,
+        "queryIdentityVersusReal": 0.0551518
+      }
+    }
+  ],
+  "fourImageSeed4101": [
+    {
+      "queries": 64,
+      "eligible": 16,
+      "positive": 16,
+      "verifiedBackground": 39,
+      "ignoredRegion": 9,
+      "matchedAlsoBackground": 0,
+      "positiveInsideIgnore": 0,
+      "inferenceFiring": 57,
+      "trainingDistributionFiring": 56,
+      "firingOutsideBackground": 24,
+      "backgroundFiringInference": 33,
+      "backgroundFiringTrainingDistribution": 32,
+      "ignoredFiringInference": 8,
+      "decodedBoxes": 54,
+      "decodedClasses": [
+        0,
+        2,
+        6,
+        7,
+        8
+      ],
+      "unsupportedDecoded": [
+        2
+      ],
+      "meanInferenceNoObject": {
+        "positive": 0.0640388,
+        "background": 0.0933185,
+        "ignored": 0.11529
+      },
+      "meanTrainingNoObject": {
+        "positive": 0.117734,
+        "background": 0.196946,
+        "ignored": 0.206162
+      },
+      "classBias": {
+        "supervisedMean": -2.00015,
+        "unsupervisedMean": -2.0,
+        "noObject": -0.00622616
+      },
+      "logitGradientNorm": {
+        "positiveMean": 0.0216832,
+        "backgroundMean": 0.00247395,
+        "positiveOverBackground": 8.7646
+      },
+      "positiveNll": 0.400074,
+      "backgroundNll": 1.72745,
+      "assignment": [
+        22,
+        51,
+        62,
+        43,
+        14,
+        8,
+        29,
+        58,
+        2,
+        5,
+        17,
+        38,
+        52,
+        12,
+        19,
+        56
+      ],
+      "classAccuracy": 1.0,
+      "meanTrainClassProb": 0.695138,
+      "meanNoObject": 0.117734,
+      "matched": 16,
+      "meanL1": 0.0691868,
+      "meanGiouLoss": 0.802107,
+      "meanIou": 0.248324
+    },
+    {
+      "queries": 64,
+      "eligible": 5,
+      "positive": 5,
+      "verifiedBackground": 59,
+      "ignoredRegion": 0,
+      "matchedAlsoBackground": 0,
+      "positiveInsideIgnore": 0,
+      "inferenceFiring": 51,
+      "trainingDistributionFiring": 50,
+      "firingOutsideBackground": 5,
+      "backgroundFiringInference": 46,
+      "backgroundFiringTrainingDistribution": 45,
+      "ignoredFiringInference": 0,
+      "decodedBoxes": 48,
+      "decodedClasses": [
+        0,
+        2,
+        4,
+        6,
+        7
+      ],
+      "unsupportedDecoded": [
+        2,
+        4
+      ],
+      "meanInferenceNoObject": {
+        "positive": 0.0302982,
+        "background": 0.106691,
+        "ignored": null
+      },
+      "meanTrainingNoObject": {
+        "positive": 0.044949,
+        "background": 0.213455,
+        "ignored": null
+      },
+      "classBias": {
+        "supervisedMean": -2.00015,
+        "unsupervisedMean": -2.0,
+        "noObject": -0.00622616
+      },
+      "logitGradientNorm": {
+        "positiveMean": 0.0255591,
+        "backgroundMean": 0.00166478,
+        "positiveOverBackground": 15.3528
+      },
+      "positiveNll": 0.120014,
+      "backgroundNll": 1.74853,
+      "assignment": [
+        14,
+        49,
+        29,
+        10,
+        31
+      ],
+      "classAccuracy": 1.0,
+      "meanTrainClassProb": 0.887531,
+      "meanNoObject": 0.044949,
+      "matched": 5,
+      "meanL1": 0.0469071,
+      "meanGiouLoss": 0.62626,
+      "meanIou": 0.382973
+    },
+    {
+      "queries": 64,
+      "eligible": 13,
+      "positive": 13,
+      "verifiedBackground": 41,
+      "ignoredRegion": 10,
+      "matchedAlsoBackground": 0,
+      "positiveInsideIgnore": 2,
+      "inferenceFiring": 49,
+      "trainingDistributionFiring": 49,
+      "firingOutsideBackground": 23,
+      "backgroundFiringInference": 26,
+      "backgroundFiringTrainingDistribution": 26,
+      "ignoredFiringInference": 10,
+      "decodedBoxes": 47,
+      "decodedClasses": [
+        0,
+        2,
+        6,
+        7
+      ],
+      "unsupportedDecoded": [
+        2
+      ],
+      "meanInferenceNoObject": {
+        "positive": 0.0648069,
+        "background": 0.125904,
+        "ignored": 0.0670496
+      },
+      "meanTrainingNoObject": {
+        "positive": 0.101192,
+        "background": 0.251341,
+        "ignored": 0.140044
+      },
+      "classBias": {
+        "supervisedMean": -2.00015,
+        "unsupervisedMean": -2.0,
+        "noObject": -0.00622616
+      },
+      "logitGradientNorm": {
+        "positiveMean": 0.0177822,
+        "backgroundMean": 0.00225224,
+        "positiveOverBackground": 7.89535
+      },
+      "positiveNll": 0.228886,
+      "backgroundNll": 1.59655,
+      "assignment": [
+        14,
+        20,
+        49,
+        16,
+        29,
+        11,
+        59,
+        28,
+        17,
+        26,
+        18,
+        52,
+        45
+      ],
+      "classAccuracy": 1.0,
+      "meanTrainClassProb": 0.801676,
+      "meanNoObject": 0.101192,
+      "matched": 13,
+      "meanL1": 0.0799973,
+      "meanGiouLoss": 0.836146,
+      "meanIou": 0.197275
+    },
+    {
+      "queries": 64,
+      "eligible": 17,
+      "positive": 17,
+      "verifiedBackground": 47,
+      "ignoredRegion": 0,
+      "matchedAlsoBackground": 0,
+      "positiveInsideIgnore": 0,
+      "inferenceFiring": 62,
+      "trainingDistributionFiring": 62,
+      "firingOutsideBackground": 17,
+      "backgroundFiringInference": 45,
+      "backgroundFiringTrainingDistribution": 45,
+      "ignoredFiringInference": 0,
+      "decodedBoxes": 51,
+      "decodedClasses": [
+        0,
+        1,
+        6,
+        7,
+        15
+      ],
+      "unsupportedDecoded": [
+        15
+      ],
+      "meanInferenceNoObject": {
+        "positive": 0.0486417,
+        "background": 0.0658427,
+        "ignored": null
+      },
+      "meanTrainingNoObject": {
+        "positive": 0.0969989,
+        "background": 0.145201,
+        "ignored": null
+      },
+      "classBias": {
+        "supervisedMean": -2.00015,
+        "unsupervisedMean": -2.0,
+        "noObject": -0.00622616
+      },
+      "logitGradientNorm": {
+        "positiveMean": 0.022309,
+        "backgroundMean": 0.00223081,
+        "positiveOverBackground": 10.0004
+      },
+      "positiveNll": 0.438414,
+      "backgroundNll": 2.08887,
+      "assignment": [
+        18,
+        38,
+        33,
+        47,
+        32,
+        61,
+        30,
+        56,
+        8,
+        36,
+        16,
+        44,
+        4,
+        35,
+        60,
+        2,
+        25
+      ],
+      "classAccuracy": 0.941176,
+      "meanTrainClassProb": 0.673398,
+      "meanNoObject": 0.0969989,
+      "matched": 17,
+      "meanL1": 0.0860187,
+      "meanGiouLoss": 0.754803,
+      "meanIou": 0.303755
+    }
+  ],
+  "traces": [
+    {
+      "name": "trace-4101",
+      "seed": 4101,
+      "assignment": "hungarian",
+      "parts": "all",
+      "freezeEncoder": false,
+      "blankInput": false,
+      "finalLoss": 1.49705,
+      "switchCount": 163,
+      "switchObservations": 300,
+      "trace": [
+        {
+          "step": 0,
+          "loss": 10.3739,
+          "switches": 0,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.242496,
+          "meanNoObject": 0.757504,
+          "inferenceFiring": 0,
+          "meanL1": 1.35274,
+          "meanGiouLoss": 1.08344,
+          "meanIou": 0.000427449
+        },
+        {
+          "step": 40,
+          "loss": 3.73911,
+          "switches": 41,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.866485,
+          "meanNoObject": 0.133515,
+          "inferenceFiring": 64,
+          "meanL1": 0.241752,
+          "meanGiouLoss": 1.0937,
+          "meanIou": 0.0111179
+        },
+        {
+          "step": 80,
+          "loss": 2.48587,
+          "switches": 45,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.877304,
+          "meanNoObject": 0.122696,
+          "inferenceFiring": 64,
+          "meanL1": 0.0734636,
+          "meanGiouLoss": 0.891676,
+          "meanIou": 0.108324
+        },
+        {
+          "step": 120,
+          "loss": 2.35564,
+          "switches": 55,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.871932,
+          "meanNoObject": 0.128068,
+          "inferenceFiring": 64,
+          "meanL1": 0.0427845,
+          "meanGiouLoss": 0.905119,
+          "meanIou": 0.173392
+        },
+        {
+          "step": 160,
+          "loss": 1.93621,
+          "switches": 79,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.875412,
+          "meanNoObject": 0.124588,
+          "inferenceFiring": 64,
+          "meanL1": 0.02922,
+          "meanGiouLoss": 0.730471,
+          "meanIou": 0.285464
+        },
+        {
+          "step": 200,
+          "loss": 2.63074,
+          "switches": 103,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.879622,
+          "meanNoObject": 0.120379,
+          "inferenceFiring": 64,
+          "meanL1": 0.0324845,
+          "meanGiouLoss": 1.0698,
+          "meanIou": 0.170238
+        },
+        {
+          "step": 240,
+          "loss": 1.88515,
+          "switches": 129,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.881343,
+          "meanNoObject": 0.118657,
+          "inferenceFiring": 64,
+          "meanL1": 0.0207368,
+          "meanGiouLoss": 0.727504,
+          "meanIou": 0.347411
+        },
+        {
+          "step": 280,
+          "loss": 2.76293,
+          "switches": 155,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.905205,
+          "meanNoObject": 0.0947945,
+          "inferenceFiring": 64,
+          "meanL1": 0.0301192,
+          "meanGiouLoss": 1.15301,
+          "meanIou": 0.105414
+        },
+        {
+          "step": 299,
+          "loss": 1.49705,
+          "switches": 163,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.910002,
+          "meanNoObject": 0.0899982,
+          "inferenceFiring": 64,
+          "meanL1": 0.0149661,
+          "meanGiouLoss": 0.55678,
+          "meanIou": 0.461073
+        }
+      ],
+      "scores": {
+        "ap50": 0.150495,
+        "precisionAt50": 0.0967742,
+        "recallAt50": 0.75,
+        "meanMatchedIou": 0.52858,
+        "smallAp50": 0.150495,
+        "decodedBoxes": 32,
+        "decodedClassIndexes": [
+          8
+        ],
+        "assignmentCoverage": 1.0,
+        "perClass": {
+          "cone": {
+            "groundTruth": 4,
+            "ap50": 0.150495,
+            "precisionAt50": 0.0967742,
+            "recallAt50": 0.75
+          }
+        }
+      },
+      "probe": {
+        "blankVersusReal": 0.000629526,
+        "flipRestoredVersusReal": 0.177612,
+        "flipRawVersusReal": 7.10117e-05,
+        "queryIdentityVersusReal": 0.087534
+      }
+    },
+    {
+      "name": "trace-4102",
+      "seed": 4102,
+      "assignment": "hungarian",
+      "parts": "all",
+      "freezeEncoder": false,
+      "blankInput": false,
+      "finalLoss": 1.77824,
+      "switchCount": 192,
+      "switchObservations": 300,
+      "trace": [
+        {
+          "step": 0,
+          "loss": 11.9143,
+          "switches": 0,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.0923974,
+          "meanNoObject": 0.907603,
+          "inferenceFiring": 0,
+          "meanL1": 1.48043,
+          "meanGiouLoss": 1.06041,
+          "meanIou": 0.000339118
+        },
+        {
+          "step": 40,
+          "loss": 3.14525,
+          "switches": 25,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.837548,
+          "meanNoObject": 0.162452,
+          "inferenceFiring": 64,
+          "meanL1": 0.16755,
+          "meanGiouLoss": 0.966535,
+          "meanIou": 0.0334647
+        },
+        {
+          "step": 80,
+          "loss": 2.39039,
+          "switches": 36,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.864421,
+          "meanNoObject": 0.135579,
+          "inferenceFiring": 64,
+          "meanL1": 0.0605612,
+          "meanGiouLoss": 0.872921,
+          "meanIou": 0.135696
+        },
+        {
+          "step": 120,
+          "loss": 2.18404,
+          "switches": 64,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.870067,
+          "meanNoObject": 0.129933,
+          "inferenceFiring": 64,
+          "meanL1": 0.0408866,
+          "meanGiouLoss": 0.824795,
+          "meanIou": 0.20327
+        },
+        {
+          "step": 160,
+          "loss": 2.04276,
+          "switches": 93,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.868365,
+          "meanNoObject": 0.131635,
+          "inferenceFiring": 64,
+          "meanL1": 0.0300841,
+          "meanGiouLoss": 0.780584,
+          "meanIou": 0.280398
+        },
+        {
+          "step": 200,
+          "loss": 2.15181,
+          "switches": 116,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.871515,
+          "meanNoObject": 0.128485,
+          "inferenceFiring": 64,
+          "meanL1": 0.0258788,
+          "meanGiouLoss": 0.854104,
+          "meanIou": 0.236557
+        },
+        {
+          "step": 240,
+          "loss": 2.09221,
+          "switches": 136,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.892228,
+          "meanNoObject": 0.107772,
+          "inferenceFiring": 64,
+          "meanL1": 0.0206914,
+          "meanGiouLoss": 0.834385,
+          "meanIou": 0.256544
+        },
+        {
+          "step": 280,
+          "loss": 1.98929,
+          "switches": 182,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.904725,
+          "meanNoObject": 0.095275,
+          "inferenceFiring": 64,
+          "meanL1": 0.020604,
+          "meanGiouLoss": 0.779108,
+          "meanIou": 0.288305
+        },
+        {
+          "step": 299,
+          "loss": 1.77824,
+          "switches": 192,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.905457,
+          "meanNoObject": 0.0945432,
+          "inferenceFiring": 64,
+          "meanL1": 0.0186538,
+          "meanGiouLoss": 0.679928,
+          "meanIou": 0.378589
+        }
+      ],
+      "scores": {
+        "ap50": 0.0531527,
+        "precisionAt50": 0.105263,
+        "recallAt50": 0.5,
+        "meanMatchedIou": 0.33191,
+        "smallAp50": 0.0531527,
+        "decodedBoxes": 33,
+        "decodedClassIndexes": [
+          8
+        ],
+        "assignmentCoverage": 1.0,
+        "perClass": {
+          "cone": {
+            "groundTruth": 4,
+            "ap50": 0.0531527,
+            "precisionAt50": 0.105263,
+            "recallAt50": 0.5
+          }
+        }
+      },
+      "probe": {
+        "blankVersusReal": 0.0014597,
+        "flipRestoredVersusReal": 0.136609,
+        "flipRawVersusReal": 4.57464e-05,
+        "queryIdentityVersusReal": 0.113741
+      }
+    },
+    {
+      "name": "trace-4103",
+      "seed": 4103,
+      "assignment": "hungarian",
+      "parts": "all",
+      "freezeEncoder": false,
+      "blankInput": false,
+      "finalLoss": 2.18044,
+      "switchCount": 162,
+      "switchObservations": 300,
+      "trace": [
+        {
+          "step": 0,
+          "loss": 11.5514,
+          "switches": 0,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.159599,
+          "meanNoObject": 0.840401,
+          "inferenceFiring": 0,
+          "meanL1": 1.49459,
+          "meanGiouLoss": 1.11345,
+          "meanIou": 0.000107301
+        },
+        {
+          "step": 40,
+          "loss": 3.52941,
+          "switches": 25,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.880518,
+          "meanNoObject": 0.119482,
+          "inferenceFiring": 64,
+          "meanL1": 0.21798,
+          "meanGiouLoss": 1.05451,
+          "meanIou": 0.0206084
+        },
+        {
+          "step": 80,
+          "loss": 2.83977,
+          "switches": 38,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.869264,
+          "meanNoObject": 0.130736,
+          "inferenceFiring": 64,
+          "meanL1": 0.0981368,
+          "meanGiouLoss": 1.01556,
+          "meanIou": 0.0684718
+        },
+        {
+          "step": 120,
+          "loss": 2.30521,
+          "switches": 65,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.865493,
+          "meanNoObject": 0.134507,
+          "inferenceFiring": 64,
+          "meanL1": 0.0531464,
+          "meanGiouLoss": 0.872226,
+          "meanIou": 0.146467
+        },
+        {
+          "step": 160,
+          "loss": 1.98258,
+          "switches": 88,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.873356,
+          "meanNoObject": 0.126644,
+          "inferenceFiring": 64,
+          "meanL1": 0.0345,
+          "meanGiouLoss": 0.777321,
+          "meanIou": 0.225194
+        },
+        {
+          "step": 200,
+          "loss": 1.81191,
+          "switches": 94,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.891735,
+          "meanNoObject": 0.108265,
+          "inferenceFiring": 55,
+          "meanL1": 0.0208369,
+          "meanGiouLoss": 0.74833,
+          "meanIou": 0.322946
+        },
+        {
+          "step": 240,
+          "loss": 2.28602,
+          "switches": 107,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.947118,
+          "meanNoObject": 0.0528824,
+          "inferenceFiring": 64,
+          "meanL1": 0.0245123,
+          "meanGiouLoss": 0.986415,
+          "meanIou": 0.103732
+        },
+        {
+          "step": 280,
+          "loss": 2.13154,
+          "switches": 135,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.903343,
+          "meanNoObject": 0.0966574,
+          "inferenceFiring": 62,
+          "meanL1": 0.0302686,
+          "meanGiouLoss": 0.858882,
+          "meanIou": 0.298862
+        },
+        {
+          "step": 299,
+          "loss": 2.18044,
+          "switches": 162,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.94231,
+          "meanNoObject": 0.0576896,
+          "inferenceFiring": 64,
+          "meanL1": 0.0262008,
+          "meanGiouLoss": 0.891693,
+          "meanIou": 0.244473
+        }
+      ],
+      "scores": {
+        "ap50": 0.0,
+        "precisionAt50": 0.0,
+        "recallAt50": 0.0,
+        "meanMatchedIou": 0.154228,
+        "smallAp50": 0.0,
+        "decodedBoxes": 32,
+        "decodedClassIndexes": [
+          8
+        ],
+        "assignmentCoverage": 1.0,
+        "perClass": {
+          "cone": {
+            "groundTruth": 4,
+            "ap50": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          }
+        }
+      },
+      "probe": {
+        "blankVersusReal": 0.000308019,
+        "flipRestoredVersusReal": 0.164166,
+        "flipRawVersusReal": 5.1231e-05,
+        "queryIdentityVersusReal": 0.0551518
+      }
+    }
+  ],
+  "fixed": [
+    {
+      "name": "fixed-box",
+      "seed": 4101,
+      "assignment": "fixed",
+      "parts": "box",
+      "freezeEncoder": false,
+      "blankInput": false,
+      "finalLoss": 1.90859,
+      "switchCount": 0,
+      "switchObservations": 300,
+      "trace": [
+        {
+          "step": 0,
+          "loss": 8.97144,
+          "switches": 0,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.233725,
+          "meanNoObject": 0.766275,
+          "inferenceFiring": 0,
+          "meanL1": 1.36049,
+          "meanGiouLoss": 1.08448,
+          "meanIou": 0.000425217
+        },
+        {
+          "step": 40,
+          "loss": 3.34739,
+          "switches": 0,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.334964,
+          "meanNoObject": 0.665036,
+          "inferenceFiring": 0,
+          "meanL1": 0.232169,
+          "meanGiouLoss": 1.09327,
+          "meanIou": 0.0164602
+        },
+        {
+          "step": 80,
+          "loss": 2.3043,
+          "switches": 0,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.253152,
+          "meanNoObject": 0.746848,
+          "inferenceFiring": 0,
+          "meanL1": 0.074664,
+          "meanGiouLoss": 0.965489,
+          "meanIou": 0.0981487
+        },
+        {
+          "step": 120,
+          "loss": 1.95872,
+          "switches": 0,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.248768,
+          "meanNoObject": 0.751232,
+          "inferenceFiring": 0,
+          "meanL1": 0.0504254,
+          "meanGiouLoss": 0.853296,
+          "meanIou": 0.160808
+        },
+        {
+          "step": 160,
+          "loss": 1.79515,
+          "switches": 0,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.242472,
+          "meanNoObject": 0.757528,
+          "inferenceFiring": 0,
+          "meanL1": 0.0325987,
+          "meanGiouLoss": 0.816079,
+          "meanIou": 0.228851
+        },
+        {
+          "step": 200,
+          "loss": 1.6386,
+          "switches": 0,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.232588,
+          "meanNoObject": 0.767413,
+          "inferenceFiring": 0,
+          "meanL1": 0.0270659,
+          "meanGiouLoss": 0.751634,
+          "meanIou": 0.284879
+        },
+        {
+          "step": 240,
+          "loss": 2.23062,
+          "switches": 0,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.221248,
+          "meanNoObject": 0.778752,
+          "inferenceFiring": 0,
+          "meanL1": 0.0236952,
+          "meanGiouLoss": 1.05607,
+          "meanIou": 0.157498
+        },
+        {
+          "step": 280,
+          "loss": 1.88466,
+          "switches": 0,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.223267,
+          "meanNoObject": 0.776733,
+          "inferenceFiring": 0,
+          "meanL1": 0.0183585,
+          "meanGiouLoss": 0.896431,
+          "meanIou": 0.201446
+        },
+        {
+          "step": 299,
+          "loss": 1.90859,
+          "switches": 0,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.229361,
+          "meanNoObject": 0.770639,
+          "inferenceFiring": 0,
+          "meanL1": 0.0210876,
+          "meanGiouLoss": 0.901578,
+          "meanIou": 0.249298
+        }
+      ],
+      "scores": {
+        "ap50": 0.0,
+        "precisionAt50": null,
+        "recallAt50": 0.0,
+        "meanMatchedIou": 0.0,
+        "smallAp50": 0.0,
+        "decodedBoxes": 0,
+        "decodedClassIndexes": [],
+        "assignmentCoverage": 1.0,
+        "perClass": {
+          "cone": {
+            "groundTruth": 4,
+            "ap50": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          }
+        }
+      },
+      "probe": {
+        "blankVersusReal": 0.00136011,
+        "flipRestoredVersusReal": 0.157744,
+        "flipRawVersusReal": 3.08613e-05,
+        "queryIdentityVersusReal": 0.0647539
+      }
+    },
+    {
+      "name": "fixed-class",
+      "seed": 4101,
+      "assignment": "fixed",
+      "parts": "class-background",
+      "freezeEncoder": false,
+      "blankInput": false,
+      "finalLoss": 0.000728522,
+      "switchCount": 0,
+      "switchObservations": 300,
+      "trace": [
+        {
+          "step": 0,
+          "loss": 1.48048,
+          "switches": 0,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.233725,
+          "meanNoObject": 0.766275,
+          "inferenceFiring": 0,
+          "meanL1": 1.36049,
+          "meanGiouLoss": 1.08448,
+          "meanIou": 0.000425217
+        },
+        {
+          "step": 40,
+          "loss": 0.0265345,
+          "switches": 0,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.983306,
+          "meanNoObject": 0.0166943,
+          "inferenceFiring": 5,
+          "meanL1": 1.4667,
+          "meanGiouLoss": 1.09918,
+          "meanIou": 0.000274298
+        },
+        {
+          "step": 80,
+          "loss": 0.00184697,
+          "switches": 0,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.998419,
+          "meanNoObject": 0.00158097,
+          "inferenceFiring": 4,
+          "meanL1": 1.34554,
+          "meanGiouLoss": 1.12745,
+          "meanIou": 0.000136212
+        },
+        {
+          "step": 120,
+          "loss": 0.00140698,
+          "switches": 0,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.998765,
+          "meanNoObject": 0.0012352,
+          "inferenceFiring": 4,
+          "meanL1": 1.33761,
+          "meanGiouLoss": 1.11368,
+          "meanIou": 0.000135678
+        },
+        {
+          "step": 160,
+          "loss": 0.00118856,
+          "switches": 0,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.998939,
+          "meanNoObject": 0.00106084,
+          "inferenceFiring": 4,
+          "meanL1": 1.33883,
+          "meanGiouLoss": 1.11202,
+          "meanIou": 0.000134862
+        },
+        {
+          "step": 200,
+          "loss": 0.00102194,
+          "switches": 0,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.999076,
+          "meanNoObject": 0.000924498,
+          "inferenceFiring": 4,
+          "meanL1": 1.3398,
+          "meanGiouLoss": 1.11145,
+          "meanIou": 0.000134382
+        },
+        {
+          "step": 240,
+          "loss": 0.000883847,
+          "switches": 0,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.999193,
+          "meanNoObject": 0.000807246,
+          "inferenceFiring": 4,
+          "meanL1": 1.33907,
+          "meanGiouLoss": 1.11081,
+          "meanIou": 0.000134382
+        },
+        {
+          "step": 280,
+          "loss": 0.0007743,
+          "switches": 0,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.999288,
+          "meanNoObject": 0.000712451,
+          "inferenceFiring": 4,
+          "meanL1": 1.33895,
+          "meanGiouLoss": 1.1104,
+          "meanIou": 0.000134382
+        },
+        {
+          "step": 299,
+          "loss": 0.000728522,
+          "switches": 0,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.999328,
+          "meanNoObject": 0.000671938,
+          "inferenceFiring": 4,
+          "meanL1": 1.33871,
+          "meanGiouLoss": 1.1101,
+          "meanIou": 0.000134434
+        }
+      ],
+      "scores": {
+        "ap50": 0.0,
+        "precisionAt50": 0.0,
+        "recallAt50": 0.0,
+        "meanMatchedIou": 0.000134653,
+        "smallAp50": 0.0,
+        "decodedBoxes": 1,
+        "decodedClassIndexes": [
+          8
+        ],
+        "assignmentCoverage": 1.0,
+        "perClass": {
+          "cone": {
+            "groundTruth": 4,
+            "ap50": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          }
+        }
+      },
+      "probe": {
+        "blankVersusReal": 0.0124178,
+        "flipRestoredVersusReal": 0.0162682,
+        "flipRawVersusReal": 0.00100373,
+        "queryIdentityVersusReal": 0.0283732
+      }
+    },
+    {
+      "name": "fixed-joint",
+      "seed": 4101,
+      "assignment": "fixed",
+      "parts": "box-class-background",
+      "freezeEncoder": false,
+      "blankInput": false,
+      "finalLoss": 2.0843,
+      "switchCount": 0,
+      "switchObservations": 300,
+      "trace": [
+        {
+          "step": 0,
+          "loss": 10.4519,
+          "switches": 0,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.233725,
+          "meanNoObject": 0.766275,
+          "inferenceFiring": 0,
+          "meanL1": 1.36049,
+          "meanGiouLoss": 1.08448,
+          "meanIou": 0.000425217
+        },
+        {
+          "step": 40,
+          "loss": 3.72097,
+          "switches": 0,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.872386,
+          "meanNoObject": 0.127614,
+          "inferenceFiring": 64,
+          "meanL1": 0.240073,
+          "meanGiouLoss": 1.0907,
+          "meanIou": 0.0153633
+        },
+        {
+          "step": 80,
+          "loss": 2.85362,
+          "switches": 0,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.863889,
+          "meanNoObject": 0.136111,
+          "inferenceFiring": 64,
+          "meanL1": 0.0765319,
+          "meanGiouLoss": 1.06636,
+          "meanIou": 0.0845844
+        },
+        {
+          "step": 120,
+          "loss": 2.21138,
+          "switches": 0,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.870548,
+          "meanNoObject": 0.129452,
+          "inferenceFiring": 64,
+          "meanL1": 0.040255,
+          "meanGiouLoss": 0.84058,
+          "meanIou": 0.199876
+        },
+        {
+          "step": 160,
+          "loss": 2.18111,
+          "switches": 0,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.87507,
+          "meanNoObject": 0.12493,
+          "inferenceFiring": 64,
+          "meanL1": 0.0321296,
+          "meanGiouLoss": 0.849794,
+          "meanIou": 0.176952
+        },
+        {
+          "step": 200,
+          "loss": 2.30644,
+          "switches": 0,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.893977,
+          "meanNoObject": 0.106023,
+          "inferenceFiring": 64,
+          "meanL1": 0.035254,
+          "meanGiouLoss": 0.909034,
+          "meanIou": 0.205213
+        },
+        {
+          "step": 240,
+          "loss": 1.67554,
+          "switches": 0,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.875256,
+          "meanNoObject": 0.124744,
+          "inferenceFiring": 64,
+          "meanL1": 0.0195962,
+          "meanGiouLoss": 0.632875,
+          "meanIou": 0.393177
+        },
+        {
+          "step": 280,
+          "loss": 1.33921,
+          "switches": 0,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.876763,
+          "meanNoObject": 0.123237,
+          "inferenceFiring": 64,
+          "meanL1": 0.0122295,
+          "meanGiouLoss": 0.485245,
+          "meanIou": 0.523056
+        },
+        {
+          "step": 299,
+          "loss": 2.0843,
+          "switches": 0,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.873087,
+          "meanNoObject": 0.126913,
+          "inferenceFiring": 64,
+          "meanL1": 0.0170631,
+          "meanGiouLoss": 0.845905,
+          "meanIou": 0.262305
+        }
+      ],
+      "scores": {
+        "ap50": 0.356436,
+        "precisionAt50": 0.08,
+        "recallAt50": 0.5,
+        "meanMatchedIou": 0.354206,
+        "smallAp50": 0.356436,
+        "decodedBoxes": 26,
+        "decodedClassIndexes": [
+          8
+        ],
+        "assignmentCoverage": 1.0,
+        "perClass": {
+          "cone": {
+            "groundTruth": 4,
+            "ap50": 0.356436,
+            "precisionAt50": 0.08,
+            "recallAt50": 0.5
+          }
+        }
+      },
+      "probe": {
+        "blankVersusReal": 0.00170948,
+        "flipRestoredVersusReal": 0.157631,
+        "flipRawVersusReal": 6.98128e-05,
+        "queryIdentityVersusReal": 0.106857
+      }
+    }
+  ],
+  "frozenEncoder": {
+    "name": "frozen-encoder",
+    "seed": 4101,
+    "assignment": "hungarian",
+    "parts": "all",
+    "freezeEncoder": true,
+    "blankInput": false,
+    "finalLoss": 2.67418,
+    "switchCount": 53,
+    "switchObservations": 300,
+    "trace": [
+      {
+        "step": 0,
+        "loss": 10.3739,
+        "switches": 0,
+        "classAccuracy": 1.0,
+        "meanTrainClassProb": 0.242496,
+        "meanNoObject": 0.757504,
+        "inferenceFiring": 0,
+        "meanL1": 1.35274,
+        "meanGiouLoss": 1.08344,
+        "meanIou": 0.000427449
+      },
+      {
+        "step": 40,
+        "loss": 3.73151,
+        "switches": 36,
+        "classAccuracy": 1.0,
+        "meanTrainClassProb": 0.871716,
+        "meanNoObject": 0.128284,
+        "inferenceFiring": 64,
+        "meanL1": 0.246156,
+        "meanGiouLoss": 1.08024,
+        "meanIou": 0.0146311
+      },
+      {
+        "step": 80,
+        "loss": 2.43592,
+        "switches": 39,
+        "classAccuracy": 1.0,
+        "meanTrainClassProb": 0.869345,
+        "meanNoObject": 0.130655,
+        "inferenceFiring": 64,
+        "meanL1": 0.0684431,
+        "meanGiouLoss": 0.882719,
+        "meanIou": 0.117458
+      },
+      {
+        "step": 120,
+        "loss": 2.28956,
+        "switches": 39,
+        "classAccuracy": 1.0,
+        "meanTrainClassProb": 0.874565,
+        "meanNoObject": 0.125435,
+        "inferenceFiring": 64,
+        "meanL1": 0.0441802,
+        "meanGiouLoss": 0.877347,
+        "meanIou": 0.179181
+      },
+      {
+        "step": 160,
+        "loss": 1.91723,
+        "switches": 39,
+        "classAccuracy": 1.0,
+        "meanTrainClassProb": 0.879656,
+        "meanNoObject": 0.120344,
+        "inferenceFiring": 64,
+        "meanL1": 0.0298799,
+        "meanGiouLoss": 0.732251,
+        "meanIou": 0.269025
+      },
+      {
+        "step": 200,
+        "loss": 1.71362,
+        "switches": 39,
+        "classAccuracy": 1.0,
+        "meanTrainClassProb": 0.881825,
+        "meanNoObject": 0.118175,
+        "inferenceFiring": 64,
+        "meanL1": 0.0231896,
+        "meanGiouLoss": 0.651862,
+        "meanIou": 0.35766
+      },
+      {
+        "step": 240,
+        "loss": 1.48994,
+        "switches": 41,
+        "classAccuracy": 1.0,
+        "meanTrainClassProb": 0.880453,
+        "meanNoObject": 0.119547,
+        "inferenceFiring": 64,
+        "meanL1": 0.0161069,
+        "meanGiouLoss": 0.562258,
+        "meanIou": 0.455542
+      },
+      {
+        "step": 280,
+        "loss": 2.1918,
+        "switches": 43,
+        "classAccuracy": 1.0,
+        "meanTrainClassProb": 0.861407,
+        "meanNoObject": 0.138593,
+        "inferenceFiring": 64,
+        "meanL1": 0.0255198,
+        "meanGiouLoss": 0.880666,
+        "meanIou": 0.245461
+      },
+      {
+        "step": 299,
+        "loss": 2.67418,
+        "switches": 53,
+        "classAccuracy": 1.0,
+        "meanTrainClassProb": 0.879184,
+        "meanNoObject": 0.120816,
+        "inferenceFiring": 64,
+        "meanL1": 0.0284942,
+        "meanGiouLoss": 1.11202,
+        "meanIou": 0.0892429
+      }
+    ],
+    "scores": {
+      "ap50": 0.0,
+      "precisionAt50": 0.0,
+      "recallAt50": 0.0,
+      "meanMatchedIou": 0.0614497,
+      "smallAp50": 0.0,
+      "decodedBoxes": 23,
+      "decodedClassIndexes": [
+        8
+      ],
+      "assignmentCoverage": 1.0,
+      "perClass": {
+        "cone": {
+          "groundTruth": 4,
+          "ap50": 0.0,
+          "precisionAt50": 0.0,
+          "recallAt50": 0.0
+        }
+      }
+    },
+    "probe": {
+      "blankVersusReal": 0.00217406,
+      "flipRestoredVersusReal": 0.142923,
+      "flipRawVersusReal": 2.86377e-05,
+      "queryIdentityVersusReal": 0.051614
+    }
+  },
+  "matchedBackground": [
+    {
+      "seed": 4101,
+      "backgroundNorm": "matched",
+      "finalLoss": 1.16626,
+      "switchCount": 26,
+      "trace": [
+        {
+          "step": 0,
+          "loss": 10.7436,
+          "switches": 0,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.242496,
+          "meanNoObject": 0.757504,
+          "inferenceFiring": 0,
+          "meanL1": 1.35274,
+          "meanGiouLoss": 1.08344,
+          "meanIou": 0.000427449
+        },
+        {
+          "step": 40,
+          "loss": 3.81268,
+          "switches": 26,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.76158,
+          "meanNoObject": 0.23842,
+          "inferenceFiring": 4,
+          "meanL1": 0.24815,
+          "meanGiouLoss": 1.06777,
+          "meanIou": 0.0134186
+        },
+        {
+          "step": 80,
+          "loss": 2.35723,
+          "switches": 26,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.924946,
+          "meanNoObject": 0.0750537,
+          "inferenceFiring": 4,
+          "meanL1": 0.0879297,
+          "meanGiouLoss": 0.917656,
+          "meanIou": 0.0823438
+        },
+        {
+          "step": 120,
+          "loss": 2.05727,
+          "switches": 26,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.939495,
+          "meanNoObject": 0.0605053,
+          "inferenceFiring": 4,
+          "meanL1": 0.0527737,
+          "meanGiouLoss": 0.86205,
+          "meanIou": 0.146414
+        },
+        {
+          "step": 160,
+          "loss": 1.87665,
+          "switches": 26,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.937738,
+          "meanNoObject": 0.0622625,
+          "inferenceFiring": 4,
+          "meanL1": 0.0413329,
+          "meanGiouLoss": 0.799245,
+          "meanIou": 0.200755
+        },
+        {
+          "step": 200,
+          "loss": 1.65301,
+          "switches": 26,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.9385,
+          "meanNoObject": 0.0614997,
+          "inferenceFiring": 4,
+          "meanL1": 0.0274182,
+          "meanGiouLoss": 0.722297,
+          "meanIou": 0.296045
+        },
+        {
+          "step": 240,
+          "loss": 2.42084,
+          "switches": 26,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.958535,
+          "meanNoObject": 0.041465,
+          "inferenceFiring": 4,
+          "meanL1": 0.0338159,
+          "meanGiouLoss": 1.0979,
+          "meanIou": 0.0505216
+        },
+        {
+          "step": 280,
+          "loss": 1.41235,
+          "switches": 26,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.959805,
+          "meanNoObject": 0.040195,
+          "inferenceFiring": 4,
+          "meanL1": 0.0180057,
+          "meanGiouLoss": 0.634941,
+          "meanIou": 0.373528
+        },
+        {
+          "step": 299,
+          "loss": 1.16626,
+          "switches": 26,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.913593,
+          "meanNoObject": 0.0864066,
+          "inferenceFiring": 4,
+          "meanL1": 0.0136402,
+          "meanGiouLoss": 0.499643,
+          "meanIou": 0.513379
+        }
+      ],
+      "scores": {
+        "ap50": 0.381188,
+        "precisionAt50": 0.5,
+        "recallAt50": 0.5,
+        "meanMatchedIou": 0.462354,
+        "smallAp50": 0.381188,
+        "decodedBoxes": 4,
+        "decodedClassIndexes": [
+          8
+        ],
+        "assignmentCoverage": 1.0,
+        "perClass": {
+          "cone": {
+            "groundTruth": 4,
+            "ap50": 0.381188,
+            "precisionAt50": 0.5,
+            "recallAt50": 0.5
+          }
+        },
+        "groundTruth": 4
+      },
+      "counts": {
+        "tp": 2,
+        "fp": 2,
+        "fn": 2
+      },
+      "probe": {
+        "blankVersusReal": 0.00475077,
+        "flipRestoredVersusReal": 0.0468873,
+        "flipRawVersusReal": 0.00063077,
+        "queryIdentityVersusReal": 0.0787321
+      },
+      "audit": {
+        "queries": 64,
+        "eligible": 4,
+        "positive": 4,
+        "verifiedBackground": 60,
+        "ignoredRegion": 0,
+        "matchedAlsoBackground": 0,
+        "positiveInsideIgnore": 1,
+        "inferenceFiring": 4,
+        "trainingDistributionFiring": 4,
+        "firingOutsideBackground": 4,
+        "backgroundFiringInference": 0,
+        "backgroundFiringTrainingDistribution": 0,
+        "ignoredFiringInference": 0,
+        "decodedBoxes": 4,
+        "decodedClasses": [
+          8
+        ],
+        "unsupportedDecoded": [],
+        "meanInferenceNoObject": {
+          "positive": 0.0388685,
+          "background": 0.6622,
+          "ignored": null
+        },
+        "meanTrainingNoObject": {
+          "positive": 0.087109,
+          "background": 0.994925,
+          "ignored": null
+        },
+        "classBias": {
+          "supervisedMean": -1.99158,
+          "unsupervisedMean": -2.0,
+          "noObject": -0.00841898
+        },
+        "logitGradientNorm": {
+          "positiveMean": 0.0307977,
+          "backgroundMean": 1.19611e-05,
+          "positiveOverBackground": 2574.83
+        },
+        "positiveNll": 0.0919438,
+        "backgroundNll": 0.00509017,
+        "assignment": [
+          1,
+          6,
+          62,
+          56
+        ],
+        "classAccuracy": 1.0,
+        "meanTrainClassProb": 0.912891,
+        "meanNoObject": 0.087109,
+        "matched": 4,
+        "meanL1": 0.0127677,
+        "meanGiouLoss": 0.552265,
+        "meanIou": 0.462354
+      },
+      "split": "one-image"
+    },
+    {
+      "seed": 4102,
+      "backgroundNorm": "matched",
+      "finalLoss": 1.6821,
+      "switchCount": 16,
+      "trace": [
+        {
+          "step": 0,
+          "loss": 12.0386,
+          "switches": 0,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.0923974,
+          "meanNoObject": 0.907603,
+          "inferenceFiring": 0,
+          "meanL1": 1.48043,
+          "meanGiouLoss": 1.06041,
+          "meanIou": 0.000339118
+        },
+        {
+          "step": 40,
+          "loss": 3.14735,
+          "switches": 16,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.842071,
+          "meanNoObject": 0.157929,
+          "inferenceFiring": 4,
+          "meanL1": 0.202891,
+          "meanGiouLoss": 0.973279,
+          "meanIou": 0.0267213
+        },
+        {
+          "step": 80,
+          "loss": 2.27444,
+          "switches": 16,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.908476,
+          "meanNoObject": 0.0915243,
+          "inferenceFiring": 4,
+          "meanL1": 0.0740121,
+          "meanGiouLoss": 0.901198,
+          "meanIou": 0.0988026
+        },
+        {
+          "step": 120,
+          "loss": 1.9708,
+          "switches": 16,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.91741,
+          "meanNoObject": 0.0825904,
+          "inferenceFiring": 4,
+          "meanL1": 0.0433501,
+          "meanGiouLoss": 0.831236,
+          "meanIou": 0.1765
+        },
+        {
+          "step": 160,
+          "loss": 1.97755,
+          "switches": 16,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.925203,
+          "meanNoObject": 0.0747967,
+          "inferenceFiring": 4,
+          "meanL1": 0.0376357,
+          "meanGiouLoss": 0.853091,
+          "meanIou": 0.179291
+        },
+        {
+          "step": 200,
+          "loss": 1.97561,
+          "switches": 16,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.927446,
+          "meanNoObject": 0.0725537,
+          "inferenceFiring": 4,
+          "meanL1": 0.0320733,
+          "meanGiouLoss": 0.866663,
+          "meanIou": 0.213799
+        },
+        {
+          "step": 240,
+          "loss": 1.64946,
+          "switches": 16,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.953859,
+          "meanNoObject": 0.0461411,
+          "inferenceFiring": 4,
+          "meanL1": 0.0220194,
+          "meanGiouLoss": 0.741173,
+          "meanIou": 0.319964
+        },
+        {
+          "step": 280,
+          "loss": 1.63932,
+          "switches": 16,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.960887,
+          "meanNoObject": 0.0391132,
+          "inferenceFiring": 4,
+          "meanL1": 0.0242303,
+          "meanGiouLoss": 0.73488,
+          "meanIou": 0.326399
+        },
+        {
+          "step": 299,
+          "loss": 1.6821,
+          "switches": 16,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.963923,
+          "meanNoObject": 0.036077,
+          "inferenceFiring": 4,
+          "meanL1": 0.0237904,
+          "meanGiouLoss": 0.758453,
+          "meanIou": 0.309881
+        }
+      ],
+      "scores": {
+        "ap50": 0.0643564,
+        "precisionAt50": 0.25,
+        "recallAt50": 0.25,
+        "meanMatchedIou": 0.428207,
+        "smallAp50": 0.0643564,
+        "decodedBoxes": 4,
+        "decodedClassIndexes": [
+          8
+        ],
+        "assignmentCoverage": 1.0,
+        "perClass": {
+          "cone": {
+            "groundTruth": 4,
+            "ap50": 0.0643564,
+            "precisionAt50": 0.25,
+            "recallAt50": 0.25
+          }
+        },
+        "groundTruth": 4
+      },
+      "counts": {
+        "tp": 1,
+        "fp": 3,
+        "fn": 3
+      },
+      "probe": {
+        "blankVersusReal": 0.00396481,
+        "flipRestoredVersusReal": 0.0568608,
+        "flipRawVersusReal": 0.001165,
+        "queryIdentityVersusReal": 0.26435
+      },
+      "audit": {
+        "queries": 64,
+        "eligible": 4,
+        "positive": 4,
+        "verifiedBackground": 60,
+        "ignoredRegion": 0,
+        "matchedAlsoBackground": 0,
+        "positiveInsideIgnore": 1,
+        "inferenceFiring": 4,
+        "trainingDistributionFiring": 4,
+        "firingOutsideBackground": 4,
+        "backgroundFiringInference": 0,
+        "backgroundFiringTrainingDistribution": 0,
+        "ignoredFiringInference": 0,
+        "decodedBoxes": 4,
+        "decodedClasses": [
+          8
+        ],
+        "unsupportedDecoded": [],
+        "meanInferenceNoObject": {
+          "positive": 0.0150122,
+          "background": 0.627193,
+          "ignored": null
+        },
+        "meanTrainingNoObject": {
+          "positive": 0.0354605,
+          "background": 0.993854,
+          "ignored": null
+        },
+        "classBias": {
+          "supervisedMean": -1.99332,
+          "unsupervisedMean": -2.0,
+          "noObject": -0.00667858
+        },
+        "logitGradientNorm": {
+          "positiveMean": 0.0125372,
+          "backgroundMean": 1.4487e-05,
+          "positiveOverBackground": 865.41
+        },
+        "positiveNll": 0.0362608,
+        "backgroundNll": 0.00617239,
+        "assignment": [
+          23,
+          20,
+          48,
+          2
+        ],
+        "classAccuracy": 1.0,
+        "meanTrainClassProb": 0.964539,
+        "meanNoObject": 0.0354605,
+        "matched": 4,
+        "meanL1": 0.0166588,
+        "meanGiouLoss": 0.575944,
+        "meanIou": 0.428207
+      },
+      "split": "one-image"
+    },
+    {
+      "seed": 4103,
+      "backgroundNorm": "matched",
+      "finalLoss": 1.87829,
+      "switchCount": 27,
+      "trace": [
+        {
+          "step": 0,
+          "loss": 11.7809,
+          "switches": 0,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.159599,
+          "meanNoObject": 0.840401,
+          "inferenceFiring": 0,
+          "meanL1": 1.49459,
+          "meanGiouLoss": 1.11345,
+          "meanIou": 0.000107301
+        },
+        {
+          "step": 40,
+          "loss": 3.36276,
+          "switches": 27,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.909956,
+          "meanNoObject": 0.0900443,
+          "inferenceFiring": 4,
+          "meanL1": 0.230775,
+          "meanGiouLoss": 1.04936,
+          "meanIou": 0.0165205
+        },
+        {
+          "step": 80,
+          "loss": 2.4163,
+          "switches": 27,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.922532,
+          "meanNoObject": 0.0774684,
+          "inferenceFiring": 4,
+          "meanL1": 0.0964598,
+          "meanGiouLoss": 0.926466,
+          "meanIou": 0.081345
+        },
+        {
+          "step": 120,
+          "loss": 2.20689,
+          "switches": 27,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.927903,
+          "meanNoObject": 0.0720965,
+          "inferenceFiring": 4,
+          "meanL1": 0.057745,
+          "meanGiouLoss": 0.921637,
+          "meanIou": 0.137547
+        },
+        {
+          "step": 160,
+          "loss": 2.00676,
+          "switches": 27,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.942256,
+          "meanNoObject": 0.0577441,
+          "inferenceFiring": 4,
+          "meanL1": 0.0480094,
+          "meanGiouLoss": 0.853321,
+          "meanIou": 0.162679
+        },
+        {
+          "step": 200,
+          "loss": 1.95975,
+          "switches": 27,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.945672,
+          "meanNoObject": 0.0543277,
+          "inferenceFiring": 4,
+          "meanL1": 0.0391387,
+          "meanGiouLoss": 0.852605,
+          "meanIou": 0.197076
+        },
+        {
+          "step": 240,
+          "loss": 1.69932,
+          "switches": 27,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.942267,
+          "meanNoObject": 0.057733,
+          "inferenceFiring": 4,
+          "meanL1": 0.0287713,
+          "meanGiouLoss": 0.745318,
+          "meanIou": 0.261426
+        },
+        {
+          "step": 280,
+          "loss": 1.88506,
+          "switches": 27,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.929303,
+          "meanNoObject": 0.0706973,
+          "inferenceFiring": 4,
+          "meanL1": 0.0282118,
+          "meanGiouLoss": 0.834892,
+          "meanIou": 0.252933
+        },
+        {
+          "step": 299,
+          "loss": 1.87829,
+          "switches": 27,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.944692,
+          "meanNoObject": 0.0553076,
+          "inferenceFiring": 4,
+          "meanL1": 0.0230238,
+          "meanGiouLoss": 0.84855,
+          "meanIou": 0.207114
+        }
+      ],
+      "scores": {
+        "ap50": 0.0,
+        "precisionAt50": 0.0,
+        "recallAt50": 0.0,
+        "meanMatchedIou": 0.0735888,
+        "smallAp50": 0.0,
+        "decodedBoxes": 4,
+        "decodedClassIndexes": [
+          8
+        ],
+        "assignmentCoverage": 1.0,
+        "perClass": {
+          "cone": {
+            "groundTruth": 4,
+            "ap50": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          }
+        },
+        "groundTruth": 4
+      },
+      "counts": {
+        "tp": 0,
+        "fp": 3,
+        "fn": 4
+      },
+      "probe": {
+        "blankVersusReal": 0.00996582,
+        "flipRestoredVersusReal": 0.142523,
+        "flipRawVersusReal": 0.000434105,
+        "queryIdentityVersusReal": 0.119869
+      },
+      "audit": {
+        "queries": 64,
+        "eligible": 4,
+        "positive": 4,
+        "verifiedBackground": 17,
+        "ignoredRegion": 43,
+        "matchedAlsoBackground": 0,
+        "positiveInsideIgnore": 1,
+        "inferenceFiring": 4,
+        "trainingDistributionFiring": 4,
+        "firingOutsideBackground": 4,
+        "backgroundFiringInference": 0,
+        "backgroundFiringTrainingDistribution": 0,
+        "ignoredFiringInference": 0,
+        "decodedBoxes": 4,
+        "decodedClasses": [
+          8
+        ],
+        "unsupportedDecoded": [],
+        "meanInferenceNoObject": {
+          "positive": 0.0293496,
+          "background": 0.59871,
+          "ignored": 0.636922
+        },
+        "meanTrainingNoObject": {
+          "positive": 0.054921,
+          "background": 0.978572,
+          "ignored": 0.984709
+        },
+        "classBias": {
+          "supervisedMean": -1.99222,
+          "unsupervisedMean": -2.0,
+          "noObject": -0.00777825
+        },
+        "logitGradientNorm": {
+          "positiveMean": 0.0194175,
+          "backgroundMean": 0.000178255,
+          "positiveOverBackground": 108.931
+        },
+        "positiveNll": 0.056557,
+        "backgroundNll": 0.0216792,
+        "assignment": [
+          54,
+          32,
+          63,
+          9
+        ],
+        "classAccuracy": 1.0,
+        "meanTrainClassProb": 0.945079,
+        "meanNoObject": 0.054921,
+        "matched": 4,
+        "meanL1": 0.0230458,
+        "meanGiouLoss": 0.887771,
+        "meanIou": 0.168588
+      },
+      "split": "one-image"
+    },
+    {
+      "seed": 4101,
+      "backgroundNorm": "matched",
+      "finalLoss": 2.74248,
+      "switchCount": 570,
+      "trace": [
+        {
+          "step": 0,
+          "loss": 11.011,
+          "switches": 0,
+          "classAccuracy": 0.25,
+          "meanTrainClassProb": 0.121897,
+          "meanNoObject": 0.42218,
+          "inferenceFiring": 0,
+          "meanL1": 1.2044,
+          "meanGiouLoss": 0.997128,
+          "meanIou": 0.0363197
+        },
+        {
+          "step": 40,
+          "loss": 5.94574,
+          "switches": 115,
+          "classAccuracy": 0.8125,
+          "meanTrainClassProb": 0.281434,
+          "meanNoObject": 0.29239,
+          "inferenceFiring": 8,
+          "meanL1": 0.340465,
+          "meanGiouLoss": 1.04214,
+          "meanIou": 0.0392058
+        },
+        {
+          "step": 80,
+          "loss": 3.83801,
+          "switches": 258,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.537793,
+          "meanNoObject": 0.191815,
+          "inferenceFiring": 25,
+          "meanL1": 0.196797,
+          "meanGiouLoss": 1.00978,
+          "meanIou": 0.11704
+        },
+        {
+          "step": 120,
+          "loss": 3.16494,
+          "switches": 336,
+          "classAccuracy": 0.875,
+          "meanTrainClassProb": 0.627655,
+          "meanNoObject": 0.139644,
+          "inferenceFiring": 22,
+          "meanL1": 0.164649,
+          "meanGiouLoss": 1.00223,
+          "meanIou": 0.116765
+        },
+        {
+          "step": 160,
+          "loss": 3.16294,
+          "switches": 388,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.706889,
+          "meanNoObject": 0.100112,
+          "inferenceFiring": 27,
+          "meanL1": 0.148805,
+          "meanGiouLoss": 1.0043,
+          "meanIou": 0.137802
+        },
+        {
+          "step": 200,
+          "loss": 2.751,
+          "switches": 438,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.697361,
+          "meanNoObject": 0.103237,
+          "inferenceFiring": 26,
+          "meanL1": 0.126476,
+          "meanGiouLoss": 0.902492,
+          "meanIou": 0.195365
+        },
+        {
+          "step": 240,
+          "loss": 2.56514,
+          "switches": 504,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.70709,
+          "meanNoObject": 0.0906137,
+          "inferenceFiring": 26,
+          "meanL1": 0.113492,
+          "meanGiouLoss": 0.872171,
+          "meanIou": 0.220249
+        },
+        {
+          "step": 280,
+          "loss": 2.53688,
+          "switches": 524,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.735324,
+          "meanNoObject": 0.103644,
+          "inferenceFiring": 27,
+          "meanL1": 0.101901,
+          "meanGiouLoss": 0.887323,
+          "meanIou": 0.220728
+        },
+        {
+          "step": 299,
+          "loss": 2.74248,
+          "switches": 570,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.777583,
+          "meanNoObject": 0.0637806,
+          "inferenceFiring": 27,
+          "meanL1": 0.118693,
+          "meanGiouLoss": 0.993798,
+          "meanIou": 0.13823
+        }
+      ],
+      "scores": {
+        "ap50": 0.0514574,
+        "precisionAt50": 0.0972222,
+        "recallAt50": 0.137255,
+        "meanMatchedIou": 0.221979,
+        "smallAp50": 0.00982483,
+        "decodedBoxes": 79,
+        "decodedClassIndexes": [
+          0,
+          1,
+          6,
+          7,
+          8
+        ],
+        "assignmentCoverage": 1.0,
+        "perClass": {
+          "aircraft": {
+            "groundTruth": 22,
+            "ap50": 0.128574,
+            "precisionAt50": 0.208333,
+            "recallAt50": 0.227273
+          },
+          "tug": {
+            "groundTruth": 3,
+            "ap50": 0.0841584,
+            "precisionAt50": 0.25,
+            "recallAt50": 0.333333
+          },
+          "worker": {
+            "groundTruth": 12,
+            "ap50": 0.0445545,
+            "precisionAt50": 0.05,
+            "recallAt50": 0.0833333
+          },
+          "safety-vest": {
+            "groundTruth": 10,
+            "ap50": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "cone": {
+            "groundTruth": 4,
+            "ap50": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          }
+        },
+        "groundTruth": 51
+      },
+      "counts": {
+        "tp": 7,
+        "fp": 65,
+        "fn": 44
+      },
+      "probe": {
+        "blankVersusReal": 0.0247822,
+        "flipRestoredVersusReal": 0.163295,
+        "flipRawVersusReal": 0.0237766,
+        "queryIdentityVersusReal": 0.200675
+      },
+      "audit": {
+        "queries": 64,
+        "eligible": 16,
+        "positive": 16,
+        "verifiedBackground": 41,
+        "ignoredRegion": 7,
+        "matchedAlsoBackground": 0,
+        "positiveInsideIgnore": 0,
+        "inferenceFiring": 27,
+        "trainingDistributionFiring": 27,
+        "firingOutsideBackground": 21,
+        "backgroundFiringInference": 6,
+        "backgroundFiringTrainingDistribution": 6,
+        "ignoredFiringInference": 5,
+        "decodedBoxes": 26,
+        "decodedClasses": [
+          0,
+          6,
+          7,
+          8
+        ],
+        "unsupportedDecoded": [],
+        "meanInferenceNoObject": {
+          "positive": 0.040584,
+          "background": 0.69572,
+          "ignored": 0.224211
+        },
+        "meanTrainingNoObject": {
+          "positive": 0.0671615,
+          "background": 0.788728,
+          "ignored": 0.323973
+        },
+        "classBias": {
+          "supervisedMean": -1.99994,
+          "unsupervisedMean": -2.0,
+          "noObject": -0.00524588
+        },
+        "logitGradientNorm": {
+          "positiveMean": 0.0168579,
+          "backgroundMean": 0.000646043,
+          "positiveOverBackground": 26.094
+        },
+        "positiveNll": 0.288311,
+        "backgroundNll": 0.512481,
+        "assignment": [
+          34,
+          13,
+          62,
+          3,
+          8,
+          14,
+          29,
+          57,
+          17,
+          2,
+          37,
+          38,
+          20,
+          54,
+          9,
+          56
+        ],
+        "classAccuracy": 1.0,
+        "meanTrainClassProb": 0.764277,
+        "meanNoObject": 0.0671615,
+        "matched": 16,
+        "meanL1": 0.118571,
+        "meanGiouLoss": 0.969085,
+        "meanIou": 0.164977
+      },
+      "split": "four-image"
+    },
+    {
+      "seed": 4102,
+      "backgroundNorm": "matched",
+      "finalLoss": 2.49494,
+      "switchCount": 627,
+      "trace": [
+        {
+          "step": 0,
+          "loss": 11.6187,
+          "switches": 0,
+          "classAccuracy": 0.3125,
+          "meanTrainClassProb": 0.0625028,
+          "meanNoObject": 0.703871,
+          "inferenceFiring": 0,
+          "meanL1": 1.31207,
+          "meanGiouLoss": 0.99022,
+          "meanIou": 0.0359901
+        },
+        {
+          "step": 40,
+          "loss": 5.7588,
+          "switches": 175,
+          "classAccuracy": 0.5,
+          "meanTrainClassProb": 0.294033,
+          "meanNoObject": 0.332951,
+          "inferenceFiring": 23,
+          "meanL1": 0.303472,
+          "meanGiouLoss": 0.995675,
+          "meanIou": 0.0415815
+        },
+        {
+          "step": 80,
+          "loss": 4.00217,
+          "switches": 288,
+          "classAccuracy": 0.6875,
+          "meanTrainClassProb": 0.413905,
+          "meanNoObject": 0.229282,
+          "inferenceFiring": 30,
+          "meanL1": 0.194115,
+          "meanGiouLoss": 0.939063,
+          "meanIou": 0.102796
+        },
+        {
+          "step": 120,
+          "loss": 3.44384,
+          "switches": 333,
+          "classAccuracy": 0.75,
+          "meanTrainClassProb": 0.455073,
+          "meanNoObject": 0.229514,
+          "inferenceFiring": 34,
+          "meanL1": 0.132263,
+          "meanGiouLoss": 1.00246,
+          "meanIou": 0.0960462
+        },
+        {
+          "step": 160,
+          "loss": 2.92833,
+          "switches": 364,
+          "classAccuracy": 0.8125,
+          "meanTrainClassProb": 0.509609,
+          "meanNoObject": 0.197677,
+          "inferenceFiring": 33,
+          "meanL1": 0.0984496,
+          "meanGiouLoss": 0.798477,
+          "meanIou": 0.224896
+        },
+        {
+          "step": 200,
+          "loss": 2.99468,
+          "switches": 445,
+          "classAccuracy": 0.875,
+          "meanTrainClassProb": 0.551951,
+          "meanNoObject": 0.157719,
+          "inferenceFiring": 40,
+          "meanL1": 0.0988998,
+          "meanGiouLoss": 0.882134,
+          "meanIou": 0.194986
+        },
+        {
+          "step": 240,
+          "loss": 2.8857,
+          "switches": 530,
+          "classAccuracy": 0.875,
+          "meanTrainClassProb": 0.580188,
+          "meanNoObject": 0.181412,
+          "inferenceFiring": 33,
+          "meanL1": 0.0814545,
+          "meanGiouLoss": 0.801423,
+          "meanIou": 0.238315
+        },
+        {
+          "step": 280,
+          "loss": 2.60188,
+          "switches": 598,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.63467,
+          "meanNoObject": 0.131051,
+          "inferenceFiring": 43,
+          "meanL1": 0.0729264,
+          "meanGiouLoss": 0.764613,
+          "meanIou": 0.286937
+        },
+        {
+          "step": 299,
+          "loss": 2.49494,
+          "switches": 627,
+          "classAccuracy": 1.0,
+          "meanTrainClassProb": 0.614791,
+          "meanNoObject": 0.151075,
+          "inferenceFiring": 39,
+          "meanL1": 0.0654404,
+          "meanGiouLoss": 0.779325,
+          "meanIou": 0.267995
+        }
+      ],
+      "scores": {
+        "ap50": 0.258084,
+        "precisionAt50": 0.137931,
+        "recallAt50": 0.235294,
+        "meanMatchedIou": 0.295907,
+        "smallAp50": 0.222189,
+        "decodedBoxes": 110,
+        "decodedClassIndexes": [
+          0,
+          1,
+          6,
+          7,
+          8
+        ],
+        "assignmentCoverage": 1.0,
+        "perClass": {
+          "aircraft": {
+            "groundTruth": 22,
+            "ap50": 0.252299,
+            "precisionAt50": 0.212121,
+            "recallAt50": 0.318182
+          },
+          "tug": {
+            "groundTruth": 3,
+            "ap50": 1.0,
+            "precisionAt50": 0.75,
+            "recallAt50": 1.0
+          },
+          "worker": {
+            "groundTruth": 12,
+            "ap50": 0.0381188,
+            "precisionAt50": 0.0769231,
+            "recallAt50": 0.166667
+          },
+          "safety-vest": {
+            "groundTruth": 10,
+            "ap50": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "cone": {
+            "groundTruth": 4,
+            "ap50": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          }
+        },
+        "groundTruth": 51
+      },
+      "counts": {
+        "tp": 12,
+        "fp": 75,
+        "fn": 39
+      },
+      "probe": {
+        "blankVersusReal": 0.0767232,
+        "flipRestoredVersusReal": 0.130942,
+        "flipRawVersusReal": 0.00370894,
+        "queryIdentityVersusReal": 0.344766
+      },
+      "audit": {
+        "queries": 64,
+        "eligible": 16,
+        "positive": 16,
+        "verifiedBackground": 35,
+        "ignoredRegion": 13,
+        "matchedAlsoBackground": 0,
+        "positiveInsideIgnore": 1,
+        "inferenceFiring": 39,
+        "trainingDistributionFiring": 39,
+        "firingOutsideBackground": 23,
+        "backgroundFiringInference": 16,
+        "backgroundFiringTrainingDistribution": 16,
+        "ignoredFiringInference": 7,
+        "decodedBoxes": 38,
+        "decodedClasses": [
+          0,
+          6,
+          7,
+          8
+        ],
+        "unsupportedDecoded": [],
+        "meanInferenceNoObject": {
+          "positive": 0.0794515,
+          "background": 0.154758,
+          "ignored": 0.166847
+        },
+        "meanTrainingNoObject": {
+          "positive": 0.154865,
+          "background": 0.316397,
+          "ignored": 0.341363
+        },
+        "classBias": {
+          "supervisedMean": -1.99928,
+          "unsupervisedMean": -2.0,
+          "noObject": -0.0046268
+        },
+        "logitGradientNorm": {
+          "positiveMean": 0.0267384,
+          "backgroundMean": 0.00236166,
+          "positiveOverBackground": 11.3219
+        },
+        "positiveNll": 0.504783,
+        "backgroundNll": 1.38702,
+        "assignment": [
+          45,
+          51,
+          4,
+          23,
+          36,
+          2,
+          11,
+          19,
+          15,
+          17,
+          21,
+          13,
+          0,
+          61,
+          56,
+          39
+        ],
+        "classAccuracy": 1.0,
+        "meanTrainClassProb": 0.627479,
+        "meanNoObject": 0.154865,
+        "matched": 16,
+        "meanL1": 0.0616917,
+        "meanGiouLoss": 0.717375,
+        "meanIou": 0.31109
+      },
+      "split": "four-image"
+    },
+    {
+      "seed": 4103,
+      "backgroundNorm": "matched",
+      "finalLoss": 2.4422,
+      "switchCount": 716,
+      "trace": [
+        {
+          "step": 0,
+          "loss": 11.2502,
+          "switches": 0,
+          "classAccuracy": 0.0625,
+          "meanTrainClassProb": 0.0867899,
+          "meanNoObject": 0.538257,
+          "inferenceFiring": 0,
+          "meanL1": 1.31694,
+          "meanGiouLoss": 1.01186,
+          "meanIou": 0.0326445
+        },
+        {
+          "step": 40,
+          "loss": 5.79297,
+          "switches": 242,
+          "classAccuracy": 0.5,
+          "meanTrainClassProb": 0.296488,
+          "meanNoObject": 0.250136,
+          "inferenceFiring": 32,
+          "meanL1": 0.307394,
+          "meanGiouLoss": 0.986316,
+          "meanIou": 0.0597204
+        },
+        {
+          "step": 80,
+          "loss": 3.81942,
+          "switches": 361,
+          "classAccuracy": 0.625,
+          "meanTrainClassProb": 0.347461,
+          "meanNoObject": 0.201327,
+          "inferenceFiring": 28,
+          "meanL1": 0.152572,
+          "meanGiouLoss": 0.899812,
+          "meanIou": 0.132553
+        },
+        {
+          "step": 120,
+          "loss": 3.32352,
+          "switches": 415,
+          "classAccuracy": 0.75,
+          "meanTrainClassProb": 0.433926,
+          "meanNoObject": 0.164555,
+          "inferenceFiring": 34,
+          "meanL1": 0.120179,
+          "meanGiouLoss": 0.844026,
+          "meanIou": 0.179182
+        },
+        {
+          "step": 160,
+          "loss": 3.29751,
+          "switches": 507,
+          "classAccuracy": 0.6875,
+          "meanTrainClassProb": 0.504355,
+          "meanNoObject": 0.153243,
+          "inferenceFiring": 34,
+          "meanL1": 0.122972,
+          "meanGiouLoss": 0.941778,
+          "meanIou": 0.141731
+        },
+        {
+          "step": 200,
+          "loss": 2.75853,
+          "switches": 584,
+          "classAccuracy": 0.8125,
+          "meanTrainClassProb": 0.535294,
+          "meanNoObject": 0.162268,
+          "inferenceFiring": 34,
+          "meanL1": 0.0772574,
+          "meanGiouLoss": 0.728548,
+          "meanIou": 0.282401
+        },
+        {
+          "step": 240,
+          "loss": 2.74022,
+          "switches": 639,
+          "classAccuracy": 0.8125,
+          "meanTrainClassProb": 0.570133,
+          "meanNoObject": 0.127344,
+          "inferenceFiring": 34,
+          "meanL1": 0.0720726,
+          "meanGiouLoss": 0.750005,
+          "meanIou": 0.276177
+        },
+        {
+          "step": 280,
+          "loss": 2.36854,
+          "switches": 696,
+          "classAccuracy": 0.8125,
+          "meanTrainClassProb": 0.619265,
+          "meanNoObject": 0.107093,
+          "inferenceFiring": 34,
+          "meanL1": 0.0588188,
+          "meanGiouLoss": 0.689307,
+          "meanIou": 0.326841
+        },
+        {
+          "step": 299,
+          "loss": 2.4422,
+          "switches": 716,
+          "classAccuracy": 0.8125,
+          "meanTrainClassProb": 0.602952,
+          "meanNoObject": 0.118167,
+          "inferenceFiring": 34,
+          "meanL1": 0.057036,
+          "meanGiouLoss": 0.689148,
+          "meanIou": 0.343438
+        }
+      ],
+      "scores": {
+        "ap50": 0.125413,
+        "precisionAt50": 0.141026,
+        "recallAt50": 0.215686,
+        "meanMatchedIou": 0.257358,
+        "smallAp50": 0.11868,
+        "decodedBoxes": 89,
+        "decodedClassIndexes": [
+          0,
+          1,
+          6,
+          7,
+          8,
+          17
+        ],
+        "assignmentCoverage": 1.0,
+        "perClass": {
+          "aircraft": {
+            "groundTruth": 22,
+            "ap50": 0.247525,
+            "precisionAt50": 0.296296,
+            "recallAt50": 0.363636
+          },
+          "tug": {
+            "groundTruth": 3,
+            "ap50": 0.336634,
+            "precisionAt50": 1.0,
+            "recallAt50": 0.333333
+          },
+          "worker": {
+            "groundTruth": 12,
+            "ap50": 0.0429043,
+            "precisionAt50": 0.0769231,
+            "recallAt50": 0.166667
+          },
+          "safety-vest": {
+            "groundTruth": 10,
+            "ap50": 0.0,
+            "precisionAt50": 0.0,
+            "recallAt50": 0.0
+          },
+          "cone": {
+            "groundTruth": 4,
+            "ap50": 0.0,
+            "precisionAt50": null,
+            "recallAt50": 0.0
+          }
+        },
+        "groundTruth": 51
+      },
+      "counts": {
+        "tp": 11,
+        "fp": 67,
+        "fn": 40
+      },
+      "probe": {
+        "blankVersusReal": 0.0307638,
+        "flipRestoredVersusReal": 0.149044,
+        "flipRawVersusReal": 0.0149786,
+        "queryIdentityVersusReal": 0.157994
+      },
+      "audit": {
+        "queries": 64,
+        "eligible": 16,
+        "positive": 16,
+        "verifiedBackground": 41,
+        "ignoredRegion": 7,
+        "matchedAlsoBackground": 0,
+        "positiveInsideIgnore": 1,
+        "inferenceFiring": 34,
+        "trainingDistributionFiring": 34,
+        "firingOutsideBackground": 17,
+        "backgroundFiringInference": 17,
+        "backgroundFiringTrainingDistribution": 17,
+        "ignoredFiringInference": 2,
+        "decodedBoxes": 32,
+        "decodedClasses": [
+          0,
+          6,
+          7,
+          8
+        ],
+        "unsupportedDecoded": [],
+        "meanInferenceNoObject": {
+          "positive": 0.0775823,
+          "background": 0.425763,
+          "ignored": 0.490714
+        },
+        "meanTrainingNoObject": {
+          "positive": 0.113996,
+          "background": 0.519336,
+          "ignored": 0.602
+        },
+        "classBias": {
+          "supervisedMean": -1.99972,
+          "unsupervisedMean": -2.0,
+          "noObject": -0.00572515
+        },
+        "logitGradientNorm": {
+          "positiveMean": 0.0286963,
+          "backgroundMean": 0.0014465,
+          "positiveOverBackground": 19.8384
+        },
+        "positiveNll": 0.554182,
+        "backgroundNll": 1.24464,
+        "assignment": [
+          31,
+          15,
+          9,
+          32,
+          49,
+          56,
+          27,
+          39,
+          41,
+          19,
+          11,
+          18,
+          30,
+          2,
+          26,
+          7
+        ],
+        "classAccuracy": 0.8125,
+        "meanTrainClassProb": 0.612508,
+        "meanNoObject": 0.113996,
+        "matched": 16,
+        "meanL1": 0.0600951,
+        "meanGiouLoss": 0.814551,
+        "meanIou": 0.242396
+      },
+      "split": "four-image"
+    }
+  ]
+}

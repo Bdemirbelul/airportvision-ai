@@ -150,6 +150,35 @@ def test_decode_keeps_separated_boxes_and_honors_the_candidate_cap():
     assert limited[0].shape[0] == 1
 
 
+def test_unsupervised_class_prior_is_off_unless_requested():
+    torch.manual_seed(0)
+    device = torch.device("cpu")
+    images = torch.rand(1, 3, 64, 64)
+    sample = _sample(True, False, device)
+    model = AirportVisionNet().to(device)
+    for head in model.detection_heads:
+        torch.nn.init.constant_(head.logits.bias, 0.0)
+    airportvision_loss(model(images), [sample], class_prior=0.0).total.backward()
+    without_prior = float(model.detection_heads[0].logits.bias.grad[1])
+    assert without_prior > 0.0
+    model.zero_grad(set_to_none=True)
+    airportvision_loss(model(images), [sample], class_prior=1.0).total.backward()
+    assert float(model.detection_heads[0].logits.bias.grad[1]) > without_prior
+    assigned = assign_level(
+        8,
+        8,
+        8,
+        sample["boxes"],
+        sample["labels"],
+        sample["ignore_boxes"],
+        sample["supervised"],
+        device,
+    )
+    assert bool(assigned.prior_weights[6, 6].any()) is False
+    assert bool(assigned.prior_weights[0, 0, 1]) is True
+    assert bool(assigned.prior_weights[0, 0, 0]) is False
+
+
 def test_synthetic_subset_loss_decreases():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     torch.manual_seed(7)

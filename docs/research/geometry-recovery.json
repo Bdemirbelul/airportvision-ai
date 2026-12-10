@@ -1,0 +1,684 @@
+{
+  "positiveDistanceInteriorCoverage": [
+    {
+      "stride": 4,
+      "conesWithInteriorCenter": 2,
+      "cones": 4
+    },
+    {
+      "stride": 8,
+      "conesWithInteriorCenter": 0,
+      "cones": 4
+    },
+    {
+      "stride": 16,
+      "conesWithInteriorCenter": 1,
+      "cones": 4
+    },
+    {
+      "stride": 32,
+      "conesWithInteriorCenter": 1,
+      "cones": 4
+    }
+  ],
+  "centerRepresentableCoverage": {
+    "levels": [
+      {
+        "stride": 8,
+        "positives": 4,
+        "unassigned": 0
+      },
+      {
+        "stride": 16,
+        "positives": 4,
+        "unassigned": 0
+      },
+      {
+        "stride": 32,
+        "positives": 4,
+        "unassigned": 0
+      }
+    ],
+    "conesSupervised": 4,
+    "cones": 4,
+    "maxReconstructionGap": 2.1457672119140625e-06
+  },
+  "centerClosestStrideCoverage": {
+    "levels": [
+      {
+        "stride": 8,
+        "positives": 4,
+        "unassigned": 0
+      },
+      {
+        "stride": 16,
+        "positives": 0,
+        "unassigned": 4
+      },
+      {
+        "stride": 32,
+        "positives": 0,
+        "unassigned": 4
+      }
+    ],
+    "conesSupervised": 4,
+    "cones": 4,
+    "maxReconstructionGap": 2.1457672119140625e-06
+  },
+  "runs": [
+    {
+      "latencyMs": 8.129404997453094,
+      "positiveCells": 12,
+      "classificationAccuracy": 1.0,
+      "positiveObjectnessMean": 0.9981884956359863,
+      "negativeObjectnessMean": 0.004325904410154004,
+      "negativeObjectnessMax": 0.018286803737282753,
+      "negativeCellsAboveDecodeGate": 0,
+      "ignoredObjectnessMean": 0.8835540546962385,
+      "meanCellIou": 0.41338180138215347,
+      "decodedBoxes": 88,
+      "decodedInsideIgnore": 72,
+      "decodedClassIndexes": [
+        2,
+        8,
+        13,
+        15
+      ],
+      "duplicatePairsAbove50": 0,
+      "coneAp50": 0.2524752475247525,
+      "conePrecisionAt50": 0.2,
+      "coneRecallAt50": 0.5,
+      "boxEncoding": "center",
+      "objectnessTail": 0.0,
+      "ignoreObjectnessPrior": 0.0,
+      "inferenceUsesIgnoreMask": false,
+      "steps": 160,
+      "seed": 4101,
+      "scoreThreshold": 0.05,
+      "initialLoss": 9.434240341186523,
+      "finalLoss": 1.3442065715789795,
+      "coverage": {
+        "levels": [
+          {
+            "stride": 8,
+            "positives": 4,
+            "unassigned": 0
+          },
+          {
+            "stride": 16,
+            "positives": 4,
+            "unassigned": 0
+          },
+          {
+            "stride": 32,
+            "positives": 4,
+            "unassigned": 0
+          }
+        ],
+        "conesSupervised": 4,
+        "cones": 4,
+        "maxReconstructionGap": 2.1457672119140625e-06
+      },
+      "onlyConeClass": false,
+      "overlay": "backend/data/external/runs/sanity/cone-center-prior-0.jpg",
+      "sanityGate": "FAIL",
+      "frozenTestUsed": false,
+      "assignment": "every-representable-stride",
+      "ignorePriorStopsAtObjectnessHead": false
+    },
+    {
+      "latencyMs": 43.523865001043305,
+      "positiveCells": 12,
+      "classificationAccuracy": 0.6666666666666666,
+      "positiveObjectnessMean": 0.9986697385708491,
+      "negativeObjectnessMean": 0.0057686851612651436,
+      "negativeObjectnessMax": 0.011662466451525688,
+      "negativeCellsAboveDecodeGate": 0,
+      "ignoredObjectnessMean": 0.018173474944039678,
+      "meanCellIou": 0.2701917684268362,
+      "decodedBoxes": 12,
+      "decodedInsideIgnore": 4,
+      "decodedClassIndexes": [
+        8,
+        15
+      ],
+      "duplicatePairsAbove50": 0,
+      "coneAp50": 0.25742574257425743,
+      "conePrecisionAt50": 0.2,
+      "coneRecallAt50": 0.25,
+      "boxEncoding": "center",
+      "objectnessTail": 0.0,
+      "ignoreObjectnessPrior": 10.0,
+      "inferenceUsesIgnoreMask": false,
+      "steps": 160,
+      "seed": 4101,
+      "scoreThreshold": 0.05,
+      "initialLoss": 10.359289169311523,
+      "finalLoss": 1.6341999769210815,
+      "coverage": {
+        "levels": [
+          {
+            "stride": 8,
+            "positives": 4,
+            "unassigned": 0
+          },
+          {
+            "stride": 16,
+            "positives": 4,
+            "unassigned": 0
+          },
+          {
+            "stride": 32,
+            "positives": 4,
+            "unassigned": 0
+          }
+        ],
+        "conesSupervised": 4,
+        "cones": 4,
+        "maxReconstructionGap": 2.1457672119140625e-06
+      },
+      "onlyConeClass": false,
+      "overlay": "backend/data/external/runs/sanity/cone-center-prior-10.jpg",
+      "sanityGate": "FAIL",
+      "frozenTestUsed": false,
+      "assignment": "every-representable-stride",
+      "ignorePriorStopsAtObjectnessHead": false
+    },
+    {
+      "latencyMs": 45.66425000084564,
+      "positiveCells": 4,
+      "classificationAccuracy": 1.0,
+      "positiveObjectnessMean": 0.9999999701976776,
+      "negativeObjectnessMean": 0.0017789273548922374,
+      "negativeObjectnessMax": 0.0027231082785874605,
+      "negativeCellsAboveDecodeGate": 0,
+      "ignoredObjectnessMean": 0.9999680106456463,
+      "meanCellIou": 0.0017075150535674766,
+      "perStride": [
+        {
+          "stride": 8,
+          "positives": 4,
+          "unassigned": 0,
+          "meanCellIou": 0.0017075149808079004
+        },
+        {
+          "stride": 16,
+          "positives": 0,
+          "unassigned": 4,
+          "meanCellIou": null
+        },
+        {
+          "stride": 32,
+          "positives": 0,
+          "unassigned": 4,
+          "meanCellIou": null
+        }
+      ],
+      "ignoredObjectnessMax": 1.0,
+      "ignoredCellsAboveDecodeGate": 91,
+      "decodedBoxes": 37,
+      "decodedInsideIgnore": 26,
+      "decodedClassIndexes": [
+        2,
+        8
+      ],
+      "duplicatePairsAbove50": 0,
+      "coneAp50": 0.0,
+      "conePrecisionAt50": 0.0,
+      "coneRecallAt50": 0.0,
+      "boxEncoding": "center",
+      "assignment": "closest-stride",
+      "ignorePriorStopsAtObjectnessHead": true,
+      "objectnessTail": 0.0,
+      "ignoreObjectnessPrior": 0.0,
+      "inferenceUsesIgnoreMask": false,
+      "steps": 160,
+      "seed": 4101,
+      "scoreThreshold": 0.05,
+      "initialLoss": 16.284839630126953,
+      "finalLoss": 1.9133083820343018,
+      "coverage": {
+        "levels": [
+          {
+            "stride": 8,
+            "positives": 4,
+            "unassigned": 0
+          },
+          {
+            "stride": 16,
+            "positives": 0,
+            "unassigned": 4
+          },
+          {
+            "stride": 32,
+            "positives": 0,
+            "unassigned": 4
+          }
+        ],
+        "conesSupervised": 4,
+        "cones": 4,
+        "maxReconstructionGap": 2.1457672119140625e-06
+      },
+      "onlyConeClass": false,
+      "overlay": "backend/data/external/runs/sanity/cone-center-closest-prior-0.jpg",
+      "sanityGate": "FAIL",
+      "frozenTestUsed": false
+    },
+    {
+      "latencyMs": 37.541435001185164,
+      "positiveCells": 4,
+      "classificationAccuracy": 0.0,
+      "positiveObjectnessMean": 0.9746165573596954,
+      "negativeObjectnessMean": 0.00658279300325938,
+      "negativeObjectnessMax": 0.015087678097188473,
+      "negativeCellsAboveDecodeGate": 0,
+      "ignoredObjectnessMean": 0.028581755665632393,
+      "meanCellIou": 0.0003453043755143881,
+      "perStride": [
+        {
+          "stride": 8,
+          "positives": 4,
+          "unassigned": 0,
+          "meanCellIou": 0.0003453043755143881
+        },
+        {
+          "stride": 16,
+          "positives": 0,
+          "unassigned": 4,
+          "meanCellIou": null
+        },
+        {
+          "stride": 32,
+          "positives": 0,
+          "unassigned": 4,
+          "meanCellIou": null
+        }
+      ],
+      "ignoredObjectnessMax": 0.03818580508232117,
+      "ignoredCellsAboveDecodeGate": 0,
+      "decodedBoxes": 2,
+      "decodedInsideIgnore": 1,
+      "decodedClassIndexes": [
+        10
+      ],
+      "duplicatePairsAbove50": 0,
+      "coneAp50": 0.0,
+      "conePrecisionAt50": null,
+      "coneRecallAt50": 0.0,
+      "boxEncoding": "center",
+      "assignment": "closest-stride",
+      "ignorePriorStopsAtObjectnessHead": true,
+      "objectnessTail": 0.0,
+      "ignoreObjectnessPrior": 10.0,
+      "inferenceUsesIgnoreMask": false,
+      "steps": 160,
+      "seed": 4101,
+      "scoreThreshold": 0.05,
+      "initialLoss": 17.154052734375,
+      "finalLoss": 5.634819984436035,
+      "coverage": {
+        "levels": [
+          {
+            "stride": 8,
+            "positives": 4,
+            "unassigned": 0
+          },
+          {
+            "stride": 16,
+            "positives": 0,
+            "unassigned": 4
+          },
+          {
+            "stride": 32,
+            "positives": 0,
+            "unassigned": 4
+          }
+        ],
+        "conesSupervised": 4,
+        "cones": 4,
+        "maxReconstructionGap": 2.1457672119140625e-06
+      },
+      "onlyConeClass": false,
+      "overlay": "backend/data/external/runs/sanity/cone-center-closest-prior-10.jpg",
+      "sanityGate": "FAIL",
+      "frozenTestUsed": false
+    },
+    {
+      "latencyMs": 57.251004996942356,
+      "positiveCells": 4,
+      "classificationAccuracy": 0.75,
+      "positiveObjectnessMean": 0.9989518076181412,
+      "negativeObjectnessMean": 0.0036249767014050758,
+      "negativeObjectnessMax": 0.00904142763465643,
+      "negativeCellsAboveDecodeGate": 0,
+      "ignoredObjectnessMean": 0.9156822318231667,
+      "meanCellIou": 0.7928676307201385,
+      "perStride": [
+        {
+          "stride": 8,
+          "positives": 4,
+          "unassigned": 0,
+          "meanCellIou": 0.7928676605224609
+        },
+        {
+          "stride": 16,
+          "positives": 0,
+          "unassigned": 4,
+          "meanCellIou": null
+        },
+        {
+          "stride": 32,
+          "positives": 0,
+          "unassigned": 4,
+          "meanCellIou": null
+        }
+      ],
+      "ignoredObjectnessMax": 0.9999998807907104,
+      "ignoredCellsAboveDecodeGate": 91,
+      "decodedBoxes": 77,
+      "decodedInsideIgnore": 60,
+      "decodedClassIndexes": [
+        2,
+        3,
+        6,
+        8,
+        13,
+        15
+      ],
+      "duplicatePairsAbove50": 0,
+      "coneAp50": 0.3564356435643564,
+      "conePrecisionAt50": 0.4,
+      "coneRecallAt50": 0.5,
+      "boxEncoding": "center",
+      "assignment": "closest-stride",
+      "centerParameterL1": 1.0,
+      "ignorePriorStopsAtObjectnessHead": true,
+      "objectnessTail": 0.0,
+      "ignoreObjectnessPrior": 0.0,
+      "inferenceUsesIgnoreMask": false,
+      "steps": 160,
+      "seed": 4101,
+      "scoreThreshold": 0.05,
+      "initialLoss": 16.879623413085938,
+      "finalLoss": 2.141913890838623,
+      "coverage": {
+        "levels": [
+          {
+            "stride": 8,
+            "positives": 4,
+            "unassigned": 0
+          },
+          {
+            "stride": 16,
+            "positives": 0,
+            "unassigned": 4
+          },
+          {
+            "stride": 32,
+            "positives": 0,
+            "unassigned": 4
+          }
+        ],
+        "conesSupervised": 4,
+        "cones": 4,
+        "maxReconstructionGap": 2.1457672119140625e-06
+      },
+      "onlyConeClass": false,
+      "overlay": "backend/data/external/runs/sanity/cone-center-l1-prior-0.jpg",
+      "sanityGate": "FAIL",
+      "frozenTestUsed": false
+    },
+    {
+      "latencyMs": 32.42080999771133,
+      "positiveCells": 4,
+      "classificationAccuracy": 0.0,
+      "positiveObjectnessMean": 0.9185670912265778,
+      "negativeObjectnessMean": 0.008072587481219126,
+      "negativeObjectnessMax": 0.02213369868695736,
+      "negativeCellsAboveDecodeGate": 0,
+      "ignoredObjectnessMean": 0.02480550040746783,
+      "meanCellIou": 0.2902779337018728,
+      "perStride": [
+        {
+          "stride": 8,
+          "positives": 4,
+          "unassigned": 0,
+          "meanCellIou": 0.2902779281139374
+        },
+        {
+          "stride": 16,
+          "positives": 0,
+          "unassigned": 4,
+          "meanCellIou": null
+        },
+        {
+          "stride": 32,
+          "positives": 0,
+          "unassigned": 4,
+          "meanCellIou": null
+        }
+      ],
+      "ignoredObjectnessMax": 0.06038760766386986,
+      "ignoredCellsAboveDecodeGate": 1,
+      "decodedBoxes": 5,
+      "decodedInsideIgnore": 2,
+      "decodedClassIndexes": [
+        2,
+        8,
+        15
+      ],
+      "duplicatePairsAbove50": 0,
+      "coneAp50": 0.0,
+      "conePrecisionAt50": null,
+      "coneRecallAt50": 0.0,
+      "boxEncoding": "center",
+      "assignment": "closest-stride",
+      "centerParameterL1": 1.0,
+      "ignorePriorStopsAtObjectnessHead": true,
+      "objectnessTail": 0.0,
+      "ignoreObjectnessPrior": 10.0,
+      "inferenceUsesIgnoreMask": false,
+      "steps": 160,
+      "seed": 4101,
+      "scoreThreshold": 0.05,
+      "initialLoss": 17.748836517333984,
+      "finalLoss": 5.960175514221191,
+      "coverage": {
+        "levels": [
+          {
+            "stride": 8,
+            "positives": 4,
+            "unassigned": 0
+          },
+          {
+            "stride": 16,
+            "positives": 0,
+            "unassigned": 4
+          },
+          {
+            "stride": 32,
+            "positives": 0,
+            "unassigned": 4
+          }
+        ],
+        "conesSupervised": 4,
+        "cones": 4,
+        "maxReconstructionGap": 2.1457672119140625e-06
+      },
+      "onlyConeClass": false,
+      "overlay": "backend/data/external/runs/sanity/cone-center-l1-prior-10.jpg",
+      "sanityGate": "FAIL",
+      "frozenTestUsed": false
+    },
+    {
+      "latencyMs": 12.761304999003187,
+      "positiveCells": 4,
+      "classificationAccuracy": 1.0,
+      "positiveObjectnessMean": 0.994883269071579,
+      "negativeObjectnessMean": 0.003637800820780328,
+      "negativeObjectnessMax": 0.009423021227121353,
+      "negativeCellsAboveDecodeGate": 0,
+      "ignoredObjectnessMean": 0.9171156703115819,
+      "meanCellIou": 0.7964734137058258,
+      "perStride": [
+        {
+          "stride": 8,
+          "positives": 4,
+          "unassigned": 0,
+          "meanCellIou": 0.7964733839035034
+        },
+        {
+          "stride": 16,
+          "positives": 0,
+          "unassigned": 4,
+          "meanCellIou": null
+        },
+        {
+          "stride": 32,
+          "positives": 0,
+          "unassigned": 4,
+          "meanCellIou": null
+        }
+      ],
+      "ignoredObjectnessMax": 1.0,
+      "ignoredCellsAboveDecodeGate": 91,
+      "decodedBoxes": 65,
+      "decodedInsideIgnore": 49,
+      "decodedClassIndexes": [
+        2,
+        3,
+        8,
+        13
+      ],
+      "duplicatePairsAbove50": 0,
+      "coneAp50": 0.37623762376237624,
+      "conePrecisionAt50": 0.25,
+      "coneRecallAt50": 0.75,
+      "boxEncoding": "center",
+      "assignment": "closest-stride",
+      "centerParameterL1": 1.0,
+      "ignorePriorBackward": "after-clip",
+      "positiveCellsAreFullOneHot": true,
+      "ignorePriorStopsAtObjectnessHead": true,
+      "objectnessTail": 0.0,
+      "ignoreObjectnessPrior": 0.0,
+      "inferenceUsesIgnoreMask": false,
+      "steps": 160,
+      "seed": 4101,
+      "scoreThreshold": 0.05,
+      "initialLoss": 16.87979507446289,
+      "finalLoss": 2.0272746086120605,
+      "coverage": {
+        "levels": [
+          {
+            "stride": 8,
+            "positives": 4,
+            "unassigned": 0
+          },
+          {
+            "stride": 16,
+            "positives": 0,
+            "unassigned": 4
+          },
+          {
+            "stride": 32,
+            "positives": 0,
+            "unassigned": 4
+          }
+        ],
+        "conesSupervised": 4,
+        "cones": 4,
+        "maxReconstructionGap": 2.1457672119140625e-06
+      },
+      "onlyConeClass": false,
+      "overlay": "backend/data/external/runs/sanity/cone-center-l1-split-prior-0.jpg",
+      "sanityGate": "FAIL",
+      "frozenTestUsed": false
+    },
+    {
+      "latencyMs": 34.165800001937896,
+      "positiveCells": 4,
+      "classificationAccuracy": 1.0,
+      "positiveObjectnessMean": 0.8179181814193726,
+      "negativeObjectnessMean": 0.01289942342546441,
+      "negativeObjectnessMax": 0.01874358393251896,
+      "negativeCellsAboveDecodeGate": 0,
+      "ignoredObjectnessMean": 0.0212285222567536,
+      "meanCellIou": 0.7599511444568634,
+      "perStride": [
+        {
+          "stride": 8,
+          "positives": 4,
+          "unassigned": 0,
+          "meanCellIou": 0.759951114654541
+        },
+        {
+          "stride": 16,
+          "positives": 0,
+          "unassigned": 4,
+          "meanCellIou": null
+        },
+        {
+          "stride": 32,
+          "positives": 0,
+          "unassigned": 4,
+          "meanCellIou": null
+        }
+      ],
+      "ignoredObjectnessMax": 0.03894506022334099,
+      "ignoredCellsAboveDecodeGate": 0,
+      "decodedBoxes": 4,
+      "decodedInsideIgnore": 1,
+      "decodedClassIndexes": [
+        8
+      ],
+      "duplicatePairsAbove50": 0,
+      "coneAp50": 0.7524752475247525,
+      "conePrecisionAt50": 1.0,
+      "coneRecallAt50": 0.75,
+      "boxEncoding": "center",
+      "assignment": "closest-stride",
+      "centerParameterL1": 1.0,
+      "ignorePriorBackward": "after-clip",
+      "positiveCellsAreFullOneHot": true,
+      "ignorePriorStopsAtObjectnessHead": true,
+      "objectnessTail": 0.0,
+      "ignoreObjectnessPrior": 10.0,
+      "inferenceUsesIgnoreMask": false,
+      "steps": 160,
+      "seed": 4101,
+      "scoreThreshold": 0.05,
+      "initialLoss": 17.749008178710938,
+      "finalLoss": 9.149024963378906,
+      "coverage": {
+        "levels": [
+          {
+            "stride": 8,
+            "positives": 4,
+            "unassigned": 0
+          },
+          {
+            "stride": 16,
+            "positives": 0,
+            "unassigned": 4
+          },
+          {
+            "stride": 32,
+            "positives": 0,
+            "unassigned": 4
+          }
+        ],
+        "conesSupervised": 4,
+        "cones": 4,
+        "maxReconstructionGap": 2.1457672119140625e-06
+      },
+      "onlyConeClass": true,
+      "overlay": "backend/data/external/runs/sanity/cone-center-l1-split-prior-10.jpg",
+      "sanityGate": "PASS",
+      "frozenTestUsed": false
+    }
+  ],
+  "baselineArchive": "docs/research/cone-one-image-baseline.json",
+  "objectnessTail": 0.0,
+  "frozenTestUsed": false
+}

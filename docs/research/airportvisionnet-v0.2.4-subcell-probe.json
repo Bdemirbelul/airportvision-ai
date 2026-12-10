@@ -1,0 +1,2597 @@
+{
+  "reconcile": {
+    "protocol": "Baseline and oracle AP50 both call summarize_detections at threshold 0.05 with match-then-suppress. Macro AP50 is the unweighted mean of per-class AP50. matchedMeanIou is the Hungarian paired IoU. decodedMeanMatchedIou counts a miss as 0 after same-class decoded matching. Those two means are not interchangeable.",
+    "tokenCountAt320": 2100,
+    "seeds": {
+      "4101": {
+        "objects": 51,
+        "narrowWidth": 36,
+        "narrowAndCorrect": 13,
+        "narrowAndMiss": 23,
+        "wideAndCorrect": 14,
+        "wideAndMiss": 1,
+        "shorterThan8AndMiss": 13,
+        "widthBelow1": 4,
+        "kinds": {
+          "combined": 18,
+          "correct": 27,
+          "center": 5,
+          "width-height": 1
+        },
+        "classMismatch": 0,
+        "detectionAp50": 0.452707,
+        "matchedMeanIou": 0.504476,
+        "decodedMeanMatchedIou": 0.508197,
+        "oracleAp50": {
+          "groundTruthSize": 0.45188,
+          "groundTruthCenter": 0.543699,
+          "groundTruthGeometry": 0.976426,
+          "groundTruthClass": 0.435769,
+          "groundTruthDetection": 0.980198
+        },
+        "bands": {
+          "narrowHit": {
+            "count": 13,
+            "medianCenterPx": 0.707355,
+            "centerP90": 1.10782,
+            "maxCenterPx": 3.19935,
+            "below1px": 11,
+            "below5px": 13,
+            "below8px": 13,
+            "below16px": 13,
+            "below32px": 13,
+            "atLeast32px": 0
+          },
+          "narrowMiss": {
+            "count": 23,
+            "medianCenterPx": 2.17256,
+            "centerP90": 30.1017,
+            "maxCenterPx": 53.5527,
+            "below1px": 4,
+            "below5px": 16,
+            "below8px": 17,
+            "below16px": 17,
+            "below32px": 21,
+            "atLeast32px": 2
+          },
+          "wideHit": {
+            "count": 14,
+            "medianCenterPx": 0.328946,
+            "centerP90": 1.57269,
+            "maxCenterPx": 1.68794,
+            "below1px": 12,
+            "below5px": 14,
+            "below8px": 14,
+            "below16px": 14,
+            "below32px": 14,
+            "atLeast32px": 0
+          },
+          "wideMiss": {
+            "count": 1,
+            "medianCenterPx": 16.5299,
+            "centerP90": 16.5299,
+            "maxCenterPx": 16.5299,
+            "below1px": 0,
+            "below5px": 0,
+            "below8px": 0,
+            "below16px": 0,
+            "below32px": 1,
+            "atLeast32px": 0
+          }
+        },
+        "byClass": [
+          {
+            "className": "aircraft",
+            "span": "narrow",
+            "outcome": "hit",
+            "count": 1,
+            "medianCenterPx": 0.9325,
+            "medianIou": 0.571029,
+            "medianWidthRatio": 0.975207,
+            "medianHeightRatio": 0.929489,
+            "medianWidthPx": 4.12,
+            "medianArea": 19.1168
+          },
+          {
+            "className": "aircraft",
+            "span": "narrow",
+            "outcome": "miss",
+            "count": 10,
+            "medianCenterPx": 1.64915,
+            "medianIou": 0.0321394,
+            "medianWidthRatio": 2.33292,
+            "medianHeightRatio": 1.42778,
+            "medianWidthPx": 1.25,
+            "medianArea": 2.67001
+          },
+          {
+            "className": "aircraft",
+            "span": "wide",
+            "outcome": "hit",
+            "count": 10,
+            "medianCenterPx": 0.296629,
+            "medianIou": 0.840253,
+            "medianWidthRatio": 0.932784,
+            "medianHeightRatio": 0.908541,
+            "medianWidthPx": 33.35,
+            "medianArea": 733.7
+          },
+          {
+            "className": "aircraft",
+            "span": "wide",
+            "outcome": "miss",
+            "count": 1,
+            "medianCenterPx": 16.5299,
+            "medianIou": 0.0,
+            "medianWidthRatio": 1.53631,
+            "medianHeightRatio": 1.56064,
+            "medianWidthPx": 10.49,
+            "medianArea": 55.9641
+          },
+          {
+            "className": "cone",
+            "span": "narrow",
+            "outcome": "miss",
+            "count": 4,
+            "medianCenterPx": 1.58559,
+            "medianIou": 0.430569,
+            "medianWidthRatio": 2.05348,
+            "medianHeightRatio": 0.929171,
+            "medianWidthPx": 2.75,
+            "medianArea": 30.5525
+          },
+          {
+            "className": "safety-vest",
+            "span": "narrow",
+            "outcome": "hit",
+            "count": 5,
+            "medianCenterPx": 0.707355,
+            "medianIou": 0.707418,
+            "medianWidthRatio": 0.895527,
+            "medianHeightRatio": 0.92248,
+            "medianWidthPx": 4.5,
+            "medianArea": 54.7825
+          },
+          {
+            "className": "safety-vest",
+            "span": "narrow",
+            "outcome": "miss",
+            "count": 5,
+            "medianCenterPx": 4.88648,
+            "medianIou": 0.0812187,
+            "medianWidthRatio": 1.76293,
+            "medianHeightRatio": 1.24326,
+            "medianWidthPx": 4.25,
+            "medianArea": 33.3375
+          },
+          {
+            "className": "tug",
+            "span": "wide",
+            "outcome": "hit",
+            "count": 3,
+            "medianCenterPx": 0.385849,
+            "medianIou": 0.882587,
+            "medianWidthRatio": 0.954558,
+            "medianHeightRatio": 0.936254,
+            "medianWidthPx": 33.35,
+            "medianArea": 578.122
+          },
+          {
+            "className": "worker",
+            "span": "narrow",
+            "outcome": "hit",
+            "count": 7,
+            "medianCenterPx": 0.620949,
+            "medianIou": 0.754646,
+            "medianWidthRatio": 0.935163,
+            "medianHeightRatio": 0.898526,
+            "medianWidthPx": 6.0,
+            "medianArea": 141.656
+          },
+          {
+            "className": "worker",
+            "span": "narrow",
+            "outcome": "miss",
+            "count": 4,
+            "medianCenterPx": 32.4735,
+            "medianIou": 0.0,
+            "medianWidthRatio": 1.455,
+            "medianHeightRatio": 1.57793,
+            "medianWidthPx": 5.75,
+            "medianArea": 109.883
+          },
+          {
+            "className": "worker",
+            "span": "wide",
+            "outcome": "hit",
+            "count": 1,
+            "medianCenterPx": 0.6021,
+            "medianIou": 0.767791,
+            "medianWidthRatio": 0.862962,
+            "medianHeightRatio": 0.889716,
+            "medianWidthPx": 10.25,
+            "medianArea": 533.0
+          }
+        ]
+      },
+      "4102": {
+        "objects": 51,
+        "narrowWidth": 36,
+        "narrowAndCorrect": 13,
+        "narrowAndMiss": 23,
+        "wideAndCorrect": 14,
+        "wideAndMiss": 1,
+        "shorterThan8AndMiss": 13,
+        "widthBelow1": 4,
+        "kinds": {
+          "combined": 15,
+          "center": 6,
+          "correct": 27,
+          "width-height": 3
+        },
+        "classMismatch": 0,
+        "detectionAp50": 0.434875,
+        "matchedMeanIou": 0.533421,
+        "decodedMeanMatchedIou": 0.51985,
+        "oracleAp50": {
+          "groundTruthSize": 0.529045,
+          "groundTruthCenter": 0.60341,
+          "groundTruthGeometry": 0.978501,
+          "groundTruthClass": 0.368162,
+          "groundTruthDetection": 0.980198
+        },
+        "bands": {
+          "narrowHit": {
+            "count": 13,
+            "medianCenterPx": 0.81215,
+            "centerP90": 1.6738,
+            "maxCenterPx": 2.10917,
+            "below1px": 9,
+            "below5px": 13,
+            "below8px": 13,
+            "below16px": 13,
+            "below32px": 13,
+            "atLeast32px": 0
+          },
+          "narrowMiss": {
+            "count": 23,
+            "medianCenterPx": 2.54108,
+            "centerP90": 9.38037,
+            "maxCenterPx": 115.518,
+            "below1px": 5,
+            "below5px": 19,
+            "below8px": 19,
+            "below16px": 21,
+            "below32px": 22,
+            "atLeast32px": 1
+          },
+          "wideHit": {
+            "count": 14,
+            "medianCenterPx": 0.323875,
+            "centerP90": 0.946517,
+            "maxCenterPx": 1.24696,
+            "below1px": 13,
+            "below5px": 14,
+            "below8px": 14,
+            "below16px": 14,
+            "below32px": 14,
+            "atLeast32px": 0
+          },
+          "wideMiss": {
+            "count": 1,
+            "medianCenterPx": 11.3004,
+            "centerP90": 11.3004,
+            "maxCenterPx": 11.3004,
+            "below1px": 0,
+            "below5px": 0,
+            "below8px": 0,
+            "below16px": 1,
+            "below32px": 1,
+            "atLeast32px": 0
+          }
+        },
+        "byClass": [
+          {
+            "className": "aircraft",
+            "span": "narrow",
+            "outcome": "hit",
+            "count": 1,
+            "medianCenterPx": 0.853574,
+            "medianIou": 0.594441,
+            "medianWidthRatio": 1.19293,
+            "medianHeightRatio": 0.982335,
+            "medianWidthPx": 4.12,
+            "medianArea": 19.1168
+          },
+          {
+            "className": "aircraft",
+            "span": "narrow",
+            "outcome": "miss",
+            "count": 10,
+            "medianCenterPx": 1.26764,
+            "medianIou": 0.119314,
+            "medianWidthRatio": 3.91758,
+            "medianHeightRatio": 1.50781,
+            "medianWidthPx": 1.25,
+            "medianArea": 2.67001
+          },
+          {
+            "className": "aircraft",
+            "span": "wide",
+            "outcome": "hit",
+            "count": 10,
+            "medianCenterPx": 0.394333,
+            "medianIou": 0.915316,
+            "medianWidthRatio": 1.02465,
+            "medianHeightRatio": 1.00155,
+            "medianWidthPx": 33.35,
+            "medianArea": 733.7
+          },
+          {
+            "className": "aircraft",
+            "span": "wide",
+            "outcome": "miss",
+            "count": 1,
+            "medianCenterPx": 11.3004,
+            "medianIou": 0.0559658,
+            "medianWidthRatio": 1.46035,
+            "medianHeightRatio": 1.29633,
+            "medianWidthPx": 10.49,
+            "medianArea": 55.9641
+          },
+          {
+            "className": "cone",
+            "span": "narrow",
+            "outcome": "miss",
+            "count": 4,
+            "medianCenterPx": 2.66551,
+            "medianIou": 0.238785,
+            "medianWidthRatio": 4.84602,
+            "medianHeightRatio": 1.28444,
+            "medianWidthPx": 2.75,
+            "medianArea": 30.5525
+          },
+          {
+            "className": "safety-vest",
+            "span": "narrow",
+            "outcome": "hit",
+            "count": 5,
+            "medianCenterPx": 0.362223,
+            "medianIou": 0.840996,
+            "medianWidthRatio": 1.00122,
+            "medianHeightRatio": 0.989007,
+            "medianWidthPx": 4.5,
+            "medianArea": 54.7825
+          },
+          {
+            "className": "safety-vest",
+            "span": "narrow",
+            "outcome": "miss",
+            "count": 5,
+            "medianCenterPx": 3.23948,
+            "medianIou": 0.170098,
+            "medianWidthRatio": 1.15818,
+            "medianHeightRatio": 1.01103,
+            "medianWidthPx": 4.25,
+            "medianArea": 33.3375
+          },
+          {
+            "className": "tug",
+            "span": "wide",
+            "outcome": "hit",
+            "count": 3,
+            "medianCenterPx": 0.222491,
+            "medianIou": 0.73416,
+            "medianWidthRatio": 1.23497,
+            "medianHeightRatio": 1.10294,
+            "medianWidthPx": 33.35,
+            "medianArea": 578.122
+          },
+          {
+            "className": "worker",
+            "span": "narrow",
+            "outcome": "hit",
+            "count": 7,
+            "medianCenterPx": 0.881522,
+            "medianIou": 0.806159,
+            "medianWidthRatio": 1.02358,
+            "medianHeightRatio": 0.954333,
+            "medianWidthPx": 6.0,
+            "medianArea": 141.656
+          },
+          {
+            "className": "worker",
+            "span": "narrow",
+            "outcome": "miss",
+            "count": 4,
+            "medianCenterPx": 8.00682,
+            "medianIou": 0.428415,
+            "medianWidthRatio": 2.01405,
+            "medianHeightRatio": 1.25703,
+            "medianWidthPx": 5.75,
+            "medianArea": 109.883
+          },
+          {
+            "className": "worker",
+            "span": "wide",
+            "outcome": "hit",
+            "count": 1,
+            "medianCenterPx": 0.25178,
+            "medianIou": 0.885381,
+            "medianWidthRatio": 0.954059,
+            "medianHeightRatio": 0.928016,
+            "medianWidthPx": 10.25,
+            "medianArea": 533.0
+          }
+        ]
+      },
+      "4103": {
+        "objects": 51,
+        "narrowWidth": 36,
+        "narrowAndCorrect": 14,
+        "narrowAndMiss": 22,
+        "wideAndCorrect": 14,
+        "wideAndMiss": 1,
+        "shorterThan8AndMiss": 14,
+        "widthBelow1": 4,
+        "kinds": {
+          "combined": 15,
+          "correct": 28,
+          "either-component": 1,
+          "width-height": 2,
+          "center": 5
+        },
+        "classMismatch": 0,
+        "detectionAp50": 0.522784,
+        "matchedMeanIou": 0.532807,
+        "decodedMeanMatchedIou": 0.526258,
+        "oracleAp50": {
+          "groundTruthSize": 0.544598,
+          "groundTruthCenter": 0.638029,
+          "groundTruthGeometry": 0.980198,
+          "groundTruthClass": 0.524388,
+          "groundTruthDetection": 0.980198
+        },
+        "bands": {
+          "narrowHit": {
+            "count": 14,
+            "medianCenterPx": 0.413794,
+            "centerP90": 1.56471,
+            "maxCenterPx": 2.00625,
+            "below1px": 12,
+            "below5px": 14,
+            "below8px": 14,
+            "below16px": 14,
+            "below32px": 14,
+            "atLeast32px": 0
+          },
+          "narrowMiss": {
+            "count": 22,
+            "medianCenterPx": 2.1627,
+            "centerP90": 12.5839,
+            "maxCenterPx": 34.8073,
+            "below1px": 4,
+            "below5px": 17,
+            "below8px": 19,
+            "below16px": 20,
+            "below32px": 21,
+            "atLeast32px": 1
+          },
+          "wideHit": {
+            "count": 14,
+            "medianCenterPx": 0.692917,
+            "centerP90": 2.5435,
+            "maxCenterPx": 4.6445,
+            "below1px": 10,
+            "below5px": 14,
+            "below8px": 14,
+            "below16px": 14,
+            "below32px": 14,
+            "atLeast32px": 0
+          },
+          "wideMiss": {
+            "count": 1,
+            "medianCenterPx": 17.0331,
+            "centerP90": 17.0331,
+            "maxCenterPx": 17.0331,
+            "below1px": 0,
+            "below5px": 0,
+            "below8px": 0,
+            "below16px": 0,
+            "below32px": 1,
+            "atLeast32px": 0
+          }
+        },
+        "byClass": [
+          {
+            "className": "aircraft",
+            "span": "narrow",
+            "outcome": "miss",
+            "count": 11,
+            "medianCenterPx": 1.64649,
+            "medianIou": 0.0865826,
+            "medianWidthRatio": 3.43616,
+            "medianHeightRatio": 2.29753,
+            "medianWidthPx": 2.0,
+            "medianArea": 3.0
+          },
+          {
+            "className": "aircraft",
+            "span": "wide",
+            "outcome": "hit",
+            "count": 10,
+            "medianCenterPx": 0.819605,
+            "medianIou": 0.906583,
+            "medianWidthRatio": 1.00724,
+            "medianHeightRatio": 1.03732,
+            "medianWidthPx": 33.35,
+            "medianArea": 733.7
+          },
+          {
+            "className": "aircraft",
+            "span": "wide",
+            "outcome": "miss",
+            "count": 1,
+            "medianCenterPx": 17.0331,
+            "medianIou": 0.0579143,
+            "medianWidthRatio": 2.9264,
+            "medianHeightRatio": 1.81178,
+            "medianWidthPx": 10.49,
+            "medianArea": 55.9641
+          },
+          {
+            "className": "cone",
+            "span": "narrow",
+            "outcome": "hit",
+            "count": 1,
+            "medianCenterPx": 0.950011,
+            "medianIou": 0.528761,
+            "medianWidthRatio": 1.46489,
+            "medianHeightRatio": 0.879816,
+            "medianWidthPx": 2.75,
+            "medianArea": 30.5525
+          },
+          {
+            "className": "cone",
+            "span": "narrow",
+            "outcome": "miss",
+            "count": 3,
+            "medianCenterPx": 2.86848,
+            "medianIou": 0.166768,
+            "medianWidthRatio": 4.59635,
+            "medianHeightRatio": 1.20695,
+            "medianWidthPx": 2.5,
+            "medianArea": 22.225
+          },
+          {
+            "className": "safety-vest",
+            "span": "narrow",
+            "outcome": "hit",
+            "count": 6,
+            "medianCenterPx": 0.396165,
+            "medianIou": 0.700432,
+            "medianWidthRatio": 1.10362,
+            "medianHeightRatio": 1.04134,
+            "medianWidthPx": 4.5,
+            "medianArea": 51.9975
+          },
+          {
+            "className": "safety-vest",
+            "span": "narrow",
+            "outcome": "miss",
+            "count": 4,
+            "medianCenterPx": 6.59131,
+            "medianIou": 0.432261,
+            "medianWidthRatio": 1.42982,
+            "medianHeightRatio": 1.37815,
+            "medianWidthPx": 4.25,
+            "medianArea": 54.7825
+          },
+          {
+            "className": "tug",
+            "span": "wide",
+            "outcome": "hit",
+            "count": 3,
+            "medianCenterPx": 0.616978,
+            "medianIou": 0.907534,
+            "medianWidthRatio": 1.04363,
+            "medianHeightRatio": 1.04438,
+            "medianWidthPx": 33.35,
+            "medianArea": 578.122
+          },
+          {
+            "className": "worker",
+            "span": "narrow",
+            "outcome": "hit",
+            "count": 7,
+            "medianCenterPx": 0.413794,
+            "medianIou": 0.812284,
+            "medianWidthRatio": 0.941374,
+            "medianHeightRatio": 0.978117,
+            "medianWidthPx": 5.75,
+            "medianArea": 129.859
+          },
+          {
+            "className": "worker",
+            "span": "narrow",
+            "outcome": "miss",
+            "count": 4,
+            "medianCenterPx": 4.50559,
+            "medianIou": 0.433797,
+            "medianWidthRatio": 2.20929,
+            "medianHeightRatio": 1.04342,
+            "medianWidthPx": 6.0,
+            "medianArea": 150.0
+          },
+          {
+            "className": "worker",
+            "span": "wide",
+            "outcome": "hit",
+            "count": 1,
+            "medianCenterPx": 0.670811,
+            "medianIou": 0.888325,
+            "medianWidthRatio": 1.04163,
+            "medianHeightRatio": 1.0145,
+            "medianWidthPx": 10.25,
+            "medianArea": 533.0
+          }
+        ]
+      }
+    }
+  },
+  "letterbox": {
+    "images": [
+      {
+        "role": "cone-anchor",
+        "source": [
+          640,
+          640
+        ],
+        "resized": [
+          320,
+          320
+        ],
+        "pad": [
+          0,
+          0
+        ],
+        "scale": [
+          0.5,
+          0.5
+        ],
+        "boxes": [
+          {
+            "classId": 25,
+            "sourcePx": [
+              5.0,
+              17.78
+            ],
+            "networkPx": [
+              2.5,
+              8.89
+            ]
+          },
+          {
+            "classId": 25,
+            "sourcePx": [
+              5.5,
+              22.22
+            ],
+            "networkPx": [
+              2.75,
+              11.11
+            ]
+          },
+          {
+            "classId": 25,
+            "sourcePx": [
+              6.5,
+              24.89
+            ],
+            "networkPx": [
+              3.25,
+              12.445
+            ]
+          },
+          {
+            "classId": 25,
+            "sourcePx": [
+              3.5,
+              14.22
+            ],
+            "networkPx": [
+              1.75,
+              7.11
+            ]
+          },
+          {
+            "classId": 0,
+            "sourcePx": [
+              4.5,
+              8.89
+            ],
+            "networkPx": [
+              2.25,
+              4.44499
+            ]
+          },
+          {
+            "classId": 0,
+            "sourcePx": [
+              0.5,
+              1.0
+            ],
+            "networkPx": [
+              0.25,
+              0.5
+            ]
+          },
+          {
+            "classId": 0,
+            "sourcePx": [
+              362.5,
+              431.11
+            ],
+            "networkPx": [
+              181.25,
+              215.555
+            ]
+          },
+          {
+            "classId": 0,
+            "sourcePx": [
+              88.17,
+              34.67
+            ],
+            "networkPx": [
+              44.085,
+              17.335
+            ]
+          },
+          {
+            "classId": 23,
+            "sourcePx": [
+              12.0,
+              66.67
+            ],
+            "networkPx": [
+              6.0,
+              33.335
+            ]
+          },
+          {
+            "classId": 23,
+            "sourcePx": [
+              11.5,
+              38.22
+            ],
+            "networkPx": [
+              5.75,
+              19.11
+            ]
+          },
+          {
+            "classId": 23,
+            "sourcePx": [
+              12.5,
+              45.33
+            ],
+            "networkPx": [
+              6.25,
+              22.665
+            ]
+          },
+          {
+            "classId": 23,
+            "sourcePx": [
+              15.5,
+              48.0
+            ],
+            "networkPx": [
+              7.75,
+              24.0
+            ]
+          },
+          {
+            "classId": 24,
+            "sourcePx": [
+              12.0,
+              21.33
+            ],
+            "networkPx": [
+              6.0,
+              10.665
+            ]
+          },
+          {
+            "classId": 24,
+            "sourcePx": [
+              11.0,
+              21.33
+            ],
+            "networkPx": [
+              5.5,
+              10.665
+            ]
+          },
+          {
+            "classId": 24,
+            "sourcePx": [
+              9.0,
+              23.11
+            ],
+            "networkPx": [
+              4.5,
+              11.555
+            ]
+          },
+          {
+            "classId": 24,
+            "sourcePx": [
+              11.5,
+              19.56
+            ],
+            "networkPx": [
+              5.75,
+              9.78
+            ]
+          }
+        ]
+      },
+      {
+        "role": "large-aircraft",
+        "source": [
+          640,
+          640
+        ],
+        "resized": [
+          320,
+          320
+        ],
+        "pad": [
+          0,
+          0
+        ],
+        "scale": [
+          0.5,
+          0.5
+        ],
+        "boxes": [
+          {
+            "classId": 0,
+            "sourcePx": [
+              1.5,
+              8.0
+            ],
+            "networkPx": [
+              0.75,
+              4.0
+            ]
+          },
+          {
+            "classId": 0,
+            "sourcePx": [
+              0.5,
+              1.0
+            ],
+            "networkPx": [
+              0.25,
+              0.5
+            ]
+          },
+          {
+            "classId": 0,
+            "sourcePx": [
+              447.5,
+              392.0
+            ],
+            "networkPx": [
+              223.75,
+              196.0
+            ]
+          },
+          {
+            "classId": 23,
+            "sourcePx": [
+              20.5,
+              104.0
+            ],
+            "networkPx": [
+              10.25,
+              52.0
+            ]
+          },
+          {
+            "classId": 24,
+            "sourcePx": [
+              12.5,
+              33.78
+            ],
+            "networkPx": [
+              6.25,
+              16.89
+            ]
+          }
+        ]
+      },
+      {
+        "role": "workers-and-vests",
+        "source": [
+          640,
+          640
+        ],
+        "resized": [
+          320,
+          320
+        ],
+        "pad": [
+          0,
+          0
+        ],
+        "scale": [
+          0.5,
+          0.5
+        ],
+        "boxes": [
+          {
+            "classId": 0,
+            "sourcePx": [
+              2.5,
+              1.78
+            ],
+            "networkPx": [
+              1.25,
+              0.889999
+            ]
+          },
+          {
+            "classId": 0,
+            "sourcePx": [
+              1.5,
+              8.0
+            ],
+            "networkPx": [
+              0.75,
+              4.0
+            ]
+          },
+          {
+            "classId": 0,
+            "sourcePx": [
+              4.0,
+              2.67
+            ],
+            "networkPx": [
+              2.0,
+              1.33501
+            ]
+          },
+          {
+            "classId": 0,
+            "sourcePx": [
+              5.0,
+              1.78
+            ],
+            "networkPx": [
+              2.5,
+              0.889999
+            ]
+          },
+          {
+            "classId": 0,
+            "sourcePx": [
+              446.0,
+              428.44
+            ],
+            "networkPx": [
+              223.0,
+              214.22
+            ]
+          },
+          {
+            "classId": 23,
+            "sourcePx": [
+              9.0,
+              48.89
+            ],
+            "networkPx": [
+              4.5,
+              24.445
+            ]
+          },
+          {
+            "classId": 23,
+            "sourcePx": [
+              15.0,
+              40.0
+            ],
+            "networkPx": [
+              7.5,
+              20.0
+            ]
+          },
+          {
+            "classId": 23,
+            "sourcePx": [
+              9.0,
+              52.44
+            ],
+            "networkPx": [
+              4.5,
+              26.22
+            ]
+          },
+          {
+            "classId": 23,
+            "sourcePx": [
+              15.0,
+              48.89
+            ],
+            "networkPx": [
+              7.5,
+              24.445
+            ]
+          },
+          {
+            "classId": 24,
+            "sourcePx": [
+              7.5,
+              17.78
+            ],
+            "networkPx": [
+              3.75,
+              8.89
+            ]
+          },
+          {
+            "classId": 24,
+            "sourcePx": [
+              8.5,
+              14.22
+            ],
+            "networkPx": [
+              4.25,
+              7.11
+            ]
+          },
+          {
+            "classId": 24,
+            "sourcePx": [
+              8.5,
+              25.78
+            ],
+            "networkPx": [
+              4.25,
+              12.89
+            ]
+          },
+          {
+            "classId": 24,
+            "sourcePx": [
+              6.0,
+              16.89
+            ],
+            "networkPx": [
+              3.0,
+              8.44499
+            ]
+          }
+        ]
+      },
+      {
+        "role": "tug",
+        "source": [
+          640,
+          640
+        ],
+        "resized": [
+          320,
+          320
+        ],
+        "pad": [
+          0,
+          0
+        ],
+        "scale": [
+          0.5,
+          0.5
+        ],
+        "boxes": [
+          {
+            "classId": 5,
+            "sourcePx": [
+              41.22,
+              26.67
+            ],
+            "networkPx": [
+              20.61,
+              13.335
+            ]
+          },
+          {
+            "classId": 5,
+            "sourcePx": [
+              66.7,
+              76.0
+            ],
+            "networkPx": [
+              33.35,
+              38.0
+            ]
+          },
+          {
+            "classId": 5,
+            "sourcePx": [
+              66.7,
+              34.67
+            ],
+            "networkPx": [
+              33.35,
+              17.335
+            ]
+          },
+          {
+            "classId": 0,
+            "sourcePx": [
+              10.49,
+              13.33
+            ],
+            "networkPx": [
+              5.245,
+              6.665
+            ]
+          },
+          {
+            "classId": 0,
+            "sourcePx": [
+              20.98,
+              10.67
+            ],
+            "networkPx": [
+              10.49,
+              5.335
+            ]
+          },
+          {
+            "classId": 0,
+            "sourcePx": [
+              29.23,
+              26.67
+            ],
+            "networkPx": [
+              14.615,
+              13.335
+            ]
+          },
+          {
+            "classId": 0,
+            "sourcePx": [
+              7.83,
+              8.06
+            ],
+            "networkPx": [
+              3.91498,
+              4.03
+            ]
+          },
+          {
+            "classId": 0,
+            "sourcePx": [
+              41.97,
+              26.67
+            ],
+            "networkPx": [
+              20.985,
+              13.335
+            ]
+          },
+          {
+            "classId": 0,
+            "sourcePx": [
+              66.7,
+              44.0
+            ],
+            "networkPx": [
+              33.35,
+              22.0
+            ]
+          },
+          {
+            "classId": 0,
+            "sourcePx": [
+              316.43,
+              280.0
+            ],
+            "networkPx": [
+              158.215,
+              140.0
+            ]
+          },
+          {
+            "classId": 0,
+            "sourcePx": [
+              65.2,
+              33.33
+            ],
+            "networkPx": [
+              32.6,
+              16.665
+            ]
+          },
+          {
+            "classId": 0,
+            "sourcePx": [
+              33.56,
+              26.67
+            ],
+            "networkPx": [
+              16.78,
+              13.335
+            ]
+          },
+          {
+            "classId": 0,
+            "sourcePx": [
+              8.24,
+              9.28
+            ],
+            "networkPx": [
+              4.12,
+              4.64
+            ]
+          },
+          {
+            "classId": 23,
+            "sourcePx": [
+              7.49,
+              20.0
+            ],
+            "networkPx": [
+              3.745,
+              10.0
+            ]
+          },
+          {
+            "classId": 23,
+            "sourcePx": [
+              6.0,
+              25.33
+            ],
+            "networkPx": [
+              3.0,
+              12.665
+            ]
+          },
+          {
+            "classId": 23,
+            "sourcePx": [
+              9.74,
+              53.33
+            ],
+            "networkPx": [
+              4.87001,
+              26.665
+            ]
+          },
+          {
+            "classId": 24,
+            "sourcePx": [
+              8.24,
+              18.67
+            ],
+            "networkPx": [
+              4.12001,
+              9.33499
+            ]
+          }
+        ]
+      }
+    ],
+    "objects": 51,
+    "networkMinSideBelow1px": 6,
+    "sourceAtLeast2pxAndNetworkBelow1px": 0
+  },
+  "alignment": {
+    "impulses": [
+      {
+        "map": "stride2",
+        "pixel": 16,
+        "argmax": [
+          8,
+          8
+        ],
+        "expected": 8,
+        "deltaX": 0,
+        "deltaY": 0
+      },
+      {
+        "map": "raw4",
+        "pixel": 16,
+        "argmax": [
+          4,
+          4
+        ],
+        "expected": 4,
+        "deltaX": 0,
+        "deltaY": 0
+      },
+      {
+        "map": "fused4",
+        "pixel": 16,
+        "argmax": [
+          4,
+          6
+        ],
+        "expected": 4,
+        "deltaX": 0,
+        "deltaY": 2
+      },
+      {
+        "map": "fused8",
+        "pixel": 16,
+        "argmax": [
+          3,
+          2
+        ],
+        "expected": 2,
+        "deltaX": 1,
+        "deltaY": 0
+      },
+      {
+        "map": "projected8",
+        "pixel": 16,
+        "argmax": [
+          3,
+          2
+        ],
+        "expected": 2,
+        "deltaX": 1,
+        "deltaY": 0
+      },
+      {
+        "map": "stride2",
+        "pixel": 40,
+        "argmax": [
+          20,
+          20
+        ],
+        "expected": 20,
+        "deltaX": 0,
+        "deltaY": 0
+      },
+      {
+        "map": "raw4",
+        "pixel": 40,
+        "argmax": [
+          10,
+          10
+        ],
+        "expected": 10,
+        "deltaX": 0,
+        "deltaY": 0
+      },
+      {
+        "map": "fused4",
+        "pixel": 40,
+        "argmax": [
+          10,
+          12
+        ],
+        "expected": 10,
+        "deltaX": 0,
+        "deltaY": 2
+      },
+      {
+        "map": "fused8",
+        "pixel": 40,
+        "argmax": [
+          6,
+          5
+        ],
+        "expected": 5,
+        "deltaX": 1,
+        "deltaY": 0
+      },
+      {
+        "map": "projected8",
+        "pixel": 40,
+        "argmax": [
+          6,
+          5
+        ],
+        "expected": 5,
+        "deltaX": 1,
+        "deltaY": 0
+      },
+      {
+        "map": "stride2",
+        "pixel": 80,
+        "argmax": [
+          40,
+          40
+        ],
+        "expected": 40,
+        "deltaX": 0,
+        "deltaY": 0
+      },
+      {
+        "map": "raw4",
+        "pixel": 80,
+        "argmax": [
+          20,
+          20
+        ],
+        "expected": 20,
+        "deltaX": 0,
+        "deltaY": 0
+      },
+      {
+        "map": "fused4",
+        "pixel": 80,
+        "argmax": [
+          20,
+          22
+        ],
+        "expected": 20,
+        "deltaX": 0,
+        "deltaY": 2
+      },
+      {
+        "map": "fused8",
+        "pixel": 80,
+        "argmax": [
+          11,
+          10
+        ],
+        "expected": 10,
+        "deltaX": 1,
+        "deltaY": 0
+      },
+      {
+        "map": "projected8",
+        "pixel": 80,
+        "argmax": [
+          11,
+          10
+        ],
+        "expected": 10,
+        "deltaX": 1,
+        "deltaY": 0
+      },
+      {
+        "map": "stride2",
+        "pixel": 120,
+        "argmax": [
+          60,
+          60
+        ],
+        "expected": 60,
+        "deltaX": 0,
+        "deltaY": 0
+      },
+      {
+        "map": "raw4",
+        "pixel": 120,
+        "argmax": [
+          30,
+          30
+        ],
+        "expected": 30,
+        "deltaX": 0,
+        "deltaY": 0
+      },
+      {
+        "map": "fused4",
+        "pixel": 120,
+        "argmax": [
+          30,
+          32
+        ],
+        "expected": 30,
+        "deltaX": 0,
+        "deltaY": 2
+      },
+      {
+        "map": "fused8",
+        "pixel": 120,
+        "argmax": [
+          16,
+          15
+        ],
+        "expected": 15,
+        "deltaX": 1,
+        "deltaY": 0
+      },
+      {
+        "map": "projected8",
+        "pixel": 120,
+        "argmax": [
+          16,
+          15
+        ],
+        "expected": 15,
+        "deltaX": 1,
+        "deltaY": 0
+      },
+      {
+        "map": "stride2",
+        "pixel": 160,
+        "argmax": [
+          80,
+          80
+        ],
+        "expected": 80,
+        "deltaX": 0,
+        "deltaY": 0
+      },
+      {
+        "map": "raw4",
+        "pixel": 160,
+        "argmax": [
+          40,
+          40
+        ],
+        "expected": 40,
+        "deltaX": 0,
+        "deltaY": 0
+      },
+      {
+        "map": "fused4",
+        "pixel": 160,
+        "argmax": [
+          40,
+          42
+        ],
+        "expected": 40,
+        "deltaX": 0,
+        "deltaY": 2
+      },
+      {
+        "map": "fused8",
+        "pixel": 160,
+        "argmax": [
+          20,
+          20
+        ],
+        "expected": 20,
+        "deltaX": 0,
+        "deltaY": 0
+      },
+      {
+        "map": "projected8",
+        "pixel": 160,
+        "argmax": [
+          21,
+          20
+        ],
+        "expected": 20,
+        "deltaX": 1,
+        "deltaY": 0
+      },
+      {
+        "map": "stride2",
+        "pixel": 200,
+        "argmax": [
+          100,
+          100
+        ],
+        "expected": 100,
+        "deltaX": 0,
+        "deltaY": 0
+      },
+      {
+        "map": "raw4",
+        "pixel": 200,
+        "argmax": [
+          50,
+          50
+        ],
+        "expected": 50,
+        "deltaX": 0,
+        "deltaY": 0
+      },
+      {
+        "map": "fused4",
+        "pixel": 200,
+        "argmax": [
+          50,
+          52
+        ],
+        "expected": 50,
+        "deltaX": 0,
+        "deltaY": 2
+      },
+      {
+        "map": "fused8",
+        "pixel": 200,
+        "argmax": [
+          26,
+          25
+        ],
+        "expected": 25,
+        "deltaX": 1,
+        "deltaY": 0
+      },
+      {
+        "map": "projected8",
+        "pixel": 200,
+        "argmax": [
+          26,
+          25
+        ],
+        "expected": 25,
+        "deltaX": 1,
+        "deltaY": 0
+      },
+      {
+        "map": "stride2",
+        "pixel": 240,
+        "argmax": [
+          120,
+          120
+        ],
+        "expected": 120,
+        "deltaX": 0,
+        "deltaY": 0
+      },
+      {
+        "map": "raw4",
+        "pixel": 240,
+        "argmax": [
+          60,
+          60
+        ],
+        "expected": 60,
+        "deltaX": 0,
+        "deltaY": 0
+      },
+      {
+        "map": "fused4",
+        "pixel": 240,
+        "argmax": [
+          60,
+          62
+        ],
+        "expected": 60,
+        "deltaX": 0,
+        "deltaY": 2
+      },
+      {
+        "map": "fused8",
+        "pixel": 240,
+        "argmax": [
+          31,
+          30
+        ],
+        "expected": 30,
+        "deltaX": 1,
+        "deltaY": 0
+      },
+      {
+        "map": "projected8",
+        "pixel": 240,
+        "argmax": [
+          31,
+          30
+        ],
+        "expected": 30,
+        "deltaX": 1,
+        "deltaY": 0
+      },
+      {
+        "map": "stride2",
+        "pixel": 280,
+        "argmax": [
+          140,
+          140
+        ],
+        "expected": 140,
+        "deltaX": 0,
+        "deltaY": 0
+      },
+      {
+        "map": "raw4",
+        "pixel": 280,
+        "argmax": [
+          70,
+          70
+        ],
+        "expected": 70,
+        "deltaX": 0,
+        "deltaY": 0
+      },
+      {
+        "map": "fused4",
+        "pixel": 280,
+        "argmax": [
+          70,
+          72
+        ],
+        "expected": 70,
+        "deltaX": 0,
+        "deltaY": 2
+      },
+      {
+        "map": "fused8",
+        "pixel": 280,
+        "argmax": [
+          36,
+          35
+        ],
+        "expected": 35,
+        "deltaX": 1,
+        "deltaY": 0
+      },
+      {
+        "map": "projected8",
+        "pixel": 280,
+        "argmax": [
+          36,
+          35
+        ],
+        "expected": 35,
+        "deltaX": 1,
+        "deltaY": 0
+      }
+    ],
+    "constantBiasX": {
+      "stride2": 0,
+      "raw4": 0,
+      "fused4": 0,
+      "fused8": null,
+      "projected8": 1
+    }
+  },
+  "syntheticTrainedEncoder": {
+    "levels": {
+      "rgb8": {
+        "offsetMaePx": 1.67827,
+        "chanceOffsetMaePx": 1.93748,
+        "within1px": 0.1875,
+        "medianWidthRatio": 1.10439,
+        "medianHeightRatio": 1.02402,
+        "finite": true
+      },
+      "stride2": {
+        "offsetMaePx": 1.666,
+        "chanceOffsetMaePx": 1.93748,
+        "within1px": 0.09375,
+        "medianWidthRatio": 1.0777,
+        "medianHeightRatio": 1.12333,
+        "finite": true
+      },
+      "raw4Packed": {
+        "offsetMaePx": 1.85473,
+        "chanceOffsetMaePx": 1.93748,
+        "within1px": 0.109375,
+        "medianWidthRatio": 1.1001,
+        "medianHeightRatio": 1.08232,
+        "finite": true
+      },
+      "fused4Packed": {
+        "offsetMaePx": 2.04718,
+        "chanceOffsetMaePx": 1.93748,
+        "within1px": 0.0859375,
+        "medianWidthRatio": 1.03708,
+        "medianHeightRatio": 1.00353,
+        "finite": true
+      },
+      "fused8": {
+        "offsetMaePx": 2.05046,
+        "chanceOffsetMaePx": 1.93748,
+        "within1px": 0.046875,
+        "medianWidthRatio": 1.04411,
+        "medianHeightRatio": 1.00978,
+        "finite": true
+      },
+      "fused8Context": {
+        "offsetMaePx": 2.08407,
+        "chanceOffsetMaePx": 1.93748,
+        "within1px": 0.078125,
+        "medianWidthRatio": 0.930693,
+        "medianHeightRatio": 0.988768,
+        "finite": true
+      },
+      "projected8": {
+        "offsetMaePx": 2.23206,
+        "chanceOffsetMaePx": 1.93748,
+        "within1px": 0.0234375,
+        "medianWidthRatio": 0.954439,
+        "medianHeightRatio": 0.890896,
+        "finite": true
+      }
+    },
+    "translationRefitMae": {
+      "rgb8": {
+        "unshifted": {
+          "offsetMaePx": 1.7134,
+          "chanceOffsetMaePx": 1.93748,
+          "within1px": 0.171875,
+          "medianWidthRatio": 1.15173,
+          "medianHeightRatio": 1.02037,
+          "finite": true
+        },
+        "shifted1px": {
+          "offsetMaePx": 1.78945,
+          "chanceOffsetMaePx": 1.93071,
+          "within1px": 0.0703125,
+          "medianWidthRatio": 1.13796,
+          "medianHeightRatio": 0.999854,
+          "finite": true
+        },
+        "recorded": 1.67827
+      },
+      "raw4Packed": {
+        "unshifted": {
+          "offsetMaePx": 1.79216,
+          "chanceOffsetMaePx": 1.93748,
+          "within1px": 0.132812,
+          "medianWidthRatio": 1.0844,
+          "medianHeightRatio": 1.12935,
+          "finite": true
+        },
+        "shifted1px": {
+          "offsetMaePx": 1.68348,
+          "chanceOffsetMaePx": 1.93071,
+          "within1px": 0.140625,
+          "medianWidthRatio": 1.06645,
+          "medianHeightRatio": 1.13518,
+          "finite": true
+        },
+        "recorded": 1.85473
+      },
+      "fused8": {
+        "unshifted": {
+          "offsetMaePx": 2.03327,
+          "chanceOffsetMaePx": 1.93748,
+          "within1px": 0.0390625,
+          "medianWidthRatio": 1.03419,
+          "medianHeightRatio": 1.035,
+          "finite": true
+        },
+        "shifted1px": {
+          "offsetMaePx": 2.05991,
+          "chanceOffsetMaePx": 1.93071,
+          "within1px": 0.0546875,
+          "medianWidthRatio": 1.08403,
+          "medianHeightRatio": 1.11117,
+          "finite": true
+        },
+        "recorded": 2.05046
+      }
+    },
+    "doubledWidth": {
+      "rgb8": {
+        "offsetMaePx": 1.63639,
+        "chanceOffsetMaePx": 1.93748,
+        "within1px": 0.09375,
+        "medianWidthRatio": 0.944987,
+        "medianHeightRatio": 1.51499,
+        "finite": true
+      },
+      "raw4Packed": {
+        "offsetMaePx": 1.5726,
+        "chanceOffsetMaePx": 1.93748,
+        "within1px": 0.101562,
+        "medianWidthRatio": 0.634263,
+        "medianHeightRatio": 1.04585,
+        "finite": true
+      },
+      "fused8": {
+        "offsetMaePx": 2.03097,
+        "chanceOffsetMaePx": 1.93748,
+        "within1px": 0.046875,
+        "medianWidthRatio": 0.524908,
+        "medianHeightRatio": 1.07094,
+        "finite": true
+      }
+    }
+  },
+  "syntheticRandomEncoder": {
+    "levels": {
+      "rgb8": {
+        "offsetMaePx": 1.75811,
+        "chanceOffsetMaePx": 1.93748,
+        "within1px": 0.171875,
+        "medianWidthRatio": 1.15384,
+        "medianHeightRatio": 0.917861,
+        "finite": true
+      },
+      "stride2": {
+        "offsetMaePx": 1.80137,
+        "chanceOffsetMaePx": 1.93748,
+        "within1px": 0.15625,
+        "medianWidthRatio": 1.13832,
+        "medianHeightRatio": 1.21011,
+        "finite": true
+      },
+      "raw4Packed": {
+        "offsetMaePx": 1.66244,
+        "chanceOffsetMaePx": 1.93748,
+        "within1px": 0.0859375,
+        "medianWidthRatio": 1.03191,
+        "medianHeightRatio": 1.16171,
+        "finite": true
+      },
+      "fused4Packed": {
+        "offsetMaePx": 1.81117,
+        "chanceOffsetMaePx": 1.93748,
+        "within1px": 0.125,
+        "medianWidthRatio": 1.30789,
+        "medianHeightRatio": 1.04576,
+        "finite": true
+      },
+      "fused8": {
+        "offsetMaePx": 1.96945,
+        "chanceOffsetMaePx": 1.93748,
+        "within1px": 0.046875,
+        "medianWidthRatio": 1.1283,
+        "medianHeightRatio": 1.05515,
+        "finite": true
+      },
+      "fused8Context": {
+        "offsetMaePx": 2.01268,
+        "chanceOffsetMaePx": 1.93748,
+        "within1px": 0.117188,
+        "medianWidthRatio": 1.0417,
+        "medianHeightRatio": 1.00216,
+        "finite": true
+      },
+      "projected8": {
+        "offsetMaePx": 2.08314,
+        "chanceOffsetMaePx": 1.93748,
+        "within1px": 0.046875,
+        "medianWidthRatio": 1.19644,
+        "medianHeightRatio": 1.06565,
+        "finite": true
+      }
+    },
+    "translationRefitMae": {
+      "rgb8": {
+        "unshifted": {
+          "offsetMaePx": 1.7311,
+          "chanceOffsetMaePx": 1.93748,
+          "within1px": 0.109375,
+          "medianWidthRatio": 1.05057,
+          "medianHeightRatio": 0.946188,
+          "finite": true
+        },
+        "shifted1px": {
+          "offsetMaePx": 1.78735,
+          "chanceOffsetMaePx": 1.93071,
+          "within1px": 0.09375,
+          "medianWidthRatio": 1.13815,
+          "medianHeightRatio": 0.925482,
+          "finite": true
+        },
+        "recorded": 1.75811
+      },
+      "raw4Packed": {
+        "unshifted": {
+          "offsetMaePx": 1.62798,
+          "chanceOffsetMaePx": 1.93748,
+          "within1px": 0.078125,
+          "medianWidthRatio": 1.09253,
+          "medianHeightRatio": 1.07881,
+          "finite": true
+        },
+        "shifted1px": {
+          "offsetMaePx": 1.60296,
+          "chanceOffsetMaePx": 1.93071,
+          "within1px": 0.132812,
+          "medianWidthRatio": 1.09074,
+          "medianHeightRatio": 1.05375,
+          "finite": true
+        },
+        "recorded": 1.66244
+      },
+      "fused8": {
+        "unshifted": {
+          "offsetMaePx": 2.00128,
+          "chanceOffsetMaePx": 1.93748,
+          "within1px": 0.0390625,
+          "medianWidthRatio": 1.12044,
+          "medianHeightRatio": 1.03931,
+          "finite": true
+        },
+        "shifted1px": {
+          "offsetMaePx": 1.95402,
+          "chanceOffsetMaePx": 1.93071,
+          "within1px": 0.0859375,
+          "medianWidthRatio": 1.28592,
+          "medianHeightRatio": 1.03211,
+          "finite": true
+        },
+        "recorded": 1.96945
+      }
+    },
+    "doubledWidth": {
+      "rgb8": {
+        "offsetMaePx": 1.67631,
+        "chanceOffsetMaePx": 1.93748,
+        "within1px": 0.09375,
+        "medianWidthRatio": 0.871793,
+        "medianHeightRatio": 1.56582,
+        "finite": true
+      },
+      "raw4Packed": {
+        "offsetMaePx": 1.32812,
+        "chanceOffsetMaePx": 1.93748,
+        "within1px": 0.171875,
+        "medianWidthRatio": 0.923178,
+        "medianHeightRatio": 1.30465,
+        "finite": true
+      },
+      "fused8": {
+        "offsetMaePx": 1.6934,
+        "chanceOffsetMaePx": 1.93748,
+        "within1px": 0.101562,
+        "medianWidthRatio": 0.840753,
+        "medianHeightRatio": 1.53544,
+        "finite": true
+      }
+    }
+  },
+  "realShiftLeaveOneImage": {
+    "folds": [
+      {
+        "heldOutImage": 0,
+        "levels": {
+          "rgb8": {
+            "offsetMaePx": 1.7835,
+            "chanceOffsetMaePx": 2.0,
+            "within1px": 0.117188,
+            "medianWidthRatio": 0.658872,
+            "medianHeightRatio": 0.35029,
+            "finite": true
+          },
+          "raw4Packed": {
+            "offsetMaePx": 2.0074,
+            "chanceOffsetMaePx": 2.0,
+            "within1px": 0.0507812,
+            "medianWidthRatio": 1.14654,
+            "medianHeightRatio": 0.965609,
+            "finite": true
+          },
+          "fused4Packed": {
+            "offsetMaePx": 2.2749,
+            "chanceOffsetMaePx": 2.0,
+            "within1px": 0.0351562,
+            "medianWidthRatio": 1.95871,
+            "medianHeightRatio": 0.95952,
+            "finite": true
+          },
+          "fused8": {
+            "offsetMaePx": 2.04864,
+            "chanceOffsetMaePx": 2.0,
+            "within1px": 0.0664062,
+            "medianWidthRatio": 1.77902,
+            "medianHeightRatio": 0.986082,
+            "finite": true
+          },
+          "projected8": {
+            "offsetMaePx": 2.14637,
+            "chanceOffsetMaePx": 2.0,
+            "within1px": 0.0546875,
+            "medianWidthRatio": 2.30445,
+            "medianHeightRatio": 1.03551,
+            "finite": true
+          }
+        }
+      },
+      {
+        "heldOutImage": 1,
+        "levels": {
+          "rgb8": {
+            "offsetMaePx": 1.95245,
+            "chanceOffsetMaePx": 2.0,
+            "within1px": 0.015625,
+            "medianWidthRatio": 0.754775,
+            "medianHeightRatio": 0.611559,
+            "finite": true
+          },
+          "raw4Packed": {
+            "offsetMaePx": 1.881,
+            "chanceOffsetMaePx": 2.0,
+            "within1px": 0.046875,
+            "medianWidthRatio": 0.94154,
+            "medianHeightRatio": 0.775732,
+            "finite": true
+          },
+          "fused4Packed": {
+            "offsetMaePx": 1.94141,
+            "chanceOffsetMaePx": 2.0,
+            "within1px": 0.046875,
+            "medianWidthRatio": 0.914471,
+            "medianHeightRatio": 0.36038,
+            "finite": true
+          },
+          "fused8": {
+            "offsetMaePx": 1.99886,
+            "chanceOffsetMaePx": 2.0,
+            "within1px": 0.03125,
+            "medianWidthRatio": 0.599127,
+            "medianHeightRatio": 0.451541,
+            "finite": true
+          },
+          "projected8": {
+            "offsetMaePx": 2.10826,
+            "chanceOffsetMaePx": 2.0,
+            "within1px": 0.0625,
+            "medianWidthRatio": 0.892809,
+            "medianHeightRatio": 0.479314,
+            "finite": true
+          }
+        }
+      },
+      {
+        "heldOutImage": 2,
+        "levels": {
+          "rgb8": {
+            "offsetMaePx": 1.97405,
+            "chanceOffsetMaePx": 1.98864,
+            "within1px": 0.0454545,
+            "medianWidthRatio": 1.31587,
+            "medianHeightRatio": 1.7194,
+            "finite": true
+          },
+          "raw4Packed": {
+            "offsetMaePx": 2.10634,
+            "chanceOffsetMaePx": 1.98864,
+            "within1px": 0.0625,
+            "medianWidthRatio": 1.40813,
+            "medianHeightRatio": 2.43166,
+            "finite": true
+          },
+          "fused4Packed": {
+            "offsetMaePx": 2.29574,
+            "chanceOffsetMaePx": 1.98864,
+            "within1px": 0.0625,
+            "medianWidthRatio": 0.813958,
+            "medianHeightRatio": 1.27308,
+            "finite": true
+          },
+          "fused8": {
+            "offsetMaePx": 2.16078,
+            "chanceOffsetMaePx": 1.98864,
+            "within1px": 0.0681818,
+            "medianWidthRatio": 0.975941,
+            "medianHeightRatio": 1.63236,
+            "finite": true
+          },
+          "projected8": {
+            "offsetMaePx": 2.38977,
+            "chanceOffsetMaePx": 1.98864,
+            "within1px": 0.0284091,
+            "medianWidthRatio": 0.956266,
+            "medianHeightRatio": 1.89742,
+            "finite": true
+          }
+        }
+      },
+      {
+        "heldOutImage": 3,
+        "levels": {
+          "rgb8": {
+            "offsetMaePx": 2.11419,
+            "chanceOffsetMaePx": 2.0,
+            "within1px": 0.0625,
+            "medianWidthRatio": 0.832784,
+            "medianHeightRatio": 2.54567,
+            "finite": true
+          },
+          "raw4Packed": {
+            "offsetMaePx": 2.01811,
+            "chanceOffsetMaePx": 2.0,
+            "within1px": 0.0390625,
+            "medianWidthRatio": 0.486146,
+            "medianHeightRatio": 0.975449,
+            "finite": true
+          },
+          "fused4Packed": {
+            "offsetMaePx": 2.05946,
+            "chanceOffsetMaePx": 2.0,
+            "within1px": 0.0546875,
+            "medianWidthRatio": 0.486068,
+            "medianHeightRatio": 0.561571,
+            "finite": true
+          },
+          "fused8": {
+            "offsetMaePx": 2.00438,
+            "chanceOffsetMaePx": 2.0,
+            "within1px": 0.0546875,
+            "medianWidthRatio": 0.291744,
+            "medianHeightRatio": 0.512736,
+            "finite": true
+          },
+          "projected8": {
+            "offsetMaePx": 2.09623,
+            "chanceOffsetMaePx": 2.0,
+            "within1px": 0.046875,
+            "medianWidthRatio": 0.295127,
+            "medianHeightRatio": 0.537241,
+            "finite": true
+          }
+        }
+      }
+    ],
+    "note": "The probe does not train on the held-out image. The encoder was trained on all four images."
+  },
+  "capture": {
+    "4101": {
+      "narrow": {
+        "count": 36,
+        "medianCenterPx": 1.37921,
+        "medianCoverRadius": 6.73279,
+        "coverP90": 26.9037,
+        "maxCoverRadius": 54.9717,
+        "centerInsideBox": 20,
+        "coverWithin8": 20,
+        "coverWithin16": 28,
+        "coverWithin32": 34,
+        "coverWithin48": 35,
+        "coverBeyond48": 1
+      },
+      "narrowMiss": {
+        "count": 23,
+        "medianCenterPx": 2.17257,
+        "medianCoverRadius": 5.90564,
+        "coverP90": 31.602,
+        "maxCoverRadius": 54.9717,
+        "centerInsideBox": 7,
+        "coverWithin8": 15,
+        "coverWithin16": 17,
+        "coverWithin32": 21,
+        "coverWithin48": 22,
+        "coverBeyond48": 1
+      },
+      "wide": {
+        "count": 15,
+        "medianCenterPx": 0.385855,
+        "medianCoverRadius": 19.0967,
+        "coverP90": 111.766,
+        "maxCoverRadius": 111.993,
+        "centerInsideBox": 14,
+        "coverWithin8": 1,
+        "coverWithin16": 4,
+        "coverWithin32": 11,
+        "coverWithin48": 11,
+        "coverBeyond48": 4
+      },
+      "wideMiss": {
+        "count": 1,
+        "medianCenterPx": 16.5299,
+        "medianCoverRadius": 21.7609,
+        "coverP90": 21.7609,
+        "maxCoverRadius": 21.7609,
+        "centerInsideBox": 0,
+        "coverWithin8": 0,
+        "coverWithin16": 0,
+        "coverWithin32": 1,
+        "coverWithin48": 1,
+        "coverBeyond48": 0
+      },
+      "note": "coverRadiusPx is the half-side of the square, centered on the matched prediction, that contains the ground-truth box. centerInsideGt is a separate test."
+    },
+    "4102": {
+      "narrow": {
+        "count": 36,
+        "medianCenterPx": 1.6738,
+        "medianCoverRadius": 5.85126,
+        "coverP90": 13.9833,
+        "maxCoverRadius": 113.935,
+        "centerInsideBox": 20,
+        "coverWithin8": 22,
+        "coverWithin16": 33,
+        "coverWithin32": 35,
+        "coverWithin48": 35,
+        "coverBeyond48": 1
+      },
+      "narrowMiss": {
+        "count": 23,
+        "medianCenterPx": 2.54108,
+        "medianCoverRadius": 4.73417,
+        "coverP90": 13.8976,
+        "maxCoverRadius": 113.935,
+        "centerInsideBox": 7,
+        "coverWithin8": 17,
+        "coverWithin16": 21,
+        "coverWithin32": 22,
+        "coverWithin48": 22,
+        "coverBeyond48": 1
+      },
+      "wide": {
+        "count": 15,
+        "medianCenterPx": 0.394324,
+        "medianCoverRadius": 16.9838,
+        "coverP90": 111.594,
+        "maxCoverRadius": 111.881,
+        "centerInsideBox": 14,
+        "coverWithin8": 1,
+        "coverWithin16": 4,
+        "coverWithin32": 11,
+        "coverWithin48": 11,
+        "coverBeyond48": 4
+      },
+      "wideMiss": {
+        "count": 1,
+        "medianCenterPx": 11.3005,
+        "medianCoverRadius": 16.541,
+        "coverP90": 16.541,
+        "maxCoverRadius": 16.541,
+        "centerInsideBox": 0,
+        "coverWithin8": 0,
+        "coverWithin16": 0,
+        "coverWithin32": 1,
+        "coverWithin48": 1,
+        "coverBeyond48": 0
+      },
+      "note": "coverRadiusPx is the half-side of the square, centered on the matched prediction, that contains the ground-truth box. centerInsideGt is a separate test."
+    },
+    "4103": {
+      "narrow": {
+        "count": 36,
+        "medianCenterPx": 1.64648,
+        "medianCoverRadius": 6.75227,
+        "coverP90": 14.6952,
+        "maxCoverRadius": 36.3052,
+        "centerInsideBox": 22,
+        "coverWithin8": 21,
+        "coverWithin16": 33,
+        "coverWithin32": 35,
+        "coverWithin48": 36,
+        "coverBeyond48": 0
+      },
+      "narrowMiss": {
+        "count": 22,
+        "medianCenterPx": 2.16272,
+        "medianCoverRadius": 5.33757,
+        "coverP90": 16.6973,
+        "maxCoverRadius": 36.3052,
+        "centerInsideBox": 8,
+        "coverWithin8": 15,
+        "coverWithin16": 19,
+        "coverWithin32": 21,
+        "coverWithin48": 22,
+        "coverBeyond48": 0
+      },
+      "wide": {
+        "count": 15,
+        "medianCenterPx": 0.819608,
+        "medianCoverRadius": 21.2842,
+        "coverP90": 111.998,
+        "maxCoverRadius": 112.279,
+        "centerInsideBox": 14,
+        "coverWithin8": 0,
+        "coverWithin16": 4,
+        "coverWithin32": 11,
+        "coverWithin48": 11,
+        "coverBeyond48": 4
+      },
+      "wideMiss": {
+        "count": 1,
+        "medianCenterPx": 17.0331,
+        "medianCoverRadius": 22.22,
+        "coverP90": 22.22,
+        "maxCoverRadius": 22.22,
+        "centerInsideBox": 0,
+        "coverWithin8": 0,
+        "coverWithin16": 0,
+        "coverWithin32": 1,
+        "coverWithin48": 1,
+        "coverBeyond48": 0
+      },
+      "note": "coverRadiusPx is the half-side of the square, centered on the matched prediction, that contains the ground-truth box. centerInsideGt is a separate test."
+    }
+  },
+  "localOracle": {
+    "windows": {
+      "32": {
+        "syntheticHeldOutOffsetMaeFraction": 0.118787,
+        "realTransfer": {
+          "narrow": {
+            "groundTruthCenter": {
+              "medianIou": 0.277683,
+              "recall50": 0.111111,
+              "medianCenterPx": 0.768235,
+              "medianWidthRatio": 1.16973,
+              "count": 36
+            },
+            "perturbed8px": {
+              "medianIou": 0.000863397,
+              "recall50": 0.0,
+              "medianCenterPx": 5.41892,
+              "medianWidthRatio": 1.14988,
+              "count": 36
+            },
+            "predictedCenter": {
+              "medianIou": 0.124007,
+              "recall50": 0.0277778,
+              "medianCenterPx": 1.16157,
+              "medianWidthRatio": 1.14505,
+              "count": 36
+            }
+          },
+          "wide": {
+            "groundTruthCenter": {
+              "medianIou": 0.036174,
+              "recall50": 0.0,
+              "medianCenterPx": 0.33155,
+              "medianWidthRatio": 0.148891,
+              "count": 15
+            },
+            "perturbed8px": {
+              "medianIou": 0.0284839,
+              "recall50": 0.0,
+              "medianCenterPx": 6.96403,
+              "medianWidthRatio": 0.148346,
+              "count": 15
+            },
+            "predictedCenter": {
+              "medianIou": 0.0300637,
+              "recall50": 0.0,
+              "medianCenterPx": 0.567747,
+              "medianWidthRatio": 0.148653,
+              "count": 15
+            }
+          }
+        },
+        "parameters": 7540
+      },
+      "96": {
+        "syntheticHeldOutOffsetMaeFraction": 0.0654407,
+        "realTransfer": {
+          "narrow": {
+            "groundTruthCenter": {
+              "medianIou": 0.231599,
+              "recall50": 0.0833333,
+              "medianCenterPx": 1.2504,
+              "medianWidthRatio": 1.2001,
+              "count": 36
+            },
+            "perturbed8px": {
+              "medianIou": 0.0240743,
+              "recall50": 0.0,
+              "medianCenterPx": 5.34821,
+              "medianWidthRatio": 1.19759,
+              "count": 36
+            },
+            "predictedCenter": {
+              "medianIou": 0.125321,
+              "recall50": 0.0,
+              "medianCenterPx": 1.96719,
+              "medianWidthRatio": 1.22761,
+              "count": 36
+            }
+          },
+          "wide": {
+            "groundTruthCenter": {
+              "medianIou": 0.0541131,
+              "recall50": 0.0,
+              "medianCenterPx": 2.19536,
+              "medianWidthRatio": 0.185316,
+              "count": 15
+            },
+            "perturbed8px": {
+              "medianIou": 0.0306528,
+              "recall50": 0.0,
+              "medianCenterPx": 7.47508,
+              "medianWidthRatio": 0.180875,
+              "count": 15
+            },
+            "predictedCenter": {
+              "medianIou": 0.0527513,
+              "recall50": 0.0,
+              "medianCenterPx": 2.27404,
+              "medianWidthRatio": 0.185461,
+              "count": 15
+            }
+          }
+        },
+        "parameters": 7540
+      }
+    },
+    "leaveOneImage": {
+      "window": 32,
+      "folds": [
+        {
+          "heldOutImage": 0,
+          "narrowPredictedCenter": {
+            "medianIou": 0.28461,
+            "recall50": 0.214286,
+            "medianCenterPx": 1.02532,
+            "medianWidthRatio": 1.25575,
+            "count": 14
+          },
+          "narrowGroundTruthCenter": {
+            "medianIou": 0.356454,
+            "recall50": 0.285714,
+            "medianCenterPx": 0.326302,
+            "medianWidthRatio": 1.31722,
+            "count": 14
+          },
+          "widePredictedCenter": {
+            "medianIou": 0.00197885,
+            "recall50": 0.0,
+            "medianCenterPx": 0.932084,
+            "medianWidthRatio": 0.04225,
+            "count": 2
+          }
+        },
+        {
+          "heldOutImage": 1,
+          "narrowPredictedCenter": {
+            "medianIou": 0.14071,
+            "recall50": 0.0,
+            "medianCenterPx": 0.663446,
+            "medianWidthRatio": 4.62645,
+            "count": 3
+          },
+          "narrowGroundTruthCenter": {
+            "medianIou": 0.140246,
+            "recall50": 0.0,
+            "medianCenterPx": 0.920599,
+            "medianWidthRatio": 4.63472,
+            "count": 3
+          },
+          "widePredictedCenter": {
+            "medianIou": 0.00228354,
+            "recall50": 0.0,
+            "medianCenterPx": 0.575545,
+            "medianWidthRatio": 0.0338464,
+            "count": 2
+          }
+        },
+        {
+          "heldOutImage": 2,
+          "narrowPredictedCenter": {
+            "medianIou": 0.0479775,
+            "recall50": 0.0,
+            "medianCenterPx": 2.20777,
+            "medianWidthRatio": 0.610856,
+            "count": 12
+          },
+          "narrowGroundTruthCenter": {
+            "medianIou": 0.0997804,
+            "recall50": 0.0,
+            "medianCenterPx": 0.535006,
+            "medianWidthRatio": 0.630261,
+            "count": 12
+          },
+          "widePredictedCenter": {
+            "medianIou": 0.00227274,
+            "recall50": 0.0,
+            "medianCenterPx": 1.44521,
+            "medianWidthRatio": 0.0361878,
+            "count": 1
+          }
+        },
+        {
+          "heldOutImage": 3,
+          "narrowPredictedCenter": {
+            "medianIou": 0.0654342,
+            "recall50": 0.142857,
+            "medianCenterPx": 3.04345,
+            "medianWidthRatio": 1.97797,
+            "count": 7
+          },
+          "narrowGroundTruthCenter": {
+            "medianIou": 0.201171,
+            "recall50": 0.142857,
+            "medianCenterPx": 1.35729,
+            "medianWidthRatio": 1.9357,
+            "count": 7
+          },
+          "widePredictedCenter": {
+            "medianIou": 0.230917,
+            "recall50": 0.0,
+            "medianCenterPx": 2.04023,
+            "medianWidthRatio": 0.323958,
+            "count": 10
+          }
+        }
+      ]
+    }
+  },
+  "tokenCount": 2100
+}

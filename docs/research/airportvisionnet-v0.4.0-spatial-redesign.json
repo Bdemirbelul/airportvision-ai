@@ -1,0 +1,60 @@
+{
+  "experiment": "airportvisionnet-v0.4.0-spatial-redesign",
+  "git": "76abe07",
+  "fingerprint": "8b5aeac1df33e7a69df46604c1d2f820474af40746f6d6175f328f932e4e9843",
+  "run": "backend/data/external/runs/sanity/v2/spatial-redesign",
+  "fullTraining": false,
+  "selectedForFullTraining": null,
+  "qualificationRule": "One-image center within 2 px of Medium, finite, under 10 GB, and sixteen-image center better by more than 2 px or AP50 better by more than 0.05.",
+  "budgets": {"1": 400, "4": 400, "16": 800},
+  "clip": 1.0,
+  "clip10": "not run",
+  "localSamples": 49,
+  "denseStride4Tokens": 25600,
+  "parameters": {
+    "control": 5301735,
+    "stride4": 5589735,
+    "queries": 5326664,
+    "reference": 5301863,
+    "spatial": 5614664,
+    "large": 10066520
+  },
+  "hardwarePeakReserved": {
+    "control": 1772093440,
+    "stride4": 1734344704,
+    "queries": 1759510528,
+    "reference": 1730150400,
+    "spatial": 1761607680,
+    "large": 2239758336
+  },
+  "sixteen": {
+    "control": {"ap50": 0.72998, "ap50To95": 0.492476, "medianCenterPx": 0.972775, "smallAp50": 0.796903, "proposalRecall": 0.879433},
+    "stride4": {"ap50": 0.167705, "ap50To95": 0.0441671, "medianCenterPx": 82.2146, "smallAp50": 0.00255026, "proposalRecall": 0.148936},
+    "queries": {"ap50": 0.297358, "ap50To95": 0.0662056, "medianCenterPx": 7.78059, "smallAp50": 0.100349, "proposalRecall": 0.496454},
+    "reference": {"ap50": 0.492726, "ap50To95": 0.323817, "medianCenterPx": 7.5354, "smallAp50": 0.0488852, "proposalRecall": 0.361702},
+    "spatial": {"ap50": 0.299844, "ap50To95": 0.121291, "medianCenterPx": 28.2206, "smallAp50": 0.0, "proposalRecall": 0.177305}
+  },
+  "mediumGradientMeans": {
+    "attentionLossShare": 0.718,
+    "attentionGradientShare": 0.275,
+    "totalGradNorm": 19.93,
+    "attentionClassificationCosine": 0.0832552,
+    "giouTotalCosine": 0.796202
+  },
+  "acceptance": {"ap50": 0.10, "ap50To95": 0.05, "recallAt50": 0.20, "medianCenterPxMax": 50.0, "measured": false},
+  "status": {
+    "stride4": "NO-GO",
+    "queries": "NO-GO",
+    "reference": "NO-GO",
+    "combined": "NO-GO",
+    "localizationTransfer": "NO-GO",
+    "smallObject": "NO-GO",
+    "largeCapacity": "NOT RUN",
+    "fullDatasetEligibility": "NO-GO",
+    "fullTraining": "NOT RUN",
+    "multiSeed": "NOT ESTABLISHED",
+    "airportContext": "NOT RUN",
+    "testSplit": "UNTOUCHED",
+    "production": "NO-GO"
+  }
+}

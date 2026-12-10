@@ -1,0 +1,3871 @@
+{
+  "load": {
+    "officialLoaderRefused": true,
+    "officialLoaderMessage": "Checkpoint architecture is airportvisionnet-0.2 0.2.5-baseline, model is airportvisionnet-0.2 0.2.1.",
+    "libraryVersion": "0.2.1",
+    "checkpointVersion": "0.2.5-baseline",
+    "parameters": 822407,
+    "sigma": 0.01,
+    "input": 640
+  },
+  "published": {
+    "ap50": 0.605524,
+    "precisionAt50": 0.589286,
+    "recallAt50": 0.647059,
+    "meanMatchedIou": 0.517936,
+    "coneAp50": 0.257426,
+    "counts": {
+      "tp": 33,
+      "fp": 23,
+      "fn": 18
+    }
+  },
+  "reproduced": {
+    "ap50": 0.605524,
+    "precisionAt50": 0.589286,
+    "recallAt50": 0.647059,
+    "meanMatchedIou": 0.517936,
+    "smallAp50": 0.420308,
+    "groundTruth": 51,
+    "perClass": {
+      "aircraft": {
+        "groundTruth": 22,
+        "ap50": 0.380532,
+        "precisionAt50": 0.521739,
+        "recallAt50": 0.545455
+      },
+      "tug": {
+        "groundTruth": 3,
+        "ap50": 1.0,
+        "precisionAt50": 1.0,
+        "recallAt50": 1.0
+      },
+      "worker": {
+        "groundTruth": 12,
+        "ap50": 0.627063,
+        "precisionAt50": 0.692308,
+        "recallAt50": 0.75
+      },
+      "safety-vest": {
+        "groundTruth": 10,
+        "ap50": 0.762601,
+        "precisionAt50": 0.615385,
+        "recallAt50": 0.8
+      },
+      "cone": {
+        "groundTruth": 4,
+        "ap50": 0.257426,
+        "precisionAt50": 0.25,
+        "recallAt50": 0.25
+      }
+    },
+    "decodedClassIndexes": [
+      0,
+      1,
+      6,
+      7,
+      8
+    ],
+    "decodedBoxes": 56,
+    "assignmentMatched": 51,
+    "assignmentEligible": 51,
+    "assignmentCoverage": 1.0
+  },
+  "reproducedCounts": {
+    "tp": 33,
+    "fp": 23,
+    "fn": 18
+  },
+  "reproductionAbsGap": 0.0,
+  "reproductionMatches": true,
+  "census": {
+    "extraOverlaps": 4,
+    "unmatchedDecoded": 23,
+    "maxPredictionsPerTruth": 2
+  },
+  "oracles": {
+    "groundTruthCenter": {
+      "ap50": 0.721774,
+      "ap50To95": 0.402197,
+      "precisionAt50": 0.703704,
+      "recallAt50": 0.745098,
+      "meanMatchedIou": 0.66703,
+      "decoded": 55,
+      "perClass": {
+        "aircraft": {
+          "groundTruth": 22,
+          "ap50": 0.413177,
+          "ap50To95": 0.254669,
+          "precisionAt50": 0.590909,
+          "recallAt50": 0.590909
+        },
+        "tug": {
+          "groundTruth": 3,
+          "ap50": 1.0,
+          "ap50To95": 0.494719,
+          "precisionAt50": 1.0,
+          "recallAt50": 1.0
+        },
+        "worker": {
+          "groundTruth": 12,
+          "ap50": 0.890264,
+          "ap50To95": 0.54246,
+          "precisionAt50": 0.846154,
+          "recallAt50": 0.916667
+        },
+        "safety-vest": {
+          "groundTruth": 10,
+          "ap50": 0.882988,
+          "ap50To95": 0.651148,
+          "precisionAt50": 0.692308,
+          "recallAt50": 0.9
+        },
+        "cone": {
+          "groundTruth": 4,
+          "ap50": 0.422442,
+          "ap50To95": 0.0679868,
+          "precisionAt50": 0.666667,
+          "recallAt50": 0.5
+        }
+      },
+      "oracle": true
+    },
+    "groundTruthSize": {
+      "ap50": 0.63077,
+      "ap50To95": 0.267436,
+      "precisionAt50": 0.607143,
+      "recallAt50": 0.666667,
+      "meanMatchedIou": 0.552239,
+      "decoded": 56,
+      "perClass": {
+        "aircraft": {
+          "groundTruth": 22,
+          "ap50": 0.412177,
+          "ap50To95": 0.165696,
+          "precisionAt50": 0.565217,
+          "recallAt50": 0.590909
+        },
+        "tug": {
+          "groundTruth": 3,
+          "ap50": 1.0,
+          "ap50To95": 0.344224,
+          "precisionAt50": 1.0,
+          "recallAt50": 1.0
+        },
+        "worker": {
+          "groundTruth": 12,
+          "ap50": 0.556631,
+          "ap50To95": 0.268021,
+          "precisionAt50": 0.615385,
+          "recallAt50": 0.666667
+        },
+        "safety-vest": {
+          "groundTruth": 10,
+          "ap50": 0.762601,
+          "ap50To95": 0.388283,
+          "precisionAt50": 0.615385,
+          "recallAt50": 0.8
+        },
+        "cone": {
+          "groundTruth": 4,
+          "ap50": 0.422442,
+          "ap50To95": 0.170957,
+          "precisionAt50": 0.5,
+          "recallAt50": 0.5
+        }
+      },
+      "oracle": true
+    },
+    "groundTruthGeometry": {
+      "ap50": 0.960216,
+      "ap50To95": 0.960216,
+      "precisionAt50": 0.890909,
+      "recallAt50": 0.960784,
+      "meanMatchedIou": 0.99404,
+      "decoded": 55,
+      "perClass": {
+        "aircraft": {
+          "groundTruth": 22,
+          "ap50": 0.819082,
+          "ap50To95": 0.819082,
+          "precisionAt50": 0.909091,
+          "recallAt50": 0.909091
+        },
+        "tug": {
+          "groundTruth": 3,
+          "ap50": 1.0,
+          "ap50To95": 1.0,
+          "precisionAt50": 1.0,
+          "recallAt50": 1.0
+        },
+        "worker": {
+          "groundTruth": 12,
+          "ap50": 1.0,
+          "ap50To95": 1.0,
+          "precisionAt50": 0.923077,
+          "recallAt50": 1.0
+        },
+        "safety-vest": {
+          "groundTruth": 10,
+          "ap50": 0.981998,
+          "ap50To95": 0.981998,
+          "precisionAt50": 0.769231,
+          "recallAt50": 1.0
+        },
+        "cone": {
+          "groundTruth": 4,
+          "ap50": 1.0,
+          "ap50To95": 1.0,
+          "precisionAt50": 1.0,
+          "recallAt50": 1.0
+        }
+      },
+      "oracle": true
+    },
+    "groundTruthClass": {
+      "ap50": 0.567193,
+      "ap50To95": 0.172646,
+      "precisionAt50": 0.589286,
+      "recallAt50": 0.647059,
+      "meanMatchedIou": 0.517936,
+      "decoded": 56,
+      "perClass": {
+        "aircraft": {
+          "groundTruth": 22,
+          "ap50": 0.326733,
+          "ap50To95": 0.127228,
+          "precisionAt50": 0.521739,
+          "recallAt50": 0.545455
+        },
+        "tug": {
+          "groundTruth": 3,
+          "ap50": 1.0,
+          "ap50To95": 0.244554,
+          "precisionAt50": 1.0,
+          "recallAt50": 1.0
+        },
+        "worker": {
+          "groundTruth": 12,
+          "ap50": 0.675193,
+          "ap50To95": 0.225913,
+          "precisionAt50": 0.692308,
+          "recallAt50": 0.75
+        },
+        "safety-vest": {
+          "groundTruth": 10,
+          "ap50": 0.748232,
+          "ap50To95": 0.256954,
+          "precisionAt50": 0.615385,
+          "recallAt50": 0.8
+        },
+        "cone": {
+          "groundTruth": 4,
+          "ap50": 0.0858086,
+          "ap50To95": 0.00858086,
+          "precisionAt50": 0.25,
+          "recallAt50": 0.25
+        }
+      },
+      "oracle": true
+    },
+    "groundTruthDetection": {
+      "ap50": 0.980198,
+      "ap50To95": 0.980198,
+      "precisionAt50": 0.890909,
+      "recallAt50": 0.960784,
+      "meanMatchedIou": 0.99404,
+      "decoded": 55,
+      "perClass": {
+        "aircraft": {
+          "groundTruth": 22,
+          "ap50": 0.90099,
+          "ap50To95": 0.90099,
+          "precisionAt50": 0.909091,
+          "recallAt50": 0.909091
+        },
+        "tug": {
+          "groundTruth": 3,
+          "ap50": 1.0,
+          "ap50To95": 1.0,
+          "precisionAt50": 1.0,
+          "recallAt50": 1.0
+        },
+        "worker": {
+          "groundTruth": 12,
+          "ap50": 1.0,
+          "ap50To95": 1.0,
+          "precisionAt50": 0.923077,
+          "recallAt50": 1.0
+        },
+        "safety-vest": {
+          "groundTruth": 10,
+          "ap50": 1.0,
+          "ap50To95": 1.0,
+          "precisionAt50": 0.769231,
+          "recallAt50": 1.0
+        },
+        "cone": {
+          "groundTruth": 4,
+          "ap50": 1.0,
+          "ap50To95": 1.0,
+          "precisionAt50": 1.0,
+          "recallAt50": 1.0
+        }
+      },
+      "oracle": true
+    },
+    "rankMatchedFirst": {
+      "ap50": 0.671287,
+      "precisionAt50": 0.589286,
+      "recallAt50": 0.647059,
+      "meanMatchedIou": 0.517936,
+      "note": "Oracle edit of saved decoded boxes. Not a trained detector."
+    },
+    "dropDuplicates": {
+      "ap50": 0.605524,
+      "precisionAt50": 0.589286,
+      "recallAt50": 0.647059,
+      "meanMatchedIou": 0.517936,
+      "note": "Oracle edit of saved decoded boxes. Not a trained detector."
+    },
+    "dropUnmatched": {
+      "ap50": 0.671287,
+      "precisionAt50": 1.0,
+      "recallAt50": 0.647059,
+      "meanMatchedIou": 0.471137,
+      "note": "Oracle edit of saved decoded boxes. Not a trained detector."
+    }
+  },
+  "coordinate": {
+    "syntheticMaxAbsPx": 1.13687e-13,
+    "realBoxMaxAbsPx": 5.68434e-14,
+    "lossClampMaxAbs": 0.0,
+    "stride8Cell0Px": 4.0,
+    "coordinateMatchesCellCenter": true,
+    "gaussianLattice": {
+      "0.0100": {
+        "onCellPx": 3.20226,
+        "betweenCellsPx": 2.07606,
+        "peakMassOnCell": 0.217037,
+        "entropy": 2.22195
+      },
+      "0.0075": {
+        "onCellPx": 2.01546,
+        "betweenCellsPx": 1.02289,
+        "peakMassOnCell": 0.316235,
+        "entropy": 1.75763
+      },
+      "0.0050": {
+        "onCellPx": 0.484434,
+        "betweenCellsPx": 0.420979,
+        "peakMassOnCell": 0.458761,
+        "entropy": 1.04303
+      },
+      "0.0025": {
+        "onCellPx": 4.47195e-05,
+        "betweenCellsPx": 1.98425,
+        "peakMassOnCell": 0.499996,
+        "entropy": 0.693248
+      }
+    },
+    "perfectGiouByObject": [
+      {
+        "wh": [
+          5.0,
+          17.78
+        ],
+        "normalizedArea": 0.000217041,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          5.5,
+          22.22
+        ],
+        "normalizedArea": 0.000298364,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          6.5,
+          24.89
+        ],
+        "normalizedArea": 0.000394983,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          3.5,
+          14.22
+        ],
+        "normalizedArea": 0.000121509,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          4.5,
+          8.89
+        ],
+        "normalizedArea": 9.76685e-05,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          0.5,
+          1.0
+        ],
+        "normalizedArea": 1.2207e-06,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          362.5,
+          431.11
+        ],
+        "normalizedArea": 0.381537,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          88.17,
+          34.67
+        ],
+        "normalizedArea": 0.00746302,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          12.0,
+          66.67
+        ],
+        "normalizedArea": 0.00195322,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          11.5,
+          38.22
+        ],
+        "normalizedArea": 0.00107307,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          12.5,
+          45.33
+        ],
+        "normalizedArea": 0.00138336,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          15.5,
+          48.0
+        ],
+        "normalizedArea": 0.00181641,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          12.0,
+          21.33
+        ],
+        "normalizedArea": 0.000624902,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          11.0,
+          21.33
+        ],
+        "normalizedArea": 0.000572827,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          9.0,
+          23.11
+        ],
+        "normalizedArea": 0.000507788,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          11.5,
+          19.56
+        ],
+        "normalizedArea": 0.00054917,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          1.5,
+          8.0
+        ],
+        "normalizedArea": 2.92969e-05,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          0.5,
+          1.0
+        ],
+        "normalizedArea": 1.2207e-06,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          447.5,
+          392.0
+        ],
+        "normalizedArea": 0.428271,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          20.5,
+          104.0
+        ],
+        "normalizedArea": 0.00520508,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          12.5,
+          33.78
+        ],
+        "normalizedArea": 0.00103088,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          2.5,
+          1.78
+        ],
+        "normalizedArea": 1.08643e-05,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          1.5,
+          8.0
+        ],
+        "normalizedArea": 2.92969e-05,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          4.0,
+          2.67
+        ],
+        "normalizedArea": 2.60742e-05,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          5.0,
+          1.78
+        ],
+        "normalizedArea": 2.17285e-05,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          446.0,
+          428.44
+        ],
+        "normalizedArea": 0.466514,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          9.0,
+          48.89
+        ],
+        "normalizedArea": 0.00107424,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          15.0,
+          40.0
+        ],
+        "normalizedArea": 0.00146484,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          9.0,
+          52.44
+        ],
+        "normalizedArea": 0.00115225,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          15.0,
+          48.89
+        ],
+        "normalizedArea": 0.00179041,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          7.5,
+          17.78
+        ],
+        "normalizedArea": 0.000325562,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          8.5,
+          14.22
+        ],
+        "normalizedArea": 0.000295093,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          8.5,
+          25.78
+        ],
+        "normalizedArea": 0.000534985,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          6.0,
+          16.89
+        ],
+        "normalizedArea": 0.000247412,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          41.22,
+          26.67
+        ],
+        "normalizedArea": 0.00268393,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          66.7,
+          76.0
+        ],
+        "normalizedArea": 0.012376,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          66.7,
+          34.67
+        ],
+        "normalizedArea": 0.00564573,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          10.49,
+          13.33
+        ],
+        "normalizedArea": 0.000341386,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          20.98,
+          10.67
+        ],
+        "normalizedArea": 0.000546525,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          29.23,
+          26.67
+        ],
+        "normalizedArea": 0.00190323,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          7.83,
+          8.06
+        ],
+        "normalizedArea": 0.000154077,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          41.97,
+          26.67
+        ],
+        "normalizedArea": 0.00273276,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          66.7,
+          44.0
+        ],
+        "normalizedArea": 0.00716504,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          316.43,
+          280.0
+        ],
+        "normalizedArea": 0.21631,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          65.2,
+          33.33
+        ],
+        "normalizedArea": 0.00530546,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          33.56,
+          26.67
+        ],
+        "normalizedArea": 0.00218517,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          8.24,
+          9.28
+        ],
+        "normalizedArea": 0.000186688,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          7.49,
+          20.0
+        ],
+        "normalizedArea": 0.000365723,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          6.0,
+          25.33
+        ],
+        "normalizedArea": 0.000371045,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          9.74,
+          53.33
+        ],
+        "normalizedArea": 0.00126815,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      },
+      {
+        "wh": [
+          8.24,
+          18.67
+        ],
+        "normalizedArea": 0.000375588,
+        "perfectGiouLoss": 0.0,
+        "belowClamp": false
+      }
+    ],
+    "perfectGiouAbove1e-4": 0,
+    "syntheticCases": 90
+  },
+  "gradients": {
+    "epsilonNormalized": 0.0015625,
+    "huberDelta": 1.0,
+    "bins": {
+      "narrow": {
+        "count": 36,
+        "medianL1": 0.0136706,
+        "medianGiou": 0.525503,
+        "medianCenterGrad": 133.757,
+        "medianSizeGrad": 24.2449,
+        "medianRelativeCenterGrad": 21.4818
+      },
+      "wide": {
+        "count": 15,
+        "medianL1": 0.0255968,
+        "medianGiou": 0.272827,
+        "medianCenterGrad": 52.3285,
+        "medianSizeGrad": 11.5945,
+        "medianRelativeCenterGrad": 1.33616
+      }
+    }
+  },
+  "profile": {
+    "loss": {
+      "total": 4.46038,
+      "classification": 0.130693,
+      "boxL1": 0.025535,
+      "weightedL1": 0.127675,
+      "giou": 0.490895,
+      "weightedGiou": 0.98179,
+      "attention": 3.22022
+    },
+    "gradientNorms": {
+      "encoder": 174.482,
+      "attention": 143.174,
+      "boxHead": 9.95244,
+      "classHead": 0.290511,
+      "other": 108.453
+    },
+    "seconds": {
+      "encoder": 0.753062,
+      "decoder": 0.125359,
+      "loss": 0.449256,
+      "backward": 3.65233
+    },
+    "peakAllocatedBytes": 528822272,
+    "peakReservedBytes": 702545920,
+    "finite": true
+  },
+  "attention": {
+    "bySigma": {
+      "0.0100": {
+        "medianLatticeBiasPx": 0.393135,
+        "maxLatticeBiasPx": 0.677537,
+        "medianTargetMassWithin8Px": 0.54766
+      },
+      "0.0075": {
+        "medianLatticeBiasPx": 0.598452,
+        "maxLatticeBiasPx": 0.924212,
+        "medianTargetMassWithin8Px": 0.76254
+      },
+      "0.0050": {
+        "medianLatticeBiasPx": 0.888399,
+        "maxLatticeBiasPx": 1.48236,
+        "medianTargetMassWithin8Px": 0.960889
+      }
+    },
+    "trainedAttentionNll": 3.22025
+  },
+  "objects": [
+    {
+      "image": 0,
+      "targetIndex": 0,
+      "role": "cone-anchor",
+      "className": "cone",
+      "sourceWh": [
+        5.0,
+        17.78
+      ],
+      "bin": "narrow",
+      "scale": 1.0,
+      "kind": "correct",
+      "query": 1,
+      "gtCenterPx": [
+        115.0,
+        395.56
+      ],
+      "predCenterPx": [
+        115.588,
+        395.276
+      ],
+      "gtWhPx": [
+        5.0,
+        17.78
+      ],
+      "predWhPx": [
+        8.32284,
+        14.92
+      ],
+      "centerDxPx": 0.587921,
+      "centerDyPx": -0.284271,
+      "centerPx": 0.65304,
+      "relativeDx": 0.117584,
+      "relativeDy": -0.0159883,
+      "centerOverShortSide": 0.130608,
+      "widthRatio": 1.66457,
+      "heightRatio": 0.839145,
+      "areaRatio": 1.39681,
+      "iou": 0.538718,
+      "iouWithGroundTruthSize": 0.767264,
+      "iouWithGroundTruthCenter": 0.538718,
+      "predictedClass": "cone",
+      "confidence": 0.519448,
+      "noObject": 0.040756,
+      "decoded": true,
+      "entropyFraction": 0.465943,
+      "attentionPeakPx": [
+        116.0,
+        396.0
+      ],
+      "attentionPeakDistancePx": 1.09253,
+      "attentionCenterDistancePx": 0.65304,
+      "attentionSecondPeak": 0.045618,
+      "multimodal": true,
+      "massInside": 0.118016,
+      "assignedIsBest": true,
+      "bestQueryIou": 0.538718
+    },
+    {
+      "image": 0,
+      "targetIndex": 1,
+      "role": "cone-anchor",
+      "className": "cone",
+      "sourceWh": [
+        5.5,
+        22.22
+      ],
+      "bin": "narrow",
+      "scale": 1.0,
+      "kind": "center",
+      "query": 15,
+      "gtCenterPx": [
+        160.25,
+        420.89
+      ],
+      "predCenterPx": [
+        164.342,
+        421.815
+      ],
+      "gtWhPx": [
+        5.5,
+        22.22
+      ],
+      "predWhPx": [
+        6.06878,
+        15.6952
+      ],
+      "centerDxPx": 4.09246,
+      "centerDyPx": 0.925407,
+      "centerPx": 4.19579,
+      "relativeDx": 0.744084,
+      "relativeDy": 0.0416475,
+      "centerOverShortSide": 0.762871,
+      "widthRatio": 1.10341,
+      "heightRatio": 0.706356,
+      "areaRatio": 0.779402,
+      "iou": 0.139101,
+      "iouWithGroundTruthSize": 0.139768,
+      "iouWithGroundTruthCenter": 0.658274,
+      "predictedClass": "cone",
+      "confidence": 0.44257,
+      "noObject": 0.0496404,
+      "decoded": true,
+      "entropyFraction": 0.467311,
+      "attentionPeakPx": [
+        180.0,
+        436.0
+      ],
+      "attentionPeakDistancePx": 24.8672,
+      "attentionCenterDistancePx": 4.19579,
+      "attentionSecondPeak": 0.0599567,
+      "multimodal": true,
+      "massInside": 0.0,
+      "assignedIsBest": true,
+      "bestQueryIou": 0.139101
+    },
+    {
+      "image": 0,
+      "targetIndex": 2,
+      "role": "cone-anchor",
+      "className": "cone",
+      "sourceWh": [
+        6.5,
+        24.89
+      ],
+      "bin": "narrow",
+      "scale": 1.0,
+      "kind": "combined",
+      "query": 12,
+      "gtCenterPx": [
+        48.75,
+        426.665
+      ],
+      "predCenterPx": [
+        92.7934,
+        416.867
+      ],
+      "gtWhPx": [
+        6.5,
+        24.89
+      ],
+      "predWhPx": [
+        61.2148,
+        46.0803
+      ],
+      "centerDxPx": 44.0434,
+      "centerDyPx": -9.79824,
+      "centerPx": 45.1202,
+      "relativeDx": 6.77591,
+      "relativeDy": -0.393662,
+      "centerOverShortSide": 6.94156,
+      "widthRatio": 9.41767,
+      "heightRatio": 1.85136,
+      "areaRatio": 17.4355,
+      "iou": 0.0,
+      "iouWithGroundTruthSize": 0.0,
+      "iouWithGroundTruthCenter": 0.0573543,
+      "predictedClass": "cone",
+      "confidence": 0.514366,
+      "noObject": 0.0388117,
+      "decoded": true,
+      "entropyFraction": 0.426311,
+      "attentionPeakPx": [
+        48.0,
+        432.0
+      ],
+      "attentionPeakDistancePx": 5.38747,
+      "attentionCenterDistancePx": 45.1202,
+      "attentionSecondPeak": 0.0300604,
+      "multimodal": false,
+      "massInside": 0.192172,
+      "assignedIsBest": false,
+      "bestQueryIou": 0.00021333
+    },
+    {
+      "image": 0,
+      "targetIndex": 3,
+      "role": "cone-anchor",
+      "className": "cone",
+      "sourceWh": [
+        3.5,
+        14.22
+      ],
+      "bin": "narrow",
+      "scale": 1.0,
+      "kind": "width-height",
+      "query": 4,
+      "gtCenterPx": [
+        202.75,
+        405.33
+      ],
+      "predCenterPx": [
+        203.185,
+        408.563
+      ],
+      "gtWhPx": [
+        3.5,
+        14.22
+      ],
+      "predWhPx": [
+        8.01616,
+        15.0528
+      ],
+      "centerDxPx": 0.435123,
+      "centerDyPx": 3.23334,
+      "centerPx": 3.26248,
+      "relativeDx": 0.124321,
+      "relativeDy": 0.22738,
+      "centerOverShortSide": 0.932138,
+      "widthRatio": 2.29033,
+      "heightRatio": 1.05857,
+      "areaRatio": 2.42447,
+      "iou": 0.305769,
+      "iouWithGroundTruthSize": 0.51122,
+      "iouWithGroundTruthCenter": 0.412457,
+      "predictedClass": "cone",
+      "confidence": 0.496092,
+      "noObject": 0.0530721,
+      "decoded": true,
+      "entropyFraction": 0.624439,
+      "attentionPeakPx": [
+        208.0,
+        400.0
+      ],
+      "attentionPeakDistancePx": 7.48142,
+      "attentionCenterDistancePx": 3.26248,
+      "attentionSecondPeak": 0.0355379,
+      "multimodal": true,
+      "massInside": 0.0465063,
+      "assignedIsBest": true,
+      "bestQueryIou": 0.305769
+    },
+    {
+      "image": 0,
+      "targetIndex": 4,
+      "role": "cone-anchor",
+      "className": "aircraft",
+      "sourceWh": [
+        4.5,
+        8.89
+      ],
+      "bin": "narrow",
+      "scale": 1.0,
+      "kind": "combined",
+      "query": 14,
+      "gtCenterPx": [
+        378.25,
+        479.115
+      ],
+      "predCenterPx": [
+        359.62,
+        468.406
+      ],
+      "gtWhPx": [
+        4.5,
+        8.88998
+      ],
+      "predWhPx": [
+        33.6671,
+        30.0428
+      ],
+      "centerDxPx": -18.6295,
+      "centerDyPx": -10.7085,
+      "centerPx": 21.488,
+      "relativeDx": -4.1399,
+      "relativeDy": -1.20456,
+      "centerOverShortSide": 4.7751,
+      "widthRatio": 7.48159,
+      "heightRatio": 3.37939,
+      "areaRatio": 25.2832,
+      "iou": 0.00379592,
+      "iouWithGroundTruthSize": 0.0,
+      "iouWithGroundTruthCenter": 0.0395517,
+      "predictedClass": "aircraft",
+      "confidence": 0.85685,
+      "noObject": 0.00363747,
+      "decoded": true,
+      "entropyFraction": 0.35438,
+      "attentionPeakPx": [
+        380.0,
+        484.0
+      ],
+      "attentionPeakDistancePx": 5.18902,
+      "attentionCenterDistancePx": 21.488,
+      "attentionSecondPeak": 0.0180463,
+      "multimodal": false,
+      "massInside": 0.14115,
+      "assignedIsBest": true,
+      "bestQueryIou": 0.00379592
+    },
+    {
+      "image": 0,
+      "targetIndex": 5,
+      "role": "cone-anchor",
+      "className": "aircraft",
+      "sourceWh": [
+        0.5,
+        1.0
+      ],
+      "bin": "narrow",
+      "scale": 1.0,
+      "kind": "combined",
+      "query": 29,
+      "gtCenterPx": [
+        305.0,
+        398.5
+      ],
+      "predCenterPx": [
+        306.839,
+        399.633
+      ],
+      "gtWhPx": [
+        0.5,
+        1.0
+      ],
+      "predWhPx": [
+        14.3963,
+        13.2009
+      ],
+      "centerDxPx": 1.83859,
+      "centerDyPx": 1.13327,
+      "centerPx": 2.15979,
+      "relativeDx": 3.67718,
+      "relativeDy": 1.13327,
+      "centerOverShortSide": 4.31959,
+      "widthRatio": 28.7926,
+      "heightRatio": 13.2009,
+      "areaRatio": 380.088,
+      "iou": 0.00263088,
+      "iouWithGroundTruthSize": 0.0,
+      "iouWithGroundTruthCenter": 0.00263089,
+      "predictedClass": "aircraft",
+      "confidence": 0.766719,
+      "noObject": 0.0211444,
+      "decoded": true,
+      "entropyFraction": 0.644193,
+      "attentionPeakPx": [
+        308.0,
+        396.0
+      ],
+      "attentionPeakDistancePx": 3.90513,
+      "attentionCenterDistancePx": 2.15979,
+      "attentionSecondPeak": 0.0281357,
+      "multimodal": true,
+      "massInside": 0.0,
+      "assignedIsBest": true,
+      "bestQueryIou": 0.00263088
+    },
+    {
+      "image": 0,
+      "targetIndex": 6,
+      "role": "cone-anchor",
+      "className": "aircraft",
+      "sourceWh": [
+        362.5,
+        431.11
+      ],
+      "bin": "wide",
+      "scale": 1.0,
+      "kind": "correct",
+      "query": 2,
+      "gtCenterPx": [
+        231.75,
+        274.225
+      ],
+      "predCenterPx": [
+        230.795,
+        272.261
+      ],
+      "gtWhPx": [
+        362.5,
+        431.11
+      ],
+      "predWhPx": [
+        360.185,
+        419.962
+      ],
+      "centerDxPx": -0.954933,
+      "centerDyPx": -1.96402,
+      "centerPx": 2.18386,
+      "relativeDx": -0.0026343,
+      "relativeDy": -0.00455572,
+      "centerOverShortSide": 0.00602445,
+      "widthRatio": 0.993615,
+      "heightRatio": 0.97414,
+      "areaRatio": 0.96792,
+      "iou": 0.96792,
+      "iouWithGroundTruthSize": 0.985746,
+      "iouWithGroundTruthCenter": 0.96792,
+      "predictedClass": "aircraft",
+      "confidence": 0.788838,
+      "noObject": 0.00552043,
+      "decoded": true,
+      "entropyFraction": 0.636552,
+      "attentionPeakPx": [
+        228.0,
+        276.0
+      ],
+      "attentionPeakDistancePx": 4.14887,
+      "attentionCenterDistancePx": 2.18386,
+      "attentionSecondPeak": 0.0369608,
+      "multimodal": false,
+      "massInside": 0.789888,
+      "assignedIsBest": true,
+      "bestQueryIou": 0.96792
+    },
+    {
+      "image": 0,
+      "targetIndex": 7,
+      "role": "cone-anchor",
+      "className": "aircraft",
+      "sourceWh": [
+        88.17,
+        34.67
+      ],
+      "bin": "wide",
+      "scale": 1.0,
+      "kind": "correct",
+      "query": 60,
+      "gtCenterPx": [
+        109.585,
+        166.665
+      ],
+      "predCenterPx": [
+        112.829,
+        175.272
+      ],
+      "gtWhPx": [
+        88.17,
+        34.67
+      ],
+      "predWhPx": [
+        86.1959,
+        46.3354
+      ],
+      "centerDxPx": 3.24403,
+      "centerDyPx": 8.60689,
+      "centerPx": 9.19795,
+      "relativeDx": 0.0367929,
+      "relativeDy": 0.248252,
+      "centerOverShortSide": 0.2653,
+      "widthRatio": 0.97761,
+      "heightRatio": 1.33647,
+      "areaRatio": 1.30655,
+      "iou": 0.612168,
+      "iouWithGroundTruthSize": 0.567508,
+      "iouWithGroundTruthCenter": 0.735634,
+      "predictedClass": "aircraft",
+      "confidence": 0.79389,
+      "noObject": 0.0184051,
+      "decoded": true,
+      "entropyFraction": 0.313116,
+      "attentionPeakPx": [
+        104.0,
+        168.0
+      ],
+      "attentionPeakDistancePx": 5.74233,
+      "attentionCenterDistancePx": 9.19795,
+      "attentionSecondPeak": 0.0124175,
+      "multimodal": false,
+      "massInside": 0.928012,
+      "assignedIsBest": true,
+      "bestQueryIou": 0.612168
+    },
+    {
+      "image": 0,
+      "targetIndex": 8,
+      "role": "cone-anchor",
+      "className": "worker",
+      "sourceWh": [
+        12.0,
+        66.67
+      ],
+      "bin": "narrow",
+      "scale": 1.0,
+      "kind": "correct",
+      "query": 11,
+      "gtCenterPx": [
+        231.5,
+        450.225
+      ],
+      "predCenterPx": [
+        231.246,
+        449.477
+      ],
+      "gtWhPx": [
+        12.0,
+        66.67
+      ],
+      "predWhPx": [
+        11.571,
+        60.2006
+      ],
+      "centerDxPx": -0.25444,
+      "centerDyPx": -0.747833,
+      "centerPx": 0.789933,
+      "relativeDx": -0.0212034,
+      "relativeDy": -0.0112169,
+      "centerOverShortSide": 0.0658278,
+      "widthRatio": 0.964253,
+      "heightRatio": 0.902965,
+      "areaRatio": 0.870683,
+      "iou": 0.865078,
+      "iouWithGroundTruthSize": 0.937641,
+      "iouWithGroundTruthCenter": 0.870687,
+      "predictedClass": "worker",
+      "confidence": 0.772868,
+      "noObject": 0.00825866,
+      "decoded": true,
+      "entropyFraction": 0.427167,
+      "attentionPeakPx": [
+        232.0,
+        456.0
+      ],
+      "attentionPeakDistancePx": 5.7966,
+      "attentionCenterDistancePx": 0.789933,
+      "attentionSecondPeak": 0.0635008,
+      "multimodal": true,
+      "massInside": 0.671276,
+      "assignedIsBest": true,
+      "bestQueryIou": 0.865078
+    },
+    {
+      "image": 0,
+      "targetIndex": 9,
+      "role": "cone-anchor",
+      "className": "worker",
+      "sourceWh": [
+        11.5,
+        38.22
+      ],
+      "bin": "narrow",
+      "scale": 1.0,
+      "kind": "correct",
+      "query": 28,
+      "gtCenterPx": [
+        178.75,
+        436.89
+      ],
+      "predCenterPx": [
+        180.556,
+        431.19
+      ],
+      "gtWhPx": [
+        11.5,
+        38.22
+      ],
+      "predWhPx": [
+        8.8025,
+        38.5457
+      ],
+      "centerDxPx": 1.80641,
+      "centerDyPx": -5.69969,
+      "centerPx": 5.9791,
+      "relativeDx": 0.157079,
+      "relativeDy": -0.149129,
+      "centerOverShortSide": 0.519922,
+      "widthRatio": 0.765435,
+      "heightRatio": 1.00852,
+      "areaRatio": 0.771958,
+      "iou": 0.538904,
+      "iouWithGroundTruthSize": 0.559111,
+      "iouWithGroundTruthCenter": 0.760474,
+      "predictedClass": "worker",
+      "confidence": 0.68056,
+      "noObject": 0.0207024,
+      "decoded": true,
+      "entropyFraction": 0.394797,
+      "attentionPeakPx": [
+        180.0,
+        444.0
+      ],
+      "attentionPeakDistancePx": 7.21903,
+      "attentionCenterDistancePx": 5.9791,
+      "attentionSecondPeak": 0.0418581,
+      "multimodal": false,
+      "massInside": 0.417774,
+      "assignedIsBest": true,
+      "bestQueryIou": 0.538904
+    },
+    {
+      "image": 0,
+      "targetIndex": 10,
+      "role": "cone-anchor",
+      "className": "worker",
+      "sourceWh": [
+        12.5,
+        45.33
+      ],
+      "bin": "narrow",
+      "scale": 1.0,
+      "kind": "correct",
+      "query": 57,
+      "gtCenterPx": [
+        220.25,
+        433.335
+      ],
+      "predCenterPx": [
+        219.794,
+        431.26
+      ],
+      "gtWhPx": [
+        12.5,
+        45.33
+      ],
+      "predWhPx": [
+        10.5062,
+        42.4051
+      ],
+      "centerDxPx": -0.455513,
+      "centerDyPx": -2.07527,
+      "centerPx": 2.12468,
+      "relativeDx": -0.036441,
+      "relativeDy": -0.0457814,
+      "centerOverShortSide": 0.169974,
+      "widthRatio": 0.840498,
+      "heightRatio": 0.935476,
+      "areaRatio": 0.786263,
+      "iou": 0.766199,
+      "iouWithGroundTruthSize": 0.850901,
+      "iouWithGroundTruthCenter": 0.786266,
+      "predictedClass": "worker",
+      "confidence": 0.737771,
+      "noObject": 0.0270268,
+      "decoded": true,
+      "entropyFraction": 0.387939,
+      "attentionPeakPx": [
+        220.0,
+        436.0
+      ],
+      "attentionPeakDistancePx": 2.67669,
+      "attentionCenterDistancePx": 2.12468,
+      "attentionSecondPeak": 0.0439124,
+      "multimodal": false,
+      "massInside": 0.486648,
+      "assignedIsBest": true,
+      "bestQueryIou": 0.766199
+    },
+    {
+      "image": 0,
+      "targetIndex": 11,
+      "role": "cone-anchor",
+      "className": "worker",
+      "sourceWh": [
+        15.5,
+        48.0
+      ],
+      "bin": "narrow",
+      "scale": 1.0,
+      "kind": "center",
+      "query": 38,
+      "gtCenterPx": [
+        222.25,
+        364.44
+      ],
+      "predCenterPx": [
+        223.372,
+        399.561
+      ],
+      "gtWhPx": [
+        15.5,
+        48.0
+      ],
+      "predWhPx": [
+        14.1205,
+        63.0474
+      ],
+      "centerDxPx": 1.12217,
+      "centerDyPx": 35.1208,
+      "centerPx": 35.1387,
+      "relativeDx": 0.072398,
+      "relativeDy": 0.731683,
+      "centerOverShortSide": 2.26701,
+      "widthRatio": 0.911003,
+      "heightRatio": 1.31349,
+      "areaRatio": 1.19659,
+      "iou": 0.206111,
+      "iouWithGroundTruthSize": 0.142134,
+      "iouWithGroundTruthCenter": 0.708628,
+      "predictedClass": "worker",
+      "confidence": 0.787629,
+      "noObject": 0.0087528,
+      "decoded": true,
+      "entropyFraction": 0.521072,
+      "attentionPeakPx": [
+        220.0,
+        364.0
+      ],
+      "attentionPeakDistancePx": 2.29262,
+      "attentionCenterDistancePx": 35.1387,
+      "attentionSecondPeak": 0.0378612,
+      "multimodal": false,
+      "massInside": 0.329824,
+      "assignedIsBest": false,
+      "bestQueryIou": 0.260508
+    },
+    {
+      "image": 0,
+      "targetIndex": 12,
+      "role": "cone-anchor",
+      "className": "safety-vest",
+      "sourceWh": [
+        12.0,
+        21.33
+      ],
+      "bin": "narrow",
+      "scale": 1.0,
+      "kind": "correct",
+      "query": 63,
+      "gtCenterPx": [
+        231.5,
+        434.665
+      ],
+      "predCenterPx": [
+        230.762,
+        433.956
+      ],
+      "gtWhPx": [
+        12.0,
+        21.33
+      ],
+      "predWhPx": [
+        11.0928,
+        20.5277
+      ],
+      "centerDxPx": -0.737591,
+      "centerDyPx": -0.708504,
+      "centerPx": 1.02275,
+      "relativeDx": -0.0614659,
+      "relativeDy": -0.0332163,
+      "centerOverShortSide": 0.0852292,
+      "widthRatio": 0.924397,
+      "heightRatio": 0.962387,
+      "areaRatio": 0.88963,
+      "iou": 0.824399,
+      "iouWithGroundTruthSize": 0.830428,
+      "iouWithGroundTruthCenter": 0.88963,
+      "predictedClass": "safety-vest",
+      "confidence": 0.831654,
+      "noObject": 0.0054031,
+      "decoded": true,
+      "entropyFraction": 0.391176,
+      "attentionPeakPx": [
+        232.0,
+        440.0
+      ],
+      "attentionPeakDistancePx": 5.35839,
+      "attentionCenterDistancePx": 1.02275,
+      "attentionSecondPeak": 0.0252533,
+      "multimodal": false,
+      "massInside": 0.528233,
+      "assignedIsBest": true,
+      "bestQueryIou": 0.824399
+    },
+    {
+      "image": 0,
+      "targetIndex": 13,
+      "role": "cone-anchor",
+      "className": "safety-vest",
+      "sourceWh": [
+        11.0,
+        21.33
+      ],
+      "bin": "narrow",
+      "scale": 1.0,
+      "kind": "correct",
+      "query": 19,
+      "gtCenterPx": [
+        178.5,
+        435.555
+      ],
+      "predCenterPx": [
+        179.721,
+        432.178
+      ],
+      "gtWhPx": [
+        11.0,
+        21.33
+      ],
+      "predWhPx": [
+        9.30833,
+        18.8701
+      ],
+      "centerDxPx": 1.22076,
+      "centerDyPx": -3.37688,
+      "centerPx": 3.59077,
+      "relativeDx": 0.110978,
+      "relativeDy": -0.158316,
+      "centerOverShortSide": 0.326433,
+      "widthRatio": 0.846212,
+      "heightRatio": 0.884677,
+      "areaRatio": 0.748622,
+      "iou": 0.572648,
+      "iouWithGroundTruthSize": 0.597795,
+      "iouWithGroundTruthCenter": 0.748625,
+      "predictedClass": "safety-vest",
+      "confidence": 0.655827,
+      "noObject": 0.0121306,
+      "decoded": true,
+      "entropyFraction": 0.366311,
+      "attentionPeakPx": [
+        176.0,
+        432.0
+      ],
+      "attentionPeakDistancePx": 4.34603,
+      "attentionCenterDistancePx": 3.59077,
+      "attentionSecondPeak": 0.0396814,
+      "multimodal": false,
+      "massInside": 0.422113,
+      "assignedIsBest": true,
+      "bestQueryIou": 0.572648
+    },
+    {
+      "image": 0,
+      "targetIndex": 14,
+      "role": "cone-anchor",
+      "className": "safety-vest",
+      "sourceWh": [
+        9.0,
+        23.11
+      ],
+      "bin": "narrow",
+      "scale": 1.0,
+      "kind": "correct",
+      "query": 34,
+      "gtCenterPx": [
+        219.0,
+        425.775
+      ],
+      "predCenterPx": [
+        218.558,
+        426.564
+      ],
+      "gtWhPx": [
+        9.0,
+        23.11
+      ],
+      "predWhPx": [
+        7.73812,
+        19.5708
+      ],
+      "centerDxPx": -0.441589,
+      "centerDyPx": 0.788994,
+      "centerPx": 0.904164,
+      "relativeDx": -0.0490655,
+      "relativeDy": 0.0341408,
+      "centerOverShortSide": 0.100463,
+      "widthRatio": 0.859792,
+      "heightRatio": 0.846856,
+      "areaRatio": 0.728118,
+      "iou": 0.728119,
+      "iouWithGroundTruthSize": 0.849231,
+      "iouWithGroundTruthCenter": 0.728119,
+      "predictedClass": "safety-vest",
+      "confidence": 0.607068,
+      "noObject": 0.0210314,
+      "decoded": true,
+      "entropyFraction": 0.414826,
+      "attentionPeakPx": [
+        220.0,
+        428.0
+      ],
+      "attentionPeakDistancePx": 2.43939,
+      "attentionCenterDistancePx": 0.904164,
+      "attentionSecondPeak": 0.0225006,
+      "multimodal": false,
+      "massInside": 0.367409,
+      "assignedIsBest": true,
+      "bestQueryIou": 0.728119
+    },
+    {
+      "image": 0,
+      "targetIndex": 15,
+      "role": "cone-anchor",
+      "className": "safety-vest",
+      "sourceWh": [
+        11.5,
+        19.56
+      ],
+      "bin": "narrow",
+      "scale": 1.0,
+      "kind": "correct",
+      "query": 35,
+      "gtCenterPx": [
+        223.75,
+        352.0
+      ],
+      "predCenterPx": [
+        222.756,
+        356.486
+      ],
+      "gtWhPx": [
+        11.5,
+        19.56
+      ],
+      "predWhPx": [
+        10.2448,
+        18.9187
+      ],
+      "centerDxPx": -0.99371,
+      "centerDyPx": 4.4857,
+      "centerPx": 4.59445,
+      "relativeDx": -0.0864095,
+      "relativeDy": 0.22933,
+      "centerOverShortSide": 0.399518,
+      "widthRatio": 0.89085,
+      "heightRatio": 0.967213,
+      "areaRatio": 0.861644,
+      "iou": 0.533849,
+      "iouWithGroundTruthSize": 0.543302,
+      "iouWithGroundTruthCenter": 0.861642,
+      "predictedClass": "safety-vest",
+      "confidence": 0.737224,
+      "noObject": 0.0535278,
+      "decoded": true,
+      "entropyFraction": 0.634107,
+      "attentionPeakPx": [
+        228.0,
+        348.0
+      ],
+      "attentionPeakDistancePx": 5.83633,
+      "attentionCenterDistancePx": 4.59445,
+      "attentionSecondPeak": 0.0530578,
+      "multimodal": true,
+      "massInside": 0.161794,
+      "assignedIsBest": true,
+      "bestQueryIou": 0.533849
+    },
+    {
+      "image": 1,
+      "targetIndex": 0,
+      "role": "large-aircraft",
+      "className": "aircraft",
+      "sourceWh": [
+        1.5,
+        8.0
+      ],
+      "bin": "narrow",
+      "scale": 1.0,
+      "kind": "center",
+      "query": 14,
+      "gtCenterPx": [
+        395.75,
+        428.0
+      ],
+      "predCenterPx": [
+        396.526,
+        427.889
+      ],
+      "gtWhPx": [
+        1.5,
+        8.0
+      ],
+      "predWhPx": [
+        2.55186,
+        8.3889
+      ],
+      "centerDxPx": 0.776291,
+      "centerDyPx": -0.11097,
+      "centerPx": 0.784182,
+      "relativeDx": 0.517527,
+      "relativeDy": -0.0138712,
+      "centerOverShortSide": 0.522788,
+      "widthRatio": 1.70124,
+      "heightRatio": 1.04861,
+      "areaRatio": 1.78394,
+      "iou": 0.427038,
+      "iouWithGroundTruthSize": 0.312139,
+      "iouWithGroundTruthCenter": 0.560553,
+      "predictedClass": "aircraft",
+      "confidence": 0.542683,
+      "noObject": 0.0219478,
+      "decoded": true,
+      "entropyFraction": 0.332622,
+      "attentionPeakPx": [
+        392.0,
+        424.0
+      ],
+      "attentionPeakDistancePx": 5.48291,
+      "attentionCenterDistancePx": 0.784182,
+      "attentionSecondPeak": 0.0462527,
+      "multimodal": false,
+      "massInside": 0.152566,
+      "assignedIsBest": true,
+      "bestQueryIou": 0.427038
+    },
+    {
+      "image": 1,
+      "targetIndex": 1,
+      "role": "large-aircraft",
+      "className": "aircraft",
+      "sourceWh": [
+        0.5,
+        1.0
+      ],
+      "bin": "narrow",
+      "scale": 1.0,
+      "kind": "combined",
+      "query": 22,
+      "gtCenterPx": [
+        387.0,
+        421.0
+      ],
+      "predCenterPx": [
+        388.75,
+        421.137
+      ],
+      "gtWhPx": [
+        0.5,
+        1.0
+      ],
+      "predWhPx": [
+        4.86561,
+        8.76431
+      ],
+      "centerDxPx": 1.74984,
+      "centerDyPx": 0.13649,
+      "centerPx": 1.75515,
+      "relativeDx": 3.49968,
+      "relativeDy": 0.13649,
+      "centerOverShortSide": 3.51031,
+      "widthRatio": 9.73122,
+      "heightRatio": 8.76431,
+      "areaRatio": 85.2874,
+      "iou": 0.0117252,
+      "iouWithGroundTruthSize": 0.0,
+      "iouWithGroundTruthCenter": 0.0117253,
+      "predictedClass": "aircraft",
+      "confidence": 0.760753,
+      "noObject": 0.013065,
+      "decoded": true,
+      "entropyFraction": 0.302444,
+      "attentionPeakPx": [
+        392.0,
+        424.0
+      ],
+      "attentionPeakDistancePx": 5.83095,
+      "attentionCenterDistancePx": 1.75515,
+      "attentionSecondPeak": 0.0278723,
+      "multimodal": false,
+      "massInside": 0.0,
+      "assignedIsBest": true,
+      "bestQueryIou": 0.0117252
+    },
+    {
+      "image": 1,
+      "targetIndex": 2,
+      "role": "large-aircraft",
+      "className": "aircraft",
+      "sourceWh": [
+        447.5,
+        392.0
+      ],
+      "bin": "wide",
+      "scale": 1.0,
+      "kind": "correct",
+      "query": 2,
+      "gtCenterPx": [
+        223.75,
+        217.33
+      ],
+      "predCenterPx": [
+        223.424,
+        219.051
+      ],
+      "gtWhPx": [
+        447.5,
+        392.0
+      ],
+      "predWhPx": [
+        449.47,
+        383.779
+      ],
+      "centerDxPx": -0.3265,
+      "centerDyPx": 1.72094,
+      "centerPx": 1.75164,
+      "relativeDx": -0.000729609,
+      "relativeDy": 0.00439016,
+      "centerOverShortSide": 0.00446847,
+      "widthRatio": 1.0044,
+      "heightRatio": 0.979028,
+      "areaRatio": 0.983338,
+      "iou": 0.974826,
+      "iouWithGroundTruthSize": 0.989819,
+      "iouWithGroundTruthCenter": 0.974826,
+      "predictedClass": "aircraft",
+      "confidence": 0.804399,
+      "noObject": 0.0082977,
+      "decoded": true,
+      "entropyFraction": 0.502837,
+      "attentionPeakPx": [
+        216.0,
+        216.0
+      ],
+      "attentionPeakDistancePx": 7.86329,
+      "attentionCenterDistancePx": 1.75164,
+      "attentionSecondPeak": 0.0934148,
+      "multimodal": true,
+      "massInside": 0.913079,
+      "assignedIsBest": true,
+      "bestQueryIou": 0.974826
+    },
+    {
+      "image": 1,
+      "targetIndex": 3,
+      "role": "large-aircraft",
+      "className": "worker",
+      "sourceWh": [
+        20.5,
+        104.0
+      ],
+      "bin": "wide",
+      "scale": 1.0,
+      "kind": "correct",
+      "query": 11,
+      "gtCenterPx": [
+        416.25,
+        458.22
+      ],
+      "predCenterPx": [
+        415.863,
+        457.977
+      ],
+      "gtWhPx": [
+        20.5,
+        104.0
+      ],
+      "predWhPx": [
+        19.1493,
+        97.4057
+      ],
+      "centerDxPx": -0.387154,
+      "centerDyPx": -0.243454,
+      "centerPx": 0.457338,
+      "relativeDx": -0.0188855,
+      "relativeDy": -0.0023409,
+      "centerOverShortSide": 0.0223092,
+      "widthRatio": 0.934114,
+      "heightRatio": 0.936593,
+      "areaRatio": 0.874883,
+      "iou": 0.874884,
+      "iouWithGroundTruthSize": 0.958513,
+      "iouWithGroundTruthCenter": 0.874883,
+      "predictedClass": "worker",
+      "confidence": 0.837956,
+      "noObject": 0.0136285,
+      "decoded": true,
+      "entropyFraction": 0.367943,
+      "attentionPeakPx": [
+        412.0,
+        460.0
+      ],
+      "attentionPeakDistancePx": 4.60768,
+      "attentionCenterDistancePx": 0.457338,
+      "attentionSecondPeak": 0.0130599,
+      "multimodal": false,
+      "massInside": 0.809297,
+      "assignedIsBest": true,
+      "bestQueryIou": 0.874884
+    },
+    {
+      "image": 1,
+      "targetIndex": 4,
+      "role": "large-aircraft",
+      "className": "safety-vest",
+      "sourceWh": [
+        12.5,
+        33.78
+      ],
+      "bin": "narrow",
+      "scale": 1.0,
+      "kind": "correct",
+      "query": 63,
+      "gtCenterPx": [
+        411.75,
+        435.56
+      ],
+      "predCenterPx": [
+        411.789,
+        435.804
+      ],
+      "gtWhPx": [
+        12.5,
+        33.78
+      ],
+      "predWhPx": [
+        11.8915,
+        32.7101
+      ],
+      "centerDxPx": 0.038681,
+      "centerDyPx": 0.24395,
+      "centerPx": 0.246998,
+      "relativeDx": 0.00309448,
+      "relativeDy": 0.00722173,
+      "centerOverShortSide": 0.0197598,
+      "widthRatio": 0.951316,
+      "heightRatio": 0.968327,
+      "areaRatio": 0.921189,
+      "iou": 0.921189,
+      "iouWithGroundTruthSize": 0.979625,
+      "iouWithGroundTruthCenter": 0.921188,
+      "predictedClass": "safety-vest",
+      "confidence": 0.833303,
+      "noObject": 0.0170515,
+      "decoded": true,
+      "entropyFraction": 0.315777,
+      "attentionPeakPx": [
+        412.0,
+        436.0
+      ],
+      "attentionPeakDistancePx": 0.506093,
+      "attentionCenterDistancePx": 0.246998,
+      "attentionSecondPeak": 0.0113724,
+      "multimodal": false,
+      "massInside": 0.572228,
+      "assignedIsBest": true,
+      "bestQueryIou": 0.921189
+    },
+    {
+      "image": 2,
+      "targetIndex": 0,
+      "role": "workers-and-vests",
+      "className": "aircraft",
+      "sourceWh": [
+        2.5,
+        1.78
+      ],
+      "bin": "narrow",
+      "scale": 1.0,
+      "kind": "combined",
+      "query": 22,
+      "gtCenterPx": [
+        379.75,
+        451.56
+      ],
+      "predCenterPx": [
+        376.607,
+        446.846
+      ],
+      "gtWhPx": [
+        2.5,
+        1.78
+      ],
+      "predWhPx": [
+        11.8629,
+        12.0666
+      ],
+      "centerDxPx": -3.14289,
+      "centerDyPx": -4.71375,
+      "centerPx": 5.66544,
+      "relativeDx": -1.25716,
+      "relativeDy": -2.64817,
+      "centerOverShortSide": 3.18283,
+      "widthRatio": 4.74516,
+      "heightRatio": 6.77898,
+      "areaRatio": 32.1674,
+      "iou": 0.0310874,
+      "iouWithGroundTruthSize": 0.0,
+      "iouWithGroundTruthCenter": 0.0310875,
+      "predictedClass": "aircraft",
+      "confidence": 0.860039,
+      "noObject": 0.00267957,
+      "decoded": true,
+      "entropyFraction": 0.33247,
+      "attentionPeakPx": [
+        380.0,
+        452.0
+      ],
+      "attentionPeakDistancePx": 0.506041,
+      "attentionCenterDistancePx": 5.66544,
+      "attentionSecondPeak": 0.021998,
+      "multimodal": false,
+      "massInside": 0.159418,
+      "assignedIsBest": true,
+      "bestQueryIou": 0.0310874
+    },
+    {
+      "image": 2,
+      "targetIndex": 1,
+      "role": "workers-and-vests",
+      "className": "aircraft",
+      "sourceWh": [
+        1.5,
+        8.0
+      ],
+      "bin": "narrow",
+      "scale": 1.0,
+      "kind": "combined",
+      "query": 14,
+      "gtCenterPx": [
+        377.25,
+        443.11
+      ],
+      "predCenterPx": [
+        373.934,
+        442.433
+      ],
+      "gtWhPx": [
+        1.5,
+        8.0
+      ],
+      "predWhPx": [
+        7.43783,
+        10.517
+      ],
+      "centerDxPx": -3.3165,
+      "centerDyPx": -0.676575,
+      "centerPx": 3.38481,
+      "relativeDx": -2.211,
+      "relativeDy": -0.0845718,
+      "centerOverShortSide": 2.25654,
+      "widthRatio": 4.95855,
+      "heightRatio": 1.31463,
+      "areaRatio": 6.51864,
+      "iou": 0.113815,
+      "iouWithGroundTruthSize": 0.0,
+      "iouWithGroundTruthCenter": 0.15341,
+      "predictedClass": "aircraft",
+      "confidence": 0.767379,
+      "noObject": 0.00510365,
+      "decoded": true,
+      "entropyFraction": 0.368975,
+      "attentionPeakPx": [
+        380.0,
+        444.0
+      ],
+      "attentionPeakDistancePx": 2.89041,
+      "attentionCenterDistancePx": 3.38481,
+      "attentionSecondPeak": 0.0319355,
+      "multimodal": false,
+      "massInside": 0.0,
+      "assignedIsBest": true,
+      "bestQueryIou": 0.113815
+    },
+    {
+      "image": 2,
+      "targetIndex": 2,
+      "role": "workers-and-vests",
+      "className": "aircraft",
+      "sourceWh": [
+        4.0,
+        2.67
+      ],
+      "bin": "narrow",
+      "scale": 1.0,
+      "kind": "width-height",
+      "query": 29,
+      "gtCenterPx": [
+        380.5,
+        430.665
+      ],
+      "predCenterPx": [
+        380.135,
+        431.142
+      ],
+      "gtWhPx": [
+        4.0,
+        2.67001
+      ],
+      "predWhPx": [
+        6.16359,
+        7.36908
+      ],
+      "centerDxPx": -0.364571,
+      "centerDyPx": 0.477333,
+      "centerPx": 0.600632,
+      "relativeDx": -0.0911427,
+      "relativeDy": 0.178776,
+      "centerOverShortSide": 0.224955,
+      "widthRatio": 1.5409,
+      "heightRatio": 2.75994,
+      "areaRatio": 4.25279,
+      "iou": 0.235139,
+      "iouWithGroundTruthSize": 0.595374,
+      "iouWithGroundTruthCenter": 0.235138,
+      "predictedClass": "aircraft",
+      "confidence": 0.683765,
+      "noObject": 0.0386783,
+      "decoded": true,
+      "entropyFraction": 0.488471,
+      "attentionPeakPx": [
+        376.0,
+        440.0
+      ],
+      "attentionPeakDistancePx": 10.363,
+      "attentionCenterDistancePx": 0.600632,
+      "attentionSecondPeak": 0.0624612,
+      "multimodal": true,
+      "massInside": 0.0,
+      "assignedIsBest": true,
+      "bestQueryIou": 0.235139
+    },
+    {
+      "image": 2,
+      "targetIndex": 3,
+      "role": "workers-and-vests",
+      "className": "aircraft",
+      "sourceWh": [
+        5.0,
+        1.78
+      ],
+      "bin": "narrow",
+      "scale": 1.0,
+      "kind": "combined",
+      "query": 60,
+      "gtCenterPx": [
+        291.5,
+        185.78
+      ],
+      "predCenterPx": [
+        287.196,
+        189.356
+      ],
+      "gtWhPx": [
+        5.0,
+        1.78
+      ],
+      "predWhPx": [
+        15.705,
+        12.2252
+      ],
+      "centerDxPx": -4.30422,
+      "centerDyPx": 3.57643,
+      "centerPx": 5.59617,
+      "relativeDx": -0.860844,
+      "relativeDy": 2.00923,
+      "centerOverShortSide": 3.14392,
+      "widthRatio": 3.141,
+      "heightRatio": 6.86812,
+      "areaRatio": 21.5727,
+      "iou": 0.0463552,
+      "iouWithGroundTruthSize": 0.0,
+      "iouWithGroundTruthCenter": 0.0463551,
+      "predictedClass": "aircraft",
+      "confidence": 0.719383,
+      "noObject": 0.0237616,
+      "decoded": true,
+      "entropyFraction": 0.323211,
+      "attentionPeakPx": [
+        292.0,
+        188.0
+      ],
+      "attentionPeakDistancePx": 2.27561,
+      "attentionCenterDistancePx": 5.59617,
+      "attentionSecondPeak": 0.0305015,
+      "multimodal": false,
+      "massInside": 0.0,
+      "assignedIsBest": true,
+      "bestQueryIou": 0.0463552
+    },
+    {
+      "image": 2,
+      "targetIndex": 4,
+      "role": "workers-and-vests",
+      "className": "aircraft",
+      "sourceWh": [
+        446.0,
+        428.44
+      ],
+      "bin": "wide",
+      "scale": 1.0,
+      "kind": "correct",
+      "query": 2,
+      "gtCenterPx": [
+        223.0,
+        236.44
+      ],
+      "predCenterPx": [
+        223.183,
+        238.561
+      ],
+      "gtWhPx": [
+        446.0,
+        428.44
+      ],
+      "predWhPx": [
+        444.753,
+        420.703
+      ],
+      "centerDxPx": 0.182629,
+      "centerDyPx": 2.12126,
+      "centerPx": 2.1291,
+      "relativeDx": 0.000409481,
+      "relativeDy": 0.00495112,
+      "centerOverShortSide": 0.00496944,
+      "widthRatio": 0.997204,
+      "heightRatio": 0.981942,
+      "areaRatio": 0.979196,
+      "iou": 0.979197,
+      "iouWithGroundTruthSize": 0.98934,
+      "iouWithGroundTruthCenter": 0.979197,
+      "predictedClass": "aircraft",
+      "confidence": 0.776194,
+      "noObject": 0.00601912,
+      "decoded": true,
+      "entropyFraction": 0.564049,
+      "attentionPeakPx": [
+        220.0,
+        236.0
+      ],
+      "attentionPeakDistancePx": 3.03211,
+      "attentionCenterDistancePx": 2.1291,
+      "attentionSecondPeak": 0.0127115,
+      "multimodal": false,
+      "massInside": 0.886739,
+      "assignedIsBest": true,
+      "bestQueryIou": 0.979197
+    },
+    {
+      "image": 2,
+      "targetIndex": 5,
+      "role": "workers-and-vests",
+      "className": "worker",
+      "sourceWh": [
+        9.0,
+        48.89
+      ],
+      "bin": "narrow",
+      "scale": 1.0,
+      "kind": "correct",
+      "query": 38,
+      "gtCenterPx": [
+        125.0,
+        319.555
+      ],
+      "predCenterPx": [
+        127.562,
+        321.405
+      ],
+      "gtWhPx": [
+        9.0,
+        48.89
+      ],
+      "predWhPx": [
+        9.42672,
+        44.0652
+      ],
+      "centerDxPx": 2.56178,
+      "centerDyPx": 1.85022,
+      "centerPx": 3.16007,
+      "relativeDx": 0.284642,
+      "relativeDy": 0.0378446,
+      "centerOverShortSide": 0.351119,
+      "widthRatio": 1.04741,
+      "heightRatio": 0.901313,
+      "areaRatio": 0.944047,
+      "iou": 0.52126,
+      "iouWithGroundTruthSize": 0.524722,
+      "iouWithGroundTruthCenter": 0.864376,
+      "predictedClass": "worker",
+      "confidence": 0.790286,
+      "noObject": 0.0124146,
+      "decoded": true,
+      "entropyFraction": 0.50418,
+      "attentionPeakPx": [
+        124.0,
+        324.0
+      ],
+      "attentionPeakDistancePx": 4.55611,
+      "attentionCenterDistancePx": 3.16007,
+      "attentionSecondPeak": 0.0323125,
+      "multimodal": false,
+      "massInside": 0.248334,
+      "assignedIsBest": true,
+      "bestQueryIou": 0.52126
+    },
+    {
+      "image": 2,
+      "targetIndex": 6,
+      "role": "workers-and-vests",
+      "className": "worker",
+      "sourceWh": [
+        15.0,
+        40.0
+      ],
+      "bin": "narrow",
+      "scale": 1.0,
+      "kind": "correct",
+      "query": 57,
+      "gtCenterPx": [
+        25.0,
+        318.67
+      ],
+      "predCenterPx": [
+        24.9628,
+        317.158
+      ],
+      "gtWhPx": [
+        15.0,
+        40.0
+      ],
+      "predWhPx": [
+        13.1066,
+        32.5823
+      ],
+      "centerDxPx": -0.0372148,
+      "centerDyPx": -1.51207,
+      "centerPx": 1.51253,
+      "relativeDx": -0.00248098,
+      "relativeDy": -0.0378017,
+      "centerOverShortSide": 0.100835,
+      "widthRatio": 0.873773,
+      "heightRatio": 0.814558,
+      "areaRatio": 0.711739,
+      "iou": 0.711739,
+      "iouWithGroundTruthSize": 0.922727,
+      "iouWithGroundTruthCenter": 0.711739,
+      "predictedClass": "worker",
+      "confidence": 0.660935,
+      "noObject": 0.0137319,
+      "decoded": true,
+      "entropyFraction": 0.333647,
+      "attentionPeakPx": [
+        24.0,
+        312.0
+      ],
+      "attentionPeakDistancePx": 6.74456,
+      "attentionCenterDistancePx": 1.51253,
+      "attentionSecondPeak": 0.0315431,
+      "multimodal": false,
+      "massInside": 0.735651,
+      "assignedIsBest": true,
+      "bestQueryIou": 0.711739
+    },
+    {
+      "image": 2,
+      "targetIndex": 7,
+      "role": "workers-and-vests",
+      "className": "worker",
+      "sourceWh": [
+        9.0,
+        52.44
+      ],
+      "bin": "narrow",
+      "scale": 1.0,
+      "kind": "correct",
+      "query": 28,
+      "gtCenterPx": [
+        92.0,
+        317.78
+      ],
+      "predCenterPx": [
+        90.1534,
+        313.506
+      ],
+      "gtWhPx": [
+        9.0,
+        52.44
+      ],
+      "predWhPx": [
+        8.52868,
+        45.1255
+      ],
+      "centerDxPx": -1.84664,
+      "centerDyPx": -4.27414,
+      "centerPx": 4.656,
+      "relativeDx": -0.205182,
+      "relativeDy": -0.0815053,
+      "centerOverShortSide": 0.517333,
+      "widthRatio": 0.947631,
+      "heightRatio": 0.860517,
+      "areaRatio": 0.815452,
+      "iou": 0.560911,
+      "iouWithGroundTruthSize": 0.574848,
+      "iouWithGroundTruthCenter": 0.815453,
+      "predictedClass": "worker",
+      "confidence": 0.713667,
+      "noObject": 0.0274185,
+      "decoded": true,
+      "entropyFraction": 0.400809,
+      "attentionPeakPx": [
+        92.0,
+        316.0
+      ],
+      "attentionPeakDistancePx": 1.77999,
+      "attentionCenterDistancePx": 4.656,
+      "attentionSecondPeak": 0.0310493,
+      "multimodal": false,
+      "massInside": 0.42437,
+      "assignedIsBest": true,
+      "bestQueryIou": 0.560911
+    },
+    {
+      "image": 2,
+      "targetIndex": 8,
+      "role": "workers-and-vests",
+      "className": "worker",
+      "sourceWh": [
+        15.0,
+        48.89
+      ],
+      "bin": "narrow",
+      "scale": 1.0,
+      "kind": "correct",
+      "query": 11,
+      "gtCenterPx": [
+        203.0,
+        376.445
+      ],
+      "predCenterPx": [
+        200.418,
+        375.158
+      ],
+      "gtWhPx": [
+        15.0,
+        48.89
+      ],
+      "predWhPx": [
+        14.273,
+        50.4293
+      ],
+      "centerDxPx": -2.58224,
+      "centerDyPx": -1.28674,
+      "centerPx": 2.88508,
+      "relativeDx": -0.17215,
+      "relativeDy": -0.026319,
+      "centerOverShortSide": 0.192339,
+      "widthRatio": 0.95153,
+      "heightRatio": 1.03148,
+      "areaRatio": 0.981492,
+      "iou": 0.670206,
+      "iouWithGroundTruthSize": 0.675129,
+      "iouWithGroundTruthCenter": 0.923853,
+      "predictedClass": "worker",
+      "confidence": 0.7629,
+      "noObject": 0.0094063,
+      "decoded": true,
+      "entropyFraction": 0.391207,
+      "attentionPeakPx": [
+        200.0,
+        376.0
+      ],
+      "attentionPeakDistancePx": 3.03283,
+      "attentionCenterDistancePx": 2.88508,
+      "attentionSecondPeak": 0.0190947,
+      "multimodal": false,
+      "massInside": 0.666114,
+      "assignedIsBest": true,
+      "bestQueryIou": 0.670206
+    },
+    {
+      "image": 2,
+      "targetIndex": 9,
+      "role": "workers-and-vests",
+      "className": "safety-vest",
+      "sourceWh": [
+        7.5,
+        17.78
+      ],
+      "bin": "narrow",
+      "scale": 1.0,
+      "kind": "combined",
+      "query": 34,
+      "gtCenterPx": [
+        21.25,
+        312.89
+      ],
+      "predCenterPx": [
+        27.3751,
+        315.299
+      ],
+      "gtWhPx": [
+        7.5,
+        17.78
+      ],
+      "predWhPx": [
+        13.3922,
+        21.0717
+      ],
+      "centerDxPx": 6.12515,
+      "centerDyPx": 2.40868,
+      "centerPx": 6.58173,
+      "relativeDx": 0.816686,
+      "relativeDy": 0.135471,
+      "centerOverShortSide": 0.877564,
+      "widthRatio": 1.78562,
+      "heightRatio": 1.18514,
+      "areaRatio": 2.11621,
+      "iou": 0.214991,
+      "iouWithGroundTruthSize": 0.0860594,
+      "iouWithGroundTruthCenter": 0.472544,
+      "predictedClass": "safety-vest",
+      "confidence": 0.615816,
+      "noObject": 0.0151532,
+      "decoded": true,
+      "entropyFraction": 0.348518,
+      "attentionPeakPx": [
+        24.0,
+        312.0
+      ],
+      "attentionPeakDistancePx": 2.89044,
+      "attentionCenterDistancePx": 6.58173,
+      "attentionSecondPeak": 0.0246667,
+      "multimodal": false,
+      "massInside": 0.372804,
+      "assignedIsBest": false,
+      "bestQueryIou": 0.264386
+    },
+    {
+      "image": 2,
+      "targetIndex": 10,
+      "role": "workers-and-vests",
+      "className": "safety-vest",
+      "sourceWh": [
+        8.5,
+        14.22
+      ],
+      "bin": "narrow",
+      "scale": 1.0,
+      "kind": "correct",
+      "query": 24,
+      "gtCenterPx": [
+        124.75,
+        310.22
+      ],
+      "predCenterPx": [
+        123.503,
+        310.705
+      ],
+      "gtWhPx": [
+        8.5,
+        14.22
+      ],
+      "predWhPx": [
+        8.62878,
+        14.0794
+      ],
+      "centerDxPx": -1.24746,
+      "centerDyPx": 0.484562,
+      "centerPx": 1.33827,
+      "relativeDx": -0.14676,
+      "relativeDy": 0.0340761,
+      "centerOverShortSide": 0.157443,
+      "widthRatio": 1.01515,
+      "heightRatio": 0.990113,
+      "areaRatio": 1.00511,
+      "iou": 0.702299,
+      "iouWithGroundTruthSize": 0.700919,
+      "iouWithGroundTruthCenter": 0.975479,
+      "predictedClass": "safety-vest",
+      "confidence": 0.747099,
+      "noObject": 0.0489353,
+      "decoded": true,
+      "entropyFraction": 0.43401,
+      "attentionPeakPx": [
+        120.0,
+        312.0
+      ],
+      "attentionPeakDistancePx": 5.07258,
+      "attentionCenterDistancePx": 1.33827,
+      "attentionSecondPeak": 0.0463563,
+      "multimodal": false,
+      "massInside": 0.191709,
+      "assignedIsBest": true,
+      "bestQueryIou": 0.702299
+    },
+    {
+      "image": 2,
+      "targetIndex": 11,
+      "role": "workers-and-vests",
+      "className": "safety-vest",
+      "sourceWh": [
+        8.5,
+        25.78
+      ],
+      "bin": "narrow",
+      "scale": 1.0,
+      "kind": "correct",
+      "query": 63,
+      "gtCenterPx": [
+        199.75,
+        374.67
+      ],
+      "predCenterPx": [
+        197.33,
+        373.211
+      ],
+      "gtWhPx": [
+        8.5,
+        25.78
+      ],
+      "predWhPx": [
+        9.26991,
+        23.6171
+      ],
+      "centerDxPx": -2.41991,
+      "centerDyPx": -1.45851,
+      "centerPx": 2.82546,
+      "relativeDx": -0.284695,
+      "relativeDy": -0.0565753,
+      "centerOverShortSide": 0.332407,
+      "widthRatio": 1.09058,
+      "heightRatio": 0.916103,
+      "areaRatio": 0.99908,
+      "iou": 0.522037,
+      "iouWithGroundTruthSize": 0.509246,
+      "iouWithGroundTruthCenter": 0.845911,
+      "predictedClass": "safety-vest",
+      "confidence": 0.851124,
+      "noObject": 0.0114366,
+      "decoded": true,
+      "entropyFraction": 0.328126,
+      "attentionPeakPx": [
+        200.0,
+        376.0
+      ],
+      "attentionPeakDistancePx": 1.35332,
+      "attentionCenterDistancePx": 2.82546,
+      "attentionSecondPeak": 0.0151166,
+      "multimodal": false,
+      "massInside": 0.695662,
+      "assignedIsBest": true,
+      "bestQueryIou": 0.522037
+    },
+    {
+      "image": 2,
+      "targetIndex": 12,
+      "role": "workers-and-vests",
+      "className": "safety-vest",
+      "sourceWh": [
+        6.0,
+        16.89
+      ],
+      "bin": "narrow",
+      "scale": 1.0,
+      "kind": "center",
+      "query": 19,
+      "gtCenterPx": [
+        91.0,
+        307.115
+      ],
+      "predCenterPx": [
+        87.5009,
+        308.178
+      ],
+      "gtWhPx": [
+        6.0,
+        16.89
+      ],
+      "predWhPx": [
+        7.08027,
+        16.6218
+      ],
+      "centerDxPx": -3.49912,
+      "centerDyPx": 1.06266,
+      "centerPx": 3.65692,
+      "relativeDx": -0.583186,
+      "relativeDy": 0.0629165,
+      "centerOverShortSide": 0.609487,
+      "widthRatio": 1.18005,
+      "heightRatio": 0.984122,
+      "areaRatio": 1.16131,
+      "iou": 0.27859,
+      "iouWithGroundTruthSize": 0.242691,
+      "iouWithGroundTruthCenter": 0.835997,
+      "predictedClass": "safety-vest",
+      "confidence": 0.708896,
+      "noObject": 0.0224523,
+      "decoded": true,
+      "entropyFraction": 0.408242,
+      "attentionPeakPx": [
+        92.0,
+        316.0
+      ],
+      "attentionPeakDistancePx": 8.9411,
+      "attentionCenterDistancePx": 3.65692,
+      "attentionSecondPeak": 0.0582915,
+      "multimodal": false,
+      "massInside": 0.230452,
+      "assignedIsBest": true,
+      "bestQueryIou": 0.27859
+    },
+    {
+      "image": 3,
+      "targetIndex": 0,
+      "role": "tug",
+      "className": "tug",
+      "sourceWh": [
+        41.22,
+        26.67
+      ],
+      "bin": "wide",
+      "scale": 1.0,
+      "kind": "correct",
+      "query": 5,
+      "gtCenterPx": [
+        475.5,
+        201.335
+      ],
+      "predCenterPx": [
+        469.042,
+        206.059
+      ],
+      "gtWhPx": [
+        41.22,
+        26.67
+      ],
+      "predWhPx": [
+        36.1581,
+        26.5716
+      ],
+      "centerDxPx": -6.45805,
+      "centerDyPx": 4.72441,
+      "centerPx": 8.00165,
+      "relativeDx": -0.156673,
+      "relativeDy": 0.177143,
+      "centerOverShortSide": 0.300025,
+      "widthRatio": 0.877199,
+      "heightRatio": 0.996309,
+      "areaRatio": 0.873962,
+      "iou": 0.521084,
+      "iouWithGroundTruthSize": 0.531321,
+      "iouWithGroundTruthCenter": 0.873964,
+      "predictedClass": "tug",
+      "confidence": 0.6719,
+      "noObject": 0.021629,
+      "decoded": true,
+      "entropyFraction": 0.725777,
+      "attentionPeakPx": [
+        472.0,
+        200.0
+      ],
+      "attentionPeakDistancePx": 3.74594,
+      "attentionCenterDistancePx": 8.00165,
+      "attentionSecondPeak": 0.0167583,
+      "multimodal": false,
+      "massInside": 0.189586,
+      "assignedIsBest": false,
+      "bestQueryIou": 0.573582
+    },
+    {
+      "image": 3,
+      "targetIndex": 1,
+      "role": "tug",
+      "className": "tug",
+      "sourceWh": [
+        66.7,
+        76.0
+      ],
+      "bin": "wide",
+      "scale": 1.0,
+      "kind": "correct",
+      "query": 35,
+      "gtCenterPx": [
+        545.2,
+        186.0
+      ],
+      "predCenterPx": [
+        539.515,
+        179.177
+      ],
+      "gtWhPx": [
+        66.7,
+        76.0
+      ],
+      "predWhPx": [
+        57.4285,
+        58.4284
+      ],
+      "centerDxPx": -5.6855,
+      "centerDyPx": -6.82323,
+      "centerPx": 8.88152,
+      "relativeDx": -0.0852399,
+      "relativeDy": -0.0897794,
+      "centerOverShortSide": 0.133156,
+      "widthRatio": 0.860996,
+      "heightRatio": 0.768795,
+      "areaRatio": 0.66193,
+      "iou": 0.642062,
+      "iouWithGroundTruthSize": 0.713258,
+      "iouWithGroundTruthCenter": 0.66193,
+      "predictedClass": "tug",
+      "confidence": 0.767094,
+      "noObject": 0.0141715,
+      "decoded": true,
+      "entropyFraction": 0.536965,
+      "attentionPeakPx": [
+        552.0,
+        168.0
+      ],
+      "attentionPeakDistancePx": 19.2416,
+      "attentionCenterDistancePx": 8.88152,
+      "attentionSecondPeak": 0.0244749,
+      "multimodal": true,
+      "massInside": 0.657392,
+      "assignedIsBest": false,
+      "bestQueryIou": 0.750564
+    },
+    {
+      "image": 3,
+      "targetIndex": 2,
+      "role": "tug",
+      "className": "tug",
+      "sourceWh": [
+        66.7,
+        34.67
+      ],
+      "bin": "wide",
+      "scale": 1.0,
+      "kind": "correct",
+      "query": 19,
+      "gtCenterPx": [
+        546.7,
+        166.665
+      ],
+      "predCenterPx": [
+        544.943,
+        169.626
+      ],
+      "gtWhPx": [
+        66.7,
+        34.67
+      ],
+      "predWhPx": [
+        51.9921,
+        31.4336
+      ],
+      "centerDxPx": -1.75735,
+      "centerDyPx": 2.96141,
+      "centerPx": 3.44358,
+      "relativeDx": -0.0263471,
+      "relativeDy": 0.085417,
+      "centerOverShortSide": 0.0993244,
+      "widthRatio": 0.779492,
+      "heightRatio": 0.906652,
+      "areaRatio": 0.706727,
+      "iou": 0.656696,
+      "iouWithGroundTruthSize": 0.802591,
+      "iouWithGroundTruthCenter": 0.706728,
+      "predictedClass": "tug",
+      "confidence": 0.590816,
+      "noObject": 0.0255069,
+      "decoded": true,
+      "entropyFraction": 0.382651,
+      "attentionPeakPx": [
+        548.0,
+        164.0
+      ],
+      "attentionPeakDistancePx": 2.96521,
+      "attentionCenterDistancePx": 3.44358,
+      "attentionSecondPeak": 0.0452705,
+      "multimodal": false,
+      "massInside": 0.868927,
+      "assignedIsBest": false,
+      "bestQueryIou": 0.728098
+    },
+    {
+      "image": 3,
+      "targetIndex": 3,
+      "role": "tug",
+      "className": "aircraft",
+      "sourceWh": [
+        10.49,
+        13.33
+      ],
+      "bin": "narrow",
+      "scale": 1.0,
+      "kind": "correct",
+      "query": 1,
+      "gtCenterPx": [
+        603.275,
+        161.335
+      ],
+      "predCenterPx": [
+        602.086,
+        162.865
+      ],
+      "gtWhPx": [
+        10.49,
+        13.33
+      ],
+      "predWhPx": [
+        12.0354,
+        11.2397
+      ],
+      "centerDxPx": -1.18931,
+      "centerDyPx": 1.52977,
+      "centerPx": 1.93769,
+      "relativeDx": -0.113375,
+      "relativeDy": 0.114761,
+      "centerOverShortSide": 0.184718,
+      "widthRatio": 1.14732,
+      "heightRatio": 0.843192,
+      "areaRatio": 0.967408,
+      "iou": 0.649655,
+      "iouWithGroundTruthSize": 0.645921,
+      "iouWithGroundTruthCenter": 0.750022,
+      "predictedClass": "aircraft",
+      "confidence": 0.656331,
+      "noObject": 0.0235992,
+      "decoded": true,
+      "entropyFraction": 0.416988,
+      "attentionPeakPx": [
+        620.0,
+        164.0
+      ],
+      "attentionPeakDistancePx": 16.936,
+      "attentionCenterDistancePx": 1.93769,
+      "attentionSecondPeak": 0.0720516,
+      "multimodal": true,
+      "massInside": 0.121549,
+      "assignedIsBest": true,
+      "bestQueryIou": 0.649655
+    },
+    {
+      "image": 3,
+      "targetIndex": 4,
+      "role": "tug",
+      "className": "aircraft",
+      "sourceWh": [
+        20.98,
+        10.67
+      ],
+      "bin": "wide",
+      "scale": 1.0,
+      "kind": "correct",
+      "query": 60,
+      "gtCenterPx": [
+        622.01,
+        160.005
+      ],
+      "predCenterPx": [
+        616.758,
+        159.231
+      ],
+      "gtWhPx": [
+        20.98,
+        10.67
+      ],
+      "predWhPx": [
+        20.7601,
+        11.0127
+      ],
+      "centerDxPx": -5.25246,
+      "centerDyPx": -0.773706,
+      "centerPx": 5.30914,
+      "relativeDx": -0.250355,
+      "relativeDy": -0.0725123,
+      "centerOverShortSide": 0.497576,
+      "widthRatio": 0.98952,
+      "heightRatio": 1.03212,
+      "areaRatio": 1.0213,
+      "iou": 0.532541,
+      "iouWithGroundTruthSize": 0.532904,
+      "iouWithGroundTruthCenter": 0.95904,
+      "predictedClass": "aircraft",
+      "confidence": 0.790847,
+      "noObject": 0.0113786,
+      "decoded": true,
+      "entropyFraction": 0.368623,
+      "attentionPeakPx": [
+        628.0,
+        156.0
+      ],
+      "attentionPeakDistancePx": 7.20556,
+      "attentionCenterDistancePx": 5.30914,
+      "attentionSecondPeak": 0.0379538,
+      "multimodal": false,
+      "massInside": 0.475624,
+      "assignedIsBest": true,
+      "bestQueryIou": 0.532541
+    },
+    {
+      "image": 3,
+      "targetIndex": 5,
+      "role": "tug",
+      "className": "aircraft",
+      "sourceWh": [
+        29.23,
+        26.67
+      ],
+      "bin": "wide",
+      "scale": 1.0,
+      "kind": "correct",
+      "query": 24,
+      "gtCenterPx": [
+        555.695,
+        164.005
+      ],
+      "predCenterPx": [
+        554.654,
+        166.21
+      ],
+      "gtWhPx": [
+        29.23,
+        26.67
+      ],
+      "predWhPx": [
+        27.9527,
+        23.9439
+      ],
+      "centerDxPx": -1.04061,
+      "centerDyPx": 2.20512,
+      "centerPx": 2.43833,
+      "relativeDx": -0.0356008,
+      "relativeDy": 0.0826818,
+      "centerOverShortSide": 0.0914259,
+      "widthRatio": 0.956304,
+      "heightRatio": 0.897784,
+      "areaRatio": 0.858552,
+      "iou": 0.783458,
+      "iouWithGroundTruthSize": 0.793176,
+      "iouWithGroundTruthCenter": 0.858555,
+      "predictedClass": "aircraft",
+      "confidence": 0.827917,
+      "noObject": 0.00283788,
+      "decoded": true,
+      "entropyFraction": 0.434313,
+      "attentionPeakPx": [
+        552.0,
+        168.0
+      ],
+      "attentionPeakDistancePx": 5.44178,
+      "attentionCenterDistancePx": 2.43833,
+      "attentionSecondPeak": 0.0215391,
+      "multimodal": false,
+      "massInside": 0.585313,
+      "assignedIsBest": false,
+      "bestQueryIou": 0.94367
+    },
+    {
+      "image": 3,
+      "targetIndex": 6,
+      "role": "tug",
+      "className": "aircraft",
+      "sourceWh": [
+        7.83,
+        8.06
+      ],
+      "bin": "narrow",
+      "scale": 1.0,
+      "kind": "center",
+      "query": 62,
+      "gtCenterPx": [
+        578.375,
+        174.64
+      ],
+      "predCenterPx": [
+        576.516,
+        176.279
+      ],
+      "gtWhPx": [
+        7.82996,
+        8.06
+      ],
+      "predWhPx": [
+        8.24804,
+        8.32518
+      ],
+      "centerDxPx": -1.85894,
+      "centerDyPx": 1.63946,
+      "centerPx": 2.47861,
+      "relativeDx": -0.237414,
+      "relativeDy": 0.203407,
+      "centerOverShortSide": 0.316554,
+      "widthRatio": 1.0534,
+      "heightRatio": 1.0329,
+      "areaRatio": 1.08805,
+      "iou": 0.443694,
+      "iouWithGroundTruthSize": 0.436236,
+      "iouWithGroundTruthCenter": 0.91907,
+      "predictedClass": "aircraft",
+      "confidence": 0.75473,
+      "noObject": 0.0118941,
+      "decoded": true,
+      "entropyFraction": 0.447287,
+      "attentionPeakPx": [
+        580.0,
+        172.0
+      ],
+      "attentionPeakDistancePx": 3.10003,
+      "attentionCenterDistancePx": 2.47861,
+      "attentionSecondPeak": 0.0412362,
+      "multimodal": false,
+      "massInside": 0.117216,
+      "assignedIsBest": false,
+      "bestQueryIou": 0.482056
+    },
+    {
+      "image": 3,
+      "targetIndex": 7,
+      "role": "tug",
+      "className": "aircraft",
+      "sourceWh": [
+        41.97,
+        26.67
+      ],
+      "bin": "wide",
+      "scale": 1.0,
+      "kind": "correct",
+      "query": 29,
+      "gtCenterPx": [
+        475.135,
+        201.335
+      ],
+      "predCenterPx": [
+        479.181,
+        206.231
+      ],
+      "gtWhPx": [
+        41.97,
+        26.67
+      ],
+      "predWhPx": [
+        34.8235,
+        24.7723
+      ],
+      "centerDxPx": 4.04621,
+      "centerDyPx": 4.89555,
+      "centerPx": 6.35124,
+      "relativeDx": 0.0964072,
+      "relativeDy": 0.18356,
+      "centerOverShortSide": 0.238142,
+      "widthRatio": 0.829724,
+      "heightRatio": 0.928846,
+      "areaRatio": 0.770685,
+      "iou": 0.564784,
+      "iouWithGroundTruthSize": 0.584446,
+      "iouWithGroundTruthCenter": 0.770686,
+      "predictedClass": "aircraft",
+      "confidence": 0.897904,
+      "noObject": 0.00219988,
+      "decoded": true,
+      "entropyFraction": 0.672408,
+      "attentionPeakPx": [
+        472.0,
+        200.0
+      ],
+      "attentionPeakDistancePx": 3.4074,
+      "attentionCenterDistancePx": 6.35124,
+      "attentionSecondPeak": 0.0233201,
+      "multimodal": false,
+      "massInside": 0.28737,
+      "assignedIsBest": true,
+      "bestQueryIou": 0.564784
+    },
+    {
+      "image": 3,
+      "targetIndex": 8,
+      "role": "tug",
+      "className": "aircraft",
+      "sourceWh": [
+        66.7,
+        44.0
+      ],
+      "bin": "wide",
+      "scale": 1.0,
+      "kind": "correct",
+      "query": 22,
+      "gtCenterPx": [
+        545.2,
+        202.0
+      ],
+      "predCenterPx": [
+        544.353,
+        202.777
+      ],
+      "gtWhPx": [
+        66.7,
+        44.0
+      ],
+      "predWhPx": [
+        52.6346,
+        37.6876
+      ],
+      "centerDxPx": -0.847321,
+      "centerDyPx": 0.777435,
+      "centerPx": 1.14994,
+      "relativeDx": -0.0127035,
+      "relativeDy": 0.017669,
+      "centerOverShortSide": 0.026135,
+      "widthRatio": 0.789125,
+      "heightRatio": 0.856537,
+      "areaRatio": 0.675914,
+      "iou": 0.675915,
+      "iouWithGroundTruthSize": 0.941469,
+      "iouWithGroundTruthCenter": 0.675914,
+      "predictedClass": "aircraft",
+      "confidence": 0.894279,
+      "noObject": 0.00076233,
+      "decoded": true,
+      "entropyFraction": 0.451719,
+      "attentionPeakPx": [
+        580.0,
+        172.0
+      ],
+      "attentionPeakDistancePx": 45.946,
+      "attentionCenterDistancePx": 1.14994,
+      "attentionSecondPeak": 0.0746156,
+      "multimodal": true,
+      "massInside": 0.440169,
+      "assignedIsBest": true,
+      "bestQueryIou": 0.675915
+    },
+    {
+      "image": 3,
+      "targetIndex": 9,
+      "role": "tug",
+      "className": "aircraft",
+      "sourceWh": [
+        316.43,
+        280.0
+      ],
+      "bin": "wide",
+      "scale": 1.0,
+      "kind": "correct",
+      "query": 2,
+      "gtCenterPx": [
+        275.875,
+        234.67
+      ],
+      "predCenterPx": [
+        301.734,
+        241.461
+      ],
+      "gtWhPx": [
+        316.43,
+        280.0
+      ],
+      "predWhPx": [
+        301.914,
+        263.094
+      ],
+      "centerDxPx": 25.8586,
+      "centerDyPx": 6.79108,
+      "centerPx": 26.7355,
+      "relativeDx": 0.0817198,
+      "relativeDy": 0.0242538,
+      "centerOverShortSide": 0.0954838,
+      "widthRatio": 0.954127,
+      "heightRatio": 0.939623,
+      "areaRatio": 0.896517,
+      "iou": 0.79725,
+      "iouWithGroundTruthSize": 0.811608,
+      "iouWithGroundTruthCenter": 0.89652,
+      "predictedClass": "aircraft",
+      "confidence": 0.877707,
+      "noObject": 0.00231576,
+      "decoded": true,
+      "entropyFraction": 0.585023,
+      "attentionPeakPx": [
+        272.0,
+        240.0
+      ],
+      "attentionPeakDistancePx": 6.58971,
+      "attentionCenterDistancePx": 26.7355,
+      "attentionSecondPeak": 0.0231594,
+      "multimodal": false,
+      "massInside": 0.630516,
+      "assignedIsBest": true,
+      "bestQueryIou": 0.79725
+    },
+    {
+      "image": 3,
+      "targetIndex": 10,
+      "role": "tug",
+      "className": "aircraft",
+      "sourceWh": [
+        65.2,
+        33.33
+      ],
+      "bin": "wide",
+      "scale": 1.0,
+      "kind": "correct",
+      "query": 42,
+      "gtCenterPx": [
+        545.95,
+        165.995
+      ],
+      "predCenterPx": [
+        543.492,
+        168.224
+      ],
+      "gtWhPx": [
+        65.2,
+        33.33
+      ],
+      "predWhPx": [
+        54.5827,
+        30.8471
+      ],
+      "centerDxPx": -2.45831,
+      "centerDyPx": 2.22851,
+      "centerPx": 3.31806,
+      "relativeDx": -0.0377041,
+      "relativeDy": 0.0668619,
+      "centerOverShortSide": 0.0995517,
+      "widthRatio": 0.837158,
+      "heightRatio": 0.925505,
+      "areaRatio": 0.774794,
+      "iou": 0.731857,
+      "iouWithGroundTruthSize": 0.814807,
+      "iouWithGroundTruthCenter": 0.774795,
+      "predictedClass": "aircraft",
+      "confidence": 0.813392,
+      "noObject": 0.00927762,
+      "decoded": true,
+      "entropyFraction": 0.526216,
+      "attentionPeakPx": [
+        548.0,
+        164.0
+      ],
+      "attentionPeakDistancePx": 2.86053,
+      "attentionCenterDistancePx": 3.31806,
+      "attentionSecondPeak": 0.04361,
+      "multimodal": true,
+      "massInside": 0.598025,
+      "assignedIsBest": true,
+      "bestQueryIou": 0.731857
+    },
+    {
+      "image": 3,
+      "targetIndex": 11,
+      "role": "tug",
+      "className": "aircraft",
+      "sourceWh": [
+        33.56,
+        26.67
+      ],
+      "bin": "wide",
+      "scale": 1.0,
+      "kind": "correct",
+      "query": 32,
+      "gtCenterPx": [
+        557.86,
+        164.005
+      ],
+      "predCenterPx": [
+        555.486,
+        164.182
+      ],
+      "gtWhPx": [
+        33.56,
+        26.67
+      ],
+      "predWhPx": [
+        30.581,
+        26.3445
+      ],
+      "centerDxPx": -2.37392,
+      "centerDyPx": 0.17704,
+      "centerPx": 2.38052,
+      "relativeDx": -0.0707367,
+      "relativeDy": 0.00663817,
+      "centerOverShortSide": 0.0892582,
+      "widthRatio": 0.911234,
+      "heightRatio": 0.987795,
+      "areaRatio": 0.900112,
+      "iou": 0.851048,
+      "iouWithGroundTruthSize": 0.857175,
+      "iouWithGroundTruthCenter": 0.90011,
+      "predictedClass": "aircraft",
+      "confidence": 0.771597,
+      "noObject": 0.0110996,
+      "decoded": true,
+      "entropyFraction": 0.460064,
+      "attentionPeakPx": [
+        552.0,
+        168.0
+      ],
+      "attentionPeakDistancePx": 7.09221,
+      "attentionCenterDistancePx": 2.38052,
+      "attentionSecondPeak": 0.0215478,
+      "multimodal": false,
+      "massInside": 0.53198,
+      "assignedIsBest": true,
+      "bestQueryIou": 0.851048
+    },
+    {
+      "image": 3,
+      "targetIndex": 12,
+      "role": "tug",
+      "className": "aircraft",
+      "sourceWh": [
+        8.24,
+        9.28
+      ],
+      "bin": "narrow",
+      "scale": 1.0,
+      "kind": "correct",
+      "query": 45,
+      "gtCenterPx": [
+        578.17,
+        174.03
+      ],
+      "predCenterPx": [
+        580.043,
+        173.266
+      ],
+      "gtWhPx": [
+        8.23999,
+        9.28
+      ],
+      "predWhPx": [
+        7.75787,
+        7.88758
+      ],
+      "centerDxPx": 1.87317,
+      "centerDyPx": -0.763798,
+      "centerPx": 2.02291,
+      "relativeDx": 0.227327,
+      "relativeDy": -0.0823058,
+      "centerOverShortSide": 0.245499,
+      "widthRatio": 0.941491,
+      "heightRatio": 0.849955,
+      "areaRatio": 0.800224,
+      "iou": 0.53372,
+      "iouWithGroundTruthSize": 0.54928,
+      "iouWithGroundTruthCenter": 0.800221,
+      "predictedClass": "aircraft",
+      "confidence": 0.739606,
+      "noObject": 0.01758,
+      "decoded": true,
+      "entropyFraction": 0.456358,
+      "attentionPeakPx": [
+        580.0,
+        172.0
+      ],
+      "attentionPeakDistancePx": 2.7331,
+      "attentionCenterDistancePx": 2.02291,
+      "attentionSecondPeak": 0.0382845,
+      "multimodal": false,
+      "massInside": 0.0973995,
+      "assignedIsBest": true,
+      "bestQueryIou": 0.53372
+    },
+    {
+      "image": 3,
+      "targetIndex": 13,
+      "role": "tug",
+      "className": "worker",
+      "sourceWh": [
+        7.49,
+        20.0
+      ],
+      "bin": "narrow",
+      "scale": 1.0,
+      "kind": "combined",
+      "query": 11,
+      "gtCenterPx": [
+        270.535,
+        416.67
+      ],
+      "predCenterPx": [
+        268.266,
+        410.363
+      ],
+      "gtWhPx": [
+        7.48999,
+        20.0
+      ],
+      "predWhPx": [
+        9.29646,
+        34.2609
+      ],
+      "centerDxPx": -2.26931,
+      "centerDyPx": -6.30665,
+      "centerPx": 6.7025,
+      "relativeDx": -0.302979,
+      "relativeDy": -0.315332,
+      "centerOverShortSide": 0.894861,
+      "widthRatio": 1.24118,
+      "heightRatio": 1.71304,
+      "areaRatio": 2.12621,
+      "iou": 0.354162,
+      "iouWithGroundTruthSize": 0.313394,
+      "iouWithGroundTruthCenter": 0.470325,
+      "predictedClass": "worker",
+      "confidence": 0.711512,
+      "noObject": 0.0136285,
+      "decoded": true,
+      "entropyFraction": 0.575433,
+      "attentionPeakPx": [
+        264.0,
+        408.0
+      ],
+      "attentionPeakDistancePx": 10.8571,
+      "attentionCenterDistancePx": 6.7025,
+      "attentionSecondPeak": 0.0473334,
+      "multimodal": true,
+      "massInside": 0.112106,
+      "assignedIsBest": true,
+      "bestQueryIou": 0.354162
+    },
+    {
+      "image": 3,
+      "targetIndex": 14,
+      "role": "tug",
+      "className": "worker",
+      "sourceWh": [
+        6.0,
+        25.33
+      ],
+      "bin": "narrow",
+      "scale": 1.0,
+      "kind": "correct",
+      "query": 57,
+      "gtCenterPx": [
+        90.68,
+        332.665
+      ],
+      "predCenterPx": [
+        92.6317,
+        333.18
+      ],
+      "gtWhPx": [
+        6.0,
+        25.33
+      ],
+      "predWhPx": [
+        11.364,
+        25.5375
+      ],
+      "centerDxPx": 1.95172,
+      "centerDyPx": 0.514832,
+      "centerPx": 2.01848,
+      "relativeDx": 0.325287,
+      "relativeDy": 0.020325,
+      "centerOverShortSide": 0.336414,
+      "widthRatio": 1.89401,
+      "heightRatio": 1.00819,
+      "areaRatio": 1.90952,
+      "iou": 0.510851,
+      "iouWithGroundTruthSize": 0.493651,
+      "iouWithGroundTruthCenter": 0.523692,
+      "predictedClass": "worker",
+      "confidence": 0.617438,
+      "noObject": 0.0397825,
+      "decoded": true,
+      "entropyFraction": 0.293766,
+      "attentionPeakPx": [
+        88.0,
+        328.0
+      ],
+      "attentionPeakDistancePx": 5.38001,
+      "attentionCenterDistancePx": 2.01848,
+      "attentionSecondPeak": 0.0290109,
+      "multimodal": false,
+      "massInside": 0.559024,
+      "assignedIsBest": true,
+      "bestQueryIou": 0.510851
+    },
+    {
+      "image": 3,
+      "targetIndex": 15,
+      "role": "tug",
+      "className": "worker",
+      "sourceWh": [
+        9.74,
+        53.33
+      ],
+      "bin": "narrow",
+      "scale": 1.0,
+      "kind": "center",
+      "query": 38,
+      "gtCenterPx": [
+        415.55,
+        423.995
+      ],
+      "predCenterPx": [
+        407.138,
+        380.036
+      ],
+      "gtWhPx": [
+        9.74002,
+        53.33
+      ],
+      "predWhPx": [
+        11.8185,
+        50.1005
+      ],
+      "centerDxPx": -8.41232,
+      "centerDyPx": -43.9589,
+      "centerPx": 44.7566,
+      "relativeDx": -0.863686,
+      "relativeDy": -0.824281,
+      "centerOverShortSide": 4.59513,
+      "widthRatio": 1.2134,
+      "heightRatio": 0.939442,
+      "areaRatio": 1.13992,
+      "iou": 0.0167938,
+      "iouWithGroundTruthSize": 0.0121216,
+      "iouWithGroundTruthCenter": 0.782556,
+      "predictedClass": "worker",
+      "confidence": 0.718046,
+      "noObject": 0.038569,
+      "decoded": true,
+      "entropyFraction": 0.455724,
+      "attentionPeakPx": [
+        424.0,
+        424.0
+      ],
+      "attentionPeakDistancePx": 8.45001,
+      "attentionCenterDistancePx": 44.7566,
+      "attentionSecondPeak": 0.059894,
+      "multimodal": false,
+      "massInside": 0.393086,
+      "assignedIsBest": false,
+      "bestQueryIou": 0.258609
+    },
+    {
+      "image": 3,
+      "targetIndex": 16,
+      "role": "tug",
+      "className": "safety-vest",
+      "sourceWh": [
+        8.24,
+        18.67
+      ],
+      "bin": "narrow",
+      "scale": 1.0,
+      "kind": "correct",
+      "query": 63,
+      "gtCenterPx": [
+        416.3,
+        416.005
+      ],
+      "predCenterPx": [
+        416.217,
+        415.97
+      ],
+      "gtWhPx": [
+        8.24002,
+        18.67
+      ],
+      "predWhPx": [
+        7.30961,
+        18.3773
+      ],
+      "centerDxPx": -0.08255,
+      "centerDyPx": -0.0354385,
+      "centerPx": 0.0898354,
+      "relativeDx": -0.0100182,
+      "relativeDy": -0.00189815,
+      "centerOverShortSide": 0.0109023,
+      "widthRatio": 0.887086,
+      "heightRatio": 0.984324,
+      "areaRatio": 0.873179,
+      "iou": 0.873173,
+      "iouWithGroundTruthSize": 0.976484,
+      "iouWithGroundTruthCenter": 0.873173,
+      "predictedClass": "safety-vest",
+      "confidence": 0.766778,
+      "noObject": 0.0120633,
+      "decoded": true,
+      "entropyFraction": 0.340111,
+      "attentionPeakPx": [
+        424.0,
+        424.0
+      ],
+      "attentionPeakDistancePx": 11.1,
+      "attentionCenterDistancePx": 0.0898354,
+      "attentionSecondPeak": 0.0851579,
+      "multimodal": true,
+      "massInside": 0.227504,
+      "assignedIsBest": true,
+      "bestQueryIou": 0.873173
+    }
+  ],
+  "below50": 17,
+  "kinds": {
+    "correct": 34,
+    "center": 6,
+    "combined": 9,
+    "width-height": 2
+  }
+}

@@ -1,0 +1,221 @@
+{
+  "assignment": {
+    "conesWithAnInteriorCell": 2,
+    "cones": 4
+  },
+  "runs": [
+    {
+      "positiveCells": 12,
+      "positiveObjectnessMean": 0.9990552564462026,
+      "negativeObjectnessMean": 0.004175895550267295,
+      "negativeObjectnessP50": 0.004102334380149841,
+      "negativeObjectnessP90": 0.00489780493080616,
+      "negativeObjectnessP99": 0.005823958665132523,
+      "negativeObjectnessMax": 0.010160570964217186,
+      "negativeCells": 1999,
+      "negativeCellsAboveDecodeGate": 0,
+      "ignoredCells": 89,
+      "ignoredObjectnessMean": 0.8759513654735651,
+      "classificationAccuracy": 1.0,
+      "meanCellIou": 0.5335591722978279,
+      "meanTargetIouAgainstGroundTruth": 0.5734477316339811,
+      "outsideCenterPositives": 10,
+      "clampedDistanceOutputs": 14,
+      "levels": [
+        {
+          "stride": 8,
+          "positives": 4,
+          "outsideCenters": 4,
+          "meanCellIou": 0.007371243671514094
+        },
+        {
+          "stride": 16,
+          "positives": 4,
+          "outsideCenters": 3,
+          "meanCellIou": 0.8188408762216568
+        },
+        {
+          "stride": 32,
+          "positives": 4,
+          "outsideCenters": 3,
+          "meanCellIou": 0.7744653970003128
+        }
+      ],
+      "decodedBoxes": 72,
+      "decodedInsideIgnore": 30,
+      "decodedOutsideIgnore": 42,
+      "decodedClassIndexes": [
+        2,
+        8,
+        13,
+        15
+      ],
+      "decodedClassIndexesOutsideIgnore": [
+        2,
+        8,
+        13,
+        15
+      ],
+      "duplicatePairsAbove50": 0,
+      "coneAp50": 0.3564356435643564,
+      "conePrecisionAt50": 0.16666666666666666,
+      "coneRecallAt50": 0.5,
+      "falsePositivesAt50": 70,
+      "groundTruthCones": 4,
+      "objectnessTail": 0.0,
+      "steps": 160,
+      "seed": 4101,
+      "imageSize": 320,
+      "scoreThreshold": 0.05,
+      "initialLoss": 9.372748374938965,
+      "finalLoss": 1.1446888446807861,
+      "overlay": "backend/data/external/runs/sanity/cone-objectness-tail-0.jpg",
+      "onlyConeClass": false,
+      "sanityGate": "FAIL",
+      "frozenTestUsed": false
+    },
+    {
+      "positiveCells": 12,
+      "positiveObjectnessMean": 0.999008576075236,
+      "negativeObjectnessMean": 0.0040173296403864765,
+      "negativeObjectnessP50": 0.004051010124385357,
+      "negativeObjectnessP90": 0.004567813593894243,
+      "negativeObjectnessP99": 0.005512875504791737,
+      "negativeObjectnessMax": 0.00789098720997572,
+      "negativeCells": 1999,
+      "negativeCellsAboveDecodeGate": 0,
+      "ignoredCells": 89,
+      "ignoredObjectnessMean": 0.8786001644944876,
+      "classificationAccuracy": 1.0,
+      "meanCellIou": 0.6740368232131004,
+      "meanTargetIouAgainstGroundTruth": 0.5734477316339811,
+      "outsideCenterPositives": 10,
+      "clampedDistanceOutputs": 21,
+      "levels": [
+        {
+          "stride": 8,
+          "positives": 4,
+          "outsideCenters": 4,
+          "meanCellIou": 0.6283672899007797
+        },
+        {
+          "stride": 16,
+          "positives": 4,
+          "outsideCenters": 3,
+          "meanCellIou": 0.7791501432657242
+        },
+        {
+          "stride": 32,
+          "positives": 4,
+          "outsideCenters": 3,
+          "meanCellIou": 0.6145930364727974
+        }
+      ],
+      "decodedBoxes": 96,
+      "decodedInsideIgnore": 74,
+      "decodedOutsideIgnore": 22,
+      "decodedClassIndexes": [
+        2,
+        8,
+        13,
+        15
+      ],
+      "decodedClassIndexesOutsideIgnore": [
+        2,
+        8,
+        13
+      ],
+      "duplicatePairsAbove50": 0,
+      "coneAp50": 0.05148514851485149,
+      "conePrecisionAt50": 0.1,
+      "coneRecallAt50": 0.25,
+      "falsePositivesAt50": 95,
+      "groundTruthCones": 4,
+      "objectnessTail": 10.0,
+      "steps": 160,
+      "seed": 4101,
+      "imageSize": 320,
+      "scoreThreshold": 0.05,
+      "initialLoss": 9.377330780029297,
+      "finalLoss": 1.0279728174209595,
+      "overlay": "backend/data/external/runs/sanity/cone-objectness-tail-10.jpg",
+      "onlyConeClass": false,
+      "sanityGate": "FAIL",
+      "frozenTestUsed": false
+    },
+    {
+      "positiveCells": 12,
+      "positiveObjectnessMean": 0.9990944067637125,
+      "negativeObjectnessMean": 0.004431762838323394,
+      "negativeObjectnessP50": 0.004423981998115778,
+      "negativeObjectnessP90": 0.005210055038332939,
+      "negativeObjectnessP99": 0.006658487021923065,
+      "negativeObjectnessMax": 0.010250159539282322,
+      "negativeCells": 1999,
+      "negativeCellsAboveDecodeGate": 0,
+      "ignoredCells": 89,
+      "ignoredObjectnessMean": 0.8445467390538601,
+      "classificationAccuracy": 0.9166666666666666,
+      "meanCellIou": 0.6941409585087589,
+      "meanTargetIouAgainstGroundTruth": 0.5734477316339811,
+      "outsideCenterPositives": 10,
+      "clampedDistanceOutputs": 20,
+      "levels": [
+        {
+          "stride": 8,
+          "positives": 4,
+          "outsideCenters": 4,
+          "meanCellIou": 0.6618757105496798
+        },
+        {
+          "stride": 16,
+          "positives": 4,
+          "outsideCenters": 3,
+          "meanCellIou": 0.8213647753000259
+        },
+        {
+          "stride": 32,
+          "positives": 4,
+          "outsideCenters": 3,
+          "meanCellIou": 0.5991823896765709
+        }
+      ],
+      "decodedBoxes": 72,
+      "decodedInsideIgnore": 30,
+      "decodedOutsideIgnore": 42,
+      "decodedClassIndexes": [
+        1,
+        2,
+        8,
+        13,
+        15
+      ],
+      "decodedClassIndexesOutsideIgnore": [
+        1,
+        2,
+        8,
+        13,
+        15
+      ],
+      "duplicatePairsAbove50": 0,
+      "coneAp50": 0.05148514851485149,
+      "conePrecisionAt50": 0.16666666666666666,
+      "coneRecallAt50": 0.25,
+      "falsePositivesAt50": 71,
+      "groundTruthCones": 4,
+      "objectnessTail": 100.0,
+      "steps": 160,
+      "seed": 4101,
+      "imageSize": 320,
+      "scoreThreshold": 0.05,
+      "initialLoss": 9.41856861114502,
+      "finalLoss": 1.0863900184631348,
+      "overlay": "backend/data/external/runs/sanity/cone-objectness-tail-100.jpg",
+      "onlyConeClass": false,
+      "sanityGate": "FAIL",
+      "frozenTestUsed": false
+    }
+  ],
+  "threshold": 0.05,
+  "frozenTestUsed": false
+}

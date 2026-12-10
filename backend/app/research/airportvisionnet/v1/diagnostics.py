@@ -1,0 +1,31 @@
+"""Assignment diagnostics. Failures stay visible."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+
+@dataclass
+class AssignmentReport:
+    objects: int = 0
+    placed: int = 0
+    unmatched: int = 0
+    collisions: int = 0
+    fallback_cells: int = 0
+    outside_canvas: int = 0
+    unrepresentable: int = 0
+    positives_per_level: list[int] = field(default_factory=lambda: [0, 0, 0, 0])
+    reasons: list[str] = field(default_factory=list)
+
+    def as_dict(self) -> dict[str, object]:
+        return {
+            "objects": self.objects,
+            "placed": self.placed,
+            "unmatched": self.unmatched,
+            "collisions": self.collisions,
+            "fallbackCells": self.fallback_cells,
+            "outsideCanvas": self.outside_canvas,
+            "unrepresentable": self.unrepresentable,
+            "positivesPerLevel": list(self.positives_per_level),
+            "reasons": list(self.reasons),
+        }

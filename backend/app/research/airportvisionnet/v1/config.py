@@ -1,0 +1,91 @@
+"""Configuration contracts for AirportVisionNet v1.
+
+Profiles share one mathematical model. Width, depth, and fusion depth are the
+only scaling axes. Loss weights and assignment exponents are fixed contracts,
+not values searched on the airport dataset.
+"""
+
+from __future__ import annotations
+
+from dataclasses import asdict, dataclass
+
+
+SUPPORTED_RESOLUTIONS: tuple[int, ...] = (640, 960, 1280)
+STRIDES: tuple[int, ...] = (4, 8, 16, 32)
+# Nominal max(width, height) handled first at each stride. A box that does not
+# fit a range can still use another level when that level's bins can represent it.
+SIZE_RANGES: tuple[tuple[float, float], ...] = ((0.0, 64.0), (64.0, 128.0), (128.0, 256.0), (256.0, 1.0e9))
+
+
+def norm_groups(channels: int) -> int:
+    """Largest practical GroupNorm width that divides ``channels``."""
+    if channels <= 0:
+        raise ValueError("Channel count must be positive.")
+    for groups in (32, 16, 8, 4, 2):
+        if channels % groups == 0:
+            return groups
+    return 1
+
+
+@dataclass(frozen=True)
+class ModelConfig:
+    name: str
+    stem_channels: int
+    stage_channels: tuple[int, int, int, int]
+    stage_depths: tuple[int, int, int, int]
+    fused_channels: int
+    num_classes: int = 18
+    reg_max: int = 32
+    expansion: int = 2
+    kernel_size: int = 7
+    fusion_depth: int = 1
+    drop_path_rate: float = 0.0
+    checkpoint_stages: bool = False
+    loss_cls: float = 1.0
+    loss_iou: float = 2.0
+    loss_dfl: float = 0.5
+    loss_aux: float = 1.0
+    focal_gamma: float = 2.0
+    assign_topk: int = 8
+    assign_alpha: float = 1.0
+    assign_beta: float = 6.0
+    center_radius: float = 1.5
+    min_predicted_iou: float = 0.1
+    nominal_batch_size: int = 2
+    gradient_accumulation_steps: int = 1
+    distance_prior_bin: int = 4
+    foreground_prior: float = 0.01
+    fusion_eps: float = 1.0e-4
+
+    def __post_init__(self) -> None:
+        if len(self.stage_channels) != 4 or len(self.stage_depths) != 4:
+            raise ValueError("The backbone has four stages, one for each of P2, P3, P4, and P5.")
+        if self.num_classes < 1:
+            raise ValueError("At least one class is required.")
+        if self.reg_max < 1:
+            raise ValueError("The distance distribution needs at least one positive bin.")
+        if not 0 <= self.distance_prior_bin <= self.reg_max:
+            raise ValueError("The distance prior bin is outside the distribution.")
+        if self.kernel_size < 3 or self.kernel_size % 2 == 0:
+            raise ValueError("The large-kernel size must be an odd integer of at least 3.")
+        if self.expansion < 1 or self.fusion_depth < 1 or self.assign_topk < 1:
+            raise ValueError("Expansion, fusion depth, and top-k must be positive.")
+        if self.drop_path_rate < 0 or self.drop_path_rate >= 1:
+            raise ValueError("Stochastic depth rate must lie in [0, 1).")
+        if not 0 < self.foreground_prior < 1:
+            raise ValueError("The foreground prior must lie in (0, 1).")
+        if min(self.stem_channels, self.fused_channels, *self.stage_channels) < 8:
+            raise ValueError("Channels must be at least 8 so GroupNorm has a stable group size.")
+        for depth in self.stage_depths:
+            if depth < 1:
+                raise ValueError("Every stage keeps at least one block. P2 is not removed.")
+        if self.nominal_batch_size < 1 or self.gradient_accumulation_steps < 1:
+            raise ValueError("Future batch and accumulation steps must be positive.")
+
+    def to_dict(self) -> dict[str, object]:
+        return asdict(self)
+
+
+def assert_resolution_divisible(height: int, width: int) -> None:
+    if height % 32 != 0 or width % 32 != 0 or height < 32 or width < 32:
+        raise ValueError(f"Input {height}x{width} must be a multiple of 32 and at least 32.")

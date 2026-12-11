@@ -44,16 +44,16 @@ Shared settings, all `execute: false`:
 | Seed | 4101 |
 | Augmentation | Horizontal flip probability 0.5. Photometry unchanged. |
 | Workers | 0 |
-| Early stopping | If val AP50 does not improve for 5 validation checks, stop and keep the best update. The loop does not enforce this automatically. |
+| Early stopping | Automatic. Patience is 5 completed val AP50 checks that do not improve the best. Minimum improvement is 0. The state is stored in the checkpoint. |
 
-Ten thousand updates at an effective batch of 8 are about 80,000 image presentations, roughly 11 to 12 passes over the 6,825 eligible training images. The 16-epoch cap is there so a shorter epoch does not end the run first. The 10 train images without detection supervision are skipped and clear the open accumulation window. They are few relative to the eligible set.
+Each epoch sees 6,825 detection-eligible images. At batch 1 and accumulation 8 that is 853 full windows plus one partial window, 854 successful updates. Sixteen epochs would be 13,664 updates. The update cap of 10,000 is smaller, so the update limit stops the run first: 11 epochs finish (9,394 updates) and epoch 12 runs 606 updates, then stops. Validation and checkpoints fall on every 1,000th successful update, 10 times if the cap is reached. Early stopping can end the run sooner. The 10 unsupervised train images are skipped and do not erase the open window.
 
 ## Future command
 
 Run from `backend`, only after a separate owner decision. This command was not executed.
 
 ```text
-python -m app.research.airportvisionnet.v1.train --authorize-training --execute --profile base --stage A --manifest data/external/unified/airport-unified-v1.0.0/manifest.json --resolution 640 --batch-size 1 --accumulation 8 --epochs 16 --max-updates 10000 --learning-rate 1e-4 --weight-decay 0.05 --warmup-steps 500 --seed 4101 --device cuda --amp bf16 --workers 0 --validate-every 1000 --checkpoint-every 1000 --output-dir runs/airportvisionnet-v1/campaign-a-base
+python -m app.research.airportvisionnet.v1.train --authorize-training --execute --profile base --stage A --manifest data/external/unified/airport-unified-v1.0.0/manifest.json --resolution 640 --batch-size 1 --accumulation 8 --epochs 16 --max-updates 10000 --learning-rate 1e-4 --weight-decay 0.05 --warmup-steps 500 --seed 4101 --device cuda --amp bf16 --workers 0 --validate-every 1000 --checkpoint-every 1000 --early-stop-patience 5 --early-stop-min-delta 0 --output-dir runs/airportvisionnet-v1/campaign-a-base
 ```
 
 A preflight without `--execute` remains the check to run first. A passing preflight still leaves `training_authorized` false until the owner adds authorization and `--execute` together.
@@ -83,7 +83,6 @@ The test split, including `ground:02`, is not opened for selection.
 
 - The owner has not authorized training, and this package does not pass that authorization.
 - Stages B, C, E, and F do not have the masks or the ordered frames their full objectives need. Stage D is possible later and is not this campaign.
-- Near-duplicate screening still needs `average_hash` or `photometric_group`. Those fields are empty.
+- Train/val average-hash screening found 53 exact 8×8 matches, 51 of them inside diploma-2. See `airportvisionnet-v1.0-dataset-integrity.md`.
 - Optimizer memory, batch sizes above 1, and resolutions above 640 are estimates or untested.
-- Early stopping is a written rule. The loop will run to the update cap unless the owner stops it.
 - There is still no v1 AP, mIoU, or production approval. Synthetic memory is not accuracy.

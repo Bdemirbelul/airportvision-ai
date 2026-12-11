@@ -33,7 +33,7 @@ Model accuracy and production readiness: unchanged. There is no new AP, mIoU, or
 ```text
 python -m app.research.airportvisionnet.v1.train --preflight --manifest data/external/unified/airport-unified-v1.0.0/manifest.json --stage A --device cuda --amp bf16
 python -m app.research.airportvisionnet.v1.train --plan --profile base --stage A
-python -m app.research.airportvisionnet.v1.train --authorize-training --execute --profile base --stage A --manifest data/external/unified/airport-unified-v1.0.0/manifest.json --resolution 640 --batch-size 1 --accumulation 8 --epochs 16 --max-updates 10000 --learning-rate 1e-4 --weight-decay 0.05 --warmup-steps 500 --seed 4101 --device cuda --amp bf16 --workers 0 --validate-every 1000 --checkpoint-every 1000 --output-dir runs/airportvisionnet-v1/campaign-a-base
+python -m app.research.airportvisionnet.v1.train --authorize-training --execute --profile base --stage A --manifest data/external/unified/airport-unified-v1.0.0/manifest.json --resolution 640 --batch-size 1 --accumulation 8 --epochs 16 --max-updates 10000 --learning-rate 1e-4 --weight-decay 0.05 --warmup-steps 500 --seed 4101 --device cuda --amp bf16 --workers 0 --validate-every 1000 --checkpoint-every 1000 --early-stop-patience 5 --early-stop-min-delta 0 --output-dir runs/airportvisionnet-v1/campaign-a-base
 ```
 
 The first command was run and returned accepted with training still unauthorized. The last command is the training entry. It was not run.

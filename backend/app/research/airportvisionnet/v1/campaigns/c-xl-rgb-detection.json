@@ -33,7 +33,7 @@
   "validate_every": 1000,
   "seed": 4101,
   "augmentation": {"horizontal_flip_probability": 0.5, "photometric": "identity"},
-  "early_stopping": {"metric": "val_ap50", "patience_checks": 5, "automatic": false},
+  "early_stopping": {"metric": "val_ap50", "patience": 5, "min_delta": 0.0, "automatic": true},
   "workers": 0,
   "device": "cuda",
   "role": "Prepared and not selected. Parameter count alone is not a reason to start here."

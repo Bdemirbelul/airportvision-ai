@@ -16,7 +16,7 @@ Training was not executed. No AdamW object was constructed by the tests or by th
 
 ## Loop rules
 
-A micro-batch with no valid supervision, a non-finite loss, or a non-finite gradient clears the open accumulation window and does not advance the scheduler. Finite micro-batches contribute `grad(L) / K`. `optimizer.step` runs only when the window is full, and `commit` runs only when that step is not an AMP overflow. A leftover window at the end of an epoch is not flushed. The learning rate is written onto the optimizer only after a successful step, using the warmup-then-cosine formula in `optimization.py`.
+A micro-batch with no valid supervision is skipped. It does not clear gradients already accumulated and it does not fill a slot. A non-finite loss or gradient still clears the open window and does not advance the scheduler. Finite micro-batches contribute `grad(L) / K`. A full window of `K` steps at that scale. A leftover window of `M` micro-batches at the end of an epoch is one update, rescaled by `K/M`. `commit` runs only when that step is not an AMP overflow. The learning rate is written onto the optimizer only after a successful step, using the warmup-then-cosine formula in `optimization.py`.
 
 Stage A can run on the RGB detector alone. Stages B through F require the matching module on `MultiTaskModel`. `stage_support` marks a stage unavailable when the supplied records do not contain the needed supervision. It does not create masks or boxes.
 

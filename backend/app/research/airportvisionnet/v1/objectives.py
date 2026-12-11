@@ -110,6 +110,10 @@ def multitask_loss(
         detected = detection_loss(detection_outputs, detection_targets, detection_config)
         terms.append(weights.detection * detected["total"])
         report["detection"] = detected["total"].detach()
+        report["classification"] = detected["classification"]
+        report["localization"] = detected["localization"]
+        report["distribution"] = detected["distribution"]
+        report["reference"] = detected["reference"]
         report["active_tasks"] = int(report["active_tasks"]) + 1
     if availability.segmentation:
         if segmentation_outputs is None or segmentation_target is None:

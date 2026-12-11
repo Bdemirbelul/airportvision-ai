@@ -203,6 +203,7 @@ class AirportVisionDataset(Dataset):
         self.augment_policy = augment_policy
         self.seed = seed
         self.epoch = 0
+        self.cursor = 0
         self.preserve_sequences = preserve_sequences
         payload = json.loads(self.path.read_text(encoding="utf-8"))
         rows = list(payload["samples"])
@@ -226,6 +227,11 @@ class AirportVisionDataset(Dataset):
 
     def set_epoch(self, epoch: int) -> None:
         self.epoch = int(epoch)
+
+    def set_cursor(self, cursor: int) -> None:
+        if int(cursor) < 0:
+            raise ValueError("The dataset cursor cannot be negative.")
+        self.cursor = int(cursor)
 
     def __len__(self) -> int:
         return len(self.rows)

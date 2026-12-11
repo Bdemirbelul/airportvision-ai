@@ -115,6 +115,11 @@ def compute_batch_loss(model: torch.nn.Module, batch: dict[str, object], stage: 
     )
     total = report["total"]
     assert isinstance(total, torch.Tensor)
+    model._loss_parts = {  # type: ignore[attr-defined]
+        key: float(value.detach()) if isinstance(value, torch.Tensor) else value
+        for key, value in report.items()
+        if key in {"classification", "localization", "distribution", "reference"}
+    }
     return total
 
 

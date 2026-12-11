@@ -41,6 +41,7 @@ def save_research_checkpoint(
     boundary: str = "update",
     epochs_completed: int = 0,
     sampler_state: dict[str, object] | None = None,
+    early_stop: dict[str, object] | None = None,
 ) -> Path:
     if readiness not in READINESS_STATES:
         raise ValueError(f"Unknown readiness {readiness!r}.")
@@ -66,6 +67,7 @@ def save_research_checkpoint(
         "updates": updates,
         "boundary": boundary,
         "sampler_state": sampler_state or {"policy": "epoch-seeded-shuffle", "cursor": None},
+        "early_stop": early_stop,
         "rng_state": rng_state or {},
         "optimizer_state": optimizer_state,
         "scheduler_state": scheduler_state,

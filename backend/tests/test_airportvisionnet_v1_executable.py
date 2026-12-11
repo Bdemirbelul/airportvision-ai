@@ -159,7 +159,7 @@ def test_mock_training_loop_does_not_use_adamw() -> None:
             loss_fn=loss_fn,
         ),
     )
-    assert held.updates == 0 and held.scheduler_steps == 0
+    assert held.updates == 1 and held.scheduler_steps == 1
 
 
 def test_checkpoint_lifecycle_and_inference(tmp_path: Path) -> None:

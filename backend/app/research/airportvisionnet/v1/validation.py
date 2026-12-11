@@ -65,6 +65,7 @@ def decode_batch(model, batch: dict) -> dict[str, object]:
     labels = list(batch.get("labels") or [])
     boxes = list(batch.get("boxes") or [])
     sources = list(batch.get("sources") or [])
+    hashes = list(batch.get("hashes") or [])
     availability = list(batch.get("availability") or [])
     ignored = list(batch.get("ignore_boxes") or [])
     for index, image in enumerate(decoded):
@@ -83,6 +84,7 @@ def decode_batch(model, batch: dict) -> dict[str, object]:
                 "labels": [str(int(value)) for value in truth_labels.tolist()] if hasattr(truth_labels, "tolist") else [],
                 "boxes": boxes[index] if index < len(boxes) else [],
                 "source": sources[index] if index < len(sources) else "unknown",
+                "image_hash": hashes[index] if index < len(hashes) else None,
                 "supervision": "available" if present else "missing",
                 "ignore": [ignored[index]] if index < len(ignored) else [],
             }
@@ -124,6 +126,8 @@ def run_loader_validation(model, batches, *, stage: str, predict, report_path=No
                 pooled["segmentation_target"] = item["segmentation_target"]
                 pooled["num_classes"] = item["num_classes"]
         report = run_validation(model, [pooled], stage=stage)
+        report["predictions"] = pooled["predictions"]
+        report["truths"] = pooled["truths"]
     finally:
         model.train(was_training)
     if report_path is not None:

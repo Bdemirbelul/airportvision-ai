@@ -33,7 +33,18 @@
   "validate_every": 1000,
   "seed": 4101,
   "augmentation": {"horizontal_flip_probability": 0.5, "photometric": "identity"},
-  "early_stopping": {"metric": "val_ap50", "patience_checks": 5, "automatic": false},
+  "early_stopping": {"metric": "val_ap50", "patience": 5, "min_delta": 0.0, "automatic": true},
+  "schedule_audit": {
+    "eligible_train_images": 6825,
+    "unsupervised_train_images_skipped": 10,
+    "updates_per_epoch": 854,
+    "updates_if_16_epochs_finish": 13664,
+    "terminating_limit": "max_updates",
+    "completed_epochs_before_the_update_cap": 11,
+    "updates_into_the_following_epoch": 606,
+    "validation_checks_if_the_cap_is_reached": 10,
+    "checkpoint_writes_if_the_cap_is_reached": 10
+  },
   "workers": 0,
   "device": "cuda"
 }

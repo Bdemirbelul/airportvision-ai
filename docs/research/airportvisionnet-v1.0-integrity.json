@@ -1,0 +1,690 @@
+{
+  "train_hashed": 6835,
+  "val_hashed": 1465,
+  "test_images_opened": 0,
+  "missing_train_val_files": 0,
+  "near_bits": 4,
+  "cross_split_near_duplicates": 2186,
+  "cross_split_exact_perceptual": 53,
+  "cross_examples": [
+    {
+      "distance": 4,
+      "train": "airport-ground-operations-27061c2dfb442f52",
+      "val": "turnaround-f5998459c7335443",
+      "train_source": "airport-ground-operations",
+      "val_source": "aircraft-turnaround"
+    },
+    {
+      "distance": 4,
+      "train": "airport-ground-operations-c0d3372e12932624",
+      "val": "turnaround-f5998459c7335443",
+      "train_source": "airport-ground-operations",
+      "val_source": "aircraft-turnaround"
+    },
+    {
+      "distance": 4,
+      "train": "airport-ground-operations-1611bc103d3cecac",
+      "val": "turnaround-0949004c1ac85bab",
+      "train_source": "airport-ground-operations",
+      "val_source": "aircraft-turnaround"
+    },
+    {
+      "distance": 3,
+      "train": "airport-ground-operations-1611bc103d3cecac",
+      "val": "turnaround-f5998459c7335443",
+      "train_source": "airport-ground-operations",
+      "val_source": "aircraft-turnaround"
+    },
+    {
+      "distance": 4,
+      "train": "airport-ground-operations-1611bc103d3cecac",
+      "val": "turnaround-6e37933225dfb37c",
+      "train_source": "airport-ground-operations",
+      "val_source": "aircraft-turnaround"
+    },
+    {
+      "distance": 4,
+      "train": "airport-ground-operations-05cf55fc0094adba",
+      "val": "turnaround-f5998459c7335443",
+      "train_source": "airport-ground-operations",
+      "val_source": "aircraft-turnaround"
+    },
+    {
+      "distance": 3,
+      "train": "airport-ground-operations-94e401d0c8cd5cbd",
+      "val": "turnaround-4ed97477b296c126",
+      "train_source": "airport-ground-operations",
+      "val_source": "aircraft-turnaround"
+    },
+    {
+      "distance": 4,
+      "train": "airport-ground-operations-94e401d0c8cd5cbd",
+      "val": "turnaround-7660a19fc7463fd1",
+      "train_source": "airport-ground-operations",
+      "val_source": "aircraft-turnaround"
+    },
+    {
+      "distance": 4,
+      "train": "airport-ground-operations-be6ace334ffe515d",
+      "val": "turnaround-4ed97477b296c126",
+      "train_source": "airport-ground-operations",
+      "val_source": "aircraft-turnaround"
+    },
+    {
+      "distance": 3,
+      "train": "airport-ground-operations-78d11efdc9540489",
+      "val": "turnaround-4ed97477b296c126",
+      "train_source": "airport-ground-operations",
+      "val_source": "aircraft-turnaround"
+    },
+    {
+      "distance": 4,
+      "train": "airport-ground-operations-78d11efdc9540489",
+      "val": "turnaround-7660a19fc7463fd1",
+      "train_source": "airport-ground-operations",
+      "val_source": "aircraft-turnaround"
+    },
+    {
+      "distance": 4,
+      "train": "airport-ground-operations-35623f24030f4db7",
+      "val": "turnaround-4ed97477b296c126",
+      "train_source": "airport-ground-operations",
+      "val_source": "aircraft-turnaround"
+    },
+    {
+      "distance": 3,
+      "train": "airport-ground-operations-19da4ec4a2bce139",
+      "val": "turnaround-4ed97477b296c126",
+      "train_source": "airport-ground-operations",
+      "val_source": "aircraft-turnaround"
+    },
+    {
+      "distance": 4,
+      "train": "airport-ground-operations-19da4ec4a2bce139",
+      "val": "turnaround-7660a19fc7463fd1",
+      "train_source": "airport-ground-operations",
+      "val_source": "aircraft-turnaround"
+    },
+    {
+      "distance": 4,
+      "train": "airport-ground-operations-64666cd43bc134ec",
+      "val": "turnaround-4ed97477b296c126",
+      "train_source": "airport-ground-operations",
+      "val_source": "aircraft-turnaround"
+    },
+    {
+      "distance": 4,
+      "train": "airport-ground-operations-2314bdf8439c2437",
+      "val": "turnaround-4ed97477b296c126",
+      "train_source": "airport-ground-operations",
+      "val_source": "aircraft-turnaround"
+    },
+    {
+      "distance": 4,
+      "train": "airport-ground-operations-6bb06bfd76226445",
+      "val": "turnaround-4ed97477b296c126",
+      "train_source": "airport-ground-operations",
+      "val_source": "aircraft-turnaround"
+    },
+    {
+      "distance": 4,
+      "train": "airport-ground-operations-61ae252790a38544",
+      "val": "turnaround-4ed97477b296c126",
+      "train_source": "airport-ground-operations",
+      "val_source": "aircraft-turnaround"
+    },
+    {
+      "distance": 3,
+      "train": "airport-ground-operations-e7661b05243ad98c",
+      "val": "turnaround-4ed97477b296c126",
+      "train_source": "airport-ground-operations",
+      "val_source": "aircraft-turnaround"
+    },
+    {
+      "distance": 4,
+      "train": "airport-ground-operations-e7661b05243ad98c",
+      "val": "turnaround-7660a19fc7463fd1",
+      "train_source": "airport-ground-operations",
+      "val_source": "aircraft-turnaround"
+    },
+    {
+      "distance": 3,
+      "train": "airport-ground-operations-41ad8ab3682310b7",
+      "val": "turnaround-4ed97477b296c126",
+      "train_source": "airport-ground-operations",
+      "val_source": "aircraft-turnaround"
+    },
+    {
+      "distance": 4,
+      "train": "airport-ground-operations-41ad8ab3682310b7",
+      "val": "turnaround-7660a19fc7463fd1",
+      "train_source": "airport-ground-operations",
+      "val_source": "aircraft-turnaround"
+    },
+    {
+      "distance": 3,
+      "train": "airport-ground-operations-7981ac21f76a7407",
+      "val": "turnaround-6a26eaa903c430fe",
+      "train_source": "airport-ground-operations",
+      "val_source": "aircraft-turnaround"
+    },
+    {
+      "distance": 3,
+      "train": "airport-ground-operations-c66d66e09f128c60",
+      "val": "turnaround-4ed97477b296c126",
+      "train_source": "airport-ground-operations",
+      "val_source": "aircraft-turnaround"
+    },
+    {
+      "distance": 4,
+      "train": "airport-ground-operations-c66d66e09f128c60",
+      "val": "turnaround-7660a19fc7463fd1",
+      "train_source": "airport-ground-operations",
+      "val_source": "aircraft-turnaround"
+    },
+    {
+      "distance": 3,
+      "train": "airport-ground-operations-30d5dcfc7f16c8b3",
+      "val": "turnaround-4ed97477b296c126",
+      "train_source": "airport-ground-operations",
+      "val_source": "aircraft-turnaround"
+    },
+    {
+      "distance": 4,
+      "train": "airport-ground-operations-30d5dcfc7f16c8b3",
+      "val": "turnaround-7660a19fc7463fd1",
+      "train_source": "airport-ground-operations",
+      "val_source": "aircraft-turnaround"
+    },
+    {
+      "distance": 3,
+      "train": "airport-ground-operations-d99242bbd361b9b1",
+      "val": "turnaround-4ed97477b296c126",
+      "train_source": "airport-ground-operations",
+      "val_source": "aircraft-turnaround"
+    },
+    {
+      "distance": 4,
+      "train": "airport-ground-operations-d99242bbd361b9b1",
+      "val": "turnaround-7660a19fc7463fd1",
+      "train_source": "airport-ground-operations",
+      "val_source": "aircraft-turnaround"
+    },
+    {
+      "distance": 4,
+      "train": "airport-ground-operations-b63c1302670f07ae",
+      "val": "turnaround-f5998459c7335443",
+      "train_source": "airport-ground-operations",
+      "val_source": "aircraft-turnaround"
+    }
+  ],
+  "within_split_exact_groups": 949,
+  "within_examples": [
+    {
+      "count": 38,
+      "split": "train",
+      "source": [
+        "airport-ground-operations"
+      ],
+      "ids": [
+        "airport-ground-operations-e001d6ff5ece3479",
+        "airport-ground-operations-3c407cdd1f8517c4",
+        "airport-ground-operations-a73e70cc77f61d25",
+        "airport-ground-operations-51d8c11f0181e1e9",
+        "airport-ground-operations-ba039fefa7704bef",
+        "airport-ground-operations-ccb496589f09d51f",
+        "airport-ground-operations-79e7fefbcdc3881e",
+        "airport-ground-operations-9f50f899f0245773"
+      ]
+    },
+    {
+      "count": 207,
+      "split": "train",
+      "source": [
+        "airport-ground-operations"
+      ],
+      "ids": [
+        "airport-ground-operations-f1d5f926210f2783",
+        "airport-ground-operations-95a9eead21963471",
+        "airport-ground-operations-d0a0364ae447f6cc",
+        "airport-ground-operations-cc7ea23641d31e99",
+        "airport-ground-operations-7e58c5ebd433b90e",
+        "airport-ground-operations-b9c072242d9548da",
+        "airport-ground-operations-014b1ff622de1a2b",
+        "airport-ground-operations-a023bcd1ce544ddb"
+      ]
+    },
+    {
+      "count": 5,
+      "split": "train",
+      "source": [
+        "airport-ground-operations"
+      ],
+      "ids": [
+        "airport-ground-operations-d33a39b9e31b2a92",
+        "airport-ground-operations-ad07b31814ab033a",
+        "airport-ground-operations-0466292439962eff",
+        "airport-ground-operations-e3c87d1133b81433",
+        "airport-ground-operations-a1474936895407a1"
+      ]
+    },
+    {
+      "count": 10,
+      "split": "train",
+      "source": [
+        "airport-ground-operations"
+      ],
+      "ids": [
+        "airport-ground-operations-4651e30504d68e34",
+        "airport-ground-operations-f251ed00895280bc",
+        "airport-ground-operations-446259abd27cca51",
+        "airport-ground-operations-d46e77eb47fdd656",
+        "airport-ground-operations-f36f504e349b62a9",
+        "airport-ground-operations-d07ef2169e4f857a",
+        "airport-ground-operations-fe8a2e0559c9e227",
+        "airport-ground-operations-a9d26671795900ca"
+      ]
+    },
+    {
+      "count": 83,
+      "split": "train",
+      "source": [
+        "airport-ground-operations"
+      ],
+      "ids": [
+        "airport-ground-operations-70389d575b377e98",
+        "airport-ground-operations-3995eef1be4e20d4",
+        "airport-ground-operations-1fcc430b929f07e7",
+        "airport-ground-operations-420a9ae19e74dad2",
+        "airport-ground-operations-7349d97d88edf734",
+        "airport-ground-operations-3f0a6e0faf97b74f",
+        "airport-ground-operations-052def059d693f6b",
+        "airport-ground-operations-0c2cccb78d2d4726"
+      ]
+    },
+    {
+      "count": 89,
+      "split": "train",
+      "source": [
+        "airport-ground-operations"
+      ],
+      "ids": [
+        "airport-ground-operations-4594de083556f0d6",
+        "airport-ground-operations-0c594d0a2d6a2f83",
+        "airport-ground-operations-9a1310b855ab2cbc",
+        "airport-ground-operations-2efac4ec31291763",
+        "airport-ground-operations-0c93b60282451a9e",
+        "airport-ground-operations-6c6d8b5b08639b8f",
+        "airport-ground-operations-5e78f7503253d016",
+        "airport-ground-operations-1a63de8d7c08ded2"
+      ]
+    },
+    {
+      "count": 6,
+      "split": "train",
+      "source": [
+        "airport-ground-operations"
+      ],
+      "ids": [
+        "airport-ground-operations-89848adee38c2082",
+        "airport-ground-operations-4c054f89296e6984",
+        "airport-ground-operations-ede6365e2d245e81",
+        "airport-ground-operations-eea7477ae8f21b1c",
+        "airport-ground-operations-46b4b94aaf3a674d",
+        "airport-ground-operations-7c688d9c682e847f"
+      ]
+    },
+    {
+      "count": 100,
+      "split": "train",
+      "source": [
+        "airport-ground-operations"
+      ],
+      "ids": [
+        "airport-ground-operations-fec5de4d02190df9",
+        "airport-ground-operations-f2920ebe47312fab",
+        "airport-ground-operations-4280d3d9727741db",
+        "airport-ground-operations-4e3121eba8558823",
+        "airport-ground-operations-d72b2b2959d03ee2",
+        "airport-ground-operations-dc08eb4e7e89ec45",
+        "airport-ground-operations-bdf7e60bd3c3acba",
+        "airport-ground-operations-aa3ab3ff4850779c"
+      ]
+    },
+    {
+      "count": 14,
+      "split": "train",
+      "source": [
+        "airport-ground-operations"
+      ],
+      "ids": [
+        "airport-ground-operations-b9f0c634a8580a44",
+        "airport-ground-operations-96b7aa5717fc0a81",
+        "airport-ground-operations-532fd49dd0dd34f4",
+        "airport-ground-operations-d57e047ac92417b7",
+        "airport-ground-operations-3edc53125bce0078",
+        "airport-ground-operations-f6a6fe470dd776ca",
+        "airport-ground-operations-3687725c3efb88c6",
+        "airport-ground-operations-54eec84cda20a7c2"
+      ]
+    },
+    {
+      "count": 2,
+      "split": "train",
+      "source": [
+        "airport-ground-operations"
+      ],
+      "ids": [
+        "airport-ground-operations-37a9ea0ad5d99910",
+        "airport-ground-operations-75644986e4d9604d"
+      ]
+    },
+    {
+      "count": 2,
+      "split": "train",
+      "source": [
+        "airport-ground-operations"
+      ],
+      "ids": [
+        "airport-ground-operations-54575b3c44f78ac2",
+        "airport-ground-operations-4dc6c588f590282d"
+      ]
+    },
+    {
+      "count": 6,
+      "split": "train",
+      "source": [
+        "airport-ground-operations"
+      ],
+      "ids": [
+        "airport-ground-operations-e0aa69c60b98a3d4",
+        "airport-ground-operations-f228c9e057d8ad9a",
+        "airport-ground-operations-2e3747bb5896f885",
+        "airport-ground-operations-4d21ae5dba3a4091",
+        "airport-ground-operations-bef151279a7e8f32",
+        "airport-ground-operations-b5237909daaee42e"
+      ]
+    },
+    {
+      "count": 6,
+      "split": "train",
+      "source": [
+        "airport-ground-operations"
+      ],
+      "ids": [
+        "airport-ground-operations-0632c6fe59380b92",
+        "airport-ground-operations-1cd8ee50f9be3624",
+        "airport-ground-operations-0efe540be0f86a1e",
+        "airport-ground-operations-7f431b8bd8073ed0",
+        "airport-ground-operations-78129778931a6019",
+        "airport-ground-operations-49ebe29bfed30828"
+      ]
+    },
+    {
+      "count": 20,
+      "split": "train",
+      "source": [
+        "airport-ground-operations"
+      ],
+      "ids": [
+        "airport-ground-operations-d6c41a4698b6fb23",
+        "airport-ground-operations-22cbf570b46a86a9",
+        "airport-ground-operations-a675575d3ff2075f",
+        "airport-ground-operations-19628d62817b220e",
+        "airport-ground-operations-193e8a4327d53746",
+        "airport-ground-operations-730ae5f3bc46f247",
+        "airport-ground-operations-0aa7493c266f367d",
+        "airport-ground-operations-f356cbe03f0c37f0"
+      ]
+    },
+    {
+      "count": 3,
+      "split": "train",
+      "source": [
+        "airport-ground-operations"
+      ],
+      "ids": [
+        "airport-ground-operations-0afea37e25dcd9d6",
+        "airport-ground-operations-1d9acadb081f41cc",
+        "airport-ground-operations-5abbf427379c4adf"
+      ]
+    },
+    {
+      "count": 10,
+      "split": "train",
+      "source": [
+        "airport-ground-operations"
+      ],
+      "ids": [
+        "airport-ground-operations-776ca72c0be87985",
+        "airport-ground-operations-5688886e33aab21b",
+        "airport-ground-operations-7b439f8353fdd62c",
+        "airport-ground-operations-6bad1543a1a6dbb0",
+        "airport-ground-operations-a16c5c004bc274c3",
+        "airport-ground-operations-d4a131d7f4646aec",
+        "airport-ground-operations-be04d91b5a7ab0ec",
+        "airport-ground-operations-3c545473f5af9489"
+      ]
+    },
+    {
+      "count": 105,
+      "split": "train",
+      "source": [
+        "airport-ground-operations"
+      ],
+      "ids": [
+        "airport-ground-operations-27061c2dfb442f52",
+        "airport-ground-operations-c0d3372e12932624",
+        "airport-ground-operations-05cf55fc0094adba",
+        "airport-ground-operations-b63c1302670f07ae",
+        "airport-ground-operations-2aee47846cca2483",
+        "airport-ground-operations-d304f8394899cd99",
+        "airport-ground-operations-e33a24b9adf69e0a",
+        "airport-ground-operations-c20ea87dcb46a4e8"
+      ]
+    },
+    {
+      "count": 2,
+      "split": "train",
+      "source": [
+        "airport-ground-operations"
+      ],
+      "ids": [
+        "airport-ground-operations-a1395bcbf066e24d",
+        "airport-ground-operations-94d4f82e1a6554c4"
+      ]
+    },
+    {
+      "count": 27,
+      "split": "train",
+      "source": [
+        "airport-ground-operations"
+      ],
+      "ids": [
+        "airport-ground-operations-838835ffefb0822a",
+        "airport-ground-operations-a8e6eefe7d550888",
+        "airport-ground-operations-0685e9fa961b3f21",
+        "airport-ground-operations-cb31496ebf0db50b",
+        "airport-ground-operations-005a164034379967",
+        "airport-ground-operations-17e936a8cc2b7c65",
+        "airport-ground-operations-e91b1dcf739228fc",
+        "airport-ground-operations-b8609cca3f66eb5b"
+      ]
+    },
+    {
+      "count": 3,
+      "split": "train",
+      "source": [
+        "airport-ground-operations"
+      ],
+      "ids": [
+        "airport-ground-operations-a7b746f5daec3a46",
+        "airport-ground-operations-1688b9613fd0ad2b",
+        "airport-ground-operations-c3ec5fd0b09d0375"
+      ]
+    },
+    {
+      "count": 6,
+      "split": "train",
+      "source": [
+        "airport-ground-operations"
+      ],
+      "ids": [
+        "airport-ground-operations-8c983ed4f3827007",
+        "airport-ground-operations-b23b8966c90e4a62",
+        "airport-ground-operations-39cfee64a31f61db",
+        "airport-ground-operations-b26eb11a04570708",
+        "airport-ground-operations-be06fa535b19c834",
+        "airport-ground-operations-14ed4a50de024b31"
+      ]
+    },
+    {
+      "count": 131,
+      "split": "train",
+      "source": [
+        "airport-ground-operations"
+      ],
+      "ids": [
+        "airport-ground-operations-d480d5897a0c4baf",
+        "airport-ground-operations-95226bdddacad0fb",
+        "airport-ground-operations-0c917e6f433d9fe6",
+        "airport-ground-operations-803dd84b8c5265e4",
+        "airport-ground-operations-e398ed3d0711105e",
+        "airport-ground-operations-d77a6649394b6132",
+        "airport-ground-operations-4992c59dd20cda9b",
+        "airport-ground-operations-3478994ea8fc13c9"
+      ]
+    },
+    {
+      "count": 34,
+      "split": "train",
+      "source": [
+        "airport-ground-operations"
+      ],
+      "ids": [
+        "airport-ground-operations-2548a93837694952",
+        "airport-ground-operations-bcfd12a91d0d6536",
+        "airport-ground-operations-8e79b8b043bffbd0",
+        "airport-ground-operations-ec8a334eee731ec6",
+        "airport-ground-operations-9c389aabc6f88cf2",
+        "airport-ground-operations-fd06332c4f0b9b89",
+        "airport-ground-operations-b515b3382ea4aad9",
+        "airport-ground-operations-022566f31dedd7f5"
+      ]
+    },
+    {
+      "count": 3,
+      "split": "train",
+      "source": [
+        "airport-ground-operations"
+      ],
+      "ids": [
+        "airport-ground-operations-c60dd827fa223a72",
+        "airport-ground-operations-fe67ecc436f0a7fa",
+        "airport-ground-operations-974b93ac021e849e"
+      ]
+    },
+    {
+      "count": 9,
+      "split": "train",
+      "source": [
+        "airport-ground-operations"
+      ],
+      "ids": [
+        "airport-ground-operations-d9cb00a0983f68b6",
+        "airport-ground-operations-66213981608b9226",
+        "airport-ground-operations-de2eefaeb7ebbdf5",
+        "airport-ground-operations-6fdab4e713e00fe5",
+        "airport-ground-operations-0fc3a266b79ef42a",
+        "airport-ground-operations-b95888ff72016f67",
+        "airport-ground-operations-5c853c1747a567b5",
+        "airport-ground-operations-645066ee5490ebdd"
+      ]
+    },
+    {
+      "count": 5,
+      "split": "train",
+      "source": [
+        "airport-ground-operations"
+      ],
+      "ids": [
+        "airport-ground-operations-94ded562232f6e2c",
+        "airport-ground-operations-bc254aa41088dcf0",
+        "airport-ground-operations-85d68408de589989",
+        "airport-ground-operations-2150a5eefa4869b4",
+        "airport-ground-operations-f3ab359aa92eb2a3"
+      ]
+    },
+    {
+      "count": 3,
+      "split": "train",
+      "source": [
+        "airport-ground-operations"
+      ],
+      "ids": [
+        "airport-ground-operations-f93a655b21b7d908",
+        "airport-ground-operations-1322ac451037a166",
+        "airport-ground-operations-f3938f9499c668bd"
+      ]
+    },
+    {
+      "count": 2,
+      "split": "train",
+      "source": [
+        "airport-ground-operations"
+      ],
+      "ids": [
+        "airport-ground-operations-3558db140a503d02",
+        "airport-ground-operations-dcb75fac3fa3f0fd"
+      ]
+    },
+    {
+      "count": 22,
+      "split": "train",
+      "source": [
+        "airport-ground-operations"
+      ],
+      "ids": [
+        "airport-ground-operations-d4301ace00b0ab8c",
+        "airport-ground-operations-ffbe41918778f142",
+        "airport-ground-operations-fdd813d4a17b263a",
+        "airport-ground-operations-c3d1638fc4d02782",
+        "airport-ground-operations-8ededbd6e9d5687f",
+        "airport-ground-operations-ed80d70829b69ca7",
+        "airport-ground-operations-5ea4fd3570a06d2f",
+        "airport-ground-operations-c2c0930f598048a5"
+      ]
+    },
+    {
+      "count": 2,
+      "split": "train",
+      "source": [
+        "airport-ground-operations"
+      ],
+      "ids": [
+        "airport-ground-operations-2812a127b671fcd1",
+        "airport-ground-operations-71a06db2cf366a2c"
+      ]
+    }
+  ],
+  "sequence_leaks": [],
+  "exact_sha256_leaks": [],
+  "sources_in_multiple_splits": {
+    "airport-ground-operations": [
+      "test",
+      "train",
+      "val"
+    ],
+    "diploma-2": [
+      "test",
+      "train",
+      "val"
+    ],
+    "aircraft-turnaround": [
+      "test",
+      "train",
+      "val"
+    ]
+  },
+  "manifest_modified": false
+}

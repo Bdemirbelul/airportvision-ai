@@ -88,6 +88,8 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--output-dir", default="runs/airportvisionnet-v1")
     parser.add_argument("--validate-every", type=int, default=0)
     parser.add_argument("--checkpoint-every", type=int, default=0)
+    parser.add_argument("--early-stop-patience", type=int, default=5)
+    parser.add_argument("--early-stop-min-delta", type=float, default=0.0)
     parser.add_argument("--resume", default=None)
     parser.add_argument("--init-checkpoint", default=None)
     parser.add_argument("--preflight", action="store_true", help="Check a manifest and the device plan. Does not train.")
@@ -114,6 +116,9 @@ def config_from_args(args: argparse.Namespace) -> TrainConfig:
         output_dir=args.output_dir,
         validate_every=int(args.validate_every),
         checkpoint_every=int(args.checkpoint_every),
+        early_stop_patience=int(getattr(args, "early_stop_patience", 5)),
+        early_stop_min_delta=float(getattr(args, "early_stop_min_delta", 0.0)),
+        log_metrics=True,
         resume_checkpoint=args.resume,
         init_checkpoint=args.init_checkpoint,
     )
@@ -225,7 +230,15 @@ def _real_factories() -> TrainFactories:
             evidence=evidence,
             boundary=str(payload.get("boundary") or "update"),
             epochs_completed=int(payload.get("epochs_completed") or 0),
-            sampler_state={"seed": config.seed, "epoch": int(payload.get("epochs_completed") or 0), "cursor": None},
+            sampler_state={
+                "policy": "epoch-seeded-shuffle",
+                "seed": config.seed,
+                "epoch": int(payload.get("epochs_completed") or 0),
+                "cursor": int(payload.get("cursor") or 0),
+                "augment_seed": config.seed,
+                "augment_epoch": int(payload.get("epoch") or 0),
+            },
+            early_stop=payload.get("early_stop") if isinstance(payload.get("early_stop"), dict) else None,
         )
         write_reference(config.output_dir, "last", destination, "trained-unvalidated", evidence)
 
@@ -244,6 +257,28 @@ def _real_factories() -> TrainFactories:
         report = run_loader_validation(model, loader, stage=config.stage, predict=decode_batch, report_path=destination)
         report["updates"] = int(payload["updates"])
         report["samples"] = len(dataset)
+        sensitivity = _sensitivity(report.get("predictions"), report.get("truths"))
+        report["sensitivity_ap50"] = None if sensitivity is None else sensitivity.get("ap50")
+        report["sensitivity_excluded"] = None if sensitivity is None else sensitivity.get("excluded")
+        print(
+            f"val update {payload['updates']} ap50 {report['value']} ap50_95 {_nested(report, 'ap50_95')} "
+            f"fp_per_image {_nested(report, 'false_positives_per_image')} sensitivity_ap50 {report['sensitivity_ap50']}",
+            flush=True,
+        )
+        destination.write_text(
+            json.dumps(
+                {
+                    "split": "val",
+                    "metric": report.get("metric"),
+                    "value": report.get("value"),
+                    "sensitivity_ap50": report["sensitivity_ap50"],
+                    "sensitivity_excluded": report["sensitivity_excluded"],
+                    "scores": _score_blob(report),
+                    "updates": int(payload["updates"]),
+                }
+            ),
+            encoding="utf-8",
+        )
         best = state.get("best_metric")
         candidate = report["value"] if isinstance(report["value"], float) else None
         if select_best(best if isinstance(best, float) else None, candidate):
@@ -253,8 +288,82 @@ def _real_factories() -> TrainFactories:
                 json.dumps({"metric": "ap50", "value": candidate, "update": int(payload["updates"]), "split": "val"}),
                 encoding="utf-8",
             )
+        return candidate
 
     return TrainFactories(open_dataset, build_model, build_optimizer, build_loader, loss_fn, checkpoint_fn, validate_fn)
+
+
+def _nested(report: dict, key: str):
+    reports = report.get("reports")
+    if not isinstance(reports, list) or not reports:
+        return None
+    scores = reports[0].get("scores") if isinstance(reports[0], dict) else None
+    if not isinstance(scores, dict):
+        return None
+    return scores.get(key)
+
+
+def _score_blob(report: dict) -> dict | None:
+    scores = _nested_scores(report)
+    if scores is None:
+        return None
+    return {
+        "ap50": scores.get("ap50"),
+        "ap50_95": scores.get("ap50_95"),
+        "per_class": scores.get("per_class"),
+        "per_source": scores.get("per_source"),
+        "sizes": scores.get("sizes"),
+        "false_positives_per_image": scores.get("false_positives_per_image"),
+        "precision_at_recall_50": scores.get("precision_at_recall_50"),
+        "precision_recall": scores.get("precision_recall"),
+        "confidence_floor": scores.get("confidence_floor"),
+    }
+
+
+def _nested_scores(report: dict) -> dict | None:
+    reports = report.get("reports")
+    if not isinstance(reports, list) or not reports or not isinstance(reports[0], dict):
+        return None
+    scores = reports[0].get("scores")
+    return scores if isinstance(scores, dict) else None
+
+
+def _flagged_val_hashes() -> set[str]:
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[5] / "docs" / "research" / "airportvisionnet-v1.0-flagged-val-sha256.json"
+    if not path.is_file():
+        return set()
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    return {str(item) for item in payload.get("sha256", [])}
+
+
+def _sensitivity(predictions: object, truths: object) -> dict[str, object] | None:
+    """AP50 on the official val predictions after dropping the flagged 8x8 twins.
+
+    The primary metric is unchanged. This is an extra column.
+    """
+    if not isinstance(predictions, list) or not isinstance(truths, list):
+        return None
+    flagged = _flagged_val_hashes()
+    if not flagged:
+        return None
+    from app.research.airportvisionnet.v1.evaluation import detection_scores
+
+    kept_predictions = []
+    kept_truths = []
+    excluded = 0
+    for prediction, truth in zip(predictions, truths, strict=False):
+        image_hash = truth.get("image_hash") if isinstance(truth, dict) else None
+        if image_hash in flagged:
+            excluded += 1
+            continue
+        kept_predictions.append(prediction)
+        kept_truths.append(truth)
+    if not kept_truths:
+        return {"ap50": None, "excluded": excluded}
+    scores = detection_scores(kept_predictions, kept_truths)
+    return {"ap50": scores.get("ap50"), "excluded": excluded, "ap50_95": scores.get("ap50_95")}
 
 
 def _git_commit() -> str:

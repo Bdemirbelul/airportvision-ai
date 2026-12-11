@@ -86,6 +86,6 @@ Four ground-truth overlays, with no model prediction, were written under `backen
 | E Temporal | Ordered frames with timestamps, plus flow on the batch | 202 sequence ids, 0 timestamps, 0 frame indexes | 0 ordered pairs | The sequence sampler can group ids. It still yields single frames and does not attach flow. A micro-batch without `temporal_flows` is not a temporal update. |
 | F End-to-end fine-tune | Detection, segmentation, and temporal supervision for the full objective | Detection only | Detection rows only | The factory can build the heads. Missing tasks are not supervised, so this is not a complete fine-tune. |
 
-A micro-batch with no supervision for the active stage is skipped before the forward. That skip discards the open accumulation window, the same way a non-finite loss does. A segmentation-only sample does not count as a detection update. The 10 train rows with absent detection supervision will hit that path during stage A.
+A micro-batch with no supervision for the active stage is skipped before the forward and does not fill an accumulation slot. That skip leaves gradients from earlier valid micro-batches in place. A non-finite loss still clears the window. The 10 train rows with absent detection supervision take the skip path during stage A.
 
 Preflight on this manifest, stage A, CUDA, BF16, opened 2 train images and did not open the test split. It reported the train split compatible, stage A available, the device plan compatible, the output directory writable, and `training_authorized: false`.

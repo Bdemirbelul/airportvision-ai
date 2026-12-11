@@ -20,7 +20,7 @@ from torch import nn
 
 from app.research.airportvisionnet.v1.batching import move_batch
 from app.research.airportvisionnet.v1.execution import amp_plan
-from app.research.airportvisionnet.v1.optimization import OptimizerSpec, UpdateController, scheduled_learning_rate
+from app.research.airportvisionnet.v1.optimization import EarlyStop, OptimizerSpec, UpdateController, scheduled_learning_rate
 from app.research.airportvisionnet.v1.safety import require_training_authorization
 from app.research.airportvisionnet.v1.stages import apply_stage
 
@@ -48,6 +48,9 @@ class TrainConfig:
     validate_every: int = 0
     log_every: int = 1
     checkpoint_every: int = 0
+    early_stop_patience: int = 5
+    early_stop_min_delta: float = 0.0
+    log_metrics: bool = False
 
 
 @dataclass
@@ -69,6 +72,7 @@ class LoopResult:
     scheduler_steps: int
     epochs_started: int
     last_loss: float | None
+    stopped_early: bool = False
 
 
 def execute_training(config: TrainConfig, *, authorized: bool = False, factories: TrainFactories) -> LoopResult:
@@ -108,64 +112,83 @@ def execute_training(config: TrainConfig, *, authorized: bool = False, factories
     last_loss: float | None = None
     stop = False
     scale = 1.0 / float(config.accumulation)
+    early = EarlyStop(patience=config.early_stop_patience, min_delta=config.early_stop_min_delta)
+    if isinstance(resumed.get("early_stop"), dict):
+        early.load_state_dict(resumed["early_stop"])
+    if early.stopped:
+        return LoopResult(controller.updates, controller.skipped, controller.scheduler_steps, epochs_started, last_loss, True)
+    samples_consumed = int(resumed["cursor"])
+    window_losses: list[float] = []
+    window_parts: list[dict[str, float]] = []
+    started = __import__("time").perf_counter()
+    _write_run_header(config, dataset)
     for epoch_index in range(int(resumed["epochs_completed"]), config.epochs):
         if hasattr(dataset, "set_epoch"):
             dataset.set_epoch(epoch_index)
+        if epoch_index == int(resumed["epochs_completed"]):
+            samples_consumed = int(resumed["cursor"])
+        else:
+            samples_consumed = 0
+        if hasattr(dataset, "set_cursor"):
+            dataset.set_cursor(samples_consumed)
         epochs_started = epoch_index + 1
         for batch in loader:
             if controller.updates >= config.max_updates:
                 stop = True
                 break
             batch = move_batch(batch, config.device, non_blocking=str(config.device).startswith("cuda"))
+            count = _sample_count(batch)
             valid_samples = _valid_samples(batch, config.stage)
             if valid_samples <= 0:
-                controller.observe(valid_samples=0, finite=False)
-                _zero(optimizer)
+                controller.note_unsupervised()
+                samples_consumed += count
                 continue
             loss = _forward_loss(factories, model, batch, precision)
             finite_loss = bool(torch.isfinite(loss.detach()).all()) and bool(batch.get("finite", True))
-            if not finite_loss or valid_samples <= 0:
+            if not finite_loss:
                 controller.observe(valid_samples=valid_samples, finite=False)
                 _zero(optimizer)
+                window_losses.clear()
+                window_parts.clear()
+                samples_consumed += count
                 continue
             _backward(loss * scale, scaler)
             if not _grads_finite(model):
                 controller.observe(valid_samples=valid_samples, finite=False)
                 _zero(optimizer)
+                window_losses.clear()
+                window_parts.clear()
+                samples_consumed += count
                 continue
             decision = controller.observe(valid_samples=valid_samples, finite=True)
+            window_losses.append(float(loss.detach()))
+            recorded = getattr(model, "_loss_parts", None)
+            if isinstance(recorded, dict):
+                window_parts.append({key: float(value) for key, value in recorded.items() if isinstance(value, (int, float))})
+            samples_consumed += count
             if decision["discard_gradients"]:
                 _zero(optimizer)
+                window_losses.clear()
+                window_parts.clear()
                 continue
             if not decision["update"]:
                 continue
-            applied = _apply_update(model, optimizer, scaler, spec.clip_norm)
-            _zero(optimizer)
-            if not applied:
-                controller.abort_update("amp-overflow")
+            if not _commit_window(factories, config, controller, spec, model, optimizer, scaler, decision, epoch_index, epochs_started, samples_consumed, early, dataset, window_losses, window_parts, started):
+                last_loss = float(loss.detach())
                 continue
-            controller.commit()
-            _set_lr(optimizer, scheduled_learning_rate(controller.scheduler_steps - 1, spec))
             last_loss = float(loss.detach())
-            if factories.checkpoint_fn is not None and config.checkpoint_every > 0 and controller.updates % config.checkpoint_every == 0:
-                factories.checkpoint_fn(
-                    {
-                        "updates": controller.updates,
-                        "epoch": epochs_started,
-                        "epochs_completed": epoch_index,
-                        "boundary": "update",
-                        "stage": config.stage,
-                        "model": model,
-                        "optimizer": optimizer,
-                        "scaler": scaler,
-                        "readiness_request": "trained-unvalidated",
-                    }
-                )
-            if factories.validate_fn is not None and config.validate_every > 0 and controller.updates % config.validate_every == 0:
-                factories.validate_fn(model, {"updates": controller.updates})
+            if early.stopped or controller.updates >= config.max_updates:
+                stop = True
+                break
         if stop:
             break
-    return LoopResult(controller.updates, controller.skipped, controller.scheduler_steps, epochs_started, last_loss)
+        if controller.updates < config.max_updates:
+            decision = controller.flush_partial()
+            if decision is not None:
+                _commit_window(factories, config, controller, spec, model, optimizer, scaler, decision, epoch_index, epochs_started, samples_consumed, early, dataset, window_losses, window_parts, started)
+                if early.stopped or controller.updates >= config.max_updates:
+                    break
+    return LoopResult(controller.updates, controller.skipped, controller.scheduler_steps, epochs_started, last_loss, early.stopped)
 
 
 def default_optimizer(model: nn.Module, config: TrainConfig):
@@ -190,8 +213,8 @@ def _valid_samples(batch: dict, stage: str = "A") -> int:
     """Count samples that supervise the active stage.
 
     A segmentation-only sample is not a detection update. A micro-batch with
-    none of the stage's tasks is skipped and discards the open accumulation
-    window, the same way a non-finite loss does.
+    none of the stage's tasks is skipped and leaves any open window in place.
+    A non-finite loss still discards that window.
     """
     flags = batch.get("availability")
     if isinstance(flags, list) and flags and all(hasattr(flag, "detection") for flag in flags):
@@ -231,7 +254,87 @@ def _backward(loss: torch.Tensor, scaler: object | None) -> None:
     scaler.scale(loss).backward()
 
 
-def _apply_update(model: nn.Module, optimizer: object, scaler: object | None, max_norm: float) -> bool:
+def _commit_window(factories, config, controller, spec, model, optimizer, scaler, decision, epoch_index, epochs_started, samples_consumed, early, dataset, window_losses, window_parts, started) -> bool:
+    """Step one closed window. Overflow does not commit and does not move the scheduler."""
+    applied, grad_norm = _apply_update(model, optimizer, scaler, spec.clip_norm, float(decision["grad_multiplier"]))
+    _zero(optimizer)
+    if not applied:
+        controller.abort_update("amp-overflow")
+        _log_update(config, controller, early, spec, window_losses, window_parts, grad_norm, started, applied=False)
+        window_losses.clear()
+        window_parts.clear()
+        return False
+    controller.commit()
+    _log_update(config, controller, early, spec, window_losses, window_parts, grad_norm, started, applied=True)
+    window_losses.clear()
+    window_parts.clear()
+    _set_lr(optimizer, scheduled_learning_rate(controller.scheduler_steps - 1, spec))
+    position = _checkpoint_position(epoch_index, samples_consumed, dataset)
+    if factories.checkpoint_fn is not None and config.checkpoint_every > 0 and controller.updates % config.checkpoint_every == 0:
+        factories.checkpoint_fn(
+            {
+                "updates": controller.updates,
+                "epoch": int(position["epoch"]),
+                "epochs_completed": int(position["epochs_completed"]),
+                "boundary": position["boundary"],
+                "cursor": int(position["cursor"]),
+                "early_stop": early.state_dict(),
+                "stage": config.stage,
+                "model": model,
+                "optimizer": optimizer,
+                "scaler": scaler,
+                "readiness_request": "trained-unvalidated",
+            }
+        )
+    if factories.validate_fn is not None and config.validate_every > 0 and controller.updates % config.validate_every == 0:
+        outcome = factories.validate_fn(model, {"updates": controller.updates})
+        value = _validation_value(outcome)
+        early.observe(value, controller.updates)
+    return True
+
+
+def _validation_value(outcome: object) -> float | None:
+    if isinstance(outcome, (int, float)) and not isinstance(outcome, bool):
+        return float(outcome)
+    if isinstance(outcome, dict) and isinstance(outcome.get("value"), (int, float)) and not isinstance(outcome.get("value"), bool):
+        return float(outcome["value"])
+    return None
+
+
+def _checkpoint_position(epoch_index: int, samples_consumed: int, dataset: object) -> dict[str, int | str]:
+    """A finished epoch resumes at the next epoch. A mid-epoch update resumes at the cursor."""
+    length = _dataset_length(dataset)
+    if length is not None and samples_consumed >= length:
+        return {"epochs_completed": epoch_index + 1, "cursor": 0, "boundary": "epoch-start", "epoch": epoch_index + 1}
+    return {"epochs_completed": epoch_index, "cursor": samples_consumed, "boundary": "update", "epoch": epoch_index + 1}
+
+
+def _dataset_length(dataset: object) -> int | None:
+    try:
+        return len(dataset)  # type: ignore[arg-type]
+    except TypeError:
+        return None
+
+
+def _sample_count(batch: dict) -> int:
+    images = batch.get("images")
+    if isinstance(images, torch.Tensor) and images.ndim >= 1:
+        return int(images.shape[0])
+    indices = batch.get("indices")
+    if isinstance(indices, list):
+        return len(indices)
+    return 1
+
+
+def _rescale_grads(model: nn.Module, multiplier: float) -> None:
+    if multiplier == 1.0:
+        return
+    for parameter in model.parameters():
+        if parameter.grad is not None:
+            parameter.grad.mul_(multiplier)
+
+
+def _apply_update(model: nn.Module, optimizer: object, scaler: object | None, max_norm: float, grad_multiplier: float = 1.0) -> tuple[bool, float | None]:
     """Unscale, clip, then step.
 
     ``GradScaler.step`` returns ``None`` both when AdamW runs and when the
@@ -240,18 +343,20 @@ def _apply_update(model: nn.Module, optimizer: object, scaler: object | None, ma
     ``False`` return as a skipped step.
     """
     if scaler is None:
-        _clip(model, max_norm)
+        _rescale_grads(model, grad_multiplier)
+        grad_norm = _clip(model, max_norm)
         optimizer.step()
-        return True
+        return True, grad_norm
     scaler.unscale_(optimizer)
-    _clip(model, max_norm)
+    _rescale_grads(model, grad_multiplier)
+    grad_norm = _clip(model, max_norm)
     before = _scaler_scale(scaler)
     outcome = scaler.step(optimizer)
     scaler.update()
     after = _scaler_scale(scaler)
     if before is not None and after is not None:
-        return after >= before
-    return outcome is not False
+        return after >= before, grad_norm
+    return outcome is not False, grad_norm
 
 
 def _scaler_scale(scaler: object) -> float | None:
@@ -261,17 +366,16 @@ def _scaler_scale(scaler: object) -> float | None:
     return float(getter())
 
 
-def _resume(model: nn.Module, optimizer: object, scaler: object | None, config: TrainConfig) -> dict[str, int | str]:
-    """Load weights. A resume also restores counters, RNG, optimizer, and scaler.
+def _resume(model: nn.Module, optimizer: object, scaler: object | None, config: TrainConfig) -> dict[str, object]:
+    """Load weights. A resume also restores counters, RNG, optimizer, scaler, and cursor.
 
-    The supported exact boundary is the start of an epoch after the recorded
-    number of completed epochs, with the successful-update counter already
-    advanced. A checkpoint taken mid-epoch (``boundary`` = ``update``) restores
-    the same counters and then restarts that epoch's loader from its first
-    sample. The DataLoader cursor is not part of the file, and this function
-    does not rewrite the checkpoint.
+    Checkpoints are written when a window closes, so the gradient buffer is
+    empty. ``boundary`` ``epoch-start`` resumes at the next epoch with cursor 0.
+    ``boundary`` ``update`` resumes inside that epoch at ``sampler_state["cursor"]``,
+    which is a position in the deterministic shuffle. A missing cursor resumes
+    at the start of the recorded epoch. This function does not rewrite the file.
     """
-    blank = {"updates": 0, "scheduler_steps": 0, "epochs_completed": 0, "boundary": "epoch-start"}
+    blank = {"updates": 0, "scheduler_steps": 0, "epochs_completed": 0, "boundary": "epoch-start", "cursor": 0, "early_stop": None}
     path = config.resume_checkpoint or config.init_checkpoint
     if not path:
         return blank
@@ -300,11 +404,19 @@ def _resume(model: nn.Module, optimizer: object, scaler: object | None, config: 
     updates = int(payload.get("updates") or 0)
     scheduler = payload.get("scheduler_state")
     scheduler_steps = int(scheduler["steps"]) if isinstance(scheduler, dict) and "steps" in scheduler else updates
+    boundary = str(payload.get("boundary") or "update")
+    sampler = payload.get("sampler_state")
+    cursor = 0
+    if boundary == "update" and isinstance(sampler, dict) and isinstance(sampler.get("cursor"), int):
+        cursor = int(sampler["cursor"])
+    early_stop = payload.get("early_stop")
     return {
         "updates": updates,
         "scheduler_steps": scheduler_steps,
         "epochs_completed": int(payload.get("epochs_completed") or 0),
-        "boundary": str(payload.get("boundary") or "update"),
+        "boundary": boundary,
+        "cursor": cursor,
+        "early_stop": early_stop if isinstance(early_stop, dict) else None,
     }
 
 
@@ -336,11 +448,139 @@ def _set_lr(optimizer: object, learning_rate: float) -> None:
         setter(learning_rate)
 
 
-def _clip(model: nn.Module, max_norm: float) -> None:
+def _clip(model: nn.Module, max_norm: float) -> float | None:
     parameters = [parameter for parameter in model.parameters() if parameter.grad is not None]
     if not parameters:
+        return None
+    return float(torch.nn.utils.clip_grad_norm_(parameters, max_norm))
+
+
+def _write_run_header(config: TrainConfig, dataset: object) -> None:
+    if not config.log_metrics:
         return
-    torch.nn.utils.clip_grad_norm_(parameters, max_norm)
+    import json
+    from pathlib import Path
+
+    destination = Path(config.output_dir)
+    destination.mkdir(parents=True, exist_ok=True)
+    header = {
+        "profile": config.profile,
+        "stage": config.stage,
+        "seed": config.seed,
+        "resolution": config.resolution,
+        "batch_size": config.batch_size,
+        "accumulation": config.accumulation,
+        "epochs": config.epochs,
+        "max_updates": config.max_updates,
+        "learning_rate": config.learning_rate,
+        "weight_decay": config.weight_decay,
+        "warmup_steps": config.warmup_steps,
+        "amp": config.amp,
+        "device": config.device,
+        "early_stop_patience": config.early_stop_patience,
+        "early_stop_min_delta": config.early_stop_min_delta,
+        "validate_every": config.validate_every,
+        "checkpoint_every": config.checkpoint_every,
+        "manifest": config.manifest,
+        "dataset_fingerprint": getattr(dataset, "fingerprint", None),
+        "objectness_loss": None,
+        "objectness_note": "Stage A has no objectness head. Logged terms are classification, localization (GIoU), and distribution (DFL).",
+    }
+    try:
+        import subprocess
+
+        header["git_commit"] = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+    except (OSError, subprocess.CalledProcessError):
+        header["git_commit"] = None
+    header["pytorch"] = torch.__version__
+    header["cuda"] = torch.version.cuda
+    if torch.cuda.is_available():
+        header["gpu"] = torch.cuda.get_device_name(0)
+    (destination / "run_header.json").write_text(json.dumps(header, indent=2), encoding="utf-8")
+
+
+def _log_update(config, controller, early, spec, window_losses, window_parts, grad_norm, started, *, applied: bool) -> None:
+    if not config.log_metrics:
+        return
+    import json
+    import time
+    from pathlib import Path
+
+    elapsed = time.perf_counter() - started
+    rate = controller.updates / elapsed if elapsed > 0 and controller.updates else 0.0
+    remaining = None if rate <= 0 else (config.max_updates - controller.updates) / rate
+    mean_loss = None if not window_losses else sum(window_losses) / len(window_losses)
+    parts: dict[str, float] = {}
+    if window_parts:
+        keys = set().union(*(item.keys() for item in window_parts))
+        for key in keys:
+            values = [item[key] for item in window_parts if key in item]
+            if values:
+                parts[key] = sum(values) / len(values)
+    groups = getattr(spec, "learning_rate", None)
+    learning_rate = scheduled_learning_rate(max(controller.scheduler_steps - 1, 0), spec) if applied else None
+    if not applied:
+        learning_rate = groups
+    allocated = reserved = None
+    if torch.cuda.is_available() and str(config.device).startswith("cuda"):
+        allocated = int(torch.cuda.memory_allocated())
+        reserved = int(torch.cuda.memory_reserved())
+    temperature = utilization = None
+    if applied and controller.updates % 10 == 0:
+        temperature, utilization = _gpu_telemetry()
+    nonfinite = sum(1 for reason in controller.reasons if reason == "nonfinite")
+    record = {
+        "update": controller.updates,
+        "applied": applied,
+        "loss": mean_loss,
+        "classification": parts.get("classification"),
+        "localization": parts.get("localization"),
+        "distribution": parts.get("distribution"),
+        "reference": parts.get("reference"),
+        "objectness": None,
+        "learning_rate": learning_rate,
+        "grad_norm": grad_norm,
+        "skipped": controller.skipped,
+        "nonfinite": nonfinite,
+        "overflow": sum(1 for reason in controller.reasons if reason == "amp-overflow"),
+        "gpu_allocated_bytes": allocated,
+        "gpu_reserved_bytes": reserved,
+        "gpu_temperature_c": temperature,
+        "gpu_utilization_percent": utilization,
+        "elapsed_s": round(elapsed, 3),
+        "updates_per_s": None if rate == 0 else round(rate, 4),
+        "eta_s": None if remaining is None else round(remaining, 1),
+        "early_stop_waits": early.waits,
+        "early_stop_best": early.best,
+    }
+    path = Path(config.output_dir) / "metrics.jsonl"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8") as handle:
+        handle.write(json.dumps(record) + "\n")
+    if applied and (controller.updates % 10 == 0 or controller.updates <= 3):
+        print(
+            f"update {controller.updates} loss {mean_loss} lr {learning_rate} grad {grad_norm} "
+            f"skipped {controller.skipped} alloc {allocated} elapsed {round(elapsed, 1)}s eta {remaining}",
+            flush=True,
+        )
+
+
+def _gpu_telemetry() -> tuple[float | None, float | None]:
+    import subprocess
+
+    try:
+        text = subprocess.check_output(
+            ["nvidia-smi", "--query-gpu=temperature.gpu,utilization.gpu", "--format=csv,noheader,nounits"],
+            text=True,
+            timeout=5,
+        ).strip().splitlines()[0]
+    except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired, IndexError):
+        return None, None
+    temperature, utilization = [item.strip() for item in text.split(",")]
+    try:
+        return float(temperature), float(utilization)
+    except ValueError:
+        return None, None
 
 
 def _grads_finite(model: nn.Module) -> bool:

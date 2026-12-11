@@ -43,6 +43,9 @@ def decode_batch(model, batch: dict) -> dict[str, object]:
     images = batch["images"]
     if not isinstance(images, torch.Tensor):
         raise TypeError("A validation batch needs an image tensor.")
+    parameter = next(model.parameters(), None)
+    if parameter is not None and images.device != parameter.device:
+        images = images.to(parameter.device)
     segmentation_logits = None
     if hasattr(model, "forward_tasks"):
         task_outputs = model.forward_tasks(images)
@@ -73,7 +76,7 @@ def decode_batch(model, batch: dict) -> dict[str, object]:
             {
                 "labels": [str(int(value)) for value in image["labels"].tolist()],
                 "scores": [float(value) for value in image["scores"].tolist()],
-                "boxes": image["boxes"],
+                "boxes": image["boxes"].detach().cpu() if hasattr(image["boxes"], "detach") else image["boxes"],
             }
         )
         flag = availability[index] if index < len(availability) else None
@@ -86,7 +89,7 @@ def decode_batch(model, batch: dict) -> dict[str, object]:
                 "source": sources[index] if index < len(sources) else "unknown",
                 "image_hash": hashes[index] if index < len(hashes) else None,
                 "supervision": "available" if present else "missing",
-                "ignore": [ignored[index]] if index < len(ignored) else [],
+                "ignore": _ignore_regions(ignored[index] if index < len(ignored) else None),
             }
         )
     report: dict[str, object] = {"predictions": predictions, "truths": truths}
@@ -96,6 +99,23 @@ def decode_batch(model, batch: dict) -> dict[str, object]:
         report["segmentation_target"] = masks[0]
         report["num_classes"] = 5
     return report
+
+
+def _ignore_regions(value: object) -> list:
+    """One xyxy row per ignore box. A stacked tensor is split so each region is a 4-vector."""
+    import torch
+
+    if value is None:
+        return []
+    if isinstance(value, torch.Tensor):
+        if value.ndim == 2:
+            return [value[row].detach().cpu() for row in range(int(value.shape[0]))]
+        if value.ndim == 1 and int(value.numel()) == 4:
+            return [value.detach().cpu()]
+        return []
+    if isinstance(value, list):
+        return value
+    return []
 
 
 def run_loader_validation(model, batches, *, stage: str, predict, report_path=None) -> dict[str, object]:

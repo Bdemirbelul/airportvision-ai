@@ -115,13 +115,26 @@ def execute_training(config: TrainConfig, *, authorized: bool = False, factories
     early = EarlyStop(patience=config.early_stop_patience, min_delta=config.early_stop_min_delta)
     if isinstance(resumed.get("early_stop"), dict):
         early.load_state_dict(resumed["early_stop"])
+    _load_early_sidecar(config, early, controller.updates)
     if early.stopped:
         return LoopResult(controller.updates, controller.skipped, controller.scheduler_steps, epochs_started, last_loss, True)
     samples_consumed = int(resumed["cursor"])
     window_losses: list[float] = []
     window_parts: list[dict[str, float]] = []
-    started = __import__("time").perf_counter()
+    started = __import__("time").perf_counter() - _resumed_elapsed(config)
     _write_run_header(config, dataset)
+    if (
+        factories.validate_fn is not None
+        and config.validate_every > 0
+        and controller.updates > 0
+        and controller.updates % config.validate_every == 0
+        and early.checks == 0
+    ):
+        outcome = factories.validate_fn(model, {"updates": controller.updates})
+        early.observe(_validation_value(outcome), controller.updates)
+        _persist_early(config, early, controller.updates)
+        if early.stopped:
+            return LoopResult(controller.updates, controller.skipped, controller.scheduler_steps, epochs_started, last_loss, True)
     for epoch_index in range(int(resumed["epochs_completed"]), config.epochs):
         if hasattr(dataset, "set_epoch"):
             dataset.set_epoch(epoch_index)
@@ -290,6 +303,7 @@ def _commit_window(factories, config, controller, spec, model, optimizer, scaler
         outcome = factories.validate_fn(model, {"updates": controller.updates})
         value = _validation_value(outcome)
         early.observe(value, controller.updates)
+        _persist_early(config, early, controller.updates)
     return True
 
 
@@ -453,6 +467,57 @@ def _clip(model: nn.Module, max_norm: float) -> float | None:
     if not parameters:
         return None
     return float(torch.nn.utils.clip_grad_norm_(parameters, max_norm))
+
+
+def _persist_early(config: TrainConfig, early: EarlyStop, update: int) -> None:
+    if not config.log_metrics:
+        return
+    import json
+    from pathlib import Path
+
+    payload = early.state_dict()
+    payload["update"] = int(update)
+    path = Path(config.output_dir) / "early-stop.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload), encoding="utf-8")
+
+
+def _load_early_sidecar(config: TrainConfig, early: EarlyStop, updates: int) -> None:
+    if not config.log_metrics:
+        return
+    import json
+    from pathlib import Path
+
+    path = Path(config.output_dir) / "early-stop.json"
+    if not path.is_file():
+        return
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    if int(payload.get("update") or -1) != int(updates):
+        return
+    if int(payload.get("checks") or 0) <= early.checks:
+        return
+    early.load_state_dict(payload)
+
+
+def _resumed_elapsed(config: TrainConfig) -> float:
+    if not config.log_metrics or not config.resume_checkpoint:
+        return 0.0
+    import json
+    from pathlib import Path
+
+    path = Path(config.output_dir) / "metrics.jsonl"
+    if not path.is_file():
+        return 0.0
+    last = ""
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            last = line
+    if not last:
+        return 0.0
+    try:
+        return float(json.loads(last).get("elapsed_s") or 0.0)
+    except (json.JSONDecodeError, TypeError, ValueError):
+        return 0.0
 
 
 def _write_run_header(config: TrainConfig, dataset: object) -> None:

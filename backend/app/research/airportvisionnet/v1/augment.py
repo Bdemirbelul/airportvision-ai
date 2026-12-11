@@ -72,8 +72,16 @@ def apply_synchronized(
     if config.noise_std > 0:
         noise = torch.randn(working.shape, generator=generator, dtype=working.dtype)
         working = working + noise * config.noise_std
-    boxes = _valid_boxes(boxes, int(working.shape[-2]), int(working.shape[-1]))
-    return {"image": working, "boxes": boxes, "mask": mask, "flow": flow, "ignore_mask": ignore_mask, "valid_mask": valid_mask}
+    boxes, box_keep = _valid_boxes(boxes, int(working.shape[-2]), int(working.shape[-1]))
+    return {
+        "image": working,
+        "boxes": boxes,
+        "box_keep": box_keep,
+        "mask": mask,
+        "flow": flow,
+        "ignore_mask": ignore_mask,
+        "valid_mask": valid_mask,
+    }
 
 
 def transform_boxes(boxes: torch.Tensor, config: AugmentConfig, width: int, height: int) -> torch.Tensor:
@@ -88,7 +96,8 @@ def transform_boxes(boxes: torch.Tensor, config: AugmentConfig, width: int, heig
         moved[:, [0, 2]] = center_x + (boxes[:, [0, 2]] - center_x) * config.scale + config.translation_xy[0]
         moved[:, [1, 3]] = center_y + (boxes[:, [1, 3]] - center_y) * config.scale + config.translation_xy[1]
         boxes = moved
-    return _valid_boxes(boxes, height, width)
+    kept, _ignored = _valid_boxes(boxes, height, width)
+    return kept
 
 
 def _flip_last(mask: torch.Tensor | None) -> torch.Tensor | None:
@@ -176,13 +185,19 @@ def _sample(field: torch.Tensor, grid: torch.Tensor, mode: str) -> torch.Tensor:
     return sampled
 
 
-def _valid_boxes(boxes: torch.Tensor, height: int, width: int) -> torch.Tensor:
+def _valid_boxes(boxes: torch.Tensor, height: int, width: int) -> tuple[torch.Tensor, torch.Tensor]:
+    """Clamp boxes to the canvas and drop those whose area is one pixel or less.
+
+    The boolean mask has one entry per input box so class labels can follow the
+    boxes that remain.
+    """
     if boxes.numel() == 0:
-        return boxes
+        return boxes, torch.zeros((0,), dtype=torch.bool)
     x1 = boxes[:, 0].clamp(0, width)
     y1 = boxes[:, 1].clamp(0, height)
     x2 = boxes[:, 2].clamp(0, width)
     y2 = boxes[:, 3].clamp(0, height)
     kept = torch.stack((torch.minimum(x1, x2), torch.minimum(y1, y2), torch.maximum(x1, x2), torch.maximum(y1, y2)), dim=1)
     area = (kept[:, 2] - kept[:, 0]) * (kept[:, 3] - kept[:, 1])
-    return kept[area > 1.0]
+    keep = area > 1.0
+    return kept[keep], keep

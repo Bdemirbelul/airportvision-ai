@@ -284,6 +284,9 @@ class AirportVisionDataset(Dataset):
             transformed = apply_synchronized(sample.image, sample.boxes, config, mask=sample.mask, valid_mask=padding)
             sample.image = transformed["image"]
             sample.boxes = transformed["boxes"]
+            keep = transformed["box_keep"]
+            if isinstance(keep, torch.Tensor):
+                sample.labels = sample.labels[keep.to(device=sample.labels.device)]
             sample.mask = transformed["mask"]
             sample.ignore_boxes = transform_boxes(ignore, config, self.resolution, self.resolution)
             if transformed["valid_mask"] is not None:

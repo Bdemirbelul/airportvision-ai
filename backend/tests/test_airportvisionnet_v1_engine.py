@@ -108,6 +108,11 @@ def test_records_batches_and_augmentation() -> None:
     assert abs(float(flipped["boxes"][0, 0]) - 5.0) < 1e-4
     assert int(flipped["mask"][0, -1]) == 2
     assert abs(float(flipped["flow"][0, 0, 0]) + 3.0) < 1e-4
+    thin = torch.tensor([[0.0, 0.0, 0.4, 0.4], [1.0, 1.0, 4.0, 4.0]])
+    labels = torch.tensor([3, 7])
+    filtered = apply_synchronized(torch.zeros(3, 8, 8), thin, AugmentConfig())
+    assert filtered["boxes"].shape[0] == 1
+    assert torch.equal(labels[filtered["box_keep"]], torch.tensor([7]))
     pair = apply_synchronized(image, boxes, AugmentConfig(horizontal_flip=True), mask=mask, flow=flow)
     assert torch.equal(flipped["image"], pair["image"])
     detection = SupervisedSample(torch.zeros(3, 8, 8), "diploma-2", "b", torch.zeros(0, 4), torch.zeros(0, dtype=torch.long), None, TaskAvailability(True, False, False), 1)

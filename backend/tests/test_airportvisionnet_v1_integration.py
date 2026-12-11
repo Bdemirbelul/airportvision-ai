@@ -112,7 +112,7 @@ def test_jpeg_png_and_partial_supervision(tmp_path: Path) -> None:
     assert sample.mask is not None and sample.mask.dtype == torch.long
     assert bool(sample.class_supervision[0]) and bool(sample.class_supervision[1]) and not bool(sample.class_supervision[2])
     assert sample.camera_id == "cam-1"
-    assert sample.coordinate_system == "canvas"
+    assert sample.coordinate_system == "canvas-augmented"
     assert int(sample.padding_mask.sum()) > 0
     missing = class_supervision_vector("airport-ground-operations", "missing")
     assert not bool(missing.any())

@@ -192,11 +192,18 @@ class AirportVisionDataset(Dataset):
         resolution: int = 64,
         purpose: str = "train",
         augment: AugmentConfig | None = None,
+        augment_policy: object | None = None,
+        seed: int = 4101,
+        preserve_sequences: bool = False,
     ) -> None:
         self.path = Path(manifest_path)
         self.resolution = resolution
         self.purpose = purpose
         self.augment = augment
+        self.augment_policy = augment_policy
+        self.seed = seed
+        self.epoch = 0
+        self.preserve_sequences = preserve_sequences
         payload = json.loads(self.path.read_text(encoding="utf-8"))
         rows = list(payload["samples"])
         contracts = [from_unified_record(row) for row in rows]
@@ -213,6 +220,12 @@ class AirportVisionDataset(Dataset):
                 raise ValueError("A training dataset included the immutable test split.")
             chosen.append((row, contract))
         self.rows = chosen
+        from app.research.airportvisionnet.v1.fingerprint import content_fingerprint
+
+        self.fingerprint = content_fingerprint(payload)
+
+    def set_epoch(self, epoch: int) -> None:
+        self.epoch = int(epoch)
 
     def __len__(self) -> int:
         return len(self.rows)
@@ -255,12 +268,22 @@ class AirportVisionDataset(Dataset):
             coordinate_system="canvas",
             padding_mask=_padding_mask(frame, self.resolution),
         )
-        if self.augment is not None:
-            transformed = apply_synchronized(sample.image, sample.boxes, self.augment, mask=sample.mask)
+        config = self.augment
+        if self.augment_policy is not None and self.purpose == "train":
+            from app.research.airportvisionnet.v1.sampling import resolve_augment
+
+            config = resolve_augment(self.augment_policy, index, self.epoch, self.seed)
+        if config is not None:
+            padding = None if sample.padding_mask is None else sample.padding_mask.float()
+            transformed = apply_synchronized(sample.image, sample.boxes, config, mask=sample.mask, valid_mask=padding)
             sample.image = transformed["image"]
             sample.boxes = transformed["boxes"]
             sample.mask = transformed["mask"]
-            sample.ignore_boxes = transform_boxes(ignore, self.augment, self.resolution, self.resolution)
+            sample.ignore_boxes = transform_boxes(ignore, config, self.resolution, self.resolution)
+            if transformed["valid_mask"] is not None:
+                sample.padding_mask = transformed["valid_mask"] > 0.5
+            if config.horizontal_flip or config.scale != 1.0 or config.translation_xy != (0.0, 0.0):
+                sample.coordinate_system = "canvas-augmented"
         return sample
 
 
@@ -319,12 +342,32 @@ def _load_mask(row: dict, root: Path, frame, resolution: int) -> torch.Tensor | 
     return canvas
 
 
-def build_loader(dataset: Dataset, *, batch_size: int, workers: int | None = None, pin_memory: bool | None = None) -> DataLoader:
+def build_loader(
+    dataset: Dataset,
+    *,
+    batch_size: int,
+    workers: int | None = None,
+    pin_memory: bool | None = None,
+    sampler: str = "none",
+    seed: int = 4101,
+) -> DataLoader:
     settings = loader_settings(workers)
+    batch_sampler = None
+    if sampler == "epoch":
+        from app.research.airportvisionnet.v1.sampling import EpochShuffleSampler
+
+        batch_sampler = EpochShuffleSampler(dataset, seed, preserve_sequences=False)
+    elif sampler == "sequence":
+        from app.research.airportvisionnet.v1.sampling import EpochShuffleSampler
+
+        batch_sampler = EpochShuffleSampler(dataset, seed, preserve_sequences=True)
+    elif sampler != "none":
+        raise ValueError("Sampler must be none, epoch, or sequence.")
     return DataLoader(
         dataset,
         batch_size=batch_size,
         shuffle=False,
+        sampler=batch_sampler,
         num_workers=int(settings["workers"]),
         pin_memory=bool(settings["pin_memory"] if pin_memory is None else pin_memory),
         collate_fn=collate_samples,

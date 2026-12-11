@@ -80,6 +80,7 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--max-updates", type=int, default=1)
     parser.add_argument("--learning-rate", type=float, default=1.0e-4)
     parser.add_argument("--weight-decay", type=float, default=0.05)
+    parser.add_argument("--warmup-steps", type=int, default=100)
     parser.add_argument("--seed", type=int, default=4101)
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--amp", default="off", choices=("off", "fp16", "bf16"))
@@ -105,6 +106,7 @@ def config_from_args(args: argparse.Namespace) -> TrainConfig:
         max_updates=int(args.max_updates),
         learning_rate=float(args.learning_rate),
         weight_decay=float(args.weight_decay),
+        warmup_steps=int(args.warmup_steps),
         seed=int(args.seed),
         device=args.device,
         amp=args.amp,
@@ -153,7 +155,17 @@ def _real_factories() -> TrainFactories:
         state["config"] = config
         if not config.manifest:
             raise RuntimeError("No manifest path.")
-        return AirportVisionDataset(config.manifest, "train", resolution=config.resolution, purpose="train")
+        from app.research.airportvisionnet.v1.sampling import AugmentPolicy
+
+        return AirportVisionDataset(
+            config.manifest,
+            "train",
+            resolution=config.resolution,
+            purpose="train",
+            augment_policy=AugmentPolicy(),
+            seed=config.seed,
+            preserve_sequences=config.stage == "E",
+        )
 
     def build_model(config: TrainConfig):
         from app.research.airportvisionnet.v1.execution import build_stage_model
@@ -171,7 +183,8 @@ def _real_factories() -> TrainFactories:
     def build_loader(dataset, config: TrainConfig):
         from app.research.airportvisionnet.v1.dataset import build_loader as make_loader
 
-        return make_loader(dataset, batch_size=config.batch_size, workers=config.workers)
+        mode = "sequence" if config.stage == "E" else "epoch"
+        return make_loader(dataset, batch_size=config.batch_size, workers=config.workers, sampler=mode, seed=config.seed)
 
     def loss_fn(model, batch):
         from app.research.airportvisionnet.v1.execution import compute_batch_loss
@@ -189,6 +202,9 @@ def _real_factories() -> TrainFactories:
         model = payload["model"]
         optimizer = payload.get("optimizer")
         scaler = payload.get("scaler")
+        from app.research.airportvisionnet.v1.fingerprint import content_fingerprint
+
+        manifest_payload = __import__("json").loads(__import__("pathlib").Path(str(config.manifest)).read_text(encoding="utf-8"))
         destination = __import__("pathlib").Path(config.output_dir) / f"update-{updates}.pt"
         save_research_checkpoint(
             destination,
@@ -196,20 +212,49 @@ def _real_factories() -> TrainFactories:
             readiness="trained-unvalidated",
             profile=config.profile,
             stage=config.stage,
-            config={"resolution": config.resolution, "amp": config.amp},
-            dataset_fingerprint=str(config.manifest),
+            config={"resolution": config.resolution, "amp": config.amp, "name": config.profile},
+            dataset_fingerprint=content_fingerprint(manifest_payload),
             class_mapping_version="airportvision-ontology-0.5.0",
             git_commit=_git_commit(),
             epoch=int(payload["epoch"]),
             updates=updates,
             rng_state=capture_rng_state(),
             optimizer_state=optimizer.state_dict() if hasattr(optimizer, "state_dict") else None,
+            scheduler_state={"steps": updates, "policy": "warmup-cosine"},
             amp_state=scaler.state_dict() if hasattr(scaler, "state_dict") else None,
             evidence=evidence,
+            boundary=str(payload.get("boundary") or "update"),
+            epochs_completed=int(payload.get("epochs_completed") or 0),
+            sampler_state={"seed": config.seed, "epoch": int(payload.get("epochs_completed") or 0), "cursor": None},
         )
         write_reference(config.output_dir, "last", destination, "trained-unvalidated", evidence)
 
-    return TrainFactories(open_dataset, build_model, build_optimizer, build_loader, loss_fn, checkpoint_fn)
+    def validate_fn(model, payload: dict[str, object]) -> None:
+        from pathlib import Path
+
+        from app.research.airportvisionnet.v1.dataset import AirportVisionDataset, build_loader
+        from app.research.airportvisionnet.v1.validation import decode_batch, run_loader_validation, select_best
+
+        config = state["config"]
+        if not isinstance(config, TrainConfig) or config.validate_every <= 0:
+            return
+        dataset = AirportVisionDataset(str(config.manifest), "val", resolution=config.resolution, purpose="evaluate")
+        loader = build_loader(dataset, batch_size=config.batch_size, workers=0, sampler="none")
+        destination = Path(config.output_dir) / f"val-{int(payload['updates'])}.json"
+        report = run_loader_validation(model, loader, stage=config.stage, predict=decode_batch, report_path=destination)
+        report["updates"] = int(payload["updates"])
+        report["samples"] = len(dataset)
+        best = state.get("best_metric")
+        candidate = report["value"] if isinstance(report["value"], float) else None
+        if select_best(best if isinstance(best, float) else None, candidate):
+            state["best_metric"] = candidate
+            state["best_update"] = int(payload["updates"])
+            (Path(config.output_dir) / "best.json").write_text(
+                json.dumps({"metric": "ap50", "value": candidate, "update": int(payload["updates"]), "split": "val"}),
+                encoding="utf-8",
+            )
+
+    return TrainFactories(open_dataset, build_model, build_optimizer, build_loader, loss_fn, checkpoint_fn, validate_fn)
 
 
 def _git_commit() -> str:

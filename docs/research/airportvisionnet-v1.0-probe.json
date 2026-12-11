@@ -1,0 +1,1066 @@
+{
+  "elapsed_s": 18.89,
+  "audit": {
+    "path": "C:\\Users\\bdemi\\source\\repos\\airportvision-ai\\backend\\data\\external\\unified\\airport-unified-v1.0.0\\manifest.json",
+    "release": "airport-unified-v1.0.0",
+    "class_mapping": "airportvision-ontology-0.5.0",
+    "fingerprint": "1a6a1ee4c7a3df6f7f0316dbaf13c149a75ad35b1de2739288618f1ab1784727",
+    "samples": 9764,
+    "splits": {
+      "train": 6835,
+      "test": 1464,
+      "val": 1465
+    },
+    "sources": {
+      "airport-ground-operations": 6892,
+      "diploma-2": 1870,
+      "aircraft-turnaround": 1002
+    },
+    "detection_states": {
+      "available": 9708,
+      "missing": 48,
+      "quarantined-only": 8
+    },
+    "verified_empty": 0,
+    "missing_detection": 48,
+    "quarantined_boxes": 9,
+    "segmentation_available": 0,
+    "classes": {
+      "aircraft": 22745,
+      "worker": 18644,
+      "safety-vest": 12296,
+      "cone": 4497,
+      "tug": 1542,
+      "catering-truck": 291,
+      "jet-bridge": 646,
+      "ramp-loader": 1190,
+      "ground-power-unit": 584,
+      "baggage-truck": 763,
+      "fuel-truck": 773,
+      "tank-hose": 255,
+      "rolling-stairway": 530,
+      "stairway": 757,
+      "connected-boarding-bridge": 640,
+      "connected-catering-truck": 240,
+      "cargo-loading-equipment": 332,
+      "connected-pushback-tug": 481
+    },
+    "resolutions": {
+      "640x640": 6910,
+      "1280x720": 2382,
+      "1920x1080": 369,
+      "640x360": 36,
+      "854x480": 15,
+      "856x480": 7,
+      "640x310": 7,
+      "720x1280": 3,
+      "1491x1003": 3,
+      "1491x996": 3,
+      "1491x999": 2,
+      "1919x878": 1
+    },
+    "sequences": 202,
+    "cameras": 0,
+    "frame_indexes": 0,
+    "timestamps": 0,
+    "temporal_pairs_with_ordered_timestamps": 0,
+    "suffixes": {
+      ".jpg": 9764
+    },
+    "files_checked_train_val": 8300,
+    "missing_train_val_files": 0,
+    "test_images_opened": 0,
+    "box_area_px": {
+      "count": 67206,
+      "p50": 559.9649999999998,
+      "p90": 146258.0
+    },
+    "image_bytes_hashed": false
+  },
+  "compatibility": {
+    "samples": 32,
+    "failures": 0,
+    "items": [
+      {
+        "split": "train",
+        "source": "airport-ground-operations",
+        "shape": [
+          3,
+          640,
+          640
+        ],
+        "min": 0.0,
+        "max": 1.0,
+        "boxes": 5,
+        "labels": [
+          0,
+          0,
+          0,
+          6,
+          7
+        ],
+        "supervision_true": 5,
+        "padding": 0,
+        "tasks": {
+          "detection": true,
+          "segmentation": false,
+          "temporal": false
+        },
+        "round_trip_x_error": 7.105427357601002e-15,
+        "coordinate_system": "canvas"
+      },
+      {
+        "split": "train",
+        "source": "airport-ground-operations",
+        "shape": [
+          3,
+          640,
+          640
+        ],
+        "min": 0.0,
+        "max": 0.9960784316062927,
+        "boxes": 5,
+        "labels": [
+          0,
+          0,
+          0,
+          6,
+          7
+        ],
+        "supervision_true": 5,
+        "padding": 0,
+        "tasks": {
+          "detection": true,
+          "segmentation": false,
+          "temporal": false
+        },
+        "round_trip_x_error": 0.0,
+        "coordinate_system": "canvas"
+      },
+      {
+        "split": "train",
+        "source": "aircraft-turnaround",
+        "shape": [
+          3,
+          640,
+          640
+        ],
+        "min": 0.0,
+        "max": 1.0,
+        "boxes": 14,
+        "labels": [
+          0,
+          2,
+          0,
+          0,
+          5,
+          3,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "supervision_true": 5,
+        "padding": 179200,
+        "tasks": {
+          "detection": true,
+          "segmentation": false,
+          "temporal": false
+        },
+        "round_trip_x_error": 0.0,
+        "coordinate_system": "canvas"
+      },
+      {
+        "split": "train",
+        "source": "airport-ground-operations",
+        "shape": [
+          3,
+          640,
+          640
+        ],
+        "min": 0.0,
+        "max": 1.0,
+        "boxes": 10,
+        "labels": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          6,
+          7,
+          7
+        ],
+        "supervision_true": 5,
+        "padding": 0,
+        "tasks": {
+          "detection": true,
+          "segmentation": false,
+          "temporal": false
+        },
+        "round_trip_x_error": 1.2207031545585778e-06,
+        "coordinate_system": "canvas"
+      },
+      {
+        "split": "train",
+        "source": "aircraft-turnaround",
+        "shape": [
+          3,
+          640,
+          640
+        ],
+        "min": 0.0,
+        "max": 1.0,
+        "boxes": 4,
+        "labels": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "supervision_true": 5,
+        "padding": 179200,
+        "tasks": {
+          "detection": true,
+          "segmentation": false,
+          "temporal": false
+        },
+        "round_trip_x_error": 2.1316282072803006e-14,
+        "coordinate_system": "canvas"
+      },
+      {
+        "split": "train",
+        "source": "airport-ground-operations",
+        "shape": [
+          3,
+          640,
+          640
+        ],
+        "min": 0.0,
+        "max": 1.0,
+        "boxes": 1,
+        "labels": [
+          0
+        ],
+        "supervision_true": 5,
+        "padding": 0,
+        "tasks": {
+          "detection": true,
+          "segmentation": false,
+          "temporal": false
+        },
+        "round_trip_x_error": 1.3351439775988183e-07,
+        "coordinate_system": "canvas"
+      },
+      {
+        "split": "train",
+        "source": "aircraft-turnaround",
+        "shape": [
+          3,
+          640,
+          640
+        ],
+        "min": 0.0,
+        "max": 1.0,
+        "boxes": 2,
+        "labels": [
+          0,
+          0
+        ],
+        "supervision_true": 5,
+        "padding": 179200,
+        "tasks": {
+          "detection": true,
+          "segmentation": false,
+          "temporal": false
+        },
+        "round_trip_x_error": 0.0,
+        "coordinate_system": "canvas"
+      },
+      {
+        "split": "train",
+        "source": "airport-ground-operations",
+        "shape": [
+          3,
+          640,
+          640
+        ],
+        "min": 0.0,
+        "max": 1.0,
+        "boxes": 7,
+        "labels": [
+          0,
+          0,
+          0,
+          0,
+          6,
+          6,
+          7
+        ],
+        "supervision_true": 5,
+        "padding": 0,
+        "tasks": {
+          "detection": true,
+          "segmentation": false,
+          "temporal": false
+        },
+        "round_trip_x_error": 0.0,
+        "coordinate_system": "canvas"
+      },
+      {
+        "split": "train",
+        "source": "diploma-2",
+        "shape": [
+          3,
+          640,
+          640
+        ],
+        "min": 0.0,
+        "max": 0.9869855046272278,
+        "boxes": 3,
+        "labels": [
+          13,
+          0,
+          10
+        ],
+        "supervision_true": 11,
+        "padding": 179200,
+        "tasks": {
+          "detection": true,
+          "segmentation": false,
+          "temporal": false
+        },
+        "round_trip_x_error": 0.0,
+        "coordinate_system": "canvas"
+      },
+      {
+        "split": "train",
+        "source": "airport-ground-operations",
+        "shape": [
+          3,
+          640,
+          640
+        ],
+        "min": 0.007843137718737125,
+        "max": 1.0,
+        "boxes": 17,
+        "labels": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          6,
+          6,
+          7
+        ],
+        "supervision_true": 5,
+        "padding": 0,
+        "tasks": {
+          "detection": true,
+          "segmentation": false,
+          "temporal": false
+        },
+        "round_trip_x_error": 1.464843751364242e-05,
+        "coordinate_system": "canvas"
+      },
+      {
+        "split": "train",
+        "source": "diploma-2",
+        "shape": [
+          3,
+          640,
+          640
+        ],
+        "min": 0.0,
+        "max": 1.0,
+        "boxes": 7,
+        "labels": [
+          0,
+          17,
+          0,
+          11,
+          15,
+          12,
+          9
+        ],
+        "supervision_true": 11,
+        "padding": 179200,
+        "tasks": {
+          "detection": true,
+          "segmentation": false,
+          "temporal": false
+        },
+        "round_trip_x_error": 4.882812390860636e-06,
+        "coordinate_system": "canvas"
+      },
+      {
+        "split": "train",
+        "source": "airport-ground-operations",
+        "shape": [
+          3,
+          640,
+          640
+        ],
+        "min": 0.0,
+        "max": 1.0,
+        "boxes": 14,
+        "labels": [
+          0,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "supervision_true": 5,
+        "padding": 0,
+        "tasks": {
+          "detection": true,
+          "segmentation": false,
+          "temporal": false
+        },
+        "round_trip_x_error": 7.105427357601002e-15,
+        "coordinate_system": "canvas"
+      },
+      {
+        "split": "train",
+        "source": "diploma-2",
+        "shape": [
+          3,
+          640,
+          640
+        ],
+        "min": 0.0,
+        "max": 1.0,
+        "boxes": 6,
+        "labels": [
+          0,
+          0,
+          13,
+          0,
+          11,
+          15
+        ],
+        "supervision_true": 11,
+        "padding": 179200,
+        "tasks": {
+          "detection": true,
+          "segmentation": false,
+          "temporal": false
+        },
+        "round_trip_x_error": 0.0,
+        "coordinate_system": "canvas"
+      },
+      {
+        "split": "train",
+        "source": "aircraft-turnaround",
+        "shape": [
+          3,
+          640,
+          640
+        ],
+        "min": 0.0,
+        "max": 1.0,
+        "boxes": 12,
+        "labels": [
+          0,
+          2,
+          0,
+          0,
+          3,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "supervision_true": 5,
+        "padding": 179200,
+        "tasks": {
+          "detection": true,
+          "segmentation": false,
+          "temporal": false
+        },
+        "round_trip_x_error": 0.0,
+        "coordinate_system": "canvas"
+      },
+      {
+        "split": "train",
+        "source": "airport-ground-operations",
+        "shape": [
+          3,
+          640,
+          640
+        ],
+        "min": 0.0,
+        "max": 1.0,
+        "boxes": 9,
+        "labels": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          6,
+          7
+        ],
+        "supervision_true": 5,
+        "padding": 0,
+        "tasks": {
+          "detection": true,
+          "segmentation": false,
+          "temporal": false
+        },
+        "round_trip_x_error": 0.0,
+        "coordinate_system": "canvas"
+      },
+      {
+        "split": "train",
+        "source": "airport-ground-operations",
+        "shape": [
+          3,
+          640,
+          640
+        ],
+        "min": 0.0,
+        "max": 1.0,
+        "boxes": 16,
+        "labels": [
+          8,
+          8,
+          8,
+          8,
+          0,
+          0,
+          0,
+          0,
+          6,
+          6,
+          6,
+          6,
+          7,
+          7,
+          7,
+          7
+        ],
+        "supervision_true": 5,
+        "padding": 0,
+        "tasks": {
+          "detection": true,
+          "segmentation": false,
+          "temporal": false
+        },
+        "round_trip_x_error": 0.0,
+        "coordinate_system": "canvas"
+      },
+      {
+        "split": "train",
+        "source": "diploma-2",
+        "shape": [
+          3,
+          640,
+          640
+        ],
+        "min": 0.0,
+        "max": 1.0,
+        "boxes": 1,
+        "labels": [
+          1
+        ],
+        "supervision_true": 11,
+        "padding": 179200,
+        "tasks": {
+          "detection": true,
+          "segmentation": false,
+          "temporal": false
+        },
+        "round_trip_x_error": 4.263256414560601e-14,
+        "coordinate_system": "canvas"
+      },
+      {
+        "split": "train",
+        "source": "airport-ground-operations",
+        "shape": [
+          3,
+          640,
+          640
+        ],
+        "min": 0.0,
+        "max": 1.0,
+        "boxes": 12,
+        "labels": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          6
+        ],
+        "supervision_true": 5,
+        "padding": 0,
+        "tasks": {
+          "detection": true,
+          "segmentation": false,
+          "temporal": false
+        },
+        "round_trip_x_error": 2.4414062522737368e-05,
+        "coordinate_system": "canvas"
+      },
+      {
+        "split": "train",
+        "source": "airport-ground-operations",
+        "shape": [
+          3,
+          640,
+          640
+        ],
+        "min": 0.0,
+        "max": 0.9882352948188782,
+        "boxes": 5,
+        "labels": [
+          0,
+          6,
+          6,
+          7,
+          7
+        ],
+        "supervision_true": 5,
+        "padding": 0,
+        "tasks": {
+          "detection": true,
+          "segmentation": false,
+          "temporal": false
+        },
+        "round_trip_x_error": 0.0,
+        "coordinate_system": "canvas"
+      },
+      {
+        "split": "val",
+        "source": "aircraft-turnaround",
+        "shape": [
+          3,
+          640,
+          640
+        ],
+        "min": 0.0,
+        "max": 1.0,
+        "boxes": 2,
+        "labels": [
+          2,
+          0
+        ],
+        "supervision_true": 5,
+        "padding": 179200,
+        "tasks": {
+          "detection": true,
+          "segmentation": false,
+          "temporal": false
+        },
+        "round_trip_x_error": 6.103515613631316e-05,
+        "coordinate_system": "canvas"
+      },
+      {
+        "split": "val",
+        "source": "diploma-2",
+        "shape": [
+          3,
+          640,
+          640
+        ],
+        "min": 0.0,
+        "max": 1.0,
+        "boxes": 1,
+        "labels": [
+          12
+        ],
+        "supervision_true": 11,
+        "padding": 179200,
+        "tasks": {
+          "detection": true,
+          "segmentation": false,
+          "temporal": false
+        },
+        "round_trip_x_error": 0.0,
+        "coordinate_system": "canvas"
+      },
+      {
+        "split": "val",
+        "source": "aircraft-turnaround",
+        "shape": [
+          3,
+          640,
+          640
+        ],
+        "min": 0.0,
+        "max": 0.9793880581855774,
+        "boxes": 1,
+        "labels": [
+          0
+        ],
+        "supervision_true": 5,
+        "padding": 179200,
+        "tasks": {
+          "detection": true,
+          "segmentation": false,
+          "temporal": false
+        },
+        "round_trip_x_error": 4.263256414560601e-14,
+        "coordinate_system": "canvas"
+      },
+      {
+        "split": "val",
+        "source": "diploma-2",
+        "shape": [
+          3,
+          640,
+          640
+        ],
+        "min": 0.0,
+        "max": 1.0,
+        "boxes": 2,
+        "labels": [
+          0,
+          1
+        ],
+        "supervision_true": 11,
+        "padding": 179200,
+        "tasks": {
+          "detection": true,
+          "segmentation": false,
+          "temporal": false
+        },
+        "round_trip_x_error": 0.0,
+        "coordinate_system": "canvas"
+      },
+      {
+        "split": "val",
+        "source": "diploma-2",
+        "shape": [
+          3,
+          640,
+          640
+        ],
+        "min": 0.0,
+        "max": 1.0,
+        "boxes": 2,
+        "labels": [
+          0,
+          9
+        ],
+        "supervision_true": 11,
+        "padding": 179200,
+        "tasks": {
+          "detection": true,
+          "segmentation": false,
+          "temporal": false
+        },
+        "round_trip_x_error": 0.0,
+        "coordinate_system": "canvas"
+      },
+      {
+        "split": "val",
+        "source": "diploma-2",
+        "shape": [
+          3,
+          640,
+          640
+        ],
+        "min": 0.0,
+        "max": 1.0,
+        "boxes": 3,
+        "labels": [
+          17,
+          17,
+          11
+        ],
+        "supervision_true": 11,
+        "padding": 179200,
+        "tasks": {
+          "detection": true,
+          "segmentation": false,
+          "temporal": false
+        },
+        "round_trip_x_error": 2.4414062522737368e-05,
+        "coordinate_system": "canvas"
+      },
+      {
+        "split": "val",
+        "source": "aircraft-turnaround",
+        "shape": [
+          3,
+          640,
+          640
+        ],
+        "min": 0.0,
+        "max": 1.0,
+        "boxes": 2,
+        "labels": [
+          0,
+          3
+        ],
+        "supervision_true": 5,
+        "padding": 179200,
+        "tasks": {
+          "detection": true,
+          "segmentation": false,
+          "temporal": false
+        },
+        "round_trip_x_error": 0.0,
+        "coordinate_system": "canvas"
+      },
+      {
+        "split": "val",
+        "source": "aircraft-turnaround",
+        "shape": [
+          3,
+          640,
+          640
+        ],
+        "min": 0.0,
+        "max": 1.0,
+        "boxes": 5,
+        "labels": [
+          0,
+          3,
+          2,
+          0,
+          5
+        ],
+        "supervision_true": 5,
+        "padding": 179200,
+        "tasks": {
+          "detection": true,
+          "segmentation": false,
+          "temporal": false
+        },
+        "round_trip_x_error": 5.684341886080802e-14,
+        "coordinate_system": "canvas"
+      },
+      {
+        "split": "val",
+        "source": "diploma-2",
+        "shape": [
+          3,
+          640,
+          640
+        ],
+        "min": 0.0,
+        "max": 0.9617131352424622,
+        "boxes": 0,
+        "labels": [],
+        "supervision_true": 0,
+        "padding": 179200,
+        "tasks": {
+          "detection": false,
+          "segmentation": false,
+          "temporal": false
+        },
+        "round_trip_x_error": null,
+        "coordinate_system": "canvas"
+      },
+      {
+        "split": "val",
+        "source": "aircraft-turnaround",
+        "shape": [
+          3,
+          640,
+          640
+        ],
+        "min": 0.0,
+        "max": 1.0,
+        "boxes": 3,
+        "labels": [
+          0,
+          2,
+          0
+        ],
+        "supervision_true": 5,
+        "padding": 179200,
+        "tasks": {
+          "detection": true,
+          "segmentation": false,
+          "temporal": false
+        },
+        "round_trip_x_error": 0.0,
+        "coordinate_system": "canvas"
+      },
+      {
+        "split": "val",
+        "source": "aircraft-turnaround",
+        "shape": [
+          3,
+          640,
+          640
+        ],
+        "min": 0.0,
+        "max": 1.0,
+        "boxes": 2,
+        "labels": [
+          0,
+          5
+        ],
+        "supervision_true": 5,
+        "padding": 211200,
+        "tasks": {
+          "detection": true,
+          "segmentation": false,
+          "temporal": false
+        },
+        "round_trip_x_error": 7.105427357601002e-15,
+        "coordinate_system": "canvas"
+      },
+      {
+        "split": "val",
+        "source": "diploma-2",
+        "shape": [
+          3,
+          640,
+          640
+        ],
+        "min": 0.0,
+        "max": 0.8177723288536072,
+        "boxes": 3,
+        "labels": [
+          15,
+          0,
+          16
+        ],
+        "supervision_true": 11,
+        "padding": 179200,
+        "tasks": {
+          "detection": true,
+          "segmentation": false,
+          "temporal": false
+        },
+        "round_trip_x_error": 0.0,
+        "coordinate_system": "canvas"
+      },
+      {
+        "split": "val",
+        "source": "aircraft-turnaround",
+        "shape": [
+          3,
+          640,
+          640
+        ],
+        "min": 0.0,
+        "max": 1.0,
+        "boxes": 2,
+        "labels": [
+          0,
+          2
+        ],
+        "supervision_true": 5,
+        "padding": 179200,
+        "tasks": {
+          "detection": true,
+          "segmentation": false,
+          "temporal": false
+        },
+        "round_trip_x_error": 0.0,
+        "coordinate_system": "canvas"
+      }
+    ]
+  },
+  "hardware": {
+    "pytorch": "2.11.0+cu128",
+    "cuda_build": "12.8",
+    "cuda_available": true,
+    "disk_free_gb": 243.56,
+    "dataloader_workers_default": 0,
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+    "nvidia_smi": "573.01, NVIDIA GeForce RTX 5070 Ti Laptop GPU, 12227 MiB",
+    "total_vram_mb": 12226.6,
+    "free_vram_mb": 10940.0,
+    "capability": "12.0",
+    "bf16": true,
+    "fp16": true
+  },
+  "profiles": [
+    {
+      "profile": "base",
+      "resolution": 640,
+      "batch": 1,
+      "precision": "bf16",
+      "status": "measured",
+      "parameters": 14358116,
+      "parameter_bytes": 57432464,
+      "forward_allocated_bytes": 1622808064,
+      "forward_backward_allocated_bytes": 1622900736,
+      "reserved_bytes": 1753219072,
+      "finite": true,
+      "optimizer_state_estimate_bytes": 114864928,
+      "full_training_estimate_bytes": 1737765664,
+      "error": null,
+      "optimizer_constructed": false
+    },
+    {
+      "profile": "large",
+      "resolution": 640,
+      "batch": 1,
+      "precision": "bf16",
+      "status": "measured",
+      "parameters": 23449904,
+      "parameter_bytes": 93799616,
+      "forward_allocated_bytes": 2303187456,
+      "forward_backward_allocated_bytes": 2303187456,
+      "reserved_bytes": 2483027968,
+      "finite": true,
+      "optimizer_state_estimate_bytes": 187599232,
+      "full_training_estimate_bytes": 2490786688,
+      "error": null,
+      "optimizer_constructed": false
+    },
+    {
+      "profile": "xl",
+      "resolution": 640,
+      "batch": 1,
+      "precision": "bf16",
+      "status": "measured",
+      "parameters": 40880624,
+      "parameter_bytes": 163522496,
+      "forward_allocated_bytes": 3142775808,
+      "forward_backward_allocated_bytes": 3142775808,
+      "reserved_bytes": 3229614080,
+      "finite": true,
+      "optimizer_state_estimate_bytes": 327044992,
+      "full_training_estimate_bytes": 3469820800,
+      "error": null,
+      "optimizer_constructed": false
+    }
+  ]
+}

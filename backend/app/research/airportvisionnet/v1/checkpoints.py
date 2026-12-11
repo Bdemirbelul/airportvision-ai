@@ -38,6 +38,9 @@ def save_research_checkpoint(
     task_configuration: dict[str, object] | None = None,
     allow_existing: bool = False,
     evidence: dict[str, object] | None = None,
+    boundary: str = "update",
+    epochs_completed: int = 0,
+    sampler_state: dict[str, object] | None = None,
 ) -> Path:
     if readiness not in READINESS_STATES:
         raise ValueError(f"Unknown readiness {readiness!r}.")
@@ -59,8 +62,11 @@ def save_research_checkpoint(
         "class_mapping_version": class_mapping_version,
         "git_commit": git_commit,
         "epoch": epoch,
+        "epochs_completed": epochs_completed,
         "updates": updates,
-        "rng_state": rng_state or [],
+        "boundary": boundary,
+        "sampler_state": sampler_state or {"policy": "epoch-seeded-shuffle", "cursor": None},
+        "rng_state": rng_state or {},
         "optimizer_state": optimizer_state,
         "scheduler_state": scheduler_state,
         "amp_state": amp_state,
@@ -134,6 +140,7 @@ def assert_state_shapes(checkpoint_state: dict[str, torch.Tensor], model_state: 
 
 
 def capture_rng_state() -> dict[str, object]:
+    """Full generator states. A version string alone cannot be restored."""
     import random
 
     cuda_state = torch.cuda.get_rng_state_all() if torch.cuda.is_available() else []
@@ -145,11 +152,39 @@ def capture_rng_state() -> dict[str, object]:
     except ImportError:
         numpy_state = None
     return {
-        "python": random.getstate()[0],
+        "python": random.getstate(),
         "torch": torch.get_rng_state(),
         "cuda": cuda_state,
-        "numpy": None if numpy_state is None else str(numpy_state[0]),
+        "numpy": numpy_state,
     }
+
+
+def restore_rng_state(state: dict[str, object] | None) -> list[str]:
+    """Restore complete states. Partial legacy payloads are skipped and reported."""
+    import random
+
+    restored: list[str] = []
+    if not isinstance(state, dict):
+        return restored
+    python_state = state.get("python")
+    if isinstance(python_state, tuple) and len(python_state) >= 3:
+        random.setstate(python_state)  # type: ignore[arg-type]
+        restored.append("python")
+    torch_state = state.get("torch")
+    if torch.is_tensor(torch_state):
+        torch.set_rng_state(torch_state.cpu())
+        restored.append("torch")
+    numpy_state = state.get("numpy")
+    if isinstance(numpy_state, tuple):
+        import numpy
+
+        numpy.random.set_state(numpy_state)  # type: ignore[arg-type]
+        restored.append("numpy")
+    cuda_state = state.get("cuda")
+    if isinstance(cuda_state, list) and cuda_state and torch.cuda.is_available():
+        torch.cuda.set_rng_state_all(cuda_state)
+        restored.append("cuda")
+    return restored
 
 
 def write_reference(directory: str | Path, kind: str, checkpoint: str | Path, readiness: str, evidence: dict[str, object] | None = None) -> Path:

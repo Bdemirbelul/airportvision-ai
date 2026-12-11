@@ -54,6 +54,7 @@ backend/data/research-experiments/*
 backend/data/segmentation-datasets/*
 !backend/data/segmentation-datasets/.gitkeep
 backend/data/external/
+runs/
 
 # OS / editor
 .DS_Store

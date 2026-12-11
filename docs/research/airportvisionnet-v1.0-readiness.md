@@ -5,9 +5,9 @@ Training is prohibited. The integration matrix is in `airportvisionnet-v1.0-exec
 | Level | Meaning here | Status |
 | --- | --- | --- |
 | Implemented architecture | The modules exist and the contracts are written down. | Yes, on `research/v1.0-architecture`. |
-| Software correctness verified | Synthetic tests cover shapes, gradients without an optimizer step, splits, schedules, checkpoints, evaluators, and stream isolation. | Yes. The tests do not load the airport manifest. |
-| Ready for authorized training | The lock, the run plan, and `execute_training` exist. `--execute` was not passed. AdamW was not constructed. | The command is documented and unused. |
-| Empirically validated | A training run and a held-out evaluation exist. | No. No AP, mIoU, latency, or VRAM measurement was taken for this package. |
+| Software correctness verified | Synthetic tests cover shapes, gradients without an optimizer step, splits, schedules, checkpoints, evaluators, and stream isolation. | Yes. 53 tests passed. The unit tests do not load the airport manifest. The separate audit did. |
+| Ready for authorized training | The lock, the run plan, and `execute_training` exist. `--execute` was not passed. AdamW was not constructed. | The stage A campaign is written in `airportvisionnet-v1.0-first-training-campaign.md` and was not started. |
+| Empirically validated | A training run and a held-out evaluation exist. | No. Synthetic VRAM at 640 was measured. No AP or mIoU was measured. |
 | Production approved | The production detector and the production analysis job use these weights. | No. `promote_to_production` raises. |
 
 RGB parameter counts are unchanged: Base 14,358,116, Large 23,449,904, XL 40,880,624.
@@ -18,6 +18,6 @@ The research API exposes `/api/research/v1/fixture`, `/api/research/v1/readiness
 
 ## What an authorized run would still have to add
 
-The owner would have to pass `--authorize-training` or set `AIRPORTVISIONNET_V1_AUTHORIZE_TRAINING=AUTHORIZED`, and a later patch would have to call `assemble_optimizer` only after that guard. It would also have to load a development split through the existing frozen-test refusal, keep stage A on the RGB detector first, and write checkpoints with the registry schema without replacing historical files.
+The owner would have to pass `--authorize-training` together with `--execute`. That is the path that builds AdamW, loads the training split, and writes a registry checkpoint. The prepared command is in `airportvisionnet-v1.0-first-training-campaign.md`.
 
-None of that ran for this change.
+That command was not run.

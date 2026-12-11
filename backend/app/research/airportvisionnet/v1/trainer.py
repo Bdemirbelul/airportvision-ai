@@ -37,6 +37,7 @@ class TrainConfig:
     max_updates: int = 1
     learning_rate: float = 1.0e-4
     weight_decay: float = 0.05
+    warmup_steps: int = 100
     seed: int = 4101
     device: str = "cpu"
     amp: str = "off"
@@ -91,28 +92,36 @@ def execute_training(config: TrainConfig, *, authorized: bool = False, factories
         model = model.to(config.device)
     apply_stage(model, config.stage)
     optimizer = factories.build_optimizer(model, config)
-    _resume(model, optimizer, config)
+    scaler = _scaler(config, precision, factories)
+    resumed = _resume(model, optimizer, scaler, config)
     controller = UpdateController(config.accumulation)
+    controller.updates = resumed["updates"]
+    controller.scheduler_steps = resumed["scheduler_steps"]
     spec = OptimizerSpec(
         learning_rate=config.learning_rate,
         weight_decay=config.weight_decay,
-        warmup_steps=1,
+        warmup_steps=config.warmup_steps,
         total_steps=max(config.max_updates, 1),
         accumulation_steps=config.accumulation,
     )
-    scaler = _scaler(config, precision, factories)
-    epochs_started = 0
+    epochs_started = int(resumed["epochs_completed"])
     last_loss: float | None = None
     stop = False
     scale = 1.0 / float(config.accumulation)
-    for _epoch in range(config.epochs):
-        epochs_started += 1
+    for epoch_index in range(int(resumed["epochs_completed"]), config.epochs):
+        if hasattr(dataset, "set_epoch"):
+            dataset.set_epoch(epoch_index)
+        epochs_started = epoch_index + 1
         for batch in loader:
             if controller.updates >= config.max_updates:
                 stop = True
                 break
             batch = move_batch(batch, config.device, non_blocking=str(config.device).startswith("cuda"))
-            valid_samples = _valid_samples(batch)
+            valid_samples = _valid_samples(batch, config.stage)
+            if valid_samples <= 0:
+                controller.observe(valid_samples=0, finite=False)
+                _zero(optimizer)
+                continue
             loss = _forward_loss(factories, model, batch, precision)
             finite_loss = bool(torch.isfinite(loss.detach()).all()) and bool(batch.get("finite", True))
             if not finite_loss or valid_samples <= 0:
@@ -143,6 +152,8 @@ def execute_training(config: TrainConfig, *, authorized: bool = False, factories
                     {
                         "updates": controller.updates,
                         "epoch": epochs_started,
+                        "epochs_completed": epoch_index,
+                        "boundary": "update",
                         "stage": config.stage,
                         "model": model,
                         "optimizer": optimizer,
@@ -165,12 +176,31 @@ def default_optimizer(model: nn.Module, config: TrainConfig):
     return torch.optim.AdamW(parameters, lr=spec.learning_rate, weight_decay=spec.weight_decay, betas=spec.betas)
 
 
-def _valid_samples(batch: dict) -> int:
+_STAGE_TASKS = {
+    "A": ("detection",),
+    "B": ("segmentation",),
+    "C": ("detection", "segmentation"),
+    "D": ("detection",),
+    "E": ("temporal",),
+    "F": ("detection", "segmentation"),
+}
+
+
+def _valid_samples(batch: dict, stage: str = "A") -> int:
+    """Count samples that supervise the active stage.
+
+    A segmentation-only sample is not a detection update. A micro-batch with
+    none of the stage's tasks is skipped and discards the open accumulation
+    window, the same way a non-finite loss does.
+    """
+    flags = batch.get("availability")
+    if isinstance(flags, list) and flags and all(hasattr(flag, "detection") for flag in flags):
+        tasks = _STAGE_TASKS.get(stage, ("detection",))
+        if stage == "E" and not batch.get("temporal_flows"):
+            return 0
+        return sum(1 for flag in flags if any(getattr(flag, task, False) for task in tasks))
     if "valid_samples" in batch:
         return int(batch["valid_samples"])
-    flags = batch.get("availability")
-    if isinstance(flags, list):
-        return sum(1 for flag in flags if getattr(flag, "detection", False) or getattr(flag, "segmentation", False) or getattr(flag, "temporal", False))
     return 1
 
 
@@ -202,34 +232,92 @@ def _backward(loss: torch.Tensor, scaler: object | None) -> None:
 
 
 def _apply_update(model: nn.Module, optimizer: object, scaler: object | None, max_norm: float) -> bool:
-    """Unscale, clip, then step. A scaler that returns False did not update."""
-    if scaler is not None:
-        scaler.unscale_(optimizer)
-    _clip(model, max_norm)
+    """Unscale, clip, then step.
+
+    ``GradScaler.step`` returns ``None`` both when AdamW runs and when the
+    step is skipped for overflow. Success is a scale that does not decrease
+    across ``update``. A scaler without ``get_scale`` still treats an explicit
+    ``False`` return as a skipped step.
+    """
     if scaler is None:
+        _clip(model, max_norm)
         optimizer.step()
         return True
+    scaler.unscale_(optimizer)
+    _clip(model, max_norm)
+    before = _scaler_scale(scaler)
     outcome = scaler.step(optimizer)
     scaler.update()
+    after = _scaler_scale(scaler)
+    if before is not None and after is not None:
+        return after >= before
     return outcome is not False
 
 
-def _resume(model: nn.Module, optimizer: object, config: TrainConfig) -> None:
+def _scaler_scale(scaler: object) -> float | None:
+    getter = getattr(scaler, "get_scale", None)
+    if getter is None:
+        return None
+    return float(getter())
+
+
+def _resume(model: nn.Module, optimizer: object, scaler: object | None, config: TrainConfig) -> dict[str, int | str]:
+    """Load weights. A resume also restores counters, RNG, optimizer, and scaler.
+
+    The supported exact boundary is the start of an epoch after the recorded
+    number of completed epochs, with the successful-update counter already
+    advanced. A checkpoint taken mid-epoch (``boundary`` = ``update``) restores
+    the same counters and then restarts that epoch's loader from its first
+    sample. The DataLoader cursor is not part of the file, and this function
+    does not rewrite the checkpoint.
+    """
+    blank = {"updates": 0, "scheduler_steps": 0, "epochs_completed": 0, "boundary": "epoch-start"}
     path = config.resume_checkpoint or config.init_checkpoint
     if not path:
-        return
-    from app.research.airportvisionnet.v1.checkpoints import assert_state_shapes, load_research_checkpoint
+        return blank
+    from app.research.airportvisionnet.v1.checkpoints import assert_state_shapes, load_research_checkpoint, restore_rng_state
 
     payload = load_research_checkpoint(path)
+    _check_resume_config(model, payload, config)
     state = payload.get("state_dict")
     if not isinstance(state, dict):
         raise ValueError("The checkpoint has no model state.")
     assert_state_shapes(state, model.state_dict())
     model.load_state_dict(state)
-    if config.resume_checkpoint and isinstance(payload.get("optimizer_state"), dict):
+    if not config.resume_checkpoint:
+        return blank
+    if isinstance(payload.get("optimizer_state"), dict):
         loader = getattr(optimizer, "load_state_dict", None)
         if loader is not None:
             loader(payload["optimizer_state"])
+    if scaler is not None and isinstance(payload.get("amp_state"), dict):
+        scaler_loader = getattr(scaler, "load_state_dict", None)
+        if scaler_loader is not None:
+            scaler_loader(payload["amp_state"])
+    rng = payload.get("rng_state")
+    if isinstance(rng, dict):
+        restore_rng_state(rng)
+    updates = int(payload.get("updates") or 0)
+    scheduler = payload.get("scheduler_state")
+    scheduler_steps = int(scheduler["steps"]) if isinstance(scheduler, dict) and "steps" in scheduler else updates
+    return {
+        "updates": updates,
+        "scheduler_steps": scheduler_steps,
+        "epochs_completed": int(payload.get("epochs_completed") or 0),
+        "boundary": str(payload.get("boundary") or "update"),
+    }
+
+
+def _check_resume_config(model: nn.Module, payload: dict[str, object], config: TrainConfig) -> None:
+    model_name = getattr(getattr(model, "config", None), "name", None)
+    profile = payload.get("profile")
+    if model_name and profile not in {None, model_name}:
+        raise ValueError(f"Checkpoint profile {profile!r} does not match the model {model_name!r}.")
+    stored = payload.get("config")
+    if isinstance(stored, dict) and "resolution" in stored and int(stored["resolution"]) != int(config.resolution):
+        raise ValueError("Checkpoint resolution does not match the training configuration.")
+    if payload.get("stage") not in {None, config.stage}:
+        raise ValueError(f"Checkpoint stage {payload.get('stage')!r} does not match stage {config.stage!r}.")
 
 
 def _zero(optimizer: object) -> None:

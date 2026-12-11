@@ -76,6 +76,21 @@ def apply_synchronized(
     return {"image": working, "boxes": boxes, "mask": mask, "flow": flow, "ignore_mask": ignore_mask, "valid_mask": valid_mask}
 
 
+def transform_boxes(boxes: torch.Tensor, config: AugmentConfig, width: int, height: int) -> torch.Tensor:
+    """Apply the same flip, scale, and translation used for the image. Photometry is not involved."""
+    boxes = boxes.float().clone() if boxes.numel() else boxes.float().reshape(0, 4)
+    if config.horizontal_flip:
+        boxes = _flip_boxes(boxes, width)
+    if config.scale != 1.0 or config.translation_xy != (0.0, 0.0):
+        center_x = (width - 1) * 0.5
+        center_y = (height - 1) * 0.5
+        moved = boxes.clone()
+        moved[:, [0, 2]] = center_x + (boxes[:, [0, 2]] - center_x) * config.scale + config.translation_xy[0]
+        moved[:, [1, 3]] = center_y + (boxes[:, [1, 3]] - center_y) * config.scale + config.translation_xy[1]
+        boxes = moved
+    return _valid_boxes(boxes, height, width)
+
+
 def _flip_last(mask: torch.Tensor | None) -> torch.Tensor | None:
     if mask is None:
         return None

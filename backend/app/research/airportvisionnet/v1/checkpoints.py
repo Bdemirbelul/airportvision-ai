@@ -37,10 +37,11 @@ def save_research_checkpoint(
     amp_state: dict[str, object] | None = None,
     task_configuration: dict[str, object] | None = None,
     allow_existing: bool = False,
+    evidence: dict[str, object] | None = None,
 ) -> Path:
     if readiness not in READINESS_STATES:
         raise ValueError(f"Unknown readiness {readiness!r}.")
-    if readiness in TRAINED_STATES:
+    if readiness in TRAINED_STATES and not readiness_allowed(readiness, evidence):
         raise ValueError("A checkpoint written by this package cannot be marked trained or validated. No training ran.")
     if readiness == "initialized" and not state_dict:
         raise ValueError("An initialized checkpoint needs a state dict.")
@@ -64,9 +65,10 @@ def save_research_checkpoint(
         "scheduler_state": scheduler_state,
         "amp_state": amp_state,
         "state_dict": state_dict,
-        "trained": False,
-        "validated": False,
+        "trained": readiness == "trained-unvalidated" or readiness in {"evaluated", "research-approved"},
+        "validated": readiness == "research-approved",
         "production_approved": False,
+        "evidence": None if evidence is None else {"authorized": bool(evidence.get("authorized")), "optimizer_updates": int(evidence.get("optimizer_updates") or 0)},
     }
     destination.parent.mkdir(parents=True, exist_ok=True)
     temporary = destination.with_suffix(destination.suffix + ".tmp")
@@ -150,18 +152,18 @@ def capture_rng_state() -> dict[str, object]:
     }
 
 
-def write_reference(directory: str | Path, kind: str, checkpoint: str | Path, readiness: str) -> Path:
+def write_reference(directory: str | Path, kind: str, checkpoint: str | Path, readiness: str, evidence: dict[str, object] | None = None) -> Path:
     """Point ``last`` or ``best`` at a checkpoint. Trained readiness is refused without evidence."""
     if kind not in {"last", "best"}:
         raise ValueError("References are last or best.")
-    if readiness in TRAINED_STATES:
+    if readiness in TRAINED_STATES and not readiness_allowed(readiness, evidence):
         raise ValueError("A reference cannot mark an uninitialized file as trained.")
     destination = Path(directory)
     destination.mkdir(parents=True, exist_ok=True)
     pointer = destination / f"{kind}.json"
     pointer.write_text(
-        '{"schema": "airportvisionnet-v1-reference-1", "kind": "%s", "checkpoint": "%s", "readiness": "%s", "trained": false}\n'
-        % (kind, Path(checkpoint).name, readiness),
+        '{"schema": "airportvisionnet-v1-reference-1", "kind": "%s", "checkpoint": "%s", "readiness": "%s", "trained": %s}\n'
+        % (kind, Path(checkpoint).name, readiness, "true" if readiness in TRAINED_STATES else "false"),
         encoding="utf-8",
     )
     return pointer

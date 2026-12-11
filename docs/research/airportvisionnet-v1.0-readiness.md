@@ -1,6 +1,6 @@
 # AirportVisionNet v1.0 — Readiness
 
-Training is prohibited. The per-capability table is in `airportvisionnet-v1.0-final-engineering.md`. These levels are different, and nothing in v1 has been empirically validated or production approved.
+Training is prohibited. The integration matrix is in `airportvisionnet-v1.0-execution-readiness.md`. Software integration on synthetic tensors is not empirical validation and not production approval.
 
 | Level | Meaning here | Status |
 | --- | --- | --- |

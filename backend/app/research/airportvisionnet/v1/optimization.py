@@ -57,21 +57,34 @@ class UpdateController:
     reasons: list[str] = field(default_factory=list)
 
     def observe(self, *, valid_samples: int, finite: bool) -> dict[str, object]:
-        """Count a micro-batch. The scheduler advances only on a real update boundary."""
+        """Count a micro-batch.
+
+        An invalid micro-batch discards the open window. ``commit`` is what
+        records a successful optimizer update and advances the scheduler.
+        """
         if self.accumulation_steps < 1:
             raise ValueError("Accumulation steps must be positive.")
         if valid_samples <= 0 or not finite:
+            self.pending = 0
             self.skipped += 1
             reason = "no-valid-supervision" if valid_samples <= 0 else "nonfinite"
             self.reasons.append(reason)
-            return {"update": False, "advance_scheduler": False, "reason": reason}
+            return {"update": False, "advance_scheduler": False, "discard_gradients": True, "reason": reason}
         self.pending += 1
         if self.pending < self.accumulation_steps:
-            return {"update": False, "advance_scheduler": False, "reason": "accumulating"}
+            return {"update": False, "advance_scheduler": False, "discard_gradients": False, "reason": "accumulating"}
         self.pending = 0
+        return {"update": True, "advance_scheduler": True, "discard_gradients": False, "reason": "boundary"}
+
+    def commit(self) -> None:
+        """Record one successful optimizer step. Overflow and skipped windows do not call this."""
         self.updates += 1
         self.scheduler_steps += 1
-        return {"update": True, "advance_scheduler": True, "reason": "boundary"}
+
+    def abort_update(self, reason: str) -> None:
+        """The window was full but the optimizer did not apply it. The scheduler stays put."""
+        self.skipped += 1
+        self.reasons.append(reason)
 
 
 def assemble_optimizer(parameters: list[object], spec: OptimizerSpec, authorized: bool = False) -> object:

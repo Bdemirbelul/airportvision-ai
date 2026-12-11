@@ -9,6 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 import torch
+from torch.nn import functional as F
 
 
 @dataclass(frozen=True)
@@ -42,12 +43,30 @@ def apply_letterbox(boxes: torch.Tensor, frame: Letterbox) -> torch.Tensor:
 
 
 def invert_letterbox(boxes: torch.Tensor, frame: Letterbox) -> torch.Tensor:
-    """Map network-canvas xyxy boxes back to the source image. Does not clip."""
+    """Map network-canvas xyxy boxes back to the source image. Does not clip.
+
+    The decoder is the only caller on the inference path. A second inversion
+    in the predictor would send boxes into the wrong coordinate space.
+    """
     if boxes.numel() == 0:
         return boxes.clone()
     scale = boxes.new_tensor((frame.resized_width / frame.source_width, frame.resized_height / frame.source_height) * 2)
     offset = boxes.new_tensor((frame.pad_x, frame.pad_y, frame.pad_x, frame.pad_y))
     return (boxes - offset) / scale
+
+
+def restore_segmentation(mask: torch.Tensor, frame: Letterbox) -> torch.Tensor:
+    """Crop the letterbox padding, then nearest-resize the labels to the source image."""
+    single = mask.ndim == 2
+    values = mask.unsqueeze(0) if single else mask
+    y1 = frame.pad_y
+    x1 = frame.pad_x
+    cropped = values[:, y1 : y1 + frame.resized_height, x1 : x1 + frame.resized_width]
+    if cropped.shape[-2] < 1 or cropped.shape[-1] < 1:
+        raise ValueError("The letterbox content rectangle is empty.")
+    restored = F.interpolate(cropped.float().unsqueeze(1), size=(frame.source_height, frame.source_width), mode="nearest")
+    restored = restored.squeeze(1).to(dtype=torch.long)
+    return restored[0] if single else restored
 
 
 def pad_rectangles(frame: Letterbox) -> torch.Tensor:

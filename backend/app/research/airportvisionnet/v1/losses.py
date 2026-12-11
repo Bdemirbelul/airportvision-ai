@@ -2,10 +2,20 @@
 
 The classification target on an assigned cell is the detached IoU of the
 decoded box. Verified background targets are 0. Ignored, padded, and
-unsupervised regions contribute nothing. The auxiliary term aligns the
-predicted half-cell reference with the reference used to build distance
-targets, so inference and the distribution share one geometry. It is not a
-second quality score.
+unsupervised regions contribute nothing.
+
+``M(i, c)`` is the class-supervision bit copied from the dataset onto
+``LevelTarget.supervised``. Positive and negative quality-focal terms are
+normalized separately:
+
+``Z+`` is the number of supervised positive class-cells.
+``Z-`` is the number of supervised negative class-cells.
+``L_cls = sum(M * QFL on positives) / Z+ + sum(M * QFL on negatives) / Z-``.
+
+A missing ``Z`` is omitted, so an unsupervised class adds neither term. The
+auxiliary term aligns the predicted half-cell reference with the reference
+used to build distance targets, so inference and the distribution share one
+geometry. It is not a second quality score.
 """
 
 from __future__ import annotations

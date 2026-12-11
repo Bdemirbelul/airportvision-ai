@@ -84,6 +84,7 @@ class RuntimeResult:
     tracks: list[dict[str, object]] = field(default_factory=list)
     relations: list[dict[str, object]] = field(default_factory=list)
     provenance: str = "unspecified"
+    motion_ran: bool = False
 
     def to_dict(self) -> dict[str, object]:
         return asdict(self)
@@ -154,12 +155,27 @@ class VideoRuntime:
         if self.provider is not None and hasattr(self.provider, "predict"):
             if frame is None:
                 raise ValueError("Checkpoint inference needs a frame.")
+            evidence = None
+            if mode is not OperatingMode.RGB_ONLY:
+                observation = state.pipeline.observe(frame, timestamp, camera=_camera(camera_mode, camera))
+                result.motion_uncertain = observation.motion_uncertain
+                result.motion_ran = True
+                evidence = _evidence_payload(observation)
             image = frame.unsqueeze(0) if frame.ndim == 3 else frame
-            prediction = self.provider.predict(image)
+            prediction = self.provider.predict(
+                image,
+                evidence=evidence,
+                stream_id=stream_id,
+                timestamp=timestamp,
+                temporal=mode in {OperatingMode.TEMPORAL_DETECTION, OperatingMode.FULL},
+                spatial=mode in {OperatingMode.DETECTION_SEGMENTATION, OperatingMode.FULL},
+            )
             result.validated = bool(prediction["validated"])
             result.source = str(prediction["provenance"])
             result.provenance = str(prediction["provenance"])
             result.neural_status = str(prediction["provenance"])
+            result.segmentation_ran = prediction.get("segmentation") is not None
+            result.temporal_ran = bool(prediction.get("temporal_ran"))
             detections = prediction.get("detections")
             if not detections:
                 result.detection_input = "withheld" if detections is None else "empty"
@@ -322,6 +338,24 @@ class VideoRuntime:
             result.occupancy[name] = status.state
             state.events.observe_occupancy(name, status.duration_s, status.track_ids, timestamp)
         result.events = [event.__dict__ for event in state.events.events]
+
+
+def _evidence_payload(observation: object) -> dict[str, torch.Tensor]:
+    evidence = observation.evidence
+    payload = {
+        "gray": evidence.gray,
+        "edge_magnitude": evidence.edge_magnitude,
+        "edge_orientation": evidence.edge_orientation,
+        "local_contrast": evidence.local_contrast,
+        "texture": evidence.texture,
+    }
+    if evidence.motion_confidence is not None:
+        payload["motion_confidence"] = evidence.motion_confidence
+    if evidence.motion_magnitude is not None:
+        payload["flow_magnitude"] = evidence.motion_magnitude
+    if evidence.motion_direction is not None:
+        payload["flow_direction"] = evidence.motion_direction
+    return payload
 
 
 def _camera(mode: str, supplied: CameraMotion | None) -> CameraMotion:

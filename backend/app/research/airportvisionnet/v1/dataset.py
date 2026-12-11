@@ -15,13 +15,16 @@ import torch
 from torch.nn import functional as F
 from torch.utils.data import DataLoader, Dataset
 
-from app.research.airportvisionnet.v1.augment import AugmentConfig, apply_synchronized
+from app.research.airportvisionnet.v1.augment import AugmentConfig, apply_synchronized, transform_boxes
 from app.research.airportvisionnet.v1.batching import SupervisedSample, collate_samples
 from app.research.airportvisionnet.v1.data_contract import FROZEN_TEST_SPLIT, from_unified_record, validate_groups
 from app.research.airportvisionnet.v1.objectives import TaskAvailability
-from app.research.airportvisionnet.v1.preprocessing import apply_letterbox, letterbox_params
+from app.research.airportvisionnet.v1.preprocessing import apply_letterbox, letterbox_params, pad_rectangles
 from app.research.airportvisionnet.v1.resources import loader_settings
-from app.research.airportvisionnet.vocabulary import CANONICAL_TO_DETECTION, SOURCE_SUPERVISED_DETECTION
+from app.research.airportvisionnet.vocabulary import CANONICAL_TO_DETECTION, DETECTION_CLASSES, SOURCE_SUPERVISED_DETECTION
+
+RASTER_SUFFIXES = frozenset({".jpg", ".jpeg", ".png"})
+IMAGE_SUFFIXES = RASTER_SUFFIXES | frozenset({".ppm", ".pt"})
 
 
 def write_ppm(path: Path, image: torch.Tensor) -> None:
@@ -51,14 +54,85 @@ def read_ppm(path: Path) -> torch.Tensor:
 
 
 def load_image(path: Path) -> torch.Tensor:
-    if path.suffix.lower() == ".ppm":
+    """Read one RGB image as a float32 CHW tensor in ``[0, 1]``.
+
+    JPEG and PNG pixels are oriented with the EXIF orientation tag before the
+    tensor is returned. Annotations use that oriented grid. A manifest whose
+    width and height still describe the unrotated file is rejected by the
+    dataset, rather than being paired with a rotated tensor.
+    """
+    if not path.is_file():
+        raise FileNotFoundError(f"Image file is missing: {path}")
+    suffix = path.suffix.lower()
+    if suffix == ".ppm":
         return read_ppm(path)
-    if path.suffix.lower() == ".pt":
+    if suffix == ".pt":
         tensor = torch.load(path, map_location="cpu", weights_only=True)
         if not isinstance(tensor, torch.Tensor):
             raise ValueError(f"{path} does not contain an image tensor.")
         return tensor.float()
-    raise ValueError(f"Unsupported image type {path.suffix}. Synthetic fixtures use PPM.")
+    if suffix in RASTER_SUFFIXES:
+        return _decode_raster(path)
+    raise ValueError(f"Unsupported image type {suffix}. Supported types are JPEG, PNG, PPM, and tensor fixtures.")
+
+
+def load_categorical_mask(path: Path) -> torch.Tensor:
+    """Read a palette or grayscale mask as integer class ids. RGB masks are refused."""
+    if not path.is_file():
+        raise FileNotFoundError(f"Mask file is missing: {path}")
+    if path.suffix.lower() == ".pt":
+        mask = torch.load(path, map_location="cpu", weights_only=True)
+        if not isinstance(mask, torch.Tensor):
+            raise ValueError(f"{path} does not contain a mask tensor.")
+        return mask.long()
+    if path.suffix.lower() != ".png":
+        raise ValueError(f"Segmentation masks are PNG or tensor files. {path.suffix} is not a mask format.")
+    try:
+        from PIL import Image, ImageOps
+    except ImportError as error:
+        raise RuntimeError("PNG masks need Pillow, which is part of the training environment.") from error
+    try:
+        with Image.open(path) as image:
+            if image.mode in {"RGB", "RGBA"}:
+                raise ValueError(f"{path} is an RGB mask. Class ids are not recovered by treating color channels as intensities.")
+            oriented = ImageOps.exif_transpose(image)
+            values = torch.from_numpy(_numpy_array(oriented if oriented is not None else image).copy()).long()
+    except ValueError:
+        raise
+    except Exception as error:
+        raise ValueError(f"{path} could not be decoded as a categorical mask.") from error
+    if values.ndim != 2:
+        raise ValueError(f"{path} decoded to shape {tuple(values.shape)}. A mask is a single integer plane.")
+    return values
+
+
+def _decode_raster(path: Path) -> torch.Tensor:
+    try:
+        from PIL import Image, ImageOps
+    except ImportError as error:
+        raise RuntimeError("JPEG and PNG loading need Pillow, which is part of the training environment.") from error
+    try:
+        with Image.open(path) as image:
+            oriented = ImageOps.exif_transpose(image)
+            current = oriented if oriented is not None else image
+            if current.mode == "RGBA":
+                current = current.convert("RGB")
+            elif current.mode == "L":
+                current = current.convert("RGB")
+            elif current.mode != "RGB":
+                current = current.convert("RGB")
+            array = _numpy_array(current)
+    except Exception as error:
+        raise ValueError(f"{path} could not be decoded as an RGB image.") from error
+    if array.ndim != 3 or array.shape[2] != 3:
+        raise ValueError(f"{path} decoded to shape {tuple(array.shape)}. Expected an RGB image.")
+    return torch.from_numpy(array.copy()).permute(2, 0, 1).contiguous().float() / 255.0
+
+
+def _numpy_array(image: object):
+    import numpy
+
+    return numpy.ascontiguousarray(numpy.asarray(image))
 
 
 def letterbox_image(image: torch.Tensor, size: int) -> tuple[torch.Tensor, object]:
@@ -70,11 +144,43 @@ def letterbox_image(image: torch.Tensor, size: int) -> tuple[torch.Tensor, objec
 
 
 def _xyxy(box: dict[str, object], width: int, height: int) -> torch.Tensor:
-    box_width = float(box["width"]) * width
-    box_height = float(box["height"]) * height
-    cx = float(box["cx"]) * width
-    cy = float(box["cy"]) * height
-    return torch.tensor([cx - box_width / 2, cy - box_height / 2, cx + box_width / 2, cy + box_height / 2], dtype=torch.float32)
+    """Convert one box whose format is declared or is the unified cxcywh schema.
+
+    ``xyxy-absolute`` and ``polygon`` are accepted only when ``box_format`` says so.
+    A box that mixes those keys without a format is rejected.
+    """
+    declared = box.get("box_format")
+    if declared is None and "cx" in box and "width" in box and "height" in box:
+        declared = "normalized-cxcywh"
+    if declared in {"normalized-cxcywh", "yolo"}:
+        box_width = float(box["width"]) * width
+        box_height = float(box["height"]) * height
+        cx = float(box["cx"]) * width
+        cy = float(box["cy"]) * height
+        return torch.tensor([cx - box_width / 2, cy - box_height / 2, cx + box_width / 2, cy + box_height / 2], dtype=torch.float32)
+    if declared == "xyxy-absolute":
+        return torch.tensor([float(box["x1"]), float(box["y1"]), float(box["x2"]), float(box["y2"])], dtype=torch.float32)
+    if declared == "polygon":
+        points = box.get("polygon")
+        if not isinstance(points, list) or len(points) < 3:
+            raise ValueError("A polygon annotation needs at least three points.")
+        xs = [float(point[0]) for point in points]
+        ys = [float(point[1]) for point in points]
+        return torch.tensor([min(xs), min(ys), max(xs), max(ys)], dtype=torch.float32)
+    raise ValueError(f"Unknown box format {declared!r}. Refusing to guess an annotation layout.")
+
+
+def class_supervision_vector(source: str, detection_state: str, num_classes: int | None = None) -> torch.Tensor:
+    """Boolean mask ``M(c)``. Missing detection leaves every class unsupervised."""
+    width = len(DETECTION_CLASSES) if num_classes is None else num_classes
+    mask = torch.zeros(width, dtype=torch.bool)
+    if detection_state not in {"available", "verified-empty"}:
+        return mask
+    for canonical in SOURCE_SUPERVISED_DETECTION.get(source, frozenset()):
+        compact = CANONICAL_TO_DETECTION.get(int(canonical))
+        if compact is not None and compact < width:
+            mask[compact] = True
+    return mask
 
 
 class AirportVisionDataset(Dataset):
@@ -117,6 +223,12 @@ class AirportVisionDataset(Dataset):
         if not image_path.is_absolute():
             image_path = self.path.parent / image_path
         image = load_image(image_path)
+        if tuple(image.shape[-2:]) != (contract.height, contract.width):
+            raise ValueError(
+                f"{image_path.name} decoded to {tuple(image.shape[-2:])} after EXIF orientation, "
+                f"but the manifest records height={contract.height} width={contract.width}. "
+                "Boxes stay on the oriented pixel grid, so the two sizes must match."
+            )
         canvas, frame = letterbox_image(image, self.resolution)
         boxes, labels = _supervised_boxes(row, contract, frame)
         ignore = _ignore_boxes(row, frame)
@@ -132,15 +244,23 @@ class AirportVisionDataset(Dataset):
             mask,
             TaskAvailability(detection_on, segmentation_on, contract.temporal == "sequence"),
             small_objects=int(((boxes[:, 2] - boxes[:, 0]).clamp(min=0) * (boxes[:, 3] - boxes[:, 1]).clamp(min=0) < 32 * 32).sum()) if boxes.numel() else 0,
+            original_size=(contract.height, contract.width),
+            canvas_size=(self.resolution, self.resolution),
+            ignore_boxes=ignore,
+            class_supervision=class_supervision_vector(contract.source, contract.detection),
+            letterbox=frame,
+            camera_id=None if row.get("camera_id") is None else str(row.get("camera_id")),
+            sequence_id=contract.sequence_id,
+            timestamp=contract.timestamp,
+            coordinate_system="canvas",
+            padding_mask=_padding_mask(frame, self.resolution),
         )
         if self.augment is not None:
             transformed = apply_synchronized(sample.image, sample.boxes, self.augment, mask=sample.mask)
             sample.image = transformed["image"]
             sample.boxes = transformed["boxes"]
             sample.mask = transformed["mask"]
-        sample.ignore_boxes = ignore  # type: ignore[attr-defined]
-        sample.frame_index = contract.frame_index  # type: ignore[attr-defined]
-        sample.sequence_id = contract.sequence_id  # type: ignore[attr-defined]
+            sample.ignore_boxes = transform_boxes(ignore, self.augment, self.resolution, self.resolution)
         return sample
 
 
@@ -167,10 +287,21 @@ def _supervised_boxes(row: dict, contract, frame) -> tuple[torch.Tensor, torch.T
 def _ignore_boxes(row: dict, frame) -> torch.Tensor:
     width = int(row["width"])
     height = int(row["height"])
-    boxes = [_xyxy(box, width, height) for box in row.get("quarantined_boxes") or [] if "cx" in box]
+    boxes = []
+    for box in row.get("quarantined_boxes") or []:
+        if "cx" in box or "box_format" in box or "polygon" in box:
+            boxes.append(_xyxy(box, width, height))
+    pads = pad_rectangles(frame)
     if not boxes:
-        return torch.zeros((0, 4))
-    return apply_letterbox(torch.stack(boxes), frame)
+        return pads
+    return torch.cat((apply_letterbox(torch.stack(boxes), frame), pads), dim=0)
+
+
+def _padding_mask(frame, resolution: int) -> torch.Tensor:
+    mask = torch.zeros(resolution, resolution, dtype=torch.bool)
+    content = torch.ones(frame.resized_height, frame.resized_width, dtype=torch.bool)
+    mask[frame.pad_y : frame.pad_y + frame.resized_height, frame.pad_x : frame.pad_x + frame.resized_width] = content
+    return ~mask
 
 
 def _load_mask(row: dict, root: Path, frame, resolution: int) -> torch.Tensor | None:
@@ -179,10 +310,9 @@ def _load_mask(row: dict, root: Path, frame, resolution: int) -> torch.Tensor | 
     mask_path = Path(str(row["mask"]))
     if not mask_path.is_absolute():
         mask_path = root / mask_path
-    if mask_path.suffix.lower() == ".pt":
-        mask = torch.load(mask_path, map_location="cpu", weights_only=True).long()
-    else:
-        return None
+    if mask_path.suffix.lower() not in {".pt", ".png"}:
+        raise ValueError(f"Unsupported mask type {mask_path.suffix}. Masks are PNG or tensor files.")
+    mask = load_categorical_mask(mask_path)
     resized = F.interpolate(mask.view(1, 1, *mask.shape[-2:]).float(), size=(frame.resized_height, frame.resized_width), mode="nearest")[0, 0].long()
     canvas = torch.full((resolution, resolution), 255, dtype=torch.long)
     canvas[frame.pad_y : frame.pad_y + frame.resized_height, frame.pad_x : frame.pad_x + frame.resized_width] = resized

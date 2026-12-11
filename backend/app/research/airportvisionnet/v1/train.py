@@ -58,6 +58,7 @@ def build_run_plan(args: argparse.Namespace, *, authorized: bool) -> dict[str, o
         "checkpoint_policy": "atomic registry files; initialized until an authorized run records optimizer updates; trained labels require that evidence",
         "validation_policy": f"every {int(args.validate_every)} updates; no airport evaluation is launched by the plan",
         "output_dir": args.output_dir,
+        "checkpoint_interval": int(getattr(args, "checkpoint_every", 0)),
         "memory_estimate": memory,
         "authorization": authorized,
         "execute": False,
@@ -85,6 +86,10 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--workers", type=int, default=0)
     parser.add_argument("--output-dir", default="runs/airportvisionnet-v1")
     parser.add_argument("--validate-every", type=int, default=0)
+    parser.add_argument("--checkpoint-every", type=int, default=0)
+    parser.add_argument("--resume", default=None)
+    parser.add_argument("--init-checkpoint", default=None)
+    parser.add_argument("--preflight", action="store_true", help="Check a manifest and the device plan. Does not train.")
     return parser
 
 
@@ -106,11 +111,24 @@ def config_from_args(args: argparse.Namespace) -> TrainConfig:
         workers=int(args.workers),
         output_dir=args.output_dir,
         validate_every=int(args.validate_every),
+        checkpoint_every=int(args.checkpoint_every),
+        resume_checkpoint=args.resume,
+        init_checkpoint=args.init_checkpoint,
     )
 
 
 def main(argv: list[str] | None = None, *, factories: TrainFactories | None = None) -> int:
     args = _parser().parse_args(argv)
+    if args.preflight:
+        if args.execute:
+            raise RuntimeError("Preflight does not start training. Remove --execute.")
+        if not args.manifest:
+            raise RuntimeError("Preflight needs the manifest path to check. The airport corpus is not opened by default.")
+        from app.research.airportvisionnet.v1.preflight import run_preflight
+
+        report = run_preflight(args.manifest, args.stage, device=args.device, amp=args.amp, output_dir=args.output_dir, profile=args.profile)
+        sys.stdout.write(json.dumps(report) + "\n")
+        return 0
     if args.plan and not args.execute:
         sys.stdout.write(json.dumps(build_run_plan(args, authorized=False)) + "\n")
         return 0
@@ -126,18 +144,24 @@ def main(argv: list[str] | None = None, *, factories: TrainFactories | None = No
 
 def _real_factories() -> TrainFactories:
     """Factories for an authorized ``--execute`` run. The synthetic tests do not call this."""
+    state: dict[str, object] = {"stage": "A", "config": None}
 
     def open_dataset(config: TrainConfig):
         from app.research.airportvisionnet.v1.dataset import AirportVisionDataset
 
+        state["stage"] = config.stage
+        state["config"] = config
         if not config.manifest:
             raise RuntimeError("No manifest path.")
         return AirportVisionDataset(config.manifest, "train", resolution=config.resolution, purpose="train")
 
     def build_model(config: TrainConfig):
+        from app.research.airportvisionnet.v1.execution import build_stage_model
         from app.research.airportvisionnet.v1.registry import build
 
-        return build(config.profile)
+        state["stage"] = config.stage
+        state["config"] = config
+        return build_stage_model(config.stage, build(config.profile))
 
     def build_optimizer(model, config: TrainConfig):
         from app.research.airportvisionnet.v1.trainer import default_optimizer
@@ -150,20 +174,51 @@ def _real_factories() -> TrainFactories:
         return make_loader(dataset, batch_size=config.batch_size, workers=config.workers)
 
     def loss_fn(model, batch):
-        import torch
-        from app.research.airportvisionnet.v1.assignment import assign_image
-        from app.research.airportvisionnet.v1.losses import detection_loss
+        from app.research.airportvisionnet.v1.execution import compute_batch_loss
 
-        images = batch["images"]
-        outputs = model(images)
-        supervised = torch.ones(model.config.num_classes, dtype=torch.bool)
-        targets = []
-        for boxes, labels in zip(batch["boxes"], batch["labels"], strict=True):
-            levels, _report = assign_image(boxes, labels, torch.zeros((0, 4)), supervised, (int(images.shape[-2]), int(images.shape[-1])), model.config)
-            targets.append(levels)
-        return detection_loss(outputs, targets, model.config)["total"]
+        return compute_batch_loss(model, batch, str(state["stage"]))
 
-    return TrainFactories(open_dataset, build_model, build_optimizer, build_loader, loss_fn)
+    def checkpoint_fn(payload: dict[str, object]) -> None:
+        from app.research.airportvisionnet.v1.checkpoints import capture_rng_state, save_research_checkpoint, write_reference
+
+        config = state["config"]
+        if not isinstance(config, TrainConfig):
+            raise RuntimeError("The checkpoint callback ran before the training configuration existed.")
+        updates = int(payload["updates"])
+        evidence = {"authorized": True, "optimizer_updates": updates}
+        model = payload["model"]
+        optimizer = payload.get("optimizer")
+        scaler = payload.get("scaler")
+        destination = __import__("pathlib").Path(config.output_dir) / f"update-{updates}.pt"
+        save_research_checkpoint(
+            destination,
+            model.state_dict(),
+            readiness="trained-unvalidated",
+            profile=config.profile,
+            stage=config.stage,
+            config={"resolution": config.resolution, "amp": config.amp},
+            dataset_fingerprint=str(config.manifest),
+            class_mapping_version="airportvision-ontology-0.5.0",
+            git_commit=_git_commit(),
+            epoch=int(payload["epoch"]),
+            updates=updates,
+            rng_state=capture_rng_state(),
+            optimizer_state=optimizer.state_dict() if hasattr(optimizer, "state_dict") else None,
+            amp_state=scaler.state_dict() if hasattr(scaler, "state_dict") else None,
+            evidence=evidence,
+        )
+        write_reference(config.output_dir, "last", destination, "trained-unvalidated", evidence)
+
+    return TrainFactories(open_dataset, build_model, build_optimizer, build_loader, loss_fn, checkpoint_fn)
+
+
+def _git_commit() -> str:
+    import subprocess
+
+    try:
+        return subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+    except (OSError, subprocess.CalledProcessError):
+        return "unknown"
 
 
 if __name__ == "__main__":

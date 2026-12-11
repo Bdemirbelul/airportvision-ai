@@ -130,6 +130,8 @@ def test_schedule_checkpoint_and_evaluator(tmp_path) -> None:
     assert controller.scheduler_steps == 0
     assert controller.observe(valid_samples=1, finite=True)["update"] is False
     assert controller.observe(valid_samples=1, finite=True)["update"] is True
+    assert controller.scheduler_steps == 0
+    controller.commit()
     assert controller.scheduler_steps == 1
     detector = AirportVisionNetV1(toy_config())
     model = MultiTaskModel(detector)

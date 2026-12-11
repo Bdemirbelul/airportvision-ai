@@ -10,15 +10,17 @@ Training was not executed. No AdamW object was constructed by the tests or by th
 
 `--authorize-training` without `--execute` prints that same plan with `authorization: true` and returns. The loop does not start.
 
-`--authorize-training --execute --manifest <path>` is the path into `execute_training`. That function checks authorization again, refuses a missing manifest, then opens the dataset, builds the model, applies the stage, builds AdamW through `default_optimizer`, and runs forward, loss, backward, accumulation, clipping, `optimizer.step`, the cosine schedule, logging, checkpoints, and the optional validation hook. This command was not issued.
+`--authorize-training --execute --manifest <path>` is the path into `execute_training`. That function checks authorization again, refuses a missing manifest, checks the AMP plan, opens the dataset, builds the stage model, moves the batch, and runs the stage loss, scaled backward, accumulation, unscale, clipping, `optimizer.step`, and a scheduler commit. The loss reads class supervision from the batch. A successful update can write `trained-unvalidated` only when `readiness_allowed` sees that update. This command was not issued.
+
+`--preflight --manifest <path>` checks suffixes, a couple of images, split isolation, and stage support. It is not training authorization, and it rejects `--execute`.
 
 ## Loop rules
 
-A micro-batch with no valid supervision, a non-finite loss, or a non-finite gradient is skipped. The skip does not advance the scheduler and does not count toward the accumulation window. `optimizer.step` runs only when the window is full. A leftover window at the end of an epoch is not flushed. The learning rate is written onto the optimizer only after a successful step, using the warmup-then-cosine formula in `optimization.py`.
+A micro-batch with no valid supervision, a non-finite loss, or a non-finite gradient clears the open accumulation window and does not advance the scheduler. Finite micro-batches contribute `grad(L) / K`. `optimizer.step` runs only when the window is full, and `commit` runs only when that step is not an AMP overflow. A leftover window at the end of an epoch is not flushed. The learning rate is written onto the optimizer only after a successful step, using the warmup-then-cosine formula in `optimization.py`.
 
 Stage A can run on the RGB detector alone. Stages B through F require the matching module on `MultiTaskModel`. `stage_support` marks a stage unavailable when the supplied records do not contain the needed supervision. It does not create masks or boxes.
 
-The synthetic test drives the loop with a one-parameter module and a recorder that counts `step` calls. That recorder is not AdamW. One accumulation window produced one recorded step. A single micro-batch with accumulation 2 produced zero steps and zero scheduler updates.
+The synthetic test drives the loop with a one-parameter module and a recorder that counts `step` calls. That recorder is not AdamW. Two finite micro-batches with accumulation 2 produce a gradient of 1 and one recorded step. A non-finite batch clears the open window. A scaler that reports overflow does not advance the scheduler. A single micro-batch with accumulation 2 produces zero steps.
 
 ## Commands that remain unused
 

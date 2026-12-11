@@ -14,6 +14,19 @@ from app.research.airportvisionnet.metrics import average_precision, match_class
 IOU_THRESHOLDS = tuple(round(0.50 + 0.05 * index, 2) for index in range(10))
 
 
+def _box_rows(value: object) -> list:
+    """Return one box per row. A tensor must not be tested with ``or``."""
+    if value is None:
+        return []
+    if isinstance(value, torch.Tensor):
+        if value.ndim == 2:
+            return [value[index] for index in range(int(value.shape[0]))]
+        if value.ndim == 1 and int(value.numel()) == 4:
+            return [value]
+        return []
+    return list(value)
+
+
 def _area(box: torch.Tensor) -> float:
     return float((box[2] - box[0]).clamp(min=0) * (box[3] - box[1]).clamp(min=0))
 
@@ -70,9 +83,9 @@ def _center_in_ignore(box: torch.Tensor, regions: list[torch.Tensor]) -> bool:
 def _class_match(prediction: dict[str, object], truth: dict[str, object], class_name: str, threshold: float):
     labels = list(prediction.get("labels") or [])
     scores = list(prediction.get("scores") or [])
-    boxes = list(prediction.get("boxes") or [])
+    boxes = _box_rows(prediction.get("boxes"))
     truth_labels = list(truth.get("labels") or [])
-    truth_boxes = list(truth.get("boxes") or [])
+    truth_boxes = _box_rows(truth.get("boxes"))
     pairs = [(float(scores[index]), boxes[index]) for index, label in enumerate(labels) if str(label) == class_name]
     truth_list = [truth_boxes[index] for index, label in enumerate(truth_labels) if str(label) == class_name]
     matched, ranked, matched_index = match_class(pairs, truth_list, threshold)

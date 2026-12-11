@@ -283,6 +283,11 @@ def test_synthetic_metrics_and_deterministic_validation(tmp_path: Path) -> None:
     points = scores["precision_recall"][0]["points"]
     assert points[0]["precision"] == 1.0 and points[-1]["recall"] == 1.0
     assert scores["confidence_floor"] is None
+    stacked = detection_scores(
+        [{"labels": ["aircraft"], "scores": [0.9], "boxes": small.view(1, 4)}],
+        [{"labels": ["aircraft"], "boxes": small.view(1, 4), "source": "airport-ground-operations", "supervision": "available"}],
+    )
+    assert stacked["ap50"] == 1.0
     write_ppm(tmp_path / "a.ppm", torch.zeros(3, 8, 8))
     manifest = {
         "samples": [

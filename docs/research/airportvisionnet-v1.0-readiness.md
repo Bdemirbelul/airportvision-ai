@@ -1,12 +1,12 @@
 # AirportVisionNet v1.0 — Readiness
 
-Training is prohibited. These levels are different, and this repository is only at the first two.
+Training is prohibited. The per-capability table is in `airportvisionnet-v1.0-final-engineering.md`. These levels are different, and nothing in v1 has been empirically validated or production approved.
 
 | Level | Meaning here | Status |
 | --- | --- | --- |
 | Implemented architecture | The modules exist and the contracts are written down. | Yes, on `research/v1.0-architecture`. |
 | Software correctness verified | Synthetic tests cover shapes, gradients without an optimizer step, splits, schedules, checkpoints, evaluators, and stream isolation. | Yes. The tests do not load the airport manifest. |
-| Ready for authorized training | The lock, stages, batch contract, and checkpoint schema exist, and the entry refuses before any optimizer. | The software is ready to be considered. It is not authorized, and it has not been started. |
+| Ready for authorized training | The lock, the run plan, and `execute_training` exist. `--execute` was not passed. AdamW was not constructed. | The command is documented and unused. |
 | Empirically validated | A training run and a held-out evaluation exist. | No. No AP, mIoU, latency, or VRAM measurement was taken for this package. |
 | Production approved | The production detector and the production analysis job use these weights. | No. `promote_to_production` raises. |
 

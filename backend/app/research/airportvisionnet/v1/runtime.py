@@ -10,6 +10,8 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass, field
 from enum import Enum
 
+import math
+
 import torch
 
 from app.research.airportvisionnet.v1.geometry import aligned_iou
@@ -20,6 +22,10 @@ from app.research.airportvisionnet.v1.scene.engine import ActivityEngine, Activi
 from app.research.airportvisionnet.v1.scene.graph import SceneNode, build_scene_graph
 from app.research.airportvisionnet.v1.scene.zones import Zone
 from app.research.airportvisionnet.v1.tracking.tracker import ResearchTracker
+from app.research.airportvisionnet.vocabulary import DETECTION_CLASSES
+
+CLASS_INDEX = {name: index for index, (_canonical, name) in enumerate(DETECTION_CLASSES)}
+CLASS_NAME = {index: name for name, index in CLASS_INDEX.items()}
 
 
 class OperatingMode(Enum):
@@ -133,6 +139,8 @@ class VideoRuntime:
         camera_mode: str = "unregistered",
         camera: CameraMotion | None = None,
     ) -> RuntimeResult:
+        if not math.isfinite(timestamp):
+            raise ValueError("A runtime step requires a finite timestamp.")
         state = self._open(stream_id)
         result = RuntimeResult(
             mode=mode.value,
@@ -143,6 +151,31 @@ class VideoRuntime:
             neural_status="untrained",
             provenance="untrained-refused",
         )
+        if self.provider is not None and hasattr(self.provider, "predict"):
+            if frame is None:
+                raise ValueError("Checkpoint inference needs a frame.")
+            image = frame.unsqueeze(0) if frame.ndim == 3 else frame
+            prediction = self.provider.predict(image)
+            result.validated = bool(prediction["validated"])
+            result.source = str(prediction["provenance"])
+            result.provenance = str(prediction["provenance"])
+            result.neural_status = str(prediction["provenance"])
+            detections = prediction.get("detections")
+            if not detections:
+                result.detection_input = "withheld" if detections is None else "empty"
+                result.detections = []
+                return result
+            external_items = [
+                ExternalDetection(0, str(item["class_name"]), float(item["confidence"]), tuple(item["box"]), source=str(item.get("source", result.source)))
+                for item in detections
+            ]
+            result.detection_input = "checkpoint"
+            result.detections = [
+                {"trackId": item.track_id, "className": item.class_name, "confidence": item.confidence, "box": list(item.box), "source": item.source, "validated": result.validated}
+                for item in external_items
+            ]
+            self._track(state, result, external_items, zones or [], stand_names, stand_visible, timestamp)
+            return result
         if self.provider is not None:
             status = self.provider.status()
             result.validated = bool(status["validated"])
@@ -203,6 +236,9 @@ class VideoRuntime:
             if len(self.streams) >= self.max_streams:
                 oldest = self._order.pop(0)
                 self.streams.pop(oldest, None)
+                temporal = None if self.model is None else getattr(self.model, "temporal", None)
+                if temporal is not None:
+                    temporal.reset(oldest)
             self.streams[stream_id] = _Stream(
                 VisionPipeline(),
                 ResearchTracker(),
@@ -228,7 +264,7 @@ class VideoRuntime:
         if external:
             boxes = torch.tensor([item.box for item in external], dtype=torch.float32)
             scores = torch.tensor([item.confidence for item in external], dtype=torch.float32)
-            labels = torch.zeros(len(external), dtype=torch.long)
+            labels = torch.tensor([CLASS_INDEX.get(item.class_name, -1) for item in external], dtype=torch.long)
         else:
             boxes = torch.zeros((0, 4))
             scores = torch.zeros(0)
@@ -237,6 +273,8 @@ class VideoRuntime:
         nodes = []
         for track in tracks:
             name = _match_name(track.box, external)
+            if name == "unknown" and int(track.label) in CLASS_NAME:
+                name = CLASS_NAME[int(track.label)]
             position = torch.stack(((track.box[0] + track.box[2]) * 0.5, (track.box[1] + track.box[3]) * 0.5))
             velocity = None if track.hits < 2 else track.image_velocity.detach().float()
             nodes.append(

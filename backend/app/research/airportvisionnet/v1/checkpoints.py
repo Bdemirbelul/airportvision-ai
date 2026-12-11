@@ -102,5 +102,70 @@ def partial_load_report(checkpoint_keys: list[str], model_keys: list[str]) -> di
     return {"missing": sorted(right - left), "unexpected": sorted(left - right)}
 
 
+def readiness_allowed(readiness: str, evidence: dict[str, object] | None = None) -> bool:
+    """A trained file needs recorded optimizer updates from an authorized run."""
+    if readiness not in READINESS_STATES:
+        raise ValueError(f"Unknown readiness {readiness!r}.")
+    evidence = evidence or {}
+    if readiness == "trained-unvalidated":
+        return bool(evidence.get("authorized")) and int(evidence.get("optimizer_updates") or 0) > 0
+    if readiness == "evaluated":
+        return isinstance(evidence.get("evaluation_report"), dict)
+    if readiness == "research-approved":
+        return evidence.get("approval") == "owner"
+    return True
+
+
+def assert_state_shapes(checkpoint_state: dict[str, torch.Tensor], model_state: dict[str, torch.Tensor]) -> dict[str, list[str]]:
+    missing = []
+    mismatched = []
+    unexpected = sorted(set(checkpoint_state) - set(model_state))
+    for name, tensor in model_state.items():
+        if name not in checkpoint_state:
+            missing.append(name)
+            continue
+        if tuple(checkpoint_state[name].shape) != tuple(tensor.shape):
+            mismatched.append(name)
+    if mismatched:
+        raise ValueError(f"Checkpoint tensors do not match the model: {mismatched}.")
+    return {"missing": missing, "unexpected": unexpected, "mismatched": mismatched}
+
+
+def capture_rng_state() -> dict[str, object]:
+    import random
+
+    cuda_state = torch.cuda.get_rng_state_all() if torch.cuda.is_available() else []
+    numpy_state = None
+    try:
+        import numpy
+
+        numpy_state = numpy.random.get_state()
+    except ImportError:
+        numpy_state = None
+    return {
+        "python": random.getstate()[0],
+        "torch": torch.get_rng_state(),
+        "cuda": cuda_state,
+        "numpy": None if numpy_state is None else str(numpy_state[0]),
+    }
+
+
+def write_reference(directory: str | Path, kind: str, checkpoint: str | Path, readiness: str) -> Path:
+    """Point ``last`` or ``best`` at a checkpoint. Trained readiness is refused without evidence."""
+    if kind not in {"last", "best"}:
+        raise ValueError("References are last or best.")
+    if readiness in TRAINED_STATES:
+        raise ValueError("A reference cannot mark an uninitialized file as trained.")
+    destination = Path(directory)
+    destination.mkdir(parents=True, exist_ok=True)
+    pointer = destination / f"{kind}.json"
+    pointer.write_text(
+        '{"schema": "airportvisionnet-v1-reference-1", "kind": "%s", "checkpoint": "%s", "readiness": "%s", "trained": false}\n'
+        % (kind, Path(checkpoint).name, readiness),
+        encoding="utf-8",
+    )
+    return pointer
+
+
 def promote_to_production(_path: str | Path) -> None:
     raise RuntimeError("Production promotion is not implemented. A research checkpoint stays on the research branch.")

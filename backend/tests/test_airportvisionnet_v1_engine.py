@@ -176,8 +176,12 @@ def test_schedule_checkpoint_and_evaluator(tmp_path) -> None:
     assert segmentation_scores(target, target, 5)["mean_iou"] == 1.0
     ignored = torch.full((2, 2), 255)
     assert segmentation_scores(ignored, ignored, 5)["status"] == "unsupported"
-    assert tracking_scores([[1], [1]], [[7], [7]])["id_switches"] == 0
-    assert tracking_scores([[1], [2]], [[7], [7]])["id_switches"] == 1
+    identity_box = torch.tensor([0.0, 0.0, 10.0, 10.0])
+    stable = [[{"id": 1, "label": "aircraft", "box": identity_box}], [{"id": 1, "label": "aircraft", "box": identity_box}]]
+    truth_ids = [[{"id": 7, "label": "aircraft", "box": identity_box}], [{"id": 7, "label": "aircraft", "box": identity_box}]]
+    assert tracking_scores(stable, truth_ids)["id_switches"] == 0
+    switched = [[{"id": 1, "label": "aircraft", "box": identity_box}], [{"id": 2, "label": "aircraft", "box": identity_box}]]
+    assert tracking_scores(switched, truth_ids)["id_switches"] == 1
     assert scene_scores(None, None, "activity")["status"] == "unsupported"
     assert event_scores(["zone_entry"], ["zone_entry"])["precision"] == 1.0
     estimate = estimate_training_memory("base", 1, 640)

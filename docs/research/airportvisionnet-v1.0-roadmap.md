@@ -8,7 +8,7 @@ Readiness levels are separate. See `airportvisionnet-v1.0-readiness.md`.
 | --- | --- |
 | Implemented architecture | Done for detection, segmentation, temporal fusion, data contracts, the locked trainer, checkpoints, evaluation math, and the research runtime. |
 | Software correctness verified | Synthetic tests only. No airport manifest was loaded for this package. |
-| Ready for authorized training | The guard and the stage plan exist. Training has not been authorized and has not been started. |
+| Ready for authorized training | `execute_training` is connected to `--authorize-training --execute`. That flag was not passed, and AdamW was not constructed. |
 | Empirically validated | Not done. No AP, mIoU, latency, or VRAM number was measured for v1. |
 | Production approved | Not done. Production inference is unchanged. |
 
@@ -24,7 +24,8 @@ Authorization, when it exists, is still a code switch. `python -m app.research.a
 - Classical image processing, frame differencing, background models, affine camera-motion estimation, Lucas-Kanade flow, an optional causal temporal branch, a research Kalman tracker, and configured zone geometry. Equations and tensor contracts are in `airportvisionnet-v1.0-vision.md`.
 - Shared multi-task execution, a five-class segmentation decoder, residual evidence adapters, camera-compensated differencing, per-stream temporal memory, a scene graph, a stateful activity engine, stand occupancy, and research event candidates. See `airportvisionnet-v1.0-multitask.md`, `airportvisionnet-v1.0-temporal-runtime.md`, and `airportvisionnet-v1.0-airport-intelligence.md`.
 - Dataset contracts, synchronized augmentation, task batching, stage freezing, a locked AdamW entry, registry checkpoints, and evaluator math. See `airportvisionnet-v1.0-data-intelligence.md`, `airportvisionnet-v1.0-training-engine.md`, `airportvisionnet-v1.0-checkpoints.md`, and `airportvisionnet-v1.0-evaluation-engine.md`.
-- Per-stream runtime, camera contracts, and tracker-backed scene nodes. See `airportvisionnet-v1.0-runtime-completion.md`.
+- Per-stream runtime, camera contracts, class-preserving tracks, and a checkpoint predictor that withholds initialized weights. See `airportvisionnet-v1.0-inference-runtime.md`.
+- A manifest dataset, a mock-tested training loop, and the evaluation protocol. See `airportvisionnet-v1.0-executable-training.md`, `airportvisionnet-v1.0-evaluation-protocol.md`, and `airportvisionnet-v1.0-final-engineering.md`.
 - A future-trainer config that refuses before any optimizer exists. See `airportvisionnet-v1.0-training-contracts.md`.
 - Synthetic tests in `backend/tests/test_airportvisionnet_v1.py`, `backend/tests/test_airportvisionnet_v1_systems.py`, and `backend/tests/test_airportvisionnet_v1_multitask.py`.
 

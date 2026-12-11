@@ -103,12 +103,14 @@ export function ResearchInspection() {
 
       <div className="mt-3 grid gap-2 text-xs text-muted">
         <p>Synthetic edge map, motion mask, and optical-flow glyph. These drawings are fixtures, not camera measurements.</p>
-        <svg viewBox="0 0 120 36" className="h-9 w-full border border-line" role="img" aria-label="Synthetic motion and flow fixture">
-          <rect x="4" y="8" width="28" height="16" fill="none" stroke="currentColor" />
-          <path d="M40 18 H70" stroke="currentColor" />
-          <path d="M70 18 l-6 -4 M70 18 l-6 4" stroke="currentColor" />
-          <text x="78" y="22" fill="currentColor" fontSize="8">
-            synthetic
+        <svg viewBox="0 0 40 28" className="h-16 w-full border border-line" role="img" aria-label="Synthetic fixture overlay">
+          {box ? (
+            <rect x={box.x1} y={box.y1} width={box.x2 - box.x1} height={box.y2 - box.y1} fill="none" stroke="currentColor" />
+          ) : null}
+          <path d="M22 14 H32" stroke="currentColor" />
+          <path d="M32 14 l-3 -2 M32 14 l-3 2" stroke="currentColor" />
+          <text x="1" y="6" fill="currentColor" fontSize="3">
+            synthetic-fixture
           </text>
         </svg>
       </div>

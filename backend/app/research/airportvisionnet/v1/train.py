@@ -1,33 +1,169 @@
-"""Locked training entry.
+"""Training entry.
 
-Calling this module does not construct an optimizer. Authorization only
-acknowledges that a future training phase may be added. This file has no
-update step.
+Unauthorized calls raise before a dataset, model, optimizer, or worker exists.
+``--plan`` prints the run plan and does not require authorization.
+Authorization without ``--execute`` prints the same plan and does not enter
+the loop. ``--execute`` calls ``execute_training``. This task does not pass
+``--execute``.
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 
+from app.research.airportvisionnet.v1.data_contract import from_unified_record
+from app.research.airportvisionnet.v1.resources import estimate_training_memory
 from app.research.airportvisionnet.v1.safety import require_training_authorization
+from app.research.airportvisionnet.v1.stages import STAGE_OBJECTIVES, stage_support
+from app.research.airportvisionnet.v1.trainer import TrainConfig, TrainFactories, execute_training
+
+RGB_PARAMETERS = {"base": 14_358_116, "large": 23_449_904, "xl": 40_880_624}
+COMPLETE_PARAMETERS = {"base": 14_955_189, "large": 24_168_385, "xl": 41_740_993}
 
 
-def main(argv: list[str] | None = None) -> int:
+def build_run_plan(args: argparse.Namespace, *, authorized: bool) -> dict[str, object]:
+    profile = str(args.profile)
+    accumulation = int(args.accumulation)
+    batch_size = int(args.batch_size)
+    support: dict[str, object] = {
+        "available": None,
+        "requirement": STAGE_OBJECTIVES[str(args.stage)],
+        "reason": "No manifest was supplied, so annotation coverage was not inspected and the corpus was not opened.",
+    }
+    manifest_reference = args.manifest
+    if args.manifest:
+        import json as json_module
+        from pathlib import Path
+
+        payload = json_module.loads(Path(args.manifest).read_text(encoding="utf-8"))
+        records = [from_unified_record(row) for row in payload["samples"]]
+        support = stage_support(records, str(args.stage))
+    memory = estimate_training_memory(profile, batch_size, int(args.resolution), amp=args.amp != "off")
+    return {
+        "profile": profile,
+        "rgb_parameters": RGB_PARAMETERS[profile],
+        "complete_parameters": COMPLETE_PARAMETERS[profile],
+        "stage": args.stage,
+        "objective": STAGE_OBJECTIVES[str(args.stage)],
+        "required_tasks": support,
+        "manifest": manifest_reference,
+        "resolution": int(args.resolution),
+        "batch_size": batch_size,
+        "gradient_accumulation": accumulation,
+        "effective_batch_size": batch_size * accumulation,
+        "optimizer": {"name": "adamw", "learning_rate": float(args.learning_rate), "weight_decay": float(args.weight_decay)},
+        "max_updates": int(args.max_updates),
+        "checkpoint_policy": "atomic registry files; initialized until an authorized run records optimizer updates; trained labels require that evidence",
+        "validation_policy": f"every {int(args.validate_every)} updates; no airport evaluation is launched by the plan",
+        "output_dir": args.output_dir,
+        "memory_estimate": memory,
+        "authorization": authorized,
+        "execute": False,
+    }
+
+
+def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="airportvisionnet-v1-train")
-    parser.add_argument(
-        "--authorize-training",
-        action="store_true",
-        help="Explicit owner authorization. Still does not run an optimization step.",
-    )
+    parser.add_argument("--authorize-training", action="store_true")
+    parser.add_argument("--plan", action="store_true", help="Print the run plan. Does not train.")
+    parser.add_argument("--execute", action="store_true", help="Enter the training loop. Requires authorization and a manifest.")
     parser.add_argument("--stage", default="A", choices=("A", "B", "C", "D", "E", "F"))
-    args = parser.parse_args(argv)
-    require_training_authorization(authorized=args.authorize_training)
-    sys.stderr.write(
-        f"Training authorization accepted for stage {args.stage}. "
-        "No dataset was loaded, no model was allocated, and no optimizer was constructed.\n"
+    parser.add_argument("--profile", default="base", choices=("base", "large", "xl"))
+    parser.add_argument("--resolution", type=int, default=640)
+    parser.add_argument("--manifest", default=None)
+    parser.add_argument("--batch-size", type=int, default=2)
+    parser.add_argument("--accumulation", type=int, default=1)
+    parser.add_argument("--epochs", type=int, default=1)
+    parser.add_argument("--max-updates", type=int, default=1)
+    parser.add_argument("--learning-rate", type=float, default=1.0e-4)
+    parser.add_argument("--weight-decay", type=float, default=0.05)
+    parser.add_argument("--seed", type=int, default=4101)
+    parser.add_argument("--device", default="cpu")
+    parser.add_argument("--amp", default="off", choices=("off", "fp16", "bf16"))
+    parser.add_argument("--workers", type=int, default=0)
+    parser.add_argument("--output-dir", default="runs/airportvisionnet-v1")
+    parser.add_argument("--validate-every", type=int, default=0)
+    return parser
+
+
+def config_from_args(args: argparse.Namespace) -> TrainConfig:
+    return TrainConfig(
+        profile=args.profile,
+        resolution=int(args.resolution),
+        stage=args.stage,
+        manifest=args.manifest,
+        batch_size=int(args.batch_size),
+        accumulation=int(args.accumulation),
+        epochs=int(args.epochs),
+        max_updates=int(args.max_updates),
+        learning_rate=float(args.learning_rate),
+        weight_decay=float(args.weight_decay),
+        seed=int(args.seed),
+        device=args.device,
+        amp=args.amp,
+        workers=int(args.workers),
+        output_dir=args.output_dir,
+        validate_every=int(args.validate_every),
     )
+
+
+def main(argv: list[str] | None = None, *, factories: TrainFactories | None = None) -> int:
+    args = _parser().parse_args(argv)
+    if args.plan and not args.execute:
+        sys.stdout.write(json.dumps(build_run_plan(args, authorized=False)) + "\n")
+        return 0
+    require_training_authorization(authorized=args.authorize_training)
+    if not args.execute:
+        plan = build_run_plan(args, authorized=True)
+        sys.stdout.write(json.dumps(plan) + "\n")
+        sys.stderr.write("Authorization accepted. The run plan was written. --execute was not set, so the training loop did not start.\n")
+        return 0
+    execute_training(config_from_args(args), authorized=True, factories=factories if factories is not None else _real_factories())
     return 0
+
+
+def _real_factories() -> TrainFactories:
+    """Factories for an authorized ``--execute`` run. The synthetic tests do not call this."""
+
+    def open_dataset(config: TrainConfig):
+        from app.research.airportvisionnet.v1.dataset import AirportVisionDataset
+
+        if not config.manifest:
+            raise RuntimeError("No manifest path.")
+        return AirportVisionDataset(config.manifest, "train", resolution=config.resolution, purpose="train")
+
+    def build_model(config: TrainConfig):
+        from app.research.airportvisionnet.v1.registry import build
+
+        return build(config.profile)
+
+    def build_optimizer(model, config: TrainConfig):
+        from app.research.airportvisionnet.v1.trainer import default_optimizer
+
+        return default_optimizer(model, config)
+
+    def build_loader(dataset, config: TrainConfig):
+        from app.research.airportvisionnet.v1.dataset import build_loader as make_loader
+
+        return make_loader(dataset, batch_size=config.batch_size, workers=config.workers)
+
+    def loss_fn(model, batch):
+        import torch
+        from app.research.airportvisionnet.v1.assignment import assign_image
+        from app.research.airportvisionnet.v1.losses import detection_loss
+
+        images = batch["images"]
+        outputs = model(images)
+        supervised = torch.ones(model.config.num_classes, dtype=torch.bool)
+        targets = []
+        for boxes, labels in zip(batch["boxes"], batch["labels"], strict=True):
+            levels, _report = assign_image(boxes, labels, torch.zeros((0, 4)), supervised, (int(images.shape[-2]), int(images.shape[-1])), model.config)
+            targets.append(levels)
+        return detection_loss(outputs, targets, model.config)["total"]
+
+    return TrainFactories(open_dataset, build_model, build_optimizer, build_loader, loss_fn)
 
 
 if __name__ == "__main__":

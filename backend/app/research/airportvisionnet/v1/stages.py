@@ -40,6 +40,13 @@ def validate_stage(model: MultiTaskModel, stage: str) -> None:
 
 
 def apply_stage(model: MultiTaskModel, stage: str) -> dict[str, object]:
+    if not isinstance(model, MultiTaskModel):
+        if stage != "A":
+            raise ValueError("A bare RGB detector can only enter stage A. Attach the other heads for later stages.")
+        for parameter in model.parameters():
+            parameter.requires_grad = True
+        count = parameter_count(model)
+        return {"stage": "A", "objective": "detection", "groups": [{"name": "detector", "trainable": True, "parameters": count}], "trainable_parameters": count}
     validate_stage(model, stage)
     trainable = set(STAGE_MODULES[stage])
     groups = []
@@ -53,6 +60,30 @@ def apply_stage(model: MultiTaskModel, stage: str) -> dict[str, object]:
         groups.append({"name": name, "trainable": enabled, "parameters": parameter_count(module)})
     trainable_count = sum(int(group["parameters"]) for group in groups if group["trainable"])
     return {"stage": stage, "objective": STAGE_OBJECTIVES[stage], "groups": groups, "trainable_parameters": trainable_count}
+
+
+def stage_support(records: list[object], stage: str) -> dict[str, object]:
+    """Say whether the records contain the supervision a stage needs. Does not invent labels."""
+    if stage not in STAGE_MODULES:
+        raise ValueError(f"Unknown stage {stage!r}.")
+    detection = any(getattr(record, "detection", None) in {"available", "verified-empty"} for record in records)
+    segmentation = any(getattr(record, "segmentation", None) == "available" for record in records)
+    temporal = any(getattr(record, "temporal", None) == "sequence" for record in records)
+    requirement = {
+        "A": ("verified detection boxes or verified-empty images", detection),
+        "B": ("available segmentation masks", segmentation),
+        "C": ("detection and segmentation on the supplied records", detection and segmentation),
+        "D": ("verified detection boxes or verified-empty images", detection),
+        "E": ("sequence frame indexes", temporal),
+        "F": ("verified detection boxes or verified-empty images", detection),
+    }[stage]
+    text, ready = requirement
+    return {
+        "stage": stage,
+        "available": ready,
+        "requirement": text,
+        "reason": "" if ready else f"Stage {stage} needs {text}. The supplied records do not contain that supervision.",
+    }
 
 
 def parameter_group_specs(model: MultiTaskModel, stage: str, base_lr: float, group_lrs: dict[str, float] | None = None) -> list[dict[str, object]]:

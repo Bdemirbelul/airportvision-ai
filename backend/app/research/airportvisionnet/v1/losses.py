@@ -178,10 +178,16 @@ def detection_loss(
         negatives += int(stacked.numel())
     if positives == 0 and negatives == 0:
         classification = _connected_zero(outputs)
+        positive_term = classification
+        negative_term = classification
     elif positives == 0:
-        classification = cls_neg / negatives
+        negative_term = cls_neg / negatives
+        positive_term = cls_pos
+        classification = negative_term
     else:
-        classification = cls_pos / positive_mass + (cls_neg / negatives if negatives else cls_neg)
+        positive_term = cls_pos / positive_mass
+        negative_term = cls_neg / negatives if negatives else cls_neg
+        classification = positive_term + negative_term
     normalizer = max(positives, 1)
     total = (
         config.loss_cls * classification
@@ -192,6 +198,8 @@ def detection_loss(
     return {
         "total": total,
         "classification": classification.detach(),
+        "classification_positive": positive_term.detach(),
+        "classification_negative": negative_term.detach(),
         "localization": (localization.detach() / normalizer),
         "distribution": (distribution.detach() / normalizer / 4.0),
         "reference": (reference.detach() / normalizer / 2.0),

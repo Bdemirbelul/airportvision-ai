@@ -53,7 +53,14 @@ def build_run_plan(args: argparse.Namespace, *, authorized: bool) -> dict[str, o
         "batch_size": batch_size,
         "gradient_accumulation": accumulation,
         "effective_batch_size": batch_size * accumulation,
-        "optimizer": {"name": "adamw", "learning_rate": float(args.learning_rate), "weight_decay": float(args.weight_decay)},
+        "optimizer": {
+            "name": "adamw",
+            "learning_rate": float(args.learning_rate),
+            "weight_decay": float(args.weight_decay),
+            "warmup_steps": int(getattr(args, "warmup_steps", 100)),
+            "min_lr_ratio": float(getattr(args, "min_lr_ratio", 0.01)),
+            "floor_learning_rate": float(args.learning_rate) * float(getattr(args, "min_lr_ratio", 0.01)),
+        },
         "max_updates": int(args.max_updates),
         "checkpoint_policy": "atomic registry files; initialized until an authorized run records optimizer updates; trained labels require that evidence",
         "validation_policy": f"every {int(args.validate_every)} updates; no airport evaluation is launched by the plan",
@@ -81,6 +88,7 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--learning-rate", type=float, default=1.0e-4)
     parser.add_argument("--weight-decay", type=float, default=0.05)
     parser.add_argument("--warmup-steps", type=int, default=100)
+    parser.add_argument("--min-lr-ratio", type=float, default=0.01)
     parser.add_argument("--seed", type=int, default=4101)
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--amp", default="off", choices=("off", "fp16", "bf16"))
@@ -88,6 +96,7 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--output-dir", default="runs/airportvisionnet-v1")
     parser.add_argument("--validate-every", type=int, default=0)
     parser.add_argument("--checkpoint-every", type=int, default=0)
+    parser.add_argument("--recovery-every", type=int, default=0)
     parser.add_argument("--early-stop-patience", type=int, default=5)
     parser.add_argument("--early-stop-min-delta", type=float, default=0.0)
     parser.add_argument("--resume", default=None)
@@ -115,6 +124,7 @@ def config_from_args(args: argparse.Namespace) -> TrainConfig:
         learning_rate=float(args.learning_rate),
         weight_decay=float(args.weight_decay),
         warmup_steps=int(args.warmup_steps),
+        min_lr_ratio=float(args.min_lr_ratio),
         seed=int(args.seed),
         device=args.device,
         amp=args.amp,
@@ -122,6 +132,7 @@ def config_from_args(args: argparse.Namespace) -> TrainConfig:
         output_dir=args.output_dir,
         validate_every=int(args.validate_every),
         checkpoint_every=int(args.checkpoint_every),
+        recovery_every=int(args.recovery_every),
         early_stop_patience=int(getattr(args, "early_stop_patience", 5)),
         early_stop_min_delta=float(getattr(args, "early_stop_min_delta", 0.0)),
         log_metrics=True,
@@ -190,6 +201,8 @@ def _real_factories() -> TrainFactories:
         if config.class_balance != "none" or config.sampler_policy == "class_balanced":
             balance = balance_from_rows(dataset.rows)
             state["class_counts"] = balance["counts"]
+            dataset.class_counts = balance["counts"]
+            dataset.class_weights = balance["weights"]
             if config.sampler_policy == "class_balanced":
                 dataset.sample_repeats = balance["repeats"]
         return dataset
@@ -257,14 +270,27 @@ def _real_factories() -> TrainFactories:
         from app.research.airportvisionnet.v1.fingerprint import content_fingerprint
 
         manifest_payload = __import__("json").loads(__import__("pathlib").Path(str(config.manifest)).read_text(encoding="utf-8"))
-        destination = __import__("pathlib").Path(config.output_dir) / f"update-{updates}.pt"
+        recovery = bool(payload.get("recovery"))
+        destination = __import__("pathlib").Path(config.output_dir) / ("recovery.pt" if recovery else f"update-{updates}.pt")
         save_research_checkpoint(
             destination,
             model.state_dict(),
             readiness="trained-unvalidated",
             profile=config.profile,
             stage=config.stage,
-            config={"resolution": config.resolution, "amp": config.amp, "name": config.profile},
+            config={
+                "resolution": config.resolution,
+                "amp": config.amp,
+                "name": config.profile,
+                "learning_rate": config.learning_rate,
+                "min_lr_ratio": config.min_lr_ratio,
+                "warmup_steps": config.warmup_steps,
+                "max_updates": config.max_updates,
+                "background_strategy": config.background_strategy,
+                "hard_negative_ratio": config.hard_negative_ratio,
+                "class_balance": config.class_balance,
+                "sampler_policy": config.sampler_policy,
+            },
             dataset_fingerprint=content_fingerprint(manifest_payload),
             class_mapping_version="airportvision-ontology-0.5.0",
             git_commit=_git_commit(),
@@ -272,7 +298,14 @@ def _real_factories() -> TrainFactories:
             updates=updates,
             rng_state=capture_rng_state(),
             optimizer_state=optimizer.state_dict() if hasattr(optimizer, "state_dict") else None,
-            scheduler_state={"steps": updates, "policy": "warmup-cosine"},
+            scheduler_state={
+                "steps": updates,
+                "policy": "warmup-cosine",
+                "learning_rate": config.learning_rate,
+                "min_lr_ratio": config.min_lr_ratio,
+                "warmup_steps": config.warmup_steps,
+                "total_steps": config.max_updates,
+            },
             amp_state=scaler.state_dict() if hasattr(scaler, "state_dict") else None,
             evidence=evidence,
             boundary=str(payload.get("boundary") or "update"),
@@ -286,8 +319,10 @@ def _real_factories() -> TrainFactories:
                 "augment_epoch": int(payload.get("epoch") or 0),
             },
             early_stop=payload.get("early_stop") if isinstance(payload.get("early_stop"), dict) else None,
+            allow_existing=recovery,
         )
-        write_reference(config.output_dir, "last", destination, "trained-unvalidated", evidence)
+        if not recovery:
+            write_reference(config.output_dir, "last", destination, "trained-unvalidated", evidence)
 
     def validate_fn(model, payload: dict[str, object]) -> None:
         from pathlib import Path

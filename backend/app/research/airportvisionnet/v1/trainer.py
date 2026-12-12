@@ -38,6 +38,7 @@ class TrainConfig:
     learning_rate: float = 1.0e-4
     weight_decay: float = 0.05
     warmup_steps: int = 100
+    min_lr_ratio: float = 0.01
     seed: int = 4101
     device: str = "cpu"
     amp: str = "off"
@@ -48,6 +49,7 @@ class TrainConfig:
     validate_every: int = 0
     log_every: int = 1
     checkpoint_every: int = 0
+    recovery_every: int = 0
     early_stop_patience: int = 5
     early_stop_min_delta: float = 0.0
     log_metrics: bool = False
@@ -101,6 +103,10 @@ def execute_training(config: TrainConfig, *, authorized: bool = False, factories
         raise ValueError("Sampler policy must be uniform or class_balanced.")
     if not 0.0 <= float(config.small_object_focus) <= 1.0 or int(config.hard_negative_ratio) < 1:
         raise ValueError("Small-object focus must lie in [0, 1] and the hard-negative ratio must be positive.")
+    if not 0.0 < float(config.min_lr_ratio) <= 1.0:
+        raise ValueError("The minimum learning-rate ratio must lie in (0, 1].")
+    if int(config.recovery_every) < 0:
+        raise ValueError("The recovery interval cannot be negative.")
     if config.device.startswith("cuda") and not torch.cuda.is_available():
         raise RuntimeError("CUDA was requested and is not available. No model was moved.")
     precision = amp_plan(config.amp, config.device)
@@ -122,7 +128,9 @@ def execute_training(config: TrainConfig, *, authorized: bool = False, factories
         weight_decay=config.weight_decay,
         warmup_steps=config.warmup_steps,
         total_steps=max(config.max_updates, 1),
+        min_lr_ratio=config.min_lr_ratio,
         accumulation_steps=config.accumulation,
+        clip_norm=1.0,
     )
     epochs_started = int(resumed["epochs_completed"])
     last_loss: float | None = None
@@ -289,12 +297,12 @@ def _commit_window(factories, config, controller, spec, model, optimizer, scaler
     _zero(optimizer)
     if not applied:
         controller.abort_update("amp-overflow")
-        _log_update(config, controller, early, spec, window_losses, window_parts, grad_norm, started, applied=False)
+        _log_update(config, controller, early, spec, window_losses, window_parts, grad_norm, started, applied=False, epoch=epoch_index + 1)
         window_losses.clear()
         window_parts.clear()
         return False
     controller.commit()
-    _log_update(config, controller, early, spec, window_losses, window_parts, grad_norm, started, applied=True)
+    _log_update(config, controller, early, spec, window_losses, window_parts, grad_norm, started, applied=True, epoch=epoch_index + 1)
     window_losses.clear()
     window_parts.clear()
     _set_lr(optimizer, scheduled_learning_rate(controller.scheduler_steps - 1, spec))
@@ -313,6 +321,27 @@ def _commit_window(factories, config, controller, spec, model, optimizer, scaler
                 "optimizer": optimizer,
                 "scaler": scaler,
                 "readiness_request": "trained-unvalidated",
+            }
+        )
+    if (
+        factories.checkpoint_fn is not None
+        and config.recovery_every > 0
+        and controller.updates % config.recovery_every == 0
+    ):
+        factories.checkpoint_fn(
+            {
+                "updates": controller.updates,
+                "epoch": int(position["epoch"]),
+                "epochs_completed": int(position["epochs_completed"]),
+                "boundary": position["boundary"],
+                "cursor": int(position["cursor"]),
+                "early_stop": early.state_dict(),
+                "stage": config.stage,
+                "model": model,
+                "optimizer": optimizer,
+                "scaler": scaler,
+                "readiness_request": "trained-unvalidated",
+                "recovery": True,
             }
         )
     if factories.validate_fn is not None and config.validate_every > 0 and controller.updates % config.validate_every == 0:
@@ -456,6 +485,14 @@ def _check_resume_config(model: nn.Module, payload: dict[str, object], config: T
     if model_name and profile not in {None, model_name}:
         raise ValueError(f"Checkpoint profile {profile!r} does not match the model {model_name!r}.")
     stored = payload.get("config")
+    scheduler = payload.get("scheduler_state")
+    if config.resume_checkpoint and isinstance(scheduler, dict) and scheduler.get("min_lr_ratio") is not None:
+        recorded_ratio = float(scheduler["min_lr_ratio"])
+        if abs(recorded_ratio - float(config.min_lr_ratio)) > 1.0e-12:
+            raise ValueError(
+                f"Checkpoint minimum learning-rate ratio {recorded_ratio} does not match {config.min_lr_ratio}. "
+                "Exact resume keeps the schedule that wrote the checkpoint."
+            )
     if isinstance(stored, dict) and "resolution" in stored and int(stored["resolution"]) != int(config.resolution):
         warm_start = not config.resume_checkpoint and config.allow_resolution_change
         if not warm_start:
@@ -558,6 +595,18 @@ def _write_run_header(config: TrainConfig, dataset: object) -> None:
         "learning_rate": config.learning_rate,
         "weight_decay": config.weight_decay,
         "warmup_steps": config.warmup_steps,
+        "min_lr_ratio": config.min_lr_ratio,
+        "floor_learning_rate": config.learning_rate * config.min_lr_ratio,
+        "background_strategy": config.background_strategy,
+        "hard_negative_ratio": config.hard_negative_ratio,
+        "class_balance": config.class_balance,
+        "sampler_policy": config.sampler_policy,
+        "small_object_focus": config.small_object_focus,
+        "recovery_every": config.recovery_every,
+        "class_weight_note": (
+            "Positive class weights divide the positive classification term. "
+            "A micro-batch whose positive cells share one class cancels that weight."
+        ),
         "amp": config.amp,
         "device": config.device,
         "early_stop_patience": config.early_stop_patience,
@@ -566,6 +615,9 @@ def _write_run_header(config: TrainConfig, dataset: object) -> None:
         "checkpoint_every": config.checkpoint_every,
         "manifest": config.manifest,
         "dataset_fingerprint": getattr(dataset, "fingerprint", None),
+        "class_counts": getattr(dataset, "class_counts", None),
+        "class_weights": getattr(dataset, "class_weights", None),
+        "sample_repeat_histogram": _repeat_histogram(getattr(dataset, "sample_repeats", None)),
         "objectness_loss": None,
         "objectness_note": "Stage A has no objectness head. Logged terms are classification, localization (GIoU), and distribution (DFL).",
     }
@@ -582,7 +634,17 @@ def _write_run_header(config: TrainConfig, dataset: object) -> None:
     (destination / "run_header.json").write_text(json.dumps(header, indent=2), encoding="utf-8")
 
 
-def _log_update(config, controller, early, spec, window_losses, window_parts, grad_norm, started, *, applied: bool) -> None:
+def _repeat_histogram(repeats: object) -> dict[str, int] | None:
+    if not isinstance(repeats, list):
+        return None
+    histogram: dict[str, int] = {}
+    for repeat in repeats:
+        key = str(int(repeat))
+        histogram[key] = histogram.get(key, 0) + 1
+    return histogram
+
+
+def _log_update(config, controller, early, spec, window_losses, window_parts, grad_norm, started, *, applied: bool, epoch: int | None = None) -> None:
     if not config.log_metrics:
         return
     import json
@@ -614,6 +676,7 @@ def _log_update(config, controller, early, spec, window_losses, window_parts, gr
     nonfinite = sum(1 for reason in controller.reasons if reason == "nonfinite")
     record = {
         "update": controller.updates,
+        "epoch": epoch,
         "applied": applied,
         "loss": mean_loss,
         "classification": parts.get("classification"),
@@ -642,7 +705,7 @@ def _log_update(config, controller, early, spec, window_losses, window_parts, gr
         handle.write(json.dumps(record) + "\n")
     if applied and (controller.updates % 10 == 0 or controller.updates <= 3):
         print(
-            f"update {controller.updates} loss {mean_loss} lr {learning_rate} grad {grad_norm} "
+            f"update {controller.updates} epoch {epoch} loss {mean_loss} lr {learning_rate} grad {grad_norm} "
             f"skipped {controller.skipped} alloc {allocated} elapsed {round(elapsed, 1)}s eta {remaining}",
             flush=True,
         )

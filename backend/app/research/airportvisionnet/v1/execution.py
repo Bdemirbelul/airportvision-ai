@@ -119,8 +119,19 @@ def compute_batch_loss(model: torch.nn.Module, batch: dict[str, object], stage: 
     parts = {
         key: float(value.detach()) if isinstance(value, torch.Tensor) else value
         for key, value in report.items()
-        if key in {"classification", "localization", "distribution", "reference"}
+        if key in {
+            "classification",
+            "classification_positive",
+            "classification_negative",
+            "localization",
+            "distribution",
+            "reference",
+            "positives",
+            "negatives",
+        }
     }
+    if "reference" in parts:
+        parts["auxiliary"] = parts["reference"]
     assignment_reports = getattr(model, "_assignment_reports", None)
     if isinstance(assignment_reports, list) and assignment_reports:
         parts["assignment_objects"] = sum(item.objects for item in assignment_reports)
@@ -128,6 +139,11 @@ def compute_batch_loss(model: torch.nn.Module, batch: dict[str, object], stage: 
         parts["assignment_unmatched"] = sum(item.unmatched for item in assignment_reports)
         parts["assignment_fallback"] = sum(item.fallback_cells for item in assignment_reports)
         parts["assignment_collisions"] = sum(item.collisions for item in assignment_reports)
+        width = max((len(item.positives_per_class) for item in assignment_reports), default=0)
+        for class_index in range(width):
+            parts[f"assignment_class_{class_index}"] = sum(
+                item.positives_per_class[class_index] for item in assignment_reports if class_index < len(item.positives_per_class)
+            )
     model._loss_parts = parts  # type: ignore[attr-defined]
     return total
 

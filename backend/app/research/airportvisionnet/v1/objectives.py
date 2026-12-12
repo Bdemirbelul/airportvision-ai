@@ -111,6 +111,10 @@ def multitask_loss(
         terms.append(weights.detection * detected["total"])
         report["detection"] = detected["total"].detach()
         report["classification"] = detected["classification"]
+        report["classification_positive"] = detected["classification_positive"]
+        report["classification_negative"] = detected["classification_negative"]
+        report["positives"] = detected["positives"]
+        report["negatives"] = detected["negatives"]
         report["localization"] = detected["localization"]
         report["distribution"] = detected["distribution"]
         report["reference"] = detected["reference"]

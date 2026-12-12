@@ -16,7 +16,10 @@ from app.research.airportvisionnet.v1.learning import (
 )
 from app.research.airportvisionnet.v1.losses import detection_loss
 from app.research.airportvisionnet.v1.model import AirportVisionNetV1
+from app.research.airportvisionnet.v1.optimization import OptimizerSpec, scheduled_learning_rate
 from app.research.airportvisionnet.v1.registry import base_config, toy_config
+from app.research.airportvisionnet.v1.train import config_from_args
+from app.research.airportvisionnet.v1.trainer import TrainConfig
 from app.research.airportvisionnet.v1.sampling import AugmentPolicy, ClassBalancedSampler, resolve_augment
 
 
@@ -125,6 +128,56 @@ def test_continuation_plan_reinitializes_a_warm_start_and_does_not_build_an_opti
         min_lr_ratio=0.01,
     )
     assert resumed["state"]["optimizer_state"] == "restore"
+
+
+def test_b1_minimum_learning_rate_ratio_is_explicit_and_historical_default_stays_one_percent() -> None:
+    historical = OptimizerSpec(learning_rate=1.0e-4, warmup_steps=500, total_steps=10000)
+    assert historical.min_lr_ratio == 0.01
+    assert TrainConfig().min_lr_ratio == 0.01
+    spec = OptimizerSpec(learning_rate=1.0e-5, warmup_steps=100, total_steps=2000, min_lr_ratio=0.1)
+    assert abs(scheduled_learning_rate(0, spec) - 1.0e-7) < 1.0e-15
+    assert abs(scheduled_learning_rate(99, spec) - 1.0e-5) < 1.0e-15
+    assert abs(scheduled_learning_rate(1000, spec) - 5.871607054625497e-6) < 1.0e-15
+    assert abs(scheduled_learning_rate(1999, spec) - 1.0000061514140843e-6) < 1.0e-12
+    import argparse
+
+    args = argparse.Namespace(
+        profile="base",
+        resolution=640,
+        stage="A",
+        manifest=None,
+        batch_size=1,
+        accumulation=8,
+        epochs=16,
+        max_updates=2000,
+        learning_rate=1.0e-5,
+        weight_decay=0.05,
+        warmup_steps=100,
+        min_lr_ratio=0.1,
+        seed=4101,
+        device="cuda",
+        amp="bf16",
+        workers=0,
+        output_dir="runs/airportvisionnet-v1/campaign-b1-base",
+        validate_every=500,
+        checkpoint_every=500,
+        recovery_every=250,
+        early_stop_patience=4,
+        early_stop_min_delta=0.0,
+        resume=None,
+        init_checkpoint="runs/airportvisionnet-v1/campaign-a-base/update-8000.pt",
+        background_strategy="hard_negative_per_class",
+        hard_negative_ratio=3,
+        class_balance="inverse_sqrt",
+        sampler_policy="class_balanced",
+        small_object_focus=0.0,
+        allow_resolution_change=False,
+    )
+    config = config_from_args(args)
+    assert config.min_lr_ratio == 0.1
+    assert config.recovery_every == 250
+    assert config.init_checkpoint.endswith("update-8000.pt")
+    assert config.resume_checkpoint is None
 
 
 def test_prepared_campaigns_stay_unauthorized_and_name_one_primary() -> None:

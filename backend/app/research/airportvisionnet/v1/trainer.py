@@ -660,7 +660,11 @@ def _log_update(config, controller, early, spec, window_losses, window_parts, gr
         keys = set().union(*(item.keys() for item in window_parts))
         for key in keys:
             values = [item[key] for item in window_parts if key in item]
-            if values:
+            if not values:
+                continue
+            if key in {"positives", "negatives"} or key.startswith("assignment_"):
+                parts[key] = float(sum(values))
+            else:
                 parts[key] = sum(values) / len(values)
     groups = getattr(spec, "learning_rate", None)
     learning_rate = scheduled_learning_rate(max(controller.scheduler_steps - 1, 0), spec) if applied else None
@@ -680,9 +684,14 @@ def _log_update(config, controller, early, spec, window_losses, window_parts, gr
         "applied": applied,
         "loss": mean_loss,
         "classification": parts.get("classification"),
+        "classification_positive": parts.get("classification_positive"),
+        "classification_negative": parts.get("classification_negative"),
         "localization": parts.get("localization"),
         "distribution": parts.get("distribution"),
         "reference": parts.get("reference"),
+        "auxiliary": parts.get("auxiliary", parts.get("reference")),
+        "positives": parts.get("positives"),
+        "hard_negatives": parts.get("negatives"),
         "objectness": None,
         "learning_rate": learning_rate,
         "grad_norm": grad_norm,
@@ -698,6 +707,9 @@ def _log_update(config, controller, early, spec, window_losses, window_parts, gr
         "eta_s": None if remaining is None else round(remaining, 1),
         "early_stop_waits": early.waits,
         "early_stop_best": early.best,
+        "assignment_positives_per_class": [
+            parts[f"assignment_class_{index}"] for index in range(18) if f"assignment_class_{index}" in parts
+        ],
     }
     path = Path(config.output_dir) / "metrics.jsonl"
     path.parent.mkdir(parents=True, exist_ok=True)

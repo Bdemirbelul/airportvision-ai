@@ -77,6 +77,7 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--authorize-training", action="store_true")
     parser.add_argument("--plan", action="store_true", help="Print the run plan. Does not train.")
     parser.add_argument("--execute", action="store_true", help="Enter the training loop. Requires authorization and a manifest.")
+    parser.add_argument("--score-init", action="store_true", help="Score the init checkpoint once and exit. Does not train.")
     parser.add_argument("--stage", default="A", choices=("A", "B", "C", "D", "E", "F"))
     parser.add_argument("--profile", default="base", choices=("base", "large", "xl"))
     parser.add_argument("--resolution", type=int, default=640)
@@ -162,6 +163,12 @@ def main(argv: list[str] | None = None, *, factories: TrainFactories | None = No
     if args.plan and not args.execute:
         sys.stdout.write(json.dumps(build_run_plan(args, authorized=False)) + "\n")
         return 0
+    if args.score_init:
+        if args.execute:
+            raise RuntimeError("score-init does not start training. Remove --execute.")
+        require_training_authorization(authorized=args.authorize_training)
+        _score_init(config_from_args(args))
+        return 0
     require_training_authorization(authorized=args.authorize_training)
     if not args.execute:
         plan = build_run_plan(args, authorized=True)
@@ -170,6 +177,25 @@ def main(argv: list[str] | None = None, *, factories: TrainFactories | None = No
         return 0
     execute_training(config_from_args(args), authorized=True, factories=factories if factories is not None else _real_factories())
     return 0
+
+
+def _score_init(config: TrainConfig) -> None:
+    """Official validation of a warm-start checkpoint. No optimizer is constructed."""
+    if not config.init_checkpoint:
+        raise RuntimeError("score-init needs --init-checkpoint.")
+    if config.resume_checkpoint:
+        raise RuntimeError("score-init is a warm start, not an exact resume.")
+    factories = _real_factories()
+    factories.open_dataset(config)
+    model = factories.build_model(config)
+    if config.device != "cpu":
+        model = model.to(config.device)
+    from app.research.airportvisionnet.v1.trainer import _resume
+
+    _resume(model, None, None, config)
+    if factories.validate_fn is None:
+        raise RuntimeError("The validation callback is missing.")
+    factories.validate_fn(model, {"updates": 0})
 
 
 def _real_factories() -> TrainFactories:

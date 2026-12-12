@@ -15,7 +15,15 @@ from torch.utils.data import Sampler
 from app.research.airportvisionnet.v1.augment import AugmentConfig
 
 
-def resolve_augment(policy: "AugmentPolicy", index: int, epoch: int, seed: int, boxes: torch.Tensor | None = None) -> AugmentConfig:
+def resolve_augment(
+    policy: "AugmentPolicy",
+    index: int,
+    epoch: int,
+    seed: int,
+    boxes: torch.Tensor | None = None,
+    labels: torch.Tensor | None = None,
+    protected_label: int = 0,
+) -> AugmentConfig:
     """One reproducible geometric draw. Photometric settings stay at identity.
 
     The flip draw is always the first random number. Small-object zoom is an
@@ -40,9 +48,36 @@ def resolve_augment(policy: "AugmentPolicy", index: int, epoch: int, seed: int, 
                 flipped[:, 2] = policy.canvas_size - focus_boxes[:, 0]
                 focus_boxes = flipped
             focused = focus_small_object(focus_boxes, policy.canvas_size, generator)
-            if focused is not None:
+            if focused is not None and _keeps_protected_center(focus_boxes, labels, focused[0], focused[1], policy.canvas_size, protected_label):
                 scale, translation = focused
     return AugmentConfig(horizontal_flip=flip, scale=scale, translation_xy=translation)
+
+
+def _keeps_protected_center(
+    boxes: torch.Tensor,
+    labels: torch.Tensor | None,
+    scale: float,
+    translation: tuple[float, float],
+    canvas: int,
+    protected_label: int,
+) -> bool:
+    """Reject a zoom that moves every protected center off the canvas.
+
+    Aircraft is the protected class. A crop that deletes every aircraft and
+    then treats the remainder as verified background is not used.
+    """
+    if labels is None or boxes.numel() == 0 or labels.numel() != boxes.shape[0]:
+        return True
+    selected = labels.long() == int(protected_label)
+    if not bool(selected.any()):
+        return True
+    center = (canvas - 1) * 0.5
+    cx = (boxes[selected, 0] + boxes[selected, 2]) * 0.5
+    cy = (boxes[selected, 1] + boxes[selected, 3]) * 0.5
+    moved_x = center + (cx - center) * scale + translation[0]
+    moved_y = center + (cy - center) * scale + translation[1]
+    inside = (moved_x >= 0) & (moved_y >= 0) & (moved_x < canvas) & (moved_y < canvas)
+    return bool(inside.any())
 
 
 class AugmentPolicy:

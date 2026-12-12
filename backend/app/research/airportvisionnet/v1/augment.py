@@ -72,11 +72,14 @@ def apply_synchronized(
     if config.noise_std > 0:
         noise = torch.randn(working.shape, generator=generator, dtype=working.dtype)
         working = working + noise * config.noise_std
-    boxes, box_keep = _valid_boxes(boxes, int(working.shape[-2]), int(working.shape[-1]))
+    height, width = int(working.shape[-2]), int(working.shape[-1])
+    cropped = config.scale != 1.0 or config.translation_xy != (0.0, 0.0)
+    boxes, box_keep, truncated = _box_fate(boxes, height, width, truncate=cropped)
     return {
         "image": working,
         "boxes": boxes,
         "box_keep": box_keep,
+        "truncated_boxes": truncated,
         "mask": mask,
         "flow": flow,
         "ignore_mask": ignore_mask,
@@ -185,19 +188,66 @@ def _sample(field: torch.Tensor, grid: torch.Tensor, mode: str) -> torch.Tensor:
     return sampled
 
 
-def _valid_boxes(boxes: torch.Tensor, height: int, width: int) -> tuple[torch.Tensor, torch.Tensor]:
-    """Clamp boxes to the canvas and drop those whose area is one pixel or less.
+def synthesized_ignore(width: int, height: int, scale: float, translation: tuple[float, float]) -> torch.Tensor:
+    """Rectangles filled by sampling outside the source canvas.
 
-    The boolean mask has one entry per input box so class labels can follow the
-    boxes that remain.
+    A zoom that translates a window off the image writes zeros there. Those
+    pixels are not background.
+    """
+    if scale == 1.0 and translation == (0.0, 0.0):
+        return torch.zeros((0, 4), dtype=torch.float32)
+    center_x = (width - 1) * 0.5
+    center_y = (height - 1) * 0.5
+    x_lo = translation[0] + center_x * (1.0 - scale)
+    x_hi = x_lo + (width - 1) * scale
+    y_lo = translation[1] + center_y * (1.0 - scale)
+    y_hi = y_lo + (height - 1) * scale
+    regions: list[list[float]] = []
+    if x_lo > 0.5:
+        regions.append([0.0, 0.0, float(x_lo), float(height)])
+    if x_hi < width - 1.5:
+        regions.append([float(x_hi), 0.0, float(width), float(height)])
+    if y_lo > 0.5:
+        regions.append([0.0, 0.0, float(width), float(y_lo)])
+    if y_hi < height - 1.5:
+        regions.append([0.0, float(y_hi), float(width), float(height)])
+    if not regions:
+        return torch.zeros((0, 4), dtype=torch.float32)
+    return torch.tensor(regions, dtype=torch.float32)
+
+
+def _valid_boxes(boxes: torch.Tensor, height: int, width: int) -> tuple[torch.Tensor, torch.Tensor]:
+    """Clamp boxes to the canvas and drop those whose area is one pixel or less."""
+    kept, keep, _truncated = _box_fate(boxes, height, width, truncate=False)
+    return kept, keep
+
+
+def _box_fate(
+    boxes: torch.Tensor,
+    height: int,
+    width: int,
+    *,
+    truncate: bool,
+) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+    """Split transformed boxes into kept targets and visible remnants.
+
+    A crop keeps a box when more than one pixel and at least half of its
+    transformed area remain on the canvas. A visible remnant below that line
+    becomes an ignore region, so the cropped object is neither a positive nor
+    verified background. Flip-only augmentation does not use the half-area rule.
     """
     if boxes.numel() == 0:
-        return boxes, torch.zeros((0,), dtype=torch.bool)
+        empty = boxes.reshape(0, 4)
+        return empty, torch.zeros((0,), dtype=torch.bool), empty
+    full = (boxes[:, 2] - boxes[:, 0]).clamp(min=0) * (boxes[:, 3] - boxes[:, 1]).clamp(min=0)
     x1 = boxes[:, 0].clamp(0, width)
     y1 = boxes[:, 1].clamp(0, height)
     x2 = boxes[:, 2].clamp(0, width)
     y2 = boxes[:, 3].clamp(0, height)
-    kept = torch.stack((torch.minimum(x1, x2), torch.minimum(y1, y2), torch.maximum(x1, x2), torch.maximum(y1, y2)), dim=1)
-    area = (kept[:, 2] - kept[:, 0]) * (kept[:, 3] - kept[:, 1])
-    keep = area > 1.0
-    return kept[keep], keep
+    clamped = torch.stack((torch.minimum(x1, x2), torch.minimum(y1, y2), torch.maximum(x1, x2), torch.maximum(y1, y2)), dim=1)
+    visible = (clamped[:, 2] - clamped[:, 0]) * (clamped[:, 3] - clamped[:, 1])
+    keep = visible > 1.0
+    if truncate:
+        keep = keep & (visible >= 0.5 * full.clamp(min=1.0e-6))
+    remnant = (visible > 0) & ~keep
+    return clamped[keep], keep, clamped[remnant]

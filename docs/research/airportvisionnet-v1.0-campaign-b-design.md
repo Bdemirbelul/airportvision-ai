@@ -81,11 +81,9 @@ The forensics argue against running it before B1. Aircraft is the class that alr
 
 File: `backend/app/research/airportvisionnet/v1/campaigns/b3-small-object.json`.
 
-B3 keeps the B1 supervision changes and adds two representation changes: canvas 960, and small-object zoom with probability 0.5. Zoom selects one box smaller than 32 squared pixels and scales it until its long side approaches 48 pixels, capped at 3, then places that box's center on the canvas center. The flip draw stays the first random number, so the geometric sequence stays reproducible.
+B3 keeps the B1 supervision changes and adds two representation changes: canvas 960, and small-object zoom with probability 0.5. Zoom selects one box smaller than 32 squared pixels and scales it until its long side approaches 48 pixels, capped at 3, then places that box's center on the canvas center. The flip draw stays the first random number. A zoom that would move every aircraft center off the canvas is skipped. A box that keeps less than half its area is an ignore region, and pixels sampled from outside the source canvas are ignore as well.
 
-Warm start from update 8000 is allowed to change resolution only because the network is convolutional and the optimizer is reinitialized. Memory at 960 was not measured. Official validation would have to be repeated at 960; the stored 640 predictions cannot be reused as a 960 score.
-
-Run B3 only if B1 leaves small-object AP50 near 0.010. Cone's cells already exist at 640, so a resolution change is not the first experiment.
+The prepared initializer is now Campaign B1 `update-2000.pt`, not Campaign A update 8000. Official validation is every 1,000 updates. Memory at 960 and the cone audit are in `airportvisionnet-v1.0-campaign-b3-preflight.md`. Training stays unauthorized.
 
 ## What an authorization would run
 

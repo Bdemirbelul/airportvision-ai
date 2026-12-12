@@ -20,9 +20,9 @@
   "optimizer": "adamw",
   "optimizer_state": "reinitialize",
   "continuation": "warm_start",
-  "initializes_from": "runs/airportvisionnet-v1/campaign-a-base/update-8000.pt",
+  "initializes_from": "runs/airportvisionnet-v1/campaign-b1-base/update-2000.pt",
   "allow_resolution_change": true,
-  "resolution_note": "Warm start may load the 640 checkpoint into the fully convolutional Base network at 960. Exact resume remains rejected when the resolution differs. Memory at 960 was not measured.",
+  "resolution_note": "Warm start loads the Campaign B1 640 checkpoint into the fully convolutional Base network at 960. Exact resume remains rejected when the resolution differs.",
   "learning_rate": 1e-5,
   "weight_decay": 0.05,
   "warmup_steps": 100,
@@ -30,7 +30,8 @@
   "min_lr_ratio": 0.1,
   "max_updates": 2000,
   "checkpoint_every": 500,
-  "validate_every": 500,
+  "recovery_every": 250,
+  "validate_every": 1000,
   "seed": 4101,
   "background_strategy": "hard_negative_per_class",
   "hard_negative_ratio": 3,
@@ -39,5 +40,7 @@
   "small_object_focus": 0.5,
   "small_object_target_side": 48,
   "small_object_scale_limit": 3.0,
-  "reason": "Raises the canvas from 640 to 960 and zooms toward boxes smaller than 32 squared pixels. Cone, worker, and safety-vest already have stride-4 interior cells at 640, so this is the follow-up if Campaign B1 does not move small-object AP50. It is not the primary run."
+  "epochs": 16,
+  "early_stop_patience": 5,
+  "reason": "Warm-starts the finished B1 Base detector at 960 and zooms toward boxes smaller than 32 squared pixels. Training stays unauthorized until the project owner accepts the preflight."
 }

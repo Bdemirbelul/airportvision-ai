@@ -89,6 +89,66 @@ def test_small_object_zoom_keeps_the_flip_draw_and_centers_the_box() -> None:
     assert unchanged.horizontal_flip == plain.horizontal_flip
 
 
+def test_zoom_turns_a_heavy_crop_into_ignore_and_refuses_to_erase_every_aircraft() -> None:
+    from app.research.airportvisionnet.v1.augment import apply_synchronized, synthesized_ignore
+
+    canvas = 64
+    protected = torch.tensor([[0.0, 0.0, 4.0, 4.0], [50.0, 50.0, 63.0, 63.0]])
+    protected_labels = torch.tensor([8, 0])
+    focused = resolve_augment(
+        AugmentPolicy(small_object_probability=1.0, canvas_size=canvas),
+        3,
+        1,
+        4101,
+        protected,
+        protected_labels,
+    )
+    assert focused.scale == 1.0
+    partial = torch.tensor([[0.0, 0.0, 4.0, 4.0], [8.0, 8.0, 20.0, 20.0]])
+    unguarded = resolve_augment(AugmentPolicy(small_object_probability=1.0, canvas_size=canvas), 3, 1, 4101, partial)
+    assert unguarded.scale > 1.0
+    image = torch.zeros(3, canvas, canvas)
+    transformed = apply_synchronized(image, partial, unguarded)
+    assert transformed["boxes"].shape[0] == 1
+    remnant = transformed["truncated_boxes"]
+    assert isinstance(remnant, torch.Tensor) and remnant.shape[0] == 1
+    assert float((remnant[0, 2] - remnant[0, 0]) * (remnant[0, 3] - remnant[0, 1])) > 0
+    border = synthesized_ignore(canvas, canvas, unguarded.scale, unguarded.translation_xy)
+    assert int(border.shape[0]) >= 1
+
+
+def test_feature_maps_follow_the_canvas_at_640_and_960() -> None:
+    from app.research.airportvisionnet.v1.geometry import level_centers
+
+    for canvas, expected in ((640, (160, 80, 40, 20)), (960, (240, 120, 60, 30))):
+        for stride, cells in zip((4, 8, 16, 32), expected, strict=True):
+            _ys, xs = level_centers(stride, canvas, canvas, torch.device("cpu"), torch.float32)
+            assert int(xs.shape[-1]) == cells
+    model = AirportVisionNetV1(base_config())
+    output = model(torch.zeros(1, 3, 64, 64))
+    assert [int(level.shape[-1]) for level in output["cls_logits"]] == [16, 8, 4, 2]
+
+
+def test_warm_start_may_change_resolution_and_exact_resume_may_not() -> None:
+    import pytest
+
+    from app.research.airportvisionnet.v1.trainer import _check_resume_config
+
+    model = AirportVisionNetV1(base_config())
+    payload = {"profile": "base", "stage": "A", "config": {"resolution": 640}, "scheduler_state": {"min_lr_ratio": 0.1}}
+    _check_resume_config(
+        model,
+        payload,
+        TrainConfig(resolution=960, allow_resolution_change=True, init_checkpoint="update-2000.pt", min_lr_ratio=0.1, stage="A"),
+    )
+    with pytest.raises(ValueError):
+        _check_resume_config(
+            model,
+            payload,
+            TrainConfig(resolution=960, resume_checkpoint="update-2000.pt", allow_resolution_change=True, min_lr_ratio=0.1, stage="A"),
+        )
+
+
 def test_class_balanced_epoch_repeats_the_marked_image() -> None:
     class _Rows:
         def __init__(self) -> None:
@@ -178,6 +238,15 @@ def test_b1_minimum_learning_rate_ratio_is_explicit_and_historical_default_stays
     assert config.recovery_every == 250
     assert config.init_checkpoint.endswith("update-8000.pt")
     assert config.resume_checkpoint is None
+
+
+def test_score_init_refuses_to_enter_the_training_loop() -> None:
+    import pytest
+
+    from app.research.airportvisionnet.v1.train import main
+
+    with pytest.raises(RuntimeError, match="score-init"):
+        main(["--score-init", "--execute", "--authorize-training", "--init-checkpoint", "unused.pt"])
 
 
 def test_prepared_campaigns_stay_unauthorized_and_name_one_primary() -> None:

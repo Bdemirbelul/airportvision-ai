@@ -278,7 +278,7 @@ class AirportVisionDataset(Dataset):
         if self.augment_policy is not None and self.purpose == "train":
             from app.research.airportvisionnet.v1.sampling import resolve_augment
 
-            config = resolve_augment(self.augment_policy, index, self.epoch, self.seed, boxes)
+            config = resolve_augment(self.augment_policy, index, self.epoch, self.seed, boxes, labels)
         if config is not None:
             padding = None if sample.padding_mask is None else sample.padding_mask.float()
             transformed = apply_synchronized(sample.image, sample.boxes, config, mask=sample.mask, valid_mask=padding)
@@ -288,7 +288,14 @@ class AirportVisionDataset(Dataset):
             if isinstance(keep, torch.Tensor):
                 sample.labels = sample.labels[keep.to(device=sample.labels.device)]
             sample.mask = transformed["mask"]
+            from app.research.airportvisionnet.v1.augment import synthesized_ignore
+
             sample.ignore_boxes = transform_boxes(ignore, config, self.resolution, self.resolution)
+            extra = [sample.ignore_boxes, synthesized_ignore(self.resolution, self.resolution, config.scale, config.translation_xy)]
+            truncated = transformed.get("truncated_boxes")
+            if isinstance(truncated, torch.Tensor) and truncated.numel():
+                extra.append(truncated)
+            sample.ignore_boxes = torch.cat(extra, dim=0)
             if transformed["valid_mask"] is not None:
                 sample.padding_mask = transformed["valid_mask"] > 0.5
             if config.horizontal_flip or config.scale != 1.0 or config.translation_xy != (0.0, 0.0):

@@ -198,6 +198,7 @@ def assign_image(
     labels = labels.to(device=device)
     supervised = supervised.to(device=device, dtype=torch.bool)
     report = AssignmentReport(objects=int(boxes.shape[0]) if boxes.ndim == 2 else 0)
+    report.positives_per_class = [0 for _ in range(config.num_classes)]
     ignore_regions = compose_ignore(ignore_boxes.to(device=device, dtype=torch.float32), boxes, labels, supervised)
     levels: list[LevelTarget] = []
     shapes: list[tuple[int, int]] = []
@@ -440,6 +441,9 @@ def assign_image(
         if record.fallback:
             report.fallback_cells += 1
         report.positives_per_level[record.level] += 1
+        class_index = int(active_labels[record.gt])
+        if 0 <= class_index < len(report.positives_per_class):
+            report.positives_per_class[class_index] += 1
     report.placed = sum(1 for count in counts if count > 0)
     report.unmatched = len(active) - report.placed
     if report.unmatched and not report.reasons:

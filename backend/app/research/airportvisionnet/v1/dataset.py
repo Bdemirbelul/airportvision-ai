@@ -278,7 +278,7 @@ class AirportVisionDataset(Dataset):
         if self.augment_policy is not None and self.purpose == "train":
             from app.research.airportvisionnet.v1.sampling import resolve_augment
 
-            config = resolve_augment(self.augment_policy, index, self.epoch, self.seed)
+            config = resolve_augment(self.augment_policy, index, self.epoch, self.seed, boxes)
         if config is not None:
             padding = None if sample.padding_mask is None else sample.padding_mask.float()
             transformed = apply_synchronized(sample.image, sample.boxes, config, mask=sample.mask, valid_mask=padding)
@@ -370,8 +370,12 @@ def build_loader(
         from app.research.airportvisionnet.v1.sampling import EpochShuffleSampler
 
         batch_sampler = EpochShuffleSampler(dataset, seed, preserve_sequences=True)
+    elif sampler == "class_balanced":
+        from app.research.airportvisionnet.v1.sampling import ClassBalancedSampler
+
+        batch_sampler = ClassBalancedSampler(dataset, seed)
     elif sampler != "none":
-        raise ValueError("Sampler must be none, epoch, or sequence.")
+        raise ValueError("Sampler must be none, epoch, sequence, or class_balanced.")
     return DataLoader(
         dataset,
         batch_size=batch_size,

@@ -92,6 +92,12 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--early-stop-min-delta", type=float, default=0.0)
     parser.add_argument("--resume", default=None)
     parser.add_argument("--init-checkpoint", default=None)
+    parser.add_argument("--background-strategy", default="quality_focal")
+    parser.add_argument("--hard-negative-ratio", type=int, default=3)
+    parser.add_argument("--class-balance", default="none", choices=("none", "inverse_sqrt"))
+    parser.add_argument("--sampler-policy", default="uniform", choices=("uniform", "class_balanced"))
+    parser.add_argument("--small-object-focus", type=float, default=0.0)
+    parser.add_argument("--allow-resolution-change", action="store_true")
     parser.add_argument("--preflight", action="store_true", help="Check a manifest and the device plan. Does not train.")
     return parser
 
@@ -121,6 +127,12 @@ def config_from_args(args: argparse.Namespace) -> TrainConfig:
         log_metrics=True,
         resume_checkpoint=args.resume,
         init_checkpoint=args.init_checkpoint,
+        background_strategy=str(args.background_strategy),
+        hard_negative_ratio=int(args.hard_negative_ratio),
+        class_balance=str(args.class_balance),
+        sampler_policy=str(args.sampler_policy),
+        small_object_focus=float(args.small_object_focus),
+        allow_resolution_change=bool(args.allow_resolution_change),
     )
 
 
@@ -160,17 +172,27 @@ def _real_factories() -> TrainFactories:
         state["config"] = config
         if not config.manifest:
             raise RuntimeError("No manifest path.")
+        from app.research.airportvisionnet.v1.learning import balance_from_rows
         from app.research.airportvisionnet.v1.sampling import AugmentPolicy
 
-        return AirportVisionDataset(
+        dataset = AirportVisionDataset(
             config.manifest,
             "train",
             resolution=config.resolution,
             purpose="train",
-            augment_policy=AugmentPolicy(),
+            augment_policy=AugmentPolicy(
+                small_object_probability=config.small_object_focus,
+                canvas_size=config.resolution,
+            ),
             seed=config.seed,
             preserve_sequences=config.stage == "E",
         )
+        if config.class_balance != "none" or config.sampler_policy == "class_balanced":
+            balance = balance_from_rows(dataset.rows)
+            state["class_counts"] = balance["counts"]
+            if config.sampler_policy == "class_balanced":
+                dataset.sample_repeats = balance["repeats"]
+        return dataset
 
     def build_model(config: TrainConfig):
         from app.research.airportvisionnet.v1.execution import build_stage_model
@@ -178,7 +200,27 @@ def _real_factories() -> TrainFactories:
 
         state["stage"] = config.stage
         state["config"] = config
-        return build_stage_model(config.stage, build(config.profile))
+        overrides: dict[str, object] = {
+            "background_strategy": config.background_strategy,
+            "hard_negative_ratio": config.hard_negative_ratio,
+        }
+        if config.class_balance == "inverse_sqrt":
+            from app.research.airportvisionnet.v1.learning import balance_from_rows, positive_class_weights
+
+            counts = state.get("class_counts")
+            if not isinstance(counts, list):
+                if not config.manifest:
+                    raise RuntimeError("Inverse-square-root class balance needs the training manifest.")
+                import json as json_module
+                from pathlib import Path
+
+                from app.research.airportvisionnet.v1.data_contract import from_unified_record
+
+                payload = json_module.loads(Path(config.manifest).read_text(encoding="utf-8"))
+                rows = [(row, from_unified_record(row)) for row in payload["samples"] if from_unified_record(row).split == "train"]
+                counts = balance_from_rows(rows)["counts"]
+            overrides["positive_class_weights"] = positive_class_weights(counts)
+        return build_stage_model(config.stage, build(config.profile, **overrides))
 
     def build_optimizer(model, config: TrainConfig):
         from app.research.airportvisionnet.v1.trainer import default_optimizer
@@ -188,7 +230,12 @@ def _real_factories() -> TrainFactories:
     def build_loader(dataset, config: TrainConfig):
         from app.research.airportvisionnet.v1.dataset import build_loader as make_loader
 
-        mode = "sequence" if config.stage == "E" else "epoch"
+        if config.stage == "E":
+            mode = "sequence"
+        elif config.sampler_policy == "class_balanced":
+            mode = "class_balanced"
+        else:
+            mode = "epoch"
         return make_loader(dataset, batch_size=config.batch_size, workers=config.workers, sampler=mode, seed=config.seed)
 
     def loss_fn(model, batch):
@@ -231,7 +278,7 @@ def _real_factories() -> TrainFactories:
             boundary=str(payload.get("boundary") or "update"),
             epochs_completed=int(payload.get("epochs_completed") or 0),
             sampler_state={
-                "policy": "epoch-seeded-shuffle",
+                "policy": "class-balanced-repeats" if config.sampler_policy == "class_balanced" else "epoch-seeded-shuffle",
                 "seed": config.seed,
                 "epoch": int(payload.get("epochs_completed") or 0),
                 "cursor": int(payload.get("cursor") or 0),
@@ -252,9 +299,35 @@ def _real_factories() -> TrainFactories:
         if not isinstance(config, TrainConfig) or config.validate_every <= 0:
             return
         dataset = AirportVisionDataset(str(config.manifest), "val", resolution=config.resolution, purpose="evaluate")
-        loader = build_loader(dataset, batch_size=config.batch_size, workers=0, sampler="none")
         destination = Path(config.output_dir) / f"val-{int(payload['updates'])}.json"
-        report = run_loader_validation(model, loader, stage=config.stage, predict=decode_batch, report_path=destination)
+        cache_path = Path(config.output_dir) / f"predictions-{int(payload['updates'])}.pt"
+        fingerprint = _prediction_fingerprint(config, dataset, int(payload["updates"]))
+        print(f"val checkpoint sha256 {fingerprint['checkpoint_sha256']}", flush=True)
+        cached = _load_prediction_cache(cache_path, fingerprint)
+        timings: dict[str, float] = {"forward_s": 0.0, "decode_s": 0.0, "images": 0}
+        if cached is None:
+            loader = build_loader(dataset, batch_size=config.batch_size, workers=0, sampler="none")
+            report = run_loader_validation(
+                model,
+                loader,
+                stage=config.stage,
+                predict=decode_batch,
+                report_path=destination,
+                timings=timings,
+                cache_path=cache_path,
+                cache_fingerprint=fingerprint,
+            )
+        else:
+            print(f"val predictions loaded {cache_path}", flush=True)
+            from app.research.airportvisionnet.v1.validation import run_validation
+
+            report = run_validation(
+                model,
+                [{"predictions": cached["predictions"], "truths": cached["truths"]}],
+                stage=config.stage,
+            )
+            report["predictions"] = cached["predictions"]
+            report["truths"] = cached["truths"]
         report["updates"] = int(payload["updates"])
         report["samples"] = len(dataset)
         sensitivity = _sensitivity(report.get("predictions"), report.get("truths"))
@@ -275,10 +348,20 @@ def _real_factories() -> TrainFactories:
                     "sensitivity_excluded": report["sensitivity_excluded"],
                     "scores": _score_blob(report),
                     "updates": int(payload["updates"]),
+                    "inference_s": report.get("inference_s"),
+                    "score_s": report.get("score_s"),
+                    "forward_s": timings.get("forward_s"),
+                    "decode_s": timings.get("decode_s"),
                 }
             ),
             encoding="utf-8",
         )
+        best_path = Path(config.output_dir) / "best.json"
+        if state.get("best_metric") is None and best_path.is_file():
+            stored = json.loads(best_path.read_text(encoding="utf-8"))
+            if isinstance(stored.get("value"), float):
+                state["best_metric"] = stored["value"]
+                state["best_update"] = stored.get("update")
         best = state.get("best_metric")
         candidate = report["value"] if isinstance(report["value"], float) else None
         if select_best(best if isinstance(best, float) else None, candidate):
@@ -291,6 +374,37 @@ def _real_factories() -> TrainFactories:
         return candidate
 
     return TrainFactories(open_dataset, build_model, build_optimizer, build_loader, loss_fn, checkpoint_fn, validate_fn)
+
+
+def _prediction_fingerprint(config: TrainConfig, dataset, updates: int) -> dict[str, object]:
+    import hashlib
+    from pathlib import Path
+
+    checkpoint = Path(config.output_dir) / f"update-{updates}.pt"
+    digest = None
+    if checkpoint.is_file():
+        digest = hashlib.sha256(checkpoint.read_bytes()).hexdigest()
+    return {
+        "checkpoint_sha256": digest,
+        "manifest_fingerprint": getattr(dataset, "fingerprint", None),
+        "resolution": config.resolution,
+        "decode": "evaluation",
+        "updates": updates,
+    }
+
+
+def _load_prediction_cache(path, fingerprint: dict[str, object]):
+    from pathlib import Path
+
+    import torch
+
+    cache = Path(path)
+    if not cache.is_file():
+        return None
+    payload = torch.load(cache, map_location="cpu", weights_only=False)
+    if payload.get("fingerprint") != fingerprint:
+        return None
+    return payload
 
 
 def _nested(report: dict, key: str):

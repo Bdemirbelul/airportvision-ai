@@ -12,7 +12,7 @@ from torch.utils.data import DataLoader, Dataset
 from app.research.airportvisionnet.v1.campaign import campaign_bounds
 from app.research.airportvisionnet.v1.checkpoints import save_research_checkpoint
 from app.research.airportvisionnet.v1.dataset import AirportVisionDataset, write_ppm
-from app.research.airportvisionnet.v1.evaluation import detection_scores
+from app.research.airportvisionnet.v1.evaluation import detection_scores, detection_scores_reference
 from app.research.airportvisionnet.v1.optimization import EarlyStop, grad_multiplier
 from app.research.airportvisionnet.v1.sampling import AugmentPolicy, EpochShuffleSampler, resolve_augment
 from app.research.airportvisionnet.v1.trainer import TrainConfig, TrainFactories, execute_training
@@ -320,3 +320,92 @@ def test_synthetic_metrics_and_deterministic_validation(tmp_path: Path) -> None:
     assert bounds["completed_epochs_before_stop"] == 11
     assert bounds["updates_into_the_last_epoch"] == 606
     assert bounds["validation_checks_at_the_update_cap"] == 10
+
+
+def _close(left: dict, right: dict) -> None:
+    for key in ("ap50", "ap50_95", "false_positives_per_image", "precision_at_recall_50"):
+        if left[key] is None or right[key] is None:
+            assert left[key] is None and right[key] is None
+        else:
+            assert abs(float(left[key]) - float(right[key])) < 1e-9
+    assert left["per_class"] == right["per_class"]
+    assert left["per_source"] == right["per_source"]
+    assert left["sizes"] == right["sizes"]
+    assert left["precision_recall"] == right["precision_recall"]
+    assert left["candidates_retained"] == right["candidates_retained"]
+
+
+def test_vectorized_detection_scores_match_the_reference() -> None:
+    """The fast scorer keeps greedy matching, ignore handling, ties, and empty images."""
+    torch.manual_seed(4101)
+    predictions = []
+    truths = []
+    predictions.append(
+        {
+            "labels": ["aircraft", "aircraft"],
+            "scores": [0.4, 0.4],
+            "boxes": torch.tensor([[0.0, 0.0, 10.0, 10.0], [1.0, 1.0, 9.0, 9.0]]),
+        }
+    )
+    truths.append(
+        {
+            "labels": ["aircraft"],
+            "boxes": [torch.tensor([0.0, 0.0, 10.0, 10.0])],
+            "source": "diploma-2",
+            "supervision": "available",
+        }
+    )
+    ignore = torch.tensor([50.0, 50.0, 80.0, 80.0])
+    predictions.append(
+        {
+            "labels": ["tug", "tug"],
+            "scores": [0.9, 0.2],
+            "boxes": [torch.tensor([50.0, 50.0, 70.0, 70.0]), torch.tensor([0.0, 0.0, 8.0, 8.0])],
+        }
+    )
+    truths.append(
+        {
+            "labels": ["tug"],
+            "boxes": [torch.tensor([0.0, 0.0, 8.0, 8.0])],
+            "ignore": [ignore],
+            "source": "airport-ground-operations",
+            "supervision": "available",
+        }
+    )
+    predictions.append({"labels": [], "scores": [], "boxes": torch.zeros((0, 4))})
+    truths.append({"labels": [], "boxes": [], "source": "aircraft-turnaround", "supervision": "available"})
+    predictions.append({"labels": ["aircraft"], "scores": [0.99], "boxes": torch.tensor([[0.0, 0.0, 4.0, 4.0]])})
+    truths.append({"labels": [], "boxes": [], "source": "diploma-2", "supervision": "missing"})
+    predictions.append({"labels": [], "scores": [], "boxes": torch.zeros((0, 4))})
+    truths.append(
+        {
+            "labels": ["aircraft"],
+            "boxes": [torch.tensor([0.0, 0.0, 40.0, 40.0])],
+            "source": "diploma-2",
+            "supervision": "available",
+        }
+    )
+    for _image in range(6):
+        pred_boxes = torch.rand(24, 4) * 80
+        pred_boxes[:, 2:] = pred_boxes[:, :2] + torch.rand(24, 2) * 20 + 1
+        gt_boxes = torch.rand(3, 4) * 60
+        gt_boxes[:, 2:] = gt_boxes[:, :2] + 12
+        predictions.append(
+            {
+                "labels": [str(int(item)) for item in torch.randint(0, 3, (24,))],
+                "scores": torch.rand(24).tolist(),
+                "boxes": pred_boxes,
+            }
+        )
+        truths.append(
+            {
+                "labels": [str(int(item)) for item in torch.randint(0, 3, (3,))],
+                "boxes": gt_boxes,
+                "ignore": [torch.tensor([70.0, 70.0, 90.0, 90.0])],
+                "source": "diploma-2",
+                "supervision": "available",
+            }
+        )
+    reference = detection_scores_reference(predictions, truths)
+    fast = detection_scores(predictions, truths)
+    _close(fast, reference)

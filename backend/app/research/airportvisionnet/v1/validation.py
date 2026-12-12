@@ -40,12 +40,17 @@ def decode_batch(model, batch: dict) -> dict[str, object]:
 
     from app.research.airportvisionnet.v1.decode import decode_detections, evaluation_decode_config
 
+    import time
+
     images = batch["images"]
     if not isinstance(images, torch.Tensor):
         raise TypeError("A validation batch needs an image tensor.")
     parameter = next(model.parameters(), None)
     if parameter is not None and images.device != parameter.device:
         images = images.to(parameter.device)
+    started = time.perf_counter()
+    if images.is_cuda:
+        torch.cuda.synchronize()
     segmentation_logits = None
     if hasattr(model, "forward_tasks"):
         task_outputs = model.forward_tasks(images)
@@ -55,6 +60,10 @@ def decode_batch(model, batch: dict) -> dict[str, object]:
             segmentation_logits = segmentation.get("logits")
     else:
         outputs = model(images)
+    if images.is_cuda:
+        torch.cuda.synchronize()
+    forward_s = time.perf_counter() - started
+    started = time.perf_counter()
     reg_max = int(getattr(getattr(model, "config", None), "reg_max", 32))
     decoded = decode_detections(
         outputs,
@@ -63,6 +72,14 @@ def decode_batch(model, batch: dict) -> dict[str, object]:
         letterbox=None,
         config=evaluation_decode_config(),
     )
+    if images.is_cuda:
+        torch.cuda.synchronize()
+    decode_s = time.perf_counter() - started
+    timings = batch.get("_timings") if isinstance(batch, dict) else None
+    if isinstance(timings, dict):
+        timings["forward_s"] = float(timings.get("forward_s") or 0.0) + forward_s
+        timings["decode_s"] = float(timings.get("decode_s") or 0.0) + decode_s
+        timings["images"] = int(timings.get("images") or 0) + int(images.shape[0])
     predictions = []
     truths = []
     labels = list(batch.get("labels") or [])
@@ -118,7 +135,7 @@ def _ignore_regions(value: object) -> list:
     return []
 
 
-def run_loader_validation(model, batches, *, stage: str, predict, report_path=None) -> dict[str, object]:
+def run_loader_validation(model, batches, *, stage: str, predict, report_path=None, timings=None, cache_path=None, cache_fingerprint=None) -> dict[str, object]:
     """Evaluate a loader under eval and inference mode, then restore training mode.
 
     ``predict`` receives the model and one batch. Tests pass a stub. The
@@ -134,9 +151,25 @@ def run_loader_validation(model, batches, *, stage: str, predict, report_path=No
     try:
         import torch
 
+        import time
+
+        total = len(batches) if hasattr(batches, "__len__") else None
+        inference_started = time.perf_counter()
         with torch.inference_mode():
-            for batch in batches:
+            for index, batch in enumerate(batches):
+                if isinstance(timings, dict) and isinstance(batch, dict):
+                    batch["_timings"] = timings
+                step_started = time.perf_counter()
                 collected.append(predict(model, batch))
+                if total is not None and (index == 0 or (index + 1) % 50 == 0 or index + 1 == total):
+                    elapsed = time.perf_counter() - inference_started
+                    rate = (index + 1) / elapsed if elapsed else 0.0
+                    print(
+                        f"val inference {index + 1}/{total} step {time.perf_counter() - step_started:.3f}s "
+                        f"rate {rate:.2f} img/s forward {None if not isinstance(timings, dict) else round(float(timings.get('forward_s') or 0.0), 2)} "
+                        f"decode {None if not isinstance(timings, dict) else round(float(timings.get('decode_s') or 0.0), 2)}",
+                        flush=True,
+                    )
         pooled: dict[str, object] = {"predictions": [], "truths": []}
         for item in collected:
             pooled["predictions"].extend(item.get("predictions") or [])
@@ -145,7 +178,16 @@ def run_loader_validation(model, batches, *, stage: str, predict, report_path=No
                 pooled["segmentation_prediction"] = item["segmentation_prediction"]
                 pooled["segmentation_target"] = item["segmentation_target"]
                 pooled["num_classes"] = item["num_classes"]
+        if cache_path is not None and cache_fingerprint is not None:
+            torch.save(
+                {"fingerprint": cache_fingerprint, "predictions": pooled["predictions"], "truths": pooled["truths"]},
+                cache_path,
+            )
+            print(f"val predictions cached {cache_path}", flush=True)
+        score_started = time.perf_counter()
         report = run_validation(model, [pooled], stage=stage)
+        report["score_s"] = time.perf_counter() - score_started
+        report["inference_s"] = score_started - inference_started
         report["predictions"] = pooled["predictions"]
         report["truths"] = pooled["truths"]
     finally:

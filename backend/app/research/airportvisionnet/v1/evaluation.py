@@ -7,6 +7,9 @@ An operational threshold is not applied. A metric without ground truth is
 
 from __future__ import annotations
 
+from collections.abc import Callable
+
+import numpy as np
 import torch
 
 from app.research.airportvisionnet.metrics import average_precision, match_class
@@ -105,7 +108,279 @@ def _class_match(prediction: dict[str, object], truth: dict[str, object], class_
     return kept_matched, kept_scores, kept_truth_index, truth_list, kept_pairs
 
 
+def _labels_of(value: object) -> list[str]:
+    if value is None:
+        return []
+    if isinstance(value, torch.Tensor):
+        return [str(int(item)) for item in value.detach().cpu().reshape(-1).tolist()]
+    return [str(item) for item in list(value)]
+
+
+def _scores_of(value: object) -> np.ndarray:
+    if value is None:
+        return np.zeros((0,), dtype=np.float64)
+    if isinstance(value, torch.Tensor):
+        return value.detach().cpu().reshape(-1).numpy().astype(np.float64, copy=False)
+    return np.asarray(list(value), dtype=np.float64)
+
+
+def _boxes_of(value: object) -> torch.Tensor:
+    if value is None:
+        return torch.zeros((0, 4), dtype=torch.float32)
+    if isinstance(value, torch.Tensor):
+        if value.numel() == 0:
+            return torch.zeros((0, 4), dtype=torch.float32)
+        if value.ndim == 1 and int(value.numel()) == 4:
+            return value.detach().cpu().float().reshape(1, 4)
+        if value.ndim == 2:
+            return value.detach().cpu().float()
+        return torch.zeros((0, 4), dtype=torch.float32)
+    rows = list(value)
+    if not rows:
+        return torch.zeros((0, 4), dtype=torch.float32)
+    if isinstance(rows[0], torch.Tensor):
+        return torch.stack([row.detach().cpu().float().reshape(4) for row in rows], dim=0)
+    return torch.tensor(rows, dtype=torch.float32)
+
+
+def _ignore_of(value: object) -> torch.Tensor:
+    if not value:
+        return torch.zeros((0, 4), dtype=torch.float32)
+    return _boxes_of(value)
+
+
+def _centers_inside(boxes: torch.Tensor, regions: torch.Tensor) -> np.ndarray:
+    """Same strict center test as ``_center_in_ignore``, for every box at once."""
+    if boxes.numel() == 0 or regions.numel() == 0:
+        return np.zeros((int(boxes.shape[0]),), dtype=bool)
+    center_x = (boxes[:, 0] + boxes[:, 2]) * 0.5
+    center_y = (boxes[:, 1] + boxes[:, 3]) * 0.5
+    inside = (
+        (center_x[:, None] > regions[:, 0])
+        & (center_x[:, None] < regions[:, 2])
+        & (center_y[:, None] > regions[:, 1])
+        & (center_y[:, None] < regions[:, 3])
+    ).any(dim=1)
+    return inside.numpy()
+
+
+def _pairwise_iou(pred: torch.Tensor, truth: torch.Tensor) -> torch.Tensor:
+    """One IoU matrix. Large prediction sets are scored in row chunks."""
+    from app.research.airportvisionnet.metrics import box_iou
+
+    if pred.numel() == 0 or truth.numel() == 0:
+        return pred.new_zeros((int(pred.shape[0]), int(truth.shape[0])))
+    budget = 262_144
+    width = max(int(truth.shape[0]), 1)
+    if int(pred.shape[0]) * width <= budget:
+        return box_iou(pred, truth)
+    step = max(1, budget // width)
+    return torch.cat([box_iou(pred[start : start + step], truth) for start in range(0, int(pred.shape[0]), step)], dim=0)
+
+
+def _greedy_gt(iou: torch.Tensor, scores: np.ndarray, threshold: float) -> np.ndarray:
+    """Score-ordered greedy match. Equal scores keep their original order.
+
+    The result is the ground-truth index for each prediction, or -1.
+    """
+    count = int(scores.shape[0])
+    matched = np.full((count,), -1, dtype=np.int64)
+    if count == 0 or iou.numel() == 0:
+        return matched
+    matrix = iou.detach().cpu().numpy()
+    order = np.argsort(-scores, kind="mergesort")
+    used = np.zeros((int(matrix.shape[1]),), dtype=bool)
+    for index in order:
+        row = matrix[int(index)]
+        best = int(row.argmax())
+        if float(row[best]) >= threshold and not bool(used[best]):
+            used[best] = True
+            matched[int(index)] = best
+    return matched
+
+
+def _average_precision_fast(matched: np.ndarray, scores: np.ndarray, ground_truth: int) -> float | None:
+    """101-point AP. Same reduction as ``average_precision``, without a Python scan per recall level."""
+    if ground_truth <= 0:
+        return None
+    if matched.size == 0:
+        return 0.0
+    order = np.argsort(-scores, kind="mergesort")
+    true_positive = np.cumsum(matched[order].astype(np.float64))
+    false_positive = np.cumsum(1.0 - matched[order].astype(np.float64))
+    precision = true_positive / (true_positive + false_positive)
+    recall = true_positive / float(ground_truth)
+    envelope = np.maximum.accumulate(precision[::-1])[::-1]
+    levels = np.arange(101, dtype=np.float64) / 100.0
+    index = np.searchsorted(recall, levels, side="left")
+    valid = index < recall.shape[0]
+    chosen = np.zeros((101,), dtype=np.float64)
+    chosen[valid] = envelope[index[valid]]
+    return float(chosen.mean())
+
+
+def _size_ids(boxes: torch.Tensor) -> np.ndarray:
+    if boxes.numel() == 0:
+        return np.zeros((0,), dtype=np.int64)
+    area = (boxes[:, 2] - boxes[:, 0]).clamp(min=0) * (boxes[:, 3] - boxes[:, 1]).clamp(min=0)
+    small = float(32 * 32)
+    medium = float(96 * 96)
+    return np.where(area.numpy() < small, 0, np.where(area.numpy() < medium, 1, 2)).astype(np.int64)
+
+
 def detection_scores(
+    predictions: list[dict[str, object]],
+    truths: list[dict[str, object]],
+    *,
+    progress: Callable[[int, int], None] | None = None,
+) -> dict[str, object]:
+    """Class-aware 101-point AP. No confidence floor is applied before ranking.
+
+    IoU is computed once per image and class and reused at every threshold.
+    Matching stays greedy and independent at each threshold. An unmatched
+    prediction whose center lies in an ignore region is dropped after matching.
+    """
+    size_names = ("small", "medium", "large")
+    packs = []
+    candidates = 0
+    for image_index, prediction in enumerate(predictions):
+        scores = prediction.get("scores")
+        if isinstance(scores, torch.Tensor):
+            candidates += int(scores.numel())
+        else:
+            candidates += len(list(scores or []))
+        image_truths = truths[image_index] if image_index < len(truths) else {"boxes": [], "labels": [], "source": "unknown"}
+        if image_truths.get("supervision") == "missing":
+            continue
+        pred_labels = _labels_of(prediction.get("labels"))
+        pred_scores = _scores_of(prediction.get("scores"))
+        pred_boxes = _boxes_of(prediction.get("boxes"))
+        gt_labels = _labels_of(image_truths.get("labels"))
+        gt_boxes = _boxes_of(image_truths.get("boxes"))
+        ignore = _centers_inside(pred_boxes, _ignore_of(image_truths.get("ignore")))
+        classes = sorted(set(pred_labels) | set(gt_labels))
+        by_class = {}
+        pred_label_array = np.asarray(pred_labels, dtype=object)
+        gt_label_array = np.asarray(gt_labels, dtype=object)
+        for class_name in classes:
+            pred_index = torch.from_numpy(np.flatnonzero(pred_label_array == class_name).astype(np.int64, copy=False))
+            gt_index = torch.from_numpy(np.flatnonzero(gt_label_array == class_name).astype(np.int64, copy=False))
+            pred_slice = pred_boxes[pred_index] if int(pred_index.numel()) else pred_boxes[:0]
+            gt_slice = gt_boxes[gt_index] if int(gt_index.numel()) else gt_boxes[:0]
+            by_class[class_name] = {
+                "scores": pred_scores[pred_index.numpy()] if int(pred_index.numel()) else np.zeros((0,), dtype=np.float64),
+                "iou": _pairwise_iou(pred_slice, gt_slice),
+                "ignore": ignore[pred_index.numpy()] if int(pred_index.numel()) else np.zeros((0,), dtype=bool),
+                "pred_boxes": pred_slice,
+                "gt_boxes": gt_slice,
+            }
+        packs.append(
+            {
+                "source": str(image_truths.get("source") or "unknown"),
+                "classes": classes,
+                "by_class": by_class,
+                "gt_sizes": _size_ids(gt_boxes),
+            }
+        )
+        if progress is not None and (len(packs) % 200 == 0 or image_index + 1 == len(predictions)):
+            progress(image_index + 1, len(predictions))
+
+    def _collect(threshold: float, *, record_sizes: bool) -> dict[str, dict[str, object]]:
+        per_class: dict[str, dict[str, object]] = {}
+        per_source: dict[str, dict[str, object]] = {}
+        size_buckets = {name: {"matched": [], "scores": [], "ground_truth": 0} for name in size_names}
+        false_positives = 0
+        for pack in packs:
+            if record_sizes:
+                for size_id, count in zip(*np.unique(pack["gt_sizes"], return_counts=True), strict=True):
+                    size_buckets[size_names[int(size_id)]]["ground_truth"] += int(count)
+            for class_name in pack["classes"]:
+                group = pack["by_class"][class_name]
+                assigned = _greedy_gt(group["iou"], group["scores"], threshold)
+                keep = (assigned >= 0) | ~group["ignore"]
+                kept_assigned = assigned[keep]
+                kept_scores = group["scores"][keep]
+                source_bucket = per_source.setdefault(pack["source"], {"matched": [], "scores": [], "ground_truth": 0})
+                bucket = per_class.setdefault(class_name, {"matched": [], "scores": [], "ground_truth": 0})
+                flags = kept_assigned >= 0
+                bucket["matched"].extend(bool(flag) for flag in flags)
+                bucket["scores"].extend(float(score) for score in kept_scores)
+                bucket["ground_truth"] += int(group["gt_boxes"].shape[0])
+                source_bucket["matched"].extend(bool(flag) for flag in flags)
+                source_bucket["scores"].extend(float(score) for score in kept_scores)
+                source_bucket["ground_truth"] += int(group["gt_boxes"].shape[0])
+                false_positives += int((~flags).sum())
+                if record_sizes and kept_scores.size:
+                    keep_index = torch.from_numpy(np.flatnonzero(keep).astype(np.int64, copy=False))
+                    chosen = group["pred_boxes"][keep_index].clone()
+                    hits = np.flatnonzero(kept_assigned >= 0)
+                    if hits.size:
+                        chosen[torch.from_numpy(hits.astype(np.int64, copy=False))] = group["gt_boxes"][
+                            torch.from_numpy(kept_assigned[hits].astype(np.int64, copy=False))
+                        ]
+                    for size_id, flag, score in zip(_size_ids(chosen), flags, kept_scores, strict=True):
+                        size_buckets[size_names[int(size_id)]]["matched"].append(bool(flag))
+                        size_buckets[size_names[int(size_id)]]["scores"].append(float(score))
+        return {"per_class": per_class, "per_source": per_source, "sizes": size_buckets, "false_positives": false_positives}
+
+    primary = _collect(0.5, record_sizes=True)
+    per_class = {}
+    ap_values = []
+    curve: list[dict[str, object]] = []
+    for class_name, bucket in sorted(primary["per_class"].items()):
+        matched = np.asarray(bucket["matched"], dtype=bool)
+        scores = np.asarray(bucket["scores"], dtype=np.float64)
+        ap50 = _average_precision_fast(matched, scores, int(bucket["ground_truth"]))
+        points = ranked_curve(bucket["matched"], bucket["scores"], int(bucket["ground_truth"]))
+        per_class[class_name] = None if ap50 is None else ap50
+        if ap50 is not None:
+            ap_values.append(ap50)
+        curve.append({"class": class_name, "ap50": ap50, "points": points})
+    ap50_95_values = []
+    for threshold in IOU_THRESHOLDS:
+        print(f"val metrics iou {threshold:.2f} images {len(packs)}", flush=True)
+        if abs(threshold - 0.5) < 1e-9:
+            collected_pass = primary
+        else:
+            collected_pass = _collect(threshold, record_sizes=False)
+        collected = []
+        for class_name in sorted(collected_pass["per_class"]):
+            bucket = collected_pass["per_class"][class_name]
+            value = _average_precision_fast(
+                np.asarray(bucket["matched"], dtype=bool),
+                np.asarray(bucket["scores"], dtype=np.float64),
+                int(bucket["ground_truth"]),
+            )
+            if value is not None:
+                collected.append(value)
+        if collected:
+            ap50_95_values.append(sum(collected) / len(collected))
+    sizes = {
+        name: _average_precision_fast(np.asarray(bucket["matched"], dtype=bool), np.asarray(bucket["scores"], dtype=np.float64), int(bucket["ground_truth"]))
+        for name, bucket in primary["sizes"].items()
+    }
+    sources = {
+        name: _average_precision_fast(np.asarray(bucket["matched"], dtype=bool), np.asarray(bucket["scores"], dtype=np.float64), int(bucket["ground_truth"]))
+        for name, bucket in primary["per_source"].items()
+    }
+    primary_points = curve[0]["points"] if curve else []
+    assert isinstance(primary_points, list)
+    return {
+        "ap50": None if not ap_values else sum(ap_values) / len(ap_values),
+        "ap50_95": None if not ap50_95_values else sum(ap50_95_values) / len(ap50_95_values),
+        "per_class": per_class,
+        "per_source": sources,
+        "sizes": sizes,
+        "false_positives_per_image": primary["false_positives"] / max(len(packs), 1),
+        "precision_recall": curve,
+        "precision_at_recall_50": precision_at_recall(primary_points, 0.5),
+        "confidence_floor": None,
+        "candidates_retained": candidates,
+        "interpolation": "101-point",
+    }
+
+
+def detection_scores_reference(
     predictions: list[dict[str, object]],
     truths: list[dict[str, object]],
 ) -> dict[str, object]:

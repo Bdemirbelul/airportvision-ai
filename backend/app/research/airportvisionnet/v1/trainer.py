@@ -51,6 +51,12 @@ class TrainConfig:
     early_stop_patience: int = 5
     early_stop_min_delta: float = 0.0
     log_metrics: bool = False
+    background_strategy: str = "quality_focal"
+    hard_negative_ratio: int = 3
+    class_balance: str = "none"
+    sampler_policy: str = "uniform"
+    small_object_focus: float = 0.0
+    allow_resolution_change: bool = False
 
 
 @dataclass
@@ -85,6 +91,16 @@ def execute_training(config: TrainConfig, *, authorized: bool = False, factories
         raise RuntimeError("Training refuses to start without a manifest path. No dataset, model, or optimizer was constructed.")
     if config.amp not in {"off", "fp16", "bf16"}:
         raise ValueError("AMP precision must be off, fp16, or bf16.")
+    from app.research.airportvisionnet.v1.config import BACKGROUND_STRATEGIES
+
+    if config.background_strategy not in BACKGROUND_STRATEGIES:
+        raise ValueError(f"Background strategy must be one of {BACKGROUND_STRATEGIES}.")
+    if config.class_balance not in {"none", "inverse_sqrt"}:
+        raise ValueError("Class balance must be none or inverse_sqrt.")
+    if config.sampler_policy not in {"uniform", "class_balanced"}:
+        raise ValueError("Sampler policy must be uniform or class_balanced.")
+    if not 0.0 <= float(config.small_object_focus) <= 1.0 or int(config.hard_negative_ratio) < 1:
+        raise ValueError("Small-object focus must lie in [0, 1] and the hard-negative ratio must be positive.")
     if config.device.startswith("cuda") and not torch.cuda.is_available():
         raise RuntimeError("CUDA was requested and is not available. No model was moved.")
     precision = amp_plan(config.amp, config.device)
@@ -441,7 +457,9 @@ def _check_resume_config(model: nn.Module, payload: dict[str, object], config: T
         raise ValueError(f"Checkpoint profile {profile!r} does not match the model {model_name!r}.")
     stored = payload.get("config")
     if isinstance(stored, dict) and "resolution" in stored and int(stored["resolution"]) != int(config.resolution):
-        raise ValueError("Checkpoint resolution does not match the training configuration.")
+        warm_start = not config.resume_checkpoint and config.allow_resolution_change
+        if not warm_start:
+            raise ValueError("Checkpoint resolution does not match the training configuration.")
     if payload.get("stage") not in {None, config.stage}:
         raise ValueError(f"Checkpoint stage {payload.get('stage')!r} does not match stage {config.stage!r}.")
 

@@ -9,28 +9,60 @@ seed, epoch, and dataset index, on a private generator.
 
 from __future__ import annotations
 
+import torch
 from torch.utils.data import Sampler
 
 from app.research.airportvisionnet.v1.augment import AugmentConfig
 
 
-def resolve_augment(policy: "AugmentPolicy", index: int, epoch: int, seed: int) -> AugmentConfig:
-    """One reproducible geometric draw. Photometric settings stay at identity."""
+def resolve_augment(policy: "AugmentPolicy", index: int, epoch: int, seed: int, boxes: torch.Tensor | None = None) -> AugmentConfig:
+    """One reproducible geometric draw. Photometric settings stay at identity.
+
+    The flip draw is always the first random number. Small-object zoom is an
+    extra draw, so a policy with zoom probability 0 keeps the Campaign A flip
+    sequence.
+    """
     import torch
 
     generator = torch.Generator()
     generator.manual_seed(int(seed) + int(epoch) * 1_000_003 + int(index))
     flip = bool(torch.rand(1, generator=generator).item() < policy.horizontal_flip_probability)
-    return AugmentConfig(horizontal_flip=flip)
+    scale = 1.0
+    translation = (0.0, 0.0)
+    if boxes is not None and policy.small_object_probability > 0:
+        if float(torch.rand(1, generator=generator).item()) < policy.small_object_probability:
+            from app.research.airportvisionnet.v1.learning import focus_small_object
+
+            focus_boxes = boxes.float()
+            if flip and focus_boxes.numel():
+                flipped = focus_boxes.clone()
+                flipped[:, 0] = policy.canvas_size - focus_boxes[:, 2]
+                flipped[:, 2] = policy.canvas_size - focus_boxes[:, 0]
+                focus_boxes = flipped
+            focused = focus_small_object(focus_boxes, policy.canvas_size, generator)
+            if focused is not None:
+                scale, translation = focused
+    return AugmentConfig(horizontal_flip=flip, scale=scale, translation_xy=translation)
 
 
 class AugmentPolicy:
     """Fixed training policy. The flip probability is a contract, not a tuned result."""
 
-    def __init__(self, horizontal_flip_probability: float = 0.5) -> None:
+    def __init__(
+        self,
+        horizontal_flip_probability: float = 0.5,
+        small_object_probability: float = 0.0,
+        canvas_size: int = 640,
+    ) -> None:
         if not 0.0 <= horizontal_flip_probability <= 1.0:
             raise ValueError("Flip probability must lie in [0, 1].")
+        if not 0.0 <= small_object_probability <= 1.0:
+            raise ValueError("Small-object zoom probability must lie in [0, 1].")
+        if canvas_size < 32:
+            raise ValueError("The augmentation canvas must be at least 32.")
         self.horizontal_flip_probability = horizontal_flip_probability
+        self.small_object_probability = small_object_probability
+        self.canvas_size = int(canvas_size)
 
 
 class EpochShuffleSampler(Sampler[int]):
@@ -54,6 +86,47 @@ class EpochShuffleSampler(Sampler[int]):
             generator = torch.Generator()
             generator.manual_seed(self.seed + epoch)
             order = torch.randperm(count, generator=generator).tolist()
+        if cursor > len(order):
+            raise ValueError(f"Sampler cursor {cursor} is past the epoch length {len(order)}.")
+        return iter(order[cursor:])
+
+
+class ClassBalancedSampler(Sampler[int]):
+    """One epoch contains each image ``sample_repeats[index]`` times, then shuffled.
+
+    The repeat list is computed from class frequency before the epoch starts.
+    A cursor slices that shuffled multiset, so a warm start at cursor 0 sees
+    the new mixture and an exact Campaign A resume keeps the uniform sampler.
+    """
+
+    def __init__(self, dataset: object, seed: int) -> None:
+        self.dataset = dataset
+        self.seed = int(seed)
+        self._cached_epoch: int | None = None
+        self._cached_order: list[int] = []
+
+    def _order(self) -> list[int]:
+        epoch = int(getattr(self.dataset, "epoch", 0))
+        if epoch == self._cached_epoch:
+            return self._cached_order
+        repeats = getattr(self.dataset, "sample_repeats", None)
+        count = len(self.dataset)  # type: ignore[arg-type]
+        if not isinstance(repeats, list) or len(repeats) != count:
+            raise ValueError("Class-balanced sampling needs one repeat count per dataset row.")
+        expanded = [index for index, repeat in enumerate(repeats) for _ in range(max(1, int(repeat)))]
+        generator = torch.Generator()
+        generator.manual_seed(self.seed + epoch)
+        permutation = torch.randperm(len(expanded), generator=generator).tolist()
+        self._cached_epoch = epoch
+        self._cached_order = [expanded[index] for index in permutation]
+        return self._cached_order
+
+    def __len__(self) -> int:
+        return len(self._order()) - _cursor(self.dataset)
+
+    def __iter__(self):
+        order = self._order()
+        cursor = _cursor(self.dataset)
         if cursor > len(order):
             raise ValueError(f"Sampler cursor {cursor} is past the epoch length {len(order)}.")
         return iter(order[cursor:])

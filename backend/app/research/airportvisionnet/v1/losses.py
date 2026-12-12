@@ -12,6 +12,12 @@ normalized separately:
 ``Z-`` is the number of supervised negative class-cells.
 ``L_cls = sum(M * QFL on positives) / Z+ + sum(M * QFL on negatives) / Z-``.
 
+Optional positive class weights replace the positive denominator with the sum
+of those weights, so the positive term stays a weighted mean. Weights of 1
+reproduce the unweighted mean. ``hard_negative_per_class`` keeps quality focal
+loss and mines a separate background budget for every supervised class, so a
+rare class is not dropped because another class has larger background logits.
+
 A missing ``Z`` is omitted, so an unsupervised class adds neither term. The
 auxiliary term aligns the predicted half-cell reference with the reference
 used to build distance targets, so inference and the distribution share one
@@ -69,20 +75,28 @@ def detection_loss(
 
     ``balanced`` uses plain BCE with separate positive and negative means.
     ``hard_negative`` keeps quality focal loss and limits background to the
-    hardest cells. ``focal_background`` applies focal modulation only on
-    verified background. Object interiors, ignore regions, and unsupervised
-    classes never enter the negative set.
+    hardest cells across all classes. ``hard_negative_per_class`` uses the
+    same ratio inside each class. ``focal_background`` applies focal modulation
+    only on verified background. Object interiors, ignore regions, and
+    unsupervised classes never enter the negative set.
     """
     device = outputs["cls_logits"][0].device
     strategy = config.background_strategy
+    class_weights = None
+    if config.positive_class_weights is not None:
+        class_weights = torch.tensor(config.positive_class_weights, device=device, dtype=torch.float32)
+        if int(class_weights.numel()) != int(outputs["cls_logits"][0].shape[1]):
+            raise ValueError("Positive class weights do not match the classification head.")
     cls_pos = torch.zeros((), device=device, dtype=torch.float32)
     cls_neg = torch.zeros((), device=device, dtype=torch.float32)
+    positive_mass = torch.zeros((), device=device, dtype=torch.float32)
     localization = torch.zeros((), device=device, dtype=torch.float32)
     distribution = torch.zeros((), device=device, dtype=torch.float32)
     reference = torch.zeros((), device=device, dtype=torch.float32)
     positives = 0
     negatives = 0
     hard_negatives: list[torch.Tensor] = []
+    class_hard: list[torch.Tensor] = []
     for batch_index, levels in enumerate(targets):
         for level_index, target in enumerate(levels):
             cls_logits = outputs["cls_logits"][level_index][batch_index].float()
@@ -128,10 +142,27 @@ def detection_loss(
             positive_channel = positive_channel & supervised.view(-1, 1, 1)
             negative_channel = supervised.view(-1, 1, 1) & ~ignore.unsqueeze(0) & ~positive_channel
             if int(positive_channel.sum()) > 0:
-                cls_pos = cls_pos + positive_point[positive_channel].sum()
+                if class_weights is None:
+                    cls_pos = cls_pos + positive_point[positive_channel].sum()
+                    positive_mass = positive_mass + float(int(positive_channel.sum()))
+                else:
+                    weight_map = class_weights.view(-1, 1, 1).expand_as(positive_point)
+                    cls_pos = cls_pos + (positive_point * weight_map)[positive_channel].sum()
+                    positive_mass = positive_mass + weight_map[positive_channel].sum()
                 positives += int(positive_channel.sum())
             if int(negative_channel.sum()) > 0 and strategy == "hard_negative":
                 hard_negatives.append(negative_point[negative_channel])
+            elif int(negative_channel.sum()) > 0 and strategy == "hard_negative_per_class":
+                for class_index in range(int(negative_channel.shape[0])):
+                    mask = negative_channel[class_index]
+                    available = int(mask.sum())
+                    if available == 0:
+                        continue
+                    values = negative_point[class_index][mask]
+                    class_positives = int(positive_channel[class_index].sum())
+                    limit = min(available, max(config.hard_negative_ratio * max(class_positives, 1), 1))
+                    chosen = torch.topk(values.detach(), limit).indices
+                    class_hard.append(values[chosen])
             elif int(negative_channel.sum()) > 0:
                 cls_neg = cls_neg + negative_point[negative_channel].sum()
                 negatives += int(negative_channel.sum())
@@ -141,12 +172,16 @@ def detection_loss(
         chosen = torch.topk(stacked.detach(), limit).indices
         cls_neg = stacked[chosen].sum()
         negatives = limit
+    if class_hard:
+        stacked = torch.cat(class_hard)
+        cls_neg = cls_neg + stacked.sum()
+        negatives += int(stacked.numel())
     if positives == 0 and negatives == 0:
         classification = _connected_zero(outputs)
     elif positives == 0:
         classification = cls_neg / negatives
     else:
-        classification = cls_pos / positives + (cls_neg / negatives if negatives else cls_neg)
+        classification = cls_pos / positive_mass + (cls_neg / negatives if negatives else cls_neg)
     normalizer = max(positives, 1)
     total = (
         config.loss_cls * classification

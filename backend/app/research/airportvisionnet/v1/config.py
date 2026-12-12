@@ -7,6 +7,7 @@ not values searched on the airport dataset.
 
 from __future__ import annotations
 
+import math
 from dataclasses import asdict, dataclass
 
 
@@ -15,7 +16,13 @@ STRIDES: tuple[int, ...] = (4, 8, 16, 32)
 # Nominal max(width, height) handled first at each stride. A box that does not
 # fit a range can still use another level when that level's bins can represent it.
 SIZE_RANGES: tuple[tuple[float, float], ...] = ((0.0, 64.0), (64.0, 128.0), (128.0, 256.0), (256.0, 1.0e9))
-BACKGROUND_STRATEGIES: tuple[str, ...] = ("quality_focal", "balanced", "hard_negative", "focal_background")
+BACKGROUND_STRATEGIES: tuple[str, ...] = (
+    "quality_focal",
+    "balanced",
+    "hard_negative",
+    "hard_negative_per_class",
+    "focal_background",
+)
 
 
 def norm_groups(channels: int) -> int:
@@ -56,6 +63,7 @@ class ModelConfig:
     assign_pool: int = 32
     background_strategy: str = "quality_focal"
     hard_negative_ratio: int = 3
+    positive_class_weights: tuple[float, ...] | None = None
     min_predicted_iou: float = 0.1
     nominal_batch_size: int = 2
     gradient_accumulation_steps: int = 1
@@ -85,6 +93,11 @@ class ModelConfig:
                 f"Background strategy must be one of {BACKGROUND_STRATEGIES}. "
                 "The strategies are alternatives. The default is quality_focal."
             )
+        if self.positive_class_weights is not None:
+            if len(self.positive_class_weights) != self.num_classes:
+                raise ValueError("Positive class weights must have one finite value per class.")
+            if any(not math.isfinite(weight) or weight <= 0 for weight in self.positive_class_weights):
+                raise ValueError("Positive class weights must be finite and positive.")
         if self.drop_path_rate < 0 or self.drop_path_rate >= 1:
             raise ValueError("Stochastic depth rate must lie in [0, 1).")
         if not 0 < self.foreground_prior < 1:

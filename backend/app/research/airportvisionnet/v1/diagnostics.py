@@ -15,6 +15,7 @@ class AssignmentReport:
     outside_canvas: int = 0
     unrepresentable: int = 0
     positives_per_level: list[int] = field(default_factory=lambda: [0, 0, 0, 0])
+    positives_per_class: list[int] = field(default_factory=list)
     reasons: list[str] = field(default_factory=list)
 
     def as_dict(self) -> dict[str, object]:
@@ -27,5 +28,6 @@ class AssignmentReport:
             "outsideCanvas": self.outside_canvas,
             "unrepresentable": self.unrepresentable,
             "positivesPerLevel": list(self.positives_per_level),
+            "positivesPerClass": list(self.positives_per_class),
             "reasons": list(self.reasons),
         }

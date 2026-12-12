@@ -95,6 +95,7 @@ def compute_batch_loss(model: torch.nn.Module, batch: dict[str, object], stage: 
     availability = _batch_availability(batch, request)
     weights = _weights(stage)
     detection_targets = None
+    model._assignment_reports = []  # type: ignore[attr-defined]
     if availability.detection:
         detection_targets = _detection_targets(model, batch)
     segmentation_target = _segmentation_target(batch, images) if availability.segmentation else None
@@ -115,11 +116,19 @@ def compute_batch_loss(model: torch.nn.Module, batch: dict[str, object], stage: 
     )
     total = report["total"]
     assert isinstance(total, torch.Tensor)
-    model._loss_parts = {  # type: ignore[attr-defined]
+    parts = {
         key: float(value.detach()) if isinstance(value, torch.Tensor) else value
         for key, value in report.items()
         if key in {"classification", "localization", "distribution", "reference"}
     }
+    assignment_reports = getattr(model, "_assignment_reports", None)
+    if isinstance(assignment_reports, list) and assignment_reports:
+        parts["assignment_objects"] = sum(item.objects for item in assignment_reports)
+        parts["assignment_placed"] = sum(item.placed for item in assignment_reports)
+        parts["assignment_unmatched"] = sum(item.unmatched for item in assignment_reports)
+        parts["assignment_fallback"] = sum(item.fallback_cells for item in assignment_reports)
+        parts["assignment_collisions"] = sum(item.collisions for item in assignment_reports)
+    model._loss_parts = parts  # type: ignore[attr-defined]
     return total
 
 
@@ -190,7 +199,7 @@ def _detection_targets(model: torch.nn.Module, batch: dict[str, object]) -> list
         ignore = torch.zeros((0, 4), dtype=torch.float32, device=images.device)
         if isinstance(ignores, list) and isinstance(ignores[index], torch.Tensor):
             ignore = ignores[index]
-        levels, _report = assign_image(
+        levels, report = assign_image(
             box,
             label,
             ignore,
@@ -198,6 +207,11 @@ def _detection_targets(model: torch.nn.Module, batch: dict[str, object]) -> list
             (int(images.shape[-2]), int(images.shape[-1])),
             config,
         )
+        reports = getattr(model, "_assignment_reports", None)
+        if not isinstance(reports, list):
+            reports = []
+            model._assignment_reports = reports  # type: ignore[attr-defined]
+        reports.append(report)
         targets.append(levels)
     return targets
 

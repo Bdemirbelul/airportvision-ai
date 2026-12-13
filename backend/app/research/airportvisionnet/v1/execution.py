@@ -144,6 +144,20 @@ def compute_batch_loss(model: torch.nn.Module, batch: dict[str, object], stage: 
             parts[f"assignment_class_{class_index}"] = sum(
                 item.positives_per_class[class_index] for item in assignment_reports if class_index < len(item.positives_per_class)
             )
+        for level in range(4):
+            parts[f"assignment_level_{level}"] = sum(
+                item.positives_per_level[level] for item in assignment_reports if level < len(item.positives_per_level)
+            )
+    for key in ("zoom_attempts", "zoom_accepted", "aircraft_guard_refusals", "truncated_ignore"):
+        value = batch.get(key)
+        if isinstance(value, (int, float)):
+            parts[key] = float(value)
+    labels = batch.get("labels")
+    if isinstance(labels, list):
+        for class_index in range(18):
+            parts[f"exposure_class_{class_index}"] = float(
+                sum(1 for item in labels if isinstance(item, torch.Tensor) and bool((item.long() == class_index).any()))
+            )
     model._loss_parts = parts  # type: ignore[attr-defined]
     return total
 

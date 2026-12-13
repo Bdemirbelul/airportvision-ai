@@ -662,7 +662,7 @@ def _log_update(config, controller, early, spec, window_losses, window_parts, gr
             values = [item[key] for item in window_parts if key in item]
             if not values:
                 continue
-            if key in {"positives", "negatives"} or key.startswith("assignment_"):
+            if key in {"positives", "negatives"} or key.startswith(("assignment_", "zoom_", "aircraft_", "truncated_", "exposure_")):
                 parts[key] = float(sum(values))
             else:
                 parts[key] = sum(values) / len(values)
@@ -710,6 +710,16 @@ def _log_update(config, controller, early, spec, window_losses, window_parts, gr
         "assignment_positives_per_class": [
             parts[f"assignment_class_{index}"] for index in range(18) if f"assignment_class_{index}" in parts
         ],
+        "assignment_positives_per_level": [
+            parts[f"assignment_level_{index}"] for index in range(4) if f"assignment_level_{index}" in parts
+        ],
+        "class_exposure": [
+            parts[f"exposure_class_{index}"] for index in range(18) if f"exposure_class_{index}" in parts
+        ],
+        "zoom_attempts": parts.get("zoom_attempts"),
+        "zoom_accepted": parts.get("zoom_accepted"),
+        "aircraft_guard_refusals": parts.get("aircraft_guard_refusals"),
+        "truncated_ignore": parts.get("truncated_ignore"),
     }
     path = Path(config.output_dir) / "metrics.jsonl"
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -718,7 +728,9 @@ def _log_update(config, controller, early, spec, window_losses, window_parts, gr
     if applied and (controller.updates % 10 == 0 or controller.updates <= 3):
         print(
             f"update {controller.updates} epoch {epoch} loss {mean_loss} lr {learning_rate} grad {grad_norm} "
-            f"skipped {controller.skipped} alloc {allocated} elapsed {round(elapsed, 1)}s eta {remaining}",
+            f"skipped {controller.skipped} alloc {allocated} elapsed {round(elapsed, 1)}s eta {remaining} "
+            f"zoom {parts.get('zoom_accepted')}/{parts.get('zoom_attempts')} "
+            f"guard {parts.get('aircraft_guard_refusals')} truncated {parts.get('truncated_ignore')}",
             flush=True,
         )
 

@@ -78,6 +78,9 @@ def test_small_object_zoom_keeps_the_flip_draw_and_centers_the_box() -> None:
     focused = resolve_augment(AugmentPolicy(small_object_probability=1.0, canvas_size=64), 3, 1, 4101, boxes)
     assert plain.horizontal_flip == focused.horizontal_flip
     assert focused.scale > 1.0
+    assert focused.zoom_attempts == 1
+    assert focused.zoom_accepted == 1
+    assert focused.aircraft_guard_refusals == 0
     moved = transform_boxes(boxes, focused, 64, 64)
     assert moved.shape[0] == 1
     center_x = float((moved[0, 0] + moved[0, 2]) * 0.5)
@@ -104,6 +107,9 @@ def test_zoom_turns_a_heavy_crop_into_ignore_and_refuses_to_erase_every_aircraft
         protected_labels,
     )
     assert focused.scale == 1.0
+    assert focused.zoom_attempts == 1
+    assert focused.zoom_accepted == 0
+    assert focused.aircraft_guard_refusals == 1
     partial = torch.tensor([[0.0, 0.0, 4.0, 4.0], [8.0, 8.0, 20.0, 20.0]])
     unguarded = resolve_augment(AugmentPolicy(small_object_probability=1.0, canvas_size=canvas), 3, 1, 4101, partial)
     assert unguarded.scale > 1.0

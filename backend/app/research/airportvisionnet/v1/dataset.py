@@ -279,6 +279,9 @@ class AirportVisionDataset(Dataset):
             from app.research.airportvisionnet.v1.sampling import resolve_augment
 
             config = resolve_augment(self.augment_policy, index, self.epoch, self.seed, boxes, labels)
+            sample.zoom_attempts = int(config.zoom_attempts)
+            sample.zoom_accepted = int(config.zoom_accepted)
+            sample.aircraft_guard_refusals = int(config.aircraft_guard_refusals)
         if config is not None:
             padding = None if sample.padding_mask is None else sample.padding_mask.float()
             transformed = apply_synchronized(sample.image, sample.boxes, config, mask=sample.mask, valid_mask=padding)
@@ -295,6 +298,7 @@ class AirportVisionDataset(Dataset):
             truncated = transformed.get("truncated_boxes")
             if isinstance(truncated, torch.Tensor) and truncated.numel():
                 extra.append(truncated)
+                sample.truncated_ignore = int(truncated.shape[0])
             sample.ignore_boxes = torch.cat(extra, dim=0)
             if transformed["valid_mask"] is not None:
                 sample.padding_mask = transformed["valid_mask"] > 0.5

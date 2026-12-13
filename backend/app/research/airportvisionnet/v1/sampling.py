@@ -37,10 +37,14 @@ def resolve_augment(
     flip = bool(torch.rand(1, generator=generator).item() < policy.horizontal_flip_probability)
     scale = 1.0
     translation = (0.0, 0.0)
+    zoom_attempts = 0
+    zoom_accepted = 0
+    aircraft_guard_refusals = 0
     if boxes is not None and policy.small_object_probability > 0:
         if float(torch.rand(1, generator=generator).item()) < policy.small_object_probability:
             from app.research.airportvisionnet.v1.learning import focus_small_object
 
+            zoom_attempts = 1
             focus_boxes = boxes.float()
             if flip and focus_boxes.numel():
                 flipped = focus_boxes.clone()
@@ -48,9 +52,21 @@ def resolve_augment(
                 flipped[:, 2] = policy.canvas_size - focus_boxes[:, 0]
                 focus_boxes = flipped
             focused = focus_small_object(focus_boxes, policy.canvas_size, generator)
-            if focused is not None and _keeps_protected_center(focus_boxes, labels, focused[0], focused[1], policy.canvas_size, protected_label):
-                scale, translation = focused
-    return AugmentConfig(horizontal_flip=flip, scale=scale, translation_xy=translation)
+            if focused is not None:
+                if _keeps_protected_center(focus_boxes, labels, focused[0], focused[1], policy.canvas_size, protected_label):
+                    scale, translation = focused
+                    if scale != 1.0 or translation != (0.0, 0.0):
+                        zoom_accepted = 1
+                else:
+                    aircraft_guard_refusals = 1
+    return AugmentConfig(
+        horizontal_flip=flip,
+        scale=scale,
+        translation_xy=translation,
+        zoom_attempts=zoom_attempts,
+        zoom_accepted=zoom_accepted,
+        aircraft_guard_refusals=aircraft_guard_refusals,
+    )
 
 
 def _keeps_protected_center(

@@ -179,6 +179,7 @@ def run_loader_validation(model, batches, *, stage: str, predict, report_path=No
                 pooled["segmentation_target"] = item["segmentation_target"]
                 pooled["num_classes"] = item["num_classes"]
         if cache_path is not None and cache_fingerprint is not None:
+            Path(cache_path).parent.mkdir(parents=True, exist_ok=True)
             torch.save(
                 {"fingerprint": cache_fingerprint, "predictions": pooled["predictions"], "truths": pooled["truths"]},
                 cache_path,

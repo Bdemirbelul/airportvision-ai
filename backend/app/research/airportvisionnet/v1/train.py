@@ -185,6 +185,9 @@ def _score_init(config: TrainConfig) -> None:
         raise RuntimeError("score-init needs --init-checkpoint.")
     if config.resume_checkpoint:
         raise RuntimeError("score-init is a warm start, not an exact resume.")
+    from pathlib import Path
+
+    Path(config.output_dir).mkdir(parents=True, exist_ok=True)
     factories = _real_factories()
     factories.open_dataset(config)
     model = factories.build_model(config)
@@ -195,6 +198,8 @@ def _score_init(config: TrainConfig) -> None:
     _resume(model, None, None, config)
     if factories.validate_fn is None:
         raise RuntimeError("The validation callback is missing.")
+    if config.validate_every <= 0:
+        config.validate_every = 1
     factories.validate_fn(model, {"updates": 0})
 
 

@@ -25,6 +25,9 @@ class AugmentConfig:
     blur_kernel: int = 0
     noise_std: float = 0.0
     perspective: torch.Tensor | None = None
+    zoom_attempts: int = 0
+    zoom_accepted: int = 0
+    aircraft_guard_refusals: int = 0
 
     def geometric_key(self) -> tuple[object, ...]:
         perspective = None if self.perspective is None else tuple(float(value) for value in self.perspective.detach().flatten())

@@ -33,6 +33,10 @@ class SupervisedSample:
     timestamp: float | None = None
     coordinate_system: str = "canvas"
     padding_mask: torch.Tensor | None = None
+    zoom_attempts: int = 0
+    zoom_accepted: int = 0
+    aircraft_guard_refusals: int = 0
+    truncated_ignore: int = 0
 
 
 def collate_samples(samples: list[SupervisedSample]) -> dict[str, object]:
@@ -65,6 +69,10 @@ def collate_samples(samples: list[SupervisedSample]) -> dict[str, object]:
         "timestamps": [sample.timestamp for sample in samples],
         "coordinate_system": [sample.coordinate_system for sample in samples],
         "padding_masks": stacked_padding,
+        "zoom_attempts": int(sum(sample.zoom_attempts for sample in samples)),
+        "zoom_accepted": int(sum(sample.zoom_accepted for sample in samples)),
+        "aircraft_guard_refusals": int(sum(sample.aircraft_guard_refusals for sample in samples)),
+        "truncated_ignore": int(sum(sample.truncated_ignore for sample in samples)),
     }
 
 

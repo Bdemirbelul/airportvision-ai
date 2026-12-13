@@ -131,6 +131,21 @@ def sides_representable(sides: torch.Tensor, reg_max: int) -> torch.Tensor:
     return finite & (sides >= -1.0e-4).all(dim=-1) & (sides <= reg_max + 1.0e-4).all(dim=-1)
 
 
+def centered_scale_iou(scale: float) -> float:
+    """IoU of a box with the copy scaled about its center.
+
+    A regression head that emits the same stride-unit distances after the
+    canvas grows by ``1 / scale`` decodes to this overlap when the center is
+    unchanged. ``scale`` of 640/960 is 4/9, which is below the AP50 threshold.
+    """
+    if scale <= 0:
+        raise ValueError("Scale must be positive.")
+    half = 50.0 * float(scale)
+    prediction = torch.tensor([[50.0 - half, 50.0 - half, 50.0 + half, 50.0 + half]])
+    target = torch.tensor([[0.0, 0.0, 100.0, 100.0]])
+    return float(aligned_iou(prediction, target)[0])
+
+
 def aligned_iou(first: torch.Tensor, second: torch.Tensor) -> torch.Tensor:
     """IoU of paired boxes. Both arguments are ``(N, 4)`` in FP32."""
     first = first.float()

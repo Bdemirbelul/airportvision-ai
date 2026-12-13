@@ -31,10 +31,11 @@ def select_best(current: float | None, candidate: float | None) -> bool:
 
 
 def decode_batch(model, batch: dict) -> dict[str, object]:
-    """Run one validation batch and return canvas-space boxes.
+    """Run one validation batch and return source-image boxes when a letterbox is present.
 
-    The decoder is not given a letterbox, so it does not invert coordinates a
-    second time. Truth boxes stay in the same canvas frame as the predictions.
+    Predictions and truths are inverted with the same frame. Campaigns A, B1,
+    and B3 scored both sides in the letterboxed canvas because this callback
+    omitted the frame. Those published numbers stay canvas-space.
     """
     import torch
 
@@ -65,11 +66,14 @@ def decode_batch(model, batch: dict) -> dict[str, object]:
     forward_s = time.perf_counter() - started
     started = time.perf_counter()
     reg_max = int(getattr(getattr(model, "config", None), "reg_max", 32))
+    letterboxes = batch.get("letterboxes") if isinstance(batch, dict) else None
+    frames = letterboxes if isinstance(letterboxes, list) else None
     decoded = decode_detections(
         outputs,
         image_size=(int(images.shape[-2]), int(images.shape[-1])),
         reg_max=reg_max,
         letterbox=None,
+        letterboxes=frames,
         config=evaluation_decode_config(),
     )
     if images.is_cuda:
@@ -99,14 +103,20 @@ def decode_batch(model, batch: dict) -> dict[str, object]:
         flag = availability[index] if index < len(availability) else None
         present = True if flag is None else bool(getattr(flag, "detection", False))
         truth_labels = labels[index] if index < len(labels) else []
+        frame = frames[index] if frames is not None and index < len(frames) else None
+        truth_boxes = boxes[index] if index < len(boxes) else []
+        ignore_boxes = ignored[index] if index < len(ignored) else None
+        if frame is not None:
+            truth_boxes = _invert_optional(truth_boxes, frame)
+            ignore_boxes = _invert_optional(ignore_boxes, frame)
         truths.append(
             {
                 "labels": [str(int(value)) for value in truth_labels.tolist()] if hasattr(truth_labels, "tolist") else [],
-                "boxes": boxes[index] if index < len(boxes) else [],
+                "boxes": truth_boxes,
                 "source": sources[index] if index < len(sources) else "unknown",
                 "image_hash": hashes[index] if index < len(hashes) else None,
                 "supervision": "available" if present else "missing",
-                "ignore": _ignore_regions(ignored[index] if index < len(ignored) else None),
+                "ignore": _ignore_regions(ignore_boxes),
             }
         )
     report: dict[str, object] = {"predictions": predictions, "truths": truths}
@@ -116,6 +126,21 @@ def decode_batch(model, batch: dict) -> dict[str, object]:
         report["segmentation_target"] = masks[0]
         report["num_classes"] = 5
     return report
+
+
+def _invert_optional(value: object, frame: object) -> object:
+    import torch
+
+    from app.research.airportvisionnet.v1.preprocessing import invert_letterbox
+
+    if not isinstance(value, torch.Tensor) or value.numel() == 0:
+        return value
+    boxes = value.detach().float()
+    if boxes.ndim == 1 and int(boxes.numel()) == 4:
+        boxes = boxes.reshape(1, 4)
+    if boxes.ndim != 2 or int(boxes.shape[-1]) != 4:
+        return value
+    return invert_letterbox(boxes, frame)  # type: ignore[arg-type]
 
 
 def _ignore_regions(value: object) -> list:

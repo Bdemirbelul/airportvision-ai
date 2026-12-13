@@ -135,9 +135,21 @@ def _numpy_array(image: object):
     return numpy.ascontiguousarray(numpy.asarray(image))
 
 
-def letterbox_image(image: torch.Tensor, size: int) -> tuple[torch.Tensor, object]:
+def letterbox_image(image: torch.Tensor, size: int, *, align_corners: bool = False) -> tuple[torch.Tensor, object]:
+    """Resize into the canvas with the same scale the box transform uses.
+
+    ``align_corners=False`` samples pixel areas by ``resized / source``, which
+    is the scale in ``apply_letterbox``. Campaigns A, B1, and B3 resampled with
+    ``align_corners=True``, whose scale is ``(source - 1) / (resized - 1)``.
+    Pass ``align_corners=True`` only to reproduce those historical pixels.
+    """
     frame = letterbox_params(int(image.shape[-1]), int(image.shape[-2]), size)
-    resized = F.interpolate(image.unsqueeze(0), size=(frame.resized_height, frame.resized_width), mode="bilinear", align_corners=True)[0]
+    resized = F.interpolate(
+        image.unsqueeze(0),
+        size=(frame.resized_height, frame.resized_width),
+        mode="bilinear",
+        align_corners=align_corners,
+    )[0]
     canvas = image.new_zeros(image.shape[0], size, size)
     canvas[:, frame.pad_y : frame.pad_y + frame.resized_height, frame.pad_x : frame.pad_x + frame.resized_width] = resized
     return canvas, frame

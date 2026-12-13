@@ -163,7 +163,10 @@ def execute_training(config: TrainConfig, *, authorized: bool = False, factories
     window_parts: list[dict[str, float]] = []
     started = __import__("time").perf_counter() - _resumed_elapsed(config)
     _write_run_header(config, dataset)
-    images_seen = 0
+    images_seen, unsupervised_baseline = logged_exposure(
+        str(__import__("pathlib").Path(config.output_dir) / "metrics.jsonl"),
+        controller.updates,
+    )
     consecutive_nonfinite = 0
     halted = False
     _apply_scheduled_canvas(dataset, config, controller.updates)
@@ -266,6 +269,7 @@ def execute_training(config: TrainConfig, *, authorized: bool = False, factories
                 window_parts,
                 started,
                 images_seen=images_seen,
+                unsupervised_baseline=unsupervised_baseline,
             ):
                 last_loss = float(loss.detach())
                 consecutive_nonfinite += 1
@@ -303,6 +307,7 @@ def execute_training(config: TrainConfig, *, authorized: bool = False, factories
                     window_parts,
                     started,
                     images_seen=images_seen,
+                    unsupervised_baseline=unsupervised_baseline,
                 )
                 _apply_scheduled_canvas(dataset, config, controller.updates)
                 if early.stopped or controller.updates >= config.max_updates:
@@ -434,7 +439,7 @@ def _backward(loss: torch.Tensor, scaler: object | None) -> None:
     scaler.scale(loss).backward()
 
 
-def _commit_window(factories, config, controller, spec, model, optimizer, scaler, decision, epoch_index, epochs_started, samples_consumed, early, dataset, window_losses, window_parts, started, images_seen: int = 0) -> bool:
+def _commit_window(factories, config, controller, spec, model, optimizer, scaler, decision, epoch_index, epochs_started, samples_consumed, early, dataset, window_losses, window_parts, started, images_seen: int = 0, unsupervised_baseline: int = 0) -> bool:
     """Step one closed window. Overflow does not commit and does not move the scheduler."""
     applied, grad_norm = _apply_update(model, optimizer, scaler, spec.clip_norm, float(decision["grad_multiplier"]))
     tower_grads = _head_grad_l1(model)
@@ -457,6 +462,7 @@ def _commit_window(factories, config, controller, spec, model, optimizer, scaler
             resolution=resolution,
             tower_grads=tower_grads,
             eligible_images=_dataset_length(dataset),
+            unsupervised_baseline=unsupervised_baseline,
         )
         window_losses.clear()
         window_parts.clear()
@@ -477,6 +483,7 @@ def _commit_window(factories, config, controller, spec, model, optimizer, scaler
         resolution=resolution,
         tower_grads=tower_grads,
         eligible_images=_dataset_length(dataset),
+        unsupervised_baseline=unsupervised_baseline,
     )
     window_losses.clear()
     window_parts.clear()
@@ -898,6 +905,59 @@ def _repeat_histogram(repeats: object) -> dict[str, int] | None:
     return histogram
 
 
+def exposure_counts(images_seen: int, skipped: int, nonfinite: int, overflow: int) -> tuple[int, int]:
+    """Split loader fetches into unsupervised skips and eligible window images.
+
+    ``skipped`` counts unsupervised rows, non-finite micro-batches, and AMP
+    aborts. Eligible exposure keeps the non-finite fetches, because those rows
+    had detection supervision. ``images_seen`` keeps every fetch.
+    """
+    unsupervised = int(skipped) - int(nonfinite) - int(overflow)
+    return unsupervised, int(images_seen) - unsupervised
+
+
+def logged_exposure(path: str, update: int) -> tuple[int, int]:
+    """Images seen and unsupervised rows at an applied optimizer update.
+
+    Resume starts from these totals. A missing file, a fresh run, or a missing
+    update returns zeros. The training schedule itself is not changed.
+    """
+    import json
+    from pathlib import Path
+
+    file = Path(path)
+    if update <= 0 or not file.is_file():
+        return 0, 0
+    images = 0
+    unsupervised = 0
+    found = False
+    with file.open(encoding="utf-8") as handle:
+        for line in handle:
+            text = line.strip()
+            if not text:
+                continue
+            try:
+                row = json.loads(text)
+            except json.JSONDecodeError:
+                continue
+            if int(row.get("update") or -1) != int(update) or row.get("applied") is not True:
+                continue
+            found = True
+            images = int(row.get("images_seen") or 0)
+            if "unsupervised_rows" in row:
+                unsupervised = int(row["unsupervised_rows"])
+            else:
+                unsupervised, _eligible = exposure_counts(
+                    images,
+                    int(row.get("skipped") or 0),
+                    int(row.get("nonfinite") or 0),
+                    int(row.get("overflow") or 0),
+                )
+    if not found:
+        return 0, 0
+    return images, unsupervised
+
+
 def _log_update(
     config,
     controller,
@@ -914,12 +974,15 @@ def _log_update(
     resolution: int | None = None,
     tower_grads: dict[str, float] | None = None,
     eligible_images: int | None = None,
+    unsupervised_baseline: int = 0,
 ) -> None:
     if not config.log_metrics:
         return
     import json
     import time
     from pathlib import Path
+
+    from app.research.airportvisionnet.v1.campaign_plan import ELIGIBLE_TRAIN_IMAGES
 
     elapsed = time.perf_counter() - started
     rate = controller.updates / elapsed if elapsed > 0 and controller.updates else 0.0
@@ -950,6 +1013,13 @@ def _log_update(
     if applied and controller.updates % 10 == 0:
         temperature, utilization = _gpu_telemetry()
     nonfinite = sum(1 for reason in controller.reasons if reason == "nonfinite")
+    overflow = sum(1 for reason in controller.reasons if reason == "amp-overflow")
+    unsupervised_rows, eligible_processed = exposure_counts(
+        int(images_seen),
+        int(unsupervised_baseline) + int(controller.skipped),
+        nonfinite,
+        overflow,
+    )
     positives = parts.get("positives") or 0.0
     iou_sum = parts.get("positive_iou_sum")
     record = {
@@ -971,7 +1041,9 @@ def _log_update(
         "grad_norm": grad_norm,
         "skipped": controller.skipped,
         "nonfinite": nonfinite,
-        "overflow": sum(1 for reason in controller.reasons if reason == "amp-overflow"),
+        "overflow": overflow,
+        "unsupervised_rows": unsupervised_rows,
+        "eligible_images_processed": eligible_processed,
         "gpu_allocated_bytes": allocated,
         "gpu_reserved_bytes": reserved,
         "gpu_temperature_c": temperature,
@@ -998,6 +1070,7 @@ def _log_update(
         "resolution_schedule": config.resolution_schedule,
         "images_seen": int(images_seen),
         "effective_epochs": None if not eligible_images else int(images_seen) / float(eligible_images),
+        "effective_epochs_eligible": eligible_processed / float(ELIGIBLE_TRAIN_IMAGES),
         "mean_positive_iou": None if not positives or iou_sum is None else float(iou_sum) / float(positives),
         "positive_iou_by_class": _iou_by_class(parts),
         "saturated_sides": parts.get("saturated_sides"),
@@ -1011,8 +1084,9 @@ def _log_update(
         handle.write(json.dumps(record) + "\n")
     if applied and (controller.updates % 10 == 0 or controller.updates <= 3):
         print(
-            f"update {controller.updates} epoch {epoch} loss {mean_loss} lr {learning_rate} grad {grad_norm} "
-            f"skipped {controller.skipped} alloc {allocated} elapsed {round(elapsed, 1)}s eta {remaining} "
+            f"update {controller.updates} epoch {epoch} canvas {record['resolution']} loss {mean_loss} lr {learning_rate} grad {grad_norm} "
+            f"images_seen {images_seen} eligible {eligible_processed} unsupervised {unsupervised_rows} "
+            f"alloc {allocated} elapsed {round(elapsed, 1)}s eta {remaining} "
             f"zoom {parts.get('zoom_accepted')}/{parts.get('zoom_attempts')} "
             f"guard {parts.get('aircraft_guard_refusals')} truncated {parts.get('truncated_ignore')}",
             flush=True,

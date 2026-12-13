@@ -266,3 +266,18 @@ def test_protocol_keeps_ranked_ap_and_names_the_pooled_precision(tmp_path) -> No
     assert "0.50" in scores["false_positives_per_image_at_score"]
     header = json.dumps(scores)
     assert "precision_at_recall_50_micro" in header
+
+
+def test_exposure_keeps_unsupervised_rows_out_of_the_eligible_count(tmp_path) -> None:
+    from app.research.airportvisionnet.v1.trainer import exposure_counts, logged_exposure
+
+    unsupervised, eligible = exposure_counts(18, 3, 1, 0)
+    assert unsupervised == 2
+    assert eligible == 16
+    path = tmp_path / "metrics.jsonl"
+    path.write_text(
+        json.dumps({"update": 100, "applied": True, "images_seen": 810, "unsupervised_rows": 10}) + "\n",
+        encoding="utf-8",
+    )
+    assert logged_exposure(str(path), 100) == (810, 10)
+    assert logged_exposure(str(path), 0) == (0, 0)

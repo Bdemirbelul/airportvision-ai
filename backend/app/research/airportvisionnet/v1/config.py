@@ -70,6 +70,9 @@ class ModelConfig:
     distance_prior_bin: int = 4
     foreground_prior: float = 0.01
     fusion_eps: float = 1.0e-4
+    distance_frame: str = "stride"
+    reference_canvas: int = 640
+    level_distance_bias: bool = False
 
     def __post_init__(self) -> None:
         if len(self.stage_channels) != 4 or len(self.stage_depths) != 4:
@@ -109,6 +112,10 @@ class ModelConfig:
                 raise ValueError("Every stage keeps at least one block. P2 is not removed.")
         if self.nominal_batch_size < 1 or self.gradient_accumulation_steps < 1:
             raise ValueError("Future batch and accumulation steps must be positive.")
+        if self.distance_frame not in {"stride", "reference"}:
+            raise ValueError("distance_frame must be 'stride' (v1.0 canvas stride units) or 'reference' (v1.1).")
+        if self.reference_canvas % 32 != 0 or self.reference_canvas < 32:
+            raise ValueError("The reference canvas must be a multiple of 32.")
 
     def to_dict(self) -> dict[str, object]:
         return asdict(self)

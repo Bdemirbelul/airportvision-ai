@@ -106,6 +106,123 @@ def load_research_checkpoint(path: str | Path, expected_profile: str | None = No
     return payload
 
 
+LEVEL_BIAS_NAME = "heads.level_distance_bias"
+
+
+def checkpoint_distance_frame(config: dict | None) -> str:
+    """Missing metadata is the v1.0 stride frame. It is not guessed as reference."""
+    if not isinstance(config, dict):
+        return "stride"
+    frame = str(config.get("distance_frame") or "stride")
+    if frame not in {"stride", "reference"}:
+        raise ValueError(f"Unknown checkpoint distance frame {frame!r}.")
+    return frame
+
+
+def load_research_weights(model: object, payload: dict[str, object], *, allow_zero_level_bias: bool = False) -> dict[str, object]:
+    """Copy tensors only when the distance frame and the shapes agree.
+
+    A missing ``heads.level_distance_bias`` can be zero-filled. That does not
+    change the distance frame. A stride-unit checkpoint is never written into
+    a reference-frame model here. The frozen-head scale control is a decode
+    argument on the stride-unit model.
+    """
+    from torch import nn
+
+    if not isinstance(model, nn.Module):
+        raise TypeError("Research weights load into a module.")
+    config = payload.get("config")
+    checkpoint_frame = checkpoint_distance_frame(config if isinstance(config, dict) else None)
+    model_config = getattr(model, "config", None)
+    model_frame = str(getattr(model_config, "distance_frame", "stride"))
+    if checkpoint_frame != model_frame:
+        raise ValueError(
+            f"Checkpoint distance frame is {checkpoint_frame!r} and the model is {model_frame!r}. "
+            "Stride-unit weights stay on a stride-unit model. "
+            "The frozen-head diagnostic passes unit_scale to decode_detections and does not rewrite the checkpoint."
+        )
+    state = payload.get("state_dict")
+    if not isinstance(state, dict):
+        raise ValueError("The checkpoint has no state dict.")
+    model_state = model.state_dict()
+    unexpected = sorted(set(state) - set(model_state))
+    missing = sorted(set(model_state) - set(state))
+    if unexpected:
+        raise ValueError(f"Checkpoint tensors are not in this model: {unexpected}.")
+    mismatched = [
+        name
+        for name, tensor in state.items()
+        if name in model_state and tuple(tensor.shape) != tuple(model_state[name].shape)
+    ]
+    if mismatched:
+        raise ValueError(f"Checkpoint tensor shapes do not match the model: {mismatched}.")
+    illegal = [name for name in missing if name != LEVEL_BIAS_NAME]
+    if illegal or (missing and not allow_zero_level_bias):
+        raise ValueError(
+            f"Checkpoint is missing tensors {missing}. "
+            "Zero-filling level_distance_bias requires allow_zero_level_bias=True. "
+            "That fill does not convert a stride-unit checkpoint into a reference-frame model."
+        )
+    merged = {name: tensor for name, tensor in state.items()}
+    zeroed: list[str] = []
+    for name in missing:
+        merged[name] = torch.zeros_like(model_state[name])
+        zeroed.append(name)
+    model.load_state_dict(merged, strict=True)
+    return {"distance_frame": model_frame, "zero_initialized": zeroed}
+
+
+def migrated_reference_state(
+    stride_state: dict[str, torch.Tensor],
+    reference_model: object,
+    *,
+    acknowledge_untrained_reference: bool,
+) -> dict[str, object]:
+    """Copy stride-unit tensors into a reference-model state dict. Does not load them.
+
+    The distance head is still a stride-unit prior, valid at the reference canvas
+    and not a trained reference-frame detector. ``load_research_weights`` will
+    still refuse a checkpoint whose recorded frame is ``stride``.
+    """
+    from torch import nn
+
+    if not acknowledge_untrained_reference:
+        raise ValueError(
+            "Migrating stride-unit weights into a reference-frame state requires "
+            "acknowledge_untrained_reference=True. The copy is an initialization, not a trained v1.1 checkpoint."
+        )
+    if not isinstance(reference_model, nn.Module):
+        raise TypeError("The reference model supplies the target tensor layout.")
+    model_frame = str(getattr(getattr(reference_model, "config", None), "distance_frame", "stride"))
+    if model_frame != "reference":
+        raise ValueError("The destination model is not a reference-frame model.")
+    model_state = reference_model.state_dict()
+    unexpected = sorted(set(stride_state) - set(model_state))
+    if unexpected:
+        raise ValueError(f"Stride checkpoint tensors are not in the reference model: {unexpected}.")
+    missing = sorted(set(model_state) - set(stride_state))
+    if missing != [LEVEL_BIAS_NAME] and missing:
+        illegal = [name for name in missing if name != LEVEL_BIAS_NAME]
+        if illegal:
+            raise ValueError(f"Reference model tensors are absent from the stride checkpoint: {illegal}.")
+    mismatched = [
+        name
+        for name, tensor in stride_state.items()
+        if name in model_state and tuple(tensor.shape) != tuple(model_state[name].shape)
+    ]
+    if mismatched:
+        raise ValueError(f"Stride checkpoint shapes do not match the reference model: {mismatched}.")
+    merged = {name: tensor.detach().clone() for name, tensor in stride_state.items() if name in model_state}
+    if LEVEL_BIAS_NAME in model_state and LEVEL_BIAS_NAME not in merged:
+        merged[LEVEL_BIAS_NAME] = torch.zeros_like(model_state[LEVEL_BIAS_NAME])
+    return {
+        "state_dict": merged,
+        "distance_frame": "reference",
+        "trained_reference": False,
+        "zero_initialized": [LEVEL_BIAS_NAME] if LEVEL_BIAS_NAME not in stride_state else [],
+    }
+
+
 def partial_load_report(checkpoint_keys: list[str], model_keys: list[str]) -> dict[str, list[str]]:
     left = set(checkpoint_keys)
     right = set(model_keys)

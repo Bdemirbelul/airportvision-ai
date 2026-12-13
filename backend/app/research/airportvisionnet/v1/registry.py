@@ -71,6 +71,26 @@ def toy_config(**overrides: object) -> ModelConfig:
 _BUILDERS = {"base": base_config, "large": large_config, "xl": xl_config}
 
 
+def v11_level_bias_parameters(reg_max: int = 32) -> int:
+    """Four levels, four sides, ``reg_max + 1`` bins. Independent of width and depth."""
+    if reg_max < 1:
+        raise ValueError("reg_max must be positive.")
+    return 4 * 4 * (int(reg_max) + 1)
+
+
+def v11_config(profile: str, **overrides: object) -> ModelConfig:
+    """v1.1 research config. v1.0 ``build`` stays on the stride frame with no level bias."""
+    if profile not in _BUILDERS:
+        raise ValueError(f"Unknown profile {profile!r}. Expected one of {sorted(_BUILDERS)}.")
+    values: dict[str, object] = {
+        "distance_frame": "reference",
+        "reference_canvas": 640,
+        "level_distance_bias": True,
+    }
+    values.update(overrides)
+    return _BUILDERS[profile](**values)
+
+
 def build(profile: str, **overrides: object) -> AirportVisionNetV1:
     if profile not in _BUILDERS:
         raise ValueError(f"Unknown profile {profile!r}. Expected one of {sorted(_BUILDERS)}.")

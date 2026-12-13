@@ -32,3 +32,6 @@ def initialize(module: nn.Module, config: ModelConfig) -> None:
             heads.dist.bias[side * bins + config.distance_prior_bin] = 6.0
     nn.init.normal_(heads.offset.weight, std=1e-4)
     nn.init.zeros_(heads.offset.bias)
+    level_bias = getattr(heads, "level_distance_bias", None)
+    if isinstance(level_bias, nn.Parameter):
+        nn.init.zeros_(level_bias)

@@ -43,11 +43,22 @@ def expected_bins(logits: torch.Tensor, reg_max: int) -> torch.Tensor:
     return (prob * index).sum(dim=-1)
 
 
-def level_boxes(distance_logits: torch.Tensor, offset_logits: torch.Tensor, stride: int, reg_max: int) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+def level_boxes(
+    distance_logits: torch.Tensor,
+    offset_logits: torch.Tensor,
+    stride: int,
+    reg_max: int,
+    unit_scale: float = 1.0,
+) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
     """Decode one level to xyxy boxes, bounded offsets, and expected bin distances.
 
     Boxes have shape ``(B, 4, H, W)`` in pixel coordinates of the network input.
+    ``unit_scale`` 1 keeps v1.0 stride units. A reference-frame model passes
+    ``canvas / reference`` so one bin is one reference-canvas stride.
+    The sub-cell offset stays in current-canvas stride fractions. It is not scaled.
     """
+    if unit_scale <= 0:
+        raise ValueError("Distance unit scale must be positive.")
     distance_logits = distance_logits.float()
     offset_logits = offset_logits.float()
     batch, _, height, width = distance_logits.shape
@@ -58,10 +69,11 @@ def level_boxes(distance_logits: torch.Tensor, offset_logits: torch.Tensor, stri
     grid_y, grid_x = level_centers(stride, image_h, image_w, distance_logits.device, distance_logits.dtype)
     ref_x = grid_x.unsqueeze(0) + offset[:, 0] * stride
     ref_y = grid_y.unsqueeze(0) + offset[:, 1] * stride
-    x1 = ref_x - distances[:, 0] * stride
-    y1 = ref_y - distances[:, 1] * stride
-    x2 = ref_x + distances[:, 2] * stride
-    y2 = ref_y + distances[:, 3] * stride
+    span = float(stride) * float(unit_scale)
+    x1 = ref_x - distances[:, 0] * span
+    y1 = ref_y - distances[:, 1] * span
+    x2 = ref_x + distances[:, 2] * span
+    y2 = ref_y + distances[:, 3] * span
     boxes = torch.stack((x1, y1, x2, y2), dim=1)
     if boxes.shape[0] != batch:
         raise RuntimeError("Decoded batch does not match the logits.")
@@ -111,13 +123,27 @@ def giou_loss(prediction: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
     return 1.0 - (iou - (enclose - union) / enclose.clamp(min=1e-6))
 
 
-def sides_from_reference(box: torch.Tensor, ref_x: torch.Tensor, ref_y: torch.Tensor, stride: int) -> torch.Tensor:
-    """Left, top, right, bottom distances in bin units. Does not clamp."""
+def sides_from_reference(
+    box: torch.Tensor,
+    ref_x: torch.Tensor,
+    ref_y: torch.Tensor,
+    stride: int,
+    unit_scale: float = 1.0,
+) -> torch.Tensor:
+    """Left, top, right, bottom distances in bin units. Does not clamp.
+
+    ``unit_scale`` matches ``level_boxes``. The reference point is in current
+    canvas pixels. Dividing by ``stride * unit_scale`` yields reference stride
+    units when ``unit_scale`` is ``canvas / reference``.
+    """
+    if unit_scale <= 0:
+        raise ValueError("Distance unit scale must be positive.")
     box = box.float()
     ref_x = ref_x.float()
     ref_y = ref_y.float()
+    span = float(stride) * float(unit_scale)
     x1, y1, x2, y2 = box.unbind(-1)
-    return torch.stack(((ref_x - x1) / stride, (ref_y - y1) / stride, (x2 - ref_x) / stride, (y2 - ref_y) / stride), dim=-1)
+    return torch.stack(((ref_x - x1) / span, (ref_y - y1) / span, (x2 - ref_x) / span, (y2 - ref_y) / span), dim=-1)
 
 
 def representable(sides: torch.Tensor, reg_max: int) -> bool:

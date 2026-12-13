@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import torch
 
-from app.research.airportvisionnet.v1.decode import DecodeConfig, _retain, authoritative_score, suppress_overlaps
+from app.research.airportvisionnet.v1.decode import DecodeConfig, _resolve_unit_scale, _retain, authoritative_score, suppress_overlaps
 from app.research.airportvisionnet.v1.geometry import box_iou, level_boxes
 from app.research.airportvisionnet.v1.preprocessing import pad_rectangles
 from app.research.airportvisionnet.v1.supervision import centers_inside
@@ -46,6 +46,7 @@ def audit_candidates(
     config: DecodeConfig,
     batch_index: int = 0,
     letterbox: object | None = None,
+    unit_scale: float | None = None,
 ) -> dict[str, object]:
     """Best same-class canvas overlap at each retention stage.
 
@@ -61,6 +62,7 @@ def audit_candidates(
     if truth_labels.ndim != 1 or int(truth_labels.shape[0]) != int(truth_boxes.shape[0]):
         raise ValueError("Each truth box needs one label.")
     per_class = int(config.candidates_per_class)
+    resolved_scale = _resolve_unit_scale(outputs, unit_scale)
     stages = {
         "pre_topk": _blank(truth_boxes.shape[0]),
         "post_topk": _blank(truth_boxes.shape[0]),
@@ -79,6 +81,7 @@ def audit_candidates(
             outputs["offset_logits"][level][batch_index : batch_index + 1],
             stride,
             reg_max,
+            resolved_scale,
         )
         scores = authoritative_score(cls_levels[level][batch_index])
         classes, rows, cols = scores.shape

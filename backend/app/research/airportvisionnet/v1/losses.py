@@ -32,6 +32,7 @@ from torch.nn import functional as F
 from app.research.airportvisionnet.v1.assignment import LevelTarget
 from app.research.airportvisionnet.v1.config import ModelConfig
 from app.research.airportvisionnet.v1.geometry import box_iou, giou_loss, level_boxes
+from app.research.airportvisionnet.v1.scale import distance_unit
 
 
 def quality_focal(logits: torch.Tensor, target: torch.Tensor, gamma: float) -> torch.Tensor:
@@ -82,6 +83,12 @@ def detection_loss(
     """
     device = outputs["cls_logits"][0].device
     strategy = config.background_strategy
+    canvas = int(outputs["cls_logits"][0].shape[-2]) * int(outputs["strides"][0])
+    unit_scale = distance_unit(getattr(config, "distance_frame", "stride"), canvas, int(getattr(config, "reference_canvas", 640)))
+    stored_scale = outputs.get("distance_unit_scale")
+    if isinstance(stored_scale, torch.Tensor) and stored_scale.numel():
+        if abs(float(stored_scale.detach().reshape(-1)[0]) - unit_scale) > 1.0e-5:
+            raise RuntimeError("The head distance unit does not match the loss config.")
     class_weights = None
     if config.positive_class_weights is not None:
         class_weights = torch.tensor(config.positive_class_weights, device=device, dtype=torch.float32)
@@ -105,6 +112,7 @@ def detection_loss(
                 outputs["offset_logits"][level_index][batch_index : batch_index + 1],
                 target.stride,
                 config.reg_max,
+                unit_scale,
             )
             boxes = boxes[0]
             offset = offset[0]

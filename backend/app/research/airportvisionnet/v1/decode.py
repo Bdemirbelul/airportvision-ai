@@ -43,6 +43,20 @@ def evaluation_decode_config() -> DecodeConfig:
     return DecodeConfig("evaluation", None, 300, 300, 0.5, True, False)
 
 
+def _resolve_unit_scale(outputs: dict[str, list[torch.Tensor] | torch.Tensor], unit_scale: float | None) -> float:
+    if unit_scale is not None:
+        if unit_scale <= 0:
+            raise ValueError("Distance unit scale must be positive.")
+        return float(unit_scale)
+    stored = outputs.get("distance_unit_scale")
+    if isinstance(stored, torch.Tensor) and stored.numel():
+        value = float(stored.detach().float().reshape(-1)[0])
+        if value <= 0:
+            raise ValueError("Distance unit scale must be positive.")
+        return value
+    return 1.0
+
+
 def authoritative_score(cls_logits: torch.Tensor) -> torch.Tensor:
     """Object presence, class identity, and localization quality in one probability."""
     return cls_logits.float().sigmoid()
@@ -139,8 +153,14 @@ def decode_detections(
     letterboxes: Sequence[Letterbox | None] | None = None,
     clip_to_canvas: bool = False,
     config: DecodeConfig | None = None,
+    unit_scale: float | None = None,
 ) -> list[dict[str, torch.Tensor]]:
-    """Decode a batch. ``max_detections`` is applied per class after NMS, not as a global pre-NMS cap."""
+    """Decode a batch. ``max_detections`` is applied per class after NMS, not as a global pre-NMS cap.
+
+    ``unit_scale`` overrides the head. Passing ``canvas / reference`` on a
+    stride-unit model is the frozen-head diagnostic. A reference-frame head
+    already stores that factor in ``distance_unit_scale``.
+    """
     if config is not None:
         confidence_threshold = config.confidence_threshold
         candidates_per_class = config.candidates_per_class
@@ -149,6 +169,7 @@ def decode_detections(
         class_aware = config.class_aware
         clip_to_canvas = config.clip_to_canvas
     per_class = candidates_per_level if candidates_per_class is None else candidates_per_class
+    resolved_scale = _resolve_unit_scale(outputs, unit_scale)
     cls_levels = outputs["cls_logits"]
     batch = int(cls_levels[0].shape[0])
     height, width = image_size
@@ -173,6 +194,7 @@ def decode_detections(
                 outputs["offset_logits"][level][batch_index : batch_index + 1],
                 stride,
                 reg_max,
+                resolved_scale,
             )
             scores = authoritative_score(outputs["cls_logits"][level][batch_index])
             classes, rows, cols = scores.shape

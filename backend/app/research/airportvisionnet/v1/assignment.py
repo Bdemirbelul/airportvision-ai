@@ -21,7 +21,8 @@ import torch
 
 from app.research.airportvisionnet.v1.config import SIZE_RANGES, STRIDES, ModelConfig
 from app.research.airportvisionnet.v1.diagnostics import AssignmentReport
-from app.research.airportvisionnet.v1.geometry import aligned_iou, sides_representable
+from app.research.airportvisionnet.v1.geometry import aligned_iou, sides_from_reference, sides_representable
+from app.research.airportvisionnet.v1.scale import distance_unit
 from app.research.airportvisionnet.v1.supervision import centers_inside, compose_ignore
 
 
@@ -72,6 +73,7 @@ def _ordinary_candidates(
     radius_strides: float,
     center_fraction: float,
     budget: int,
+    unit_scale: float = 1.0,
 ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
     """Return row, col, valid, sides ``(N, K, 4)``, and center distance ``(N, K)``."""
     device = boxes.device
@@ -99,15 +101,7 @@ def _ordinary_candidates(
         & (cell_y >= boxes[:, None, 1])
         & (cell_y <= boxes[:, None, 3])
     )
-    sides = torch.stack(
-        (
-            (cell_x - boxes[:, None, 0]) / stride,
-            (cell_y - boxes[:, None, 1]) / stride,
-            (boxes[:, None, 2] - cell_x) / stride,
-            (boxes[:, None, 3] - cell_y) / stride,
-        ),
-        dim=-1,
-    )
+    sides = sides_from_reference(boxes[:, None, :], cell_x, cell_y, stride, unit_scale)
     distance = torch.sqrt((cell_x - cx[:, None]) ** 2 + (cell_y - cy[:, None]) ** 2)
     valid = on_map & inside & sides_representable(sides, reg_max) & (distance <= radius[:, None] + stride * 0.51)
     return row, col, valid, sides, distance
@@ -120,6 +114,7 @@ def _fallback_candidates(
     cols: int,
     reg_max: int,
     image_size: tuple[int, int],
+    unit_scale: float = 1.0,
 ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
     """Nearest cell with a half-cell residual. Valid only when the center is on the canvas."""
     height, width = image_size
@@ -133,15 +128,7 @@ def _fallback_candidates(
     delta_x = (cx - cell_x) / stride
     delta_y = (cy - cell_y) / stride
     half = (delta_x.abs() <= 0.5 + 1.0e-4) & (delta_y.abs() <= 0.5 + 1.0e-4)
-    sides = torch.stack(
-        (
-            (cx - boxes[:, 0]) / stride,
-            (cy - boxes[:, 1]) / stride,
-            (boxes[:, 2] - cx) / stride,
-            (boxes[:, 3] - cy) / stride,
-        ),
-        dim=-1,
-    )
+    sides = sides_from_reference(boxes, cx, cy, stride, unit_scale)
     valid = on_canvas & half & sides_representable(sides, reg_max)
     offset = torch.stack((delta_x, delta_y), dim=-1)
     return row, col, valid, sides, offset
@@ -244,10 +231,16 @@ def assign_image(
     for index in torch.nonzero(outside, as_tuple=False).flatten().tolist():
         report.reasons.append(f"object {active[int(index)]} has its center outside the canvas")
 
+    frame = getattr(config, "distance_frame", "stride")
+    if frame == "reference" and height != width:
+        raise ValueError("Reference-frame assignment expects a square canvas.")
+    unit_scale = distance_unit(frame, height, int(getattr(config, "reference_canvas", 640)))
     size = torch.maximum(active_boxes[:, 2] - active_boxes[:, 0], active_boxes[:, 3] - active_boxes[:, 1])
+    nominal = size / unit_scale
     preferred = torch.zeros(active_boxes.shape[0], dtype=torch.long, device=device)
     for level_index, (low, high) in enumerate(SIZE_RANGES):
-        preferred = torch.where((size > low) & (size <= high), torch.full_like(preferred, level_index), preferred)
+        preferred = torch.where((nominal > low) & (nominal <= high), torch.full_like(preferred, level_index), preferred)
+    report.preferred_levels = [int(value) for value in preferred.detach().cpu().tolist()]
 
     ordinary_valid: list[torch.Tensor] = []
     ordinary_pack: list[tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]] = []
@@ -262,6 +255,7 @@ def assign_image(
             config.center_radius,
             config.center_fraction,
             config.candidate_budget,
+            unit_scale,
         )
         valid = valid & ~outside[:, None]
         ordinary_valid.append(valid)
@@ -275,7 +269,12 @@ def assign_image(
         row, col, sides, distance = ordinary_pack[level_index]
         valid = ordinary_valid[level_index]
         geometric = 1.0 / (1.0 + distance / stride)
-        geometric = geometric + (preferred == level_index).to(geometric.dtype)[:, None] * 0.01
+        # Stride-frame keeps the historical 0.01 tie-break. Reference-frame adds
+        # more than the maximum geometric score, so a representable nominal level
+        # is filled before any other level. The geometric score itself favors a
+        # coarser stride at the same pixel distance, and 0.01 does not overcome that.
+        bonus = 1.0 if frame == "reference" else 0.01
+        geometric = geometric + (preferred == level_index).to(geometric.dtype)[:, None] * bonus
         level_geometry.append(geometric)
         if predictions is None:
             level_task.append(None)
@@ -348,7 +347,7 @@ def assign_image(
         for level_index, stride in enumerate(STRIDES):
             rows, cols = shapes[level_index]
             row, col, valid, sides, offset = _fallback_candidates(
-                fallback_boxes, stride, rows, cols, config.reg_max, image_size
+                fallback_boxes, stride, rows, cols, config.reg_max, image_size, unit_scale
             )
             valid = valid & need_fallback & ~any_fallback
             any_fallback = any_fallback | valid

@@ -131,6 +131,7 @@ def compute_batch_loss(model: torch.nn.Module, batch: dict[str, object], stage: 
             "positive_iou_sum",
             "saturated_sides",
         }
+        or key.startswith("positive_iou_class_")
     }
     if "reference" in parts:
         parts["auxiliary"] = parts["reference"]

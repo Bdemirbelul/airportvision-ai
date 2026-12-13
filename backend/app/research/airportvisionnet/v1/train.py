@@ -17,7 +17,7 @@ from app.research.airportvisionnet.v1.data_contract import from_unified_record
 from app.research.airportvisionnet.v1.resources import estimate_training_memory
 from app.research.airportvisionnet.v1.safety import require_training_authorization
 from app.research.airportvisionnet.v1.stages import STAGE_OBJECTIVES, stage_support
-from app.research.airportvisionnet.v1.trainer import TrainConfig, TrainFactories, execute_training
+from app.research.airportvisionnet.v1.trainer import TrainConfig, TrainFactories, execute_training, resolved_schedule_steps
 
 RGB_PARAMETERS = {"base": 14_358_116, "large": 23_449_904, "xl": 40_880_624}
 COMPLETE_PARAMETERS = {"base": 14_955_189, "large": 24_168_385, "xl": 41_740_993}
@@ -43,7 +43,7 @@ def build_run_plan(args: argparse.Namespace, *, authorized: bool) -> dict[str, o
     memory = estimate_training_memory(profile, batch_size, int(args.resolution), amp=args.amp != "off")
     return {
         "profile": profile,
-        "rgb_parameters": RGB_PARAMETERS[profile],
+        "rgb_parameters": RGB_PARAMETERS[profile] + (528 if str(getattr(args, "distance_frame", "stride")) == "reference" else 0),
         "complete_parameters": COMPLETE_PARAMETERS[profile],
         "stage": args.stage,
         "objective": STAGE_OBJECTIVES[str(args.stage)],
@@ -111,6 +111,8 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--resolution-schedule", default=None, choices=("reference-cost",))
     parser.add_argument("--decay-policy", default="uniform", choices=("uniform", "matrix"))
     parser.add_argument("--distance-frame", default="stride", choices=("stride", "reference"))
+    parser.add_argument("--schedule-steps", type=int, default=0, help="Cosine length. 0 uses --max-updates. A Base control passes 8000.")
+    parser.add_argument("--nonfinite-limit", type=int, default=0, help="Stop after this many consecutive discarded windows. 0 retries without a stop.")
     parser.add_argument("--preflight", action="store_true", help="Check a manifest and the device plan. Does not train.")
     return parser
 
@@ -151,6 +153,8 @@ def config_from_args(args: argparse.Namespace) -> TrainConfig:
         resolution_schedule=getattr(args, "resolution_schedule", None),
         decay_policy=str(getattr(args, "decay_policy", "uniform")),
         distance_frame=str(getattr(args, "distance_frame", "stride")),
+        schedule_steps=int(getattr(args, "schedule_steps", 0)),
+        nonfinite_limit=int(getattr(args, "nonfinite_limit", 0)),
     )
 
 
@@ -337,6 +341,7 @@ def _real_factories() -> TrainFactories:
                 "resolution_schedule": config.resolution_schedule,
                 "decay_policy": config.decay_policy,
                 "distance_frame": config.distance_frame,
+                "schedule_steps": resolved_schedule_steps(config),
                 "seed": config.seed,
             },
             dataset_fingerprint=content_fingerprint(manifest_payload),
@@ -352,7 +357,7 @@ def _real_factories() -> TrainFactories:
                 "learning_rate": config.learning_rate,
                 "min_lr_ratio": config.min_lr_ratio,
                 "warmup_steps": config.warmup_steps,
-                "total_steps": config.max_updates,
+                "total_steps": resolved_schedule_steps(config),
             },
             amp_state=scaler.state_dict() if hasattr(scaler, "state_dict") else None,
             evidence=evidence,
@@ -525,6 +530,9 @@ def _score_blob(report: dict) -> dict | None:
         "sizes": scores.get("sizes"),
         "false_positives_per_image": scores.get("false_positives_per_image"),
         "precision_at_recall_50": scores.get("precision_at_recall_50"),
+        "precision_at_recall_50_micro": scores.get("precision_at_recall_50_micro"),
+        "per_class_ap50_95": scores.get("per_class_ap50_95"),
+        "false_positives_per_image_at_score": scores.get("false_positives_per_image_at_score"),
         "precision_recall": scores.get("precision_recall"),
         "confidence_floor": scores.get("confidence_floor"),
     }

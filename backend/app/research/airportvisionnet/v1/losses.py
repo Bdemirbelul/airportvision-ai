@@ -103,6 +103,7 @@ def detection_loss(
     positives = 0
     negatives = 0
     positive_iou_sum = torch.zeros((), device=device, dtype=torch.float32)
+    class_iou_sum = torch.zeros(int(config.num_classes), device=device, dtype=torch.float32)
     saturated_sides = 0
     hard_negatives: list[torch.Tensor] = []
     class_hard: list[torch.Tensor] = []
@@ -128,6 +129,13 @@ def detection_loss(
                 truth = target.box[:, rows, cols].transpose(0, 1)
                 overlap = box_iou(predicted, truth).diag().detach()
                 positive_iou_sum = positive_iou_sum + overlap.sum()
+                class_ids = target.label[rows, cols].detach().long().reshape(-1)
+                iou_values = overlap.reshape(-1)
+                if class_ids.numel() == iou_values.numel():
+                    for class_id in class_ids.unique().tolist():
+                        class_index = int(class_id)
+                        if 0 <= class_index < int(class_iou_sum.numel()):
+                            class_iou_sum[class_index] = class_iou_sum[class_index] + iou_values[class_ids == class_index].sum()
                 soft[target.label[rows, cols], rows, cols] = overlap
                 localization = localization + giou_loss(predicted, truth).sum()
                 distance_logits = outputs["distance_logits"][level_index][batch_index].float()
@@ -220,4 +228,5 @@ def detection_loss(
         "positive_iou_sum": positive_iou_sum.detach(),
         "saturated_sides": saturated_sides,
         "strategy": strategy,
+        **{f"positive_iou_class_{index}": class_iou_sum[index].detach() for index in range(int(class_iou_sum.numel()))},
     }

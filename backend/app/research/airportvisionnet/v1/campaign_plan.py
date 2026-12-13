@@ -92,7 +92,7 @@ def proposed_large_campaign() -> dict[str, object]:
         epochs=12,
         max_updates=max_updates,
         validate_every=1000,
-        checkpoint_every=500,
+        checkpoint_every=1000,
     )
     spec = OptimizerSpec(
         learning_rate=learning_rate,
@@ -163,17 +163,26 @@ def proposed_large_campaign() -> dict[str, object]:
         "foreground_prior": 0.01,
         "amp": "bf16",
         "workers": 0,
+        "schedule_steps": max_updates,
         "validate_every": 1000,
-        "checkpoint_every": 500,
+        "checkpoint_every": 1000,
         "recovery_every": 250,
+        "nonfinite_limit": 8,
         "early_stop_patience": 5,
         "early_stop_metric": "ranked ap50 at 640, confidence floor unset",
         "base_control": {
             "profile": "base",
+            "parameters": 14_358_644,
             "initialization": "v11-base-scratch",
             "updates": 2000,
+            "schedule_steps": max_updates,
+            "epochs": 12,
+            "seed": 4101,
             "same_schedule": True,
             "same_objective": True,
+            "same_resolution_exposure": True,
+            "eligible_images_at_stop": eligible_images_processed(2000),
+            "learning_rate_at_update_1999": scheduled_learning_rate(1999, spec),
         },
         "optional_migrated_base": {
             "initialization": "v11-base-migrated-b1",
@@ -225,4 +234,193 @@ def optional_sampling_strategies() -> dict[str, dict[str, object]]:
             "calibration": "Early confidence would mean the cell was assigned, and inference would read that confidence as localization quality.",
             "generalization": "Phase 3 showed the box loss already moves while the IoU target is low.",
         },
+    }
+
+
+MANIFEST_RELATIVE = "data/external/unified/airport-unified-v1.0.0/manifest.json"
+LARGE_OUTPUT = "runs/airportvisionnet-v1/v11-large-reference"
+BASE_OUTPUT = "runs/airportvisionnet-v1/v11-base-scratch"
+B1_CHECKPOINT = "runs/airportvisionnet-v1/campaign-b1-base/update-2000.pt"
+
+
+def eligible_images_processed(max_updates: int, *, eligible: int = ELIGIBLE_TRAIN_IMAGES, accumulation: int = 8) -> int:
+    """Eligible images that enter a window before ``max_updates``.
+
+    Each epoch consumes every eligible image. The last window of an epoch is
+    partial when the image count is not a multiple of the accumulation.
+    Unsupervised rows are fetched and do not fill a slot, so they do not
+    change this count. ``images_seen`` in the log also counts those fetches.
+    """
+    if max_updates < 0 or eligible < 0 or accumulation < 1:
+        raise ValueError("The image accounting needs a non-negative budget and a positive accumulation.")
+    full_windows = eligible // accumulation
+    per_epoch = full_windows + (1 if eligible % accumulation else 0)
+    if per_epoch == 0:
+        return 0
+    completed = max_updates // per_epoch
+    tail = max_updates - completed * per_epoch
+    remainder = eligible - full_windows * accumulation
+    if tail <= full_windows:
+        tail_images = tail * accumulation
+    else:
+        tail_images = full_windows * accumulation + remainder
+    return completed * eligible + tail_images
+
+
+def _shared_argv() -> list[str]:
+    return [
+        "--stage",
+        "A",
+        "--distance-frame",
+        "reference",
+        "--resolution",
+        "640",
+        "--resolution-schedule",
+        "reference-cost",
+        "--manifest",
+        MANIFEST_RELATIVE,
+        "--batch-size",
+        "1",
+        "--accumulation",
+        "8",
+        "--epochs",
+        "12",
+        "--learning-rate",
+        "1e-4",
+        "--weight-decay",
+        "0.05",
+        "--warmup-steps",
+        "500",
+        "--min-lr-ratio",
+        "0.1",
+        "--schedule-steps",
+        "8000",
+        "--seed",
+        "4101",
+        "--device",
+        "cuda",
+        "--amp",
+        "bf16",
+        "--workers",
+        "0",
+        "--validate-every",
+        "1000",
+        "--checkpoint-every",
+        "1000",
+        "--recovery-every",
+        "250",
+        "--early-stop-patience",
+        "5",
+        "--background-strategy",
+        "quality_focal",
+        "--class-balance",
+        "none",
+        "--sampler-policy",
+        "uniform",
+        "--small-object-focus",
+        "0",
+        "--decay-policy",
+        "matrix",
+        "--nonfinite-limit",
+        "8",
+    ]
+
+
+def frozen_large_argv(*, execute: bool = False) -> list[str]:
+    """CLI for the frozen Large run. ``execute`` is the launch form and is not invoked here."""
+    prefix = ["--authorize-training", "--execute"] if execute else ["--plan"]
+    return prefix + ["--profile", "large", "--max-updates", "8000", "--output-dir", LARGE_OUTPUT] + _shared_argv()
+
+
+def frozen_base_argv(*, execute: bool = False) -> list[str]:
+    """CLI for the Base control. The cosine length stays 8000."""
+    prefix = ["--authorize-training", "--execute"] if execute else ["--plan"]
+    return prefix + ["--profile", "base", "--max-updates", "2000", "--output-dir", BASE_OUTPUT] + _shared_argv()
+
+
+def frozen_resume_argv(profile: str, checkpoint: str) -> list[str]:
+    """Exact resume. The checkpoint path is the only addition to the launch command."""
+    if profile == "large":
+        argv = frozen_large_argv(execute=True)
+    elif profile == "base":
+        argv = frozen_base_argv(execute=True)
+    else:
+        raise ValueError("Resume profiles are large and base.")
+    return argv + ["--resume", checkpoint]
+
+
+def frozen_score_argv(profile: str, checkpoint: str) -> list[str]:
+    """Score one checkpoint and exit. This does not train. The report is written as val-0.json."""
+    if profile == "large":
+        argv = [item for item in frozen_large_argv(execute=False) if item != "--plan"]
+    elif profile == "base":
+        argv = [item for item in frozen_base_argv(execute=False) if item != "--plan"]
+    else:
+        raise ValueError("Score profiles are large and base.")
+    return ["--authorize-training", "--score-init", "--init-checkpoint", checkpoint] + argv
+
+
+def frozen_config_fingerprint() -> str:
+    import hashlib
+    import json
+
+    payload = {"large": frozen_large_argv(execute=True), "base": frozen_base_argv(execute=True)}
+    blob = json.dumps(payload, separators=(",", ":"))
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()
+
+
+def evaluation_protocol() -> dict[str, object]:
+    """What a validation file means. Publishing a canvas-space B1 number next to these files is not a comparison."""
+    return {
+        "primary_metric": "ranked AP50 at 640",
+        "primary_file": "val-{updates}.json",
+        "secondary_file": "val-{updates}-960.json",
+        "secondary_enters_early_stop": False,
+        "confidence_floor": None,
+        "candidates_per_class": 300,
+        "max_detections": 300,
+        "nms_iou": 0.5,
+        "coordinate_system": "source image when the batch carries a letterbox; historical A/B1/B3 files are canvas-space",
+        "align_corners": False,
+        "historical_reproduction_align_corners": True,
+        "size_bins_area_px": {"small": "area < 32^2", "medium": "area < 96^2", "large": "otherwise"},
+        "size_ap": "AP50 in the coordinate system of the scored boxes",
+        "per_class_ap50_key": "per_class",
+        "per_class_ap50_95_key": "per_class_ap50_95",
+        "precision_at_recall_50_key": "precision_at_recall_50_micro",
+        "legacy_precision_at_recall_50": "first class in sorted label order, not the pooled curve",
+        "false_positive_thresholds": ["0.05", "0.50"],
+        "false_positive_key": "false_positives_per_image_at_score",
+        "unthresholded_false_positives_key": "false_positives_per_image",
+        "candidate_recall": "summarize_stage_recall, replaces_primary_ap false",
+        "test_split": "not used for selection",
+    }
+
+
+def decision_gates() -> dict[str, object]:
+    """Scored only after the run. None of these is a result of the preflight."""
+    return {
+        "engineering_success": [
+            "The run reaches its update budget or the declared early stop with finite losses.",
+            "A checkpoint resumes at the same update, canvas, learning rate, and seed.",
+            "Reference-frame Large weights load only into reference-frame Large.",
+        ],
+        "research_success": [
+            "Source-space ranked AP50 at 640 exceeds the source-space B1 re-evaluation, which is a separate prerequisite and is not the published canvas-space 0.0458207155173772.",
+            "AP50-95 at 640 is higher than that same B1 re-evaluation.",
+            "Aircraft AP50 does not fall below the B1 source-space aircraft AP50.",
+            "Cone pre-topk recall at IoU 0.50 is at least the B1 source-space cone pre-topk recall, and cone AP50 is higher.",
+            "Worker and safety-vest AP50 are each higher than the B1 source-space values.",
+            "Small-object AP50, measured in source pixels, is higher than the B1 source-space small AP50.",
+            "False positives per image at scores 0.05 and 0.50 are reported beside recall. A drop that is only a higher threshold is not a gain.",
+            "The 960 ranked AP50 is reported and is not required to match the 640 number.",
+            "At update 2000, Large and Base-scratch are both reported. A gain that is absent from Base is a capacity result. A gain in both is a recipe result.",
+        ],
+        "early_stop": "Five completed 640 AP50 checks that do not raise the best. The check that sets the best does not consume patience. The 960 file is ignored by this rule.",
+        "checkpoint_selection": "best.json records the highest 640 ranked AP50. The last update file is kept even when it is not the best.",
+        "failure": [
+            "Eight consecutive non-finite windows stop the run. Resume from the last update-*.pt or recovery.pt after the batch is understood.",
+            "A corrupted checkpoint fails the schema or the shape check and is not copied over the last good file.",
+            "A completed run that misses the research gates is a finished training run and is not a successful detector.",
+        ],
     }

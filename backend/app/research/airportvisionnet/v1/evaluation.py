@@ -60,6 +60,36 @@ def ranked_curve(matched: list[bool], scores: list[float], ground_truth: int) ->
     return points
 
 
+def _micro_precision_at_recall(per_class: dict[str, dict[str, object]], recall_target: float = 0.5) -> float | None:
+    """Precision at a recall on the pooled class curve. ``precision_at_recall_50`` stays the first sorted class."""
+    matched: list[bool] = []
+    scores: list[float] = []
+    ground_truth = 0
+    for name in sorted(per_class):
+        bucket = per_class[name]
+        matched.extend(bool(flag) for flag in bucket["matched"])  # type: ignore[union-attr]
+        scores.extend(float(score) for score in bucket["scores"])  # type: ignore[union-attr]
+        ground_truth += int(bucket["ground_truth"])
+    return precision_at_recall(ranked_curve(matched, scores, ground_truth), recall_target)
+
+
+def _false_positives_at_scores(per_class: dict[str, dict[str, object]], images: int, thresholds: tuple[float, ...] = (0.05, 0.50)) -> dict[str, float]:
+    """Unmatched boxes at IoU 0.50 whose score reaches each documented threshold.
+
+    The unthresholded false-positive count stays in ``false_positives_per_image``.
+    Ranked AP does not use these thresholds.
+    """
+    report = {}
+    for threshold in thresholds:
+        count = 0
+        for bucket in per_class.values():
+            for flag, score in zip(bucket["matched"], bucket["scores"], strict=False):  # type: ignore[arg-type]
+                if float(score) >= threshold and not flag:
+                    count += 1
+        report[f"{threshold:.2f}"] = count / max(int(images), 1)
+    return report
+
+
 def precision_at_recall(curve: list[dict[str, float]], recall_target: float) -> float | None:
     eligible = [point["precision"] for point in curve if point["recall"] + 1.0e-9 >= recall_target]
     if not eligible:
@@ -337,6 +367,7 @@ def detection_scores(
             ap_values.append(ap50)
         curve.append({"class": class_name, "ap50": ap50, "points": points})
     ap50_95_values = []
+    per_class_thresholds: dict[str, list[float]] = {}
     for threshold in IOU_THRESHOLDS:
         print(f"val metrics iou {threshold:.2f} images {len(packs)}", flush=True)
         if abs(threshold - 0.5) < 1e-9:
@@ -353,6 +384,7 @@ def detection_scores(
             )
             if value is not None:
                 collected.append(value)
+                per_class_thresholds.setdefault(class_name, []).append(value)
         if collected:
             ap50_95_values.append(sum(collected) / len(collected))
     sizes = {
@@ -374,6 +406,9 @@ def detection_scores(
         "false_positives_per_image": primary["false_positives"] / max(len(packs), 1),
         "precision_recall": curve,
         "precision_at_recall_50": precision_at_recall(primary_points, 0.5),
+        "precision_at_recall_50_micro": _micro_precision_at_recall(primary["per_class"]),
+        "per_class_ap50_95": {name: sum(values) / len(values) for name, values in per_class_thresholds.items() if values},
+        "false_positives_per_image_at_score": _false_positives_at_scores(primary["per_class"], len(packs)),
         "confidence_floor": None,
         "candidates_retained": candidates,
         "interpolation": "101-point",
@@ -438,6 +473,7 @@ def detection_scores_reference(
             ap_values.append(ap50)
         curve.append({"class": class_name, "ap50": ap50, "points": points})
     ap50_95_values = []
+    per_class_thresholds: dict[str, list[float]] = {}
     for threshold in IOU_THRESHOLDS:
         collected = []
         for class_name in sorted(classes_seen):
@@ -455,6 +491,7 @@ def detection_scores_reference(
             value = average_precision(matched_flags, ranked_scores, ground_truth)
             if value is not None:
                 collected.append(value)
+                per_class_thresholds.setdefault(class_name, []).append(value)
         if collected:
             ap50_95_values.append(sum(collected) / len(collected))
     sizes = {name: average_precision(bucket["matched"], bucket["scores"], int(bucket["ground_truth"])) for name, bucket in size_buckets.items()}
@@ -470,6 +507,9 @@ def detection_scores_reference(
         "false_positives_per_image": false_positives / max(scored_images, 1),
         "precision_recall": curve,
         "precision_at_recall_50": precision_at_recall(primary, 0.5),
+        "precision_at_recall_50_micro": _micro_precision_at_recall(by_class),
+        "per_class_ap50_95": {name: sum(values) / len(values) for name, values in per_class_thresholds.items() if values},
+        "false_positives_per_image_at_score": _false_positives_at_scores(by_class, scored_images),
         "confidence_floor": None,
         "candidates_retained": sum(len(list(item.get("scores") or [])) for item in predictions),
         "interpolation": "101-point",

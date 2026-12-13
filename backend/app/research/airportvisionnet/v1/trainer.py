@@ -62,6 +62,8 @@ class TrainConfig:
     resolution_schedule: str | None = None
     decay_policy: str = "uniform"
     distance_frame: str = "stride"
+    schedule_steps: int = 0
+    nonfinite_limit: int = 0
 
 
 @dataclass
@@ -116,6 +118,9 @@ def execute_training(config: TrainConfig, *, authorized: bool = False, factories
         raise ValueError("Decay policy must be uniform or matrix.")
     if config.distance_frame not in {"stride", "reference"}:
         raise ValueError("Distance frame must be stride or reference.")
+    if int(config.nonfinite_limit) < 0:
+        raise ValueError("The non-finite limit cannot be negative.")
+    resolved_schedule_steps(config)
     if config.resolution_schedule and int(config.workers) != 0:
         raise ValueError("The resolution schedule requires workers=0 so the next sample sees the new canvas.")
     if config.device.startswith("cuda") and not torch.cuda.is_available():
@@ -138,7 +143,7 @@ def execute_training(config: TrainConfig, *, authorized: bool = False, factories
         learning_rate=config.learning_rate,
         weight_decay=config.weight_decay,
         warmup_steps=config.warmup_steps,
-        total_steps=max(config.max_updates, 1),
+        total_steps=resolved_schedule_steps(config),
         min_lr_ratio=config.min_lr_ratio,
         accumulation_steps=config.accumulation,
         clip_norm=1.0,
@@ -159,6 +164,8 @@ def execute_training(config: TrainConfig, *, authorized: bool = False, factories
     started = __import__("time").perf_counter() - _resumed_elapsed(config)
     _write_run_header(config, dataset)
     images_seen = 0
+    consecutive_nonfinite = 0
+    halted = False
     _apply_scheduled_canvas(dataset, config, controller.updates)
     if (
         factories.validate_fn is not None
@@ -204,7 +211,12 @@ def execute_training(config: TrainConfig, *, authorized: bool = False, factories
                 window_parts.clear()
                 samples_consumed += count
                 images_seen += count
+                consecutive_nonfinite += 1
                 _apply_scheduled_canvas(dataset, config, controller.updates)
+                if _nonfinite_stop(config, consecutive_nonfinite):
+                    halted = True
+                    stop = True
+                    break
                 continue
             _backward(loss * scale, scaler)
             if not _grads_finite(model):
@@ -214,7 +226,12 @@ def execute_training(config: TrainConfig, *, authorized: bool = False, factories
                 window_parts.clear()
                 samples_consumed += count
                 images_seen += count
+                consecutive_nonfinite += 1
                 _apply_scheduled_canvas(dataset, config, controller.updates)
+                if _nonfinite_stop(config, consecutive_nonfinite):
+                    halted = True
+                    stop = True
+                    break
                 continue
             decision = controller.observe(valid_samples=valid_samples, finite=True)
             window_losses.append(float(loss.detach()))
@@ -251,7 +268,13 @@ def execute_training(config: TrainConfig, *, authorized: bool = False, factories
                 images_seen=images_seen,
             ):
                 last_loss = float(loss.detach())
+                consecutive_nonfinite += 1
+                if _nonfinite_stop(config, consecutive_nonfinite):
+                    halted = True
+                    stop = True
+                    break
                 continue
+            consecutive_nonfinite = 0
             last_loss = float(loss.detach())
             _apply_scheduled_canvas(dataset, config, controller.updates)
             if early.stopped or controller.updates >= config.max_updates:
@@ -284,7 +307,7 @@ def execute_training(config: TrainConfig, *, authorized: bool = False, factories
                 _apply_scheduled_canvas(dataset, config, controller.updates)
                 if early.stopped or controller.updates >= config.max_updates:
                     break
-    return LoopResult(controller.updates, controller.skipped, controller.scheduler_steps, epochs_started, last_loss, early.stopped)
+    return LoopResult(controller.updates, controller.skipped, controller.scheduler_steps, epochs_started, last_loss, early.stopped or halted)
 
 
 def adamw_parameter_groups(model: nn.Module, weight_decay: float, decay_policy: str) -> list[dict[str, object]]:
@@ -631,6 +654,46 @@ def _resume(model: nn.Module, optimizer: object, scaler: object | None, config: 
     }
 
 
+def _iou_by_class(parts: dict[str, float]) -> list[dict[str, float]]:
+    rows = []
+    for index in range(18):
+        total = parts.get(f"positive_iou_class_{index}")
+        count = parts.get(f"assignment_class_{index}")
+        if total is None or not count:
+            continue
+        rows.append({"class_index": index, "positives": float(count), "mean_iou": float(total) / float(count)})
+    return rows
+
+
+def resolved_schedule_steps(config: TrainConfig) -> int:
+    """Cosine length. Zero means the trajectory spans ``max_updates``.
+
+    A shorter trajectory is refused. The Base control sets this to 8000 while
+    its update budget stays 2000, so its first 2000 steps match Large.
+    """
+    requested = int(config.schedule_steps)
+    budget = int(config.max_updates)
+    if requested < 0 or budget < 1:
+        raise ValueError("The learning-rate length and the update budget must be positive.")
+    span = budget if requested == 0 else requested
+    if span < budget:
+        raise ValueError(
+            f"Learning-rate trajectory length {span} is shorter than the update budget {budget}. "
+            "The cosine is not compressed to the stop."
+        )
+    return span
+
+
+def _nonfinite_stop(config: TrainConfig, consecutive: int) -> bool:
+    """True when consecutive discarded windows reach the configured limit.
+
+    A limit of zero keeps the historical behavior: the same update is retried
+    without a stop.
+    """
+    limit = int(config.nonfinite_limit)
+    return limit > 0 and int(consecutive) >= limit
+
+
 def _check_resume_config(model: nn.Module, payload: dict[str, object], config: TrainConfig) -> None:
     model_name = getattr(getattr(model, "config", None), "name", None)
     profile = payload.get("profile")
@@ -638,6 +701,14 @@ def _check_resume_config(model: nn.Module, payload: dict[str, object], config: T
         raise ValueError(f"Checkpoint profile {profile!r} does not match the model {model_name!r}.")
     stored = payload.get("config")
     scheduler = payload.get("scheduler_state")
+    if config.resume_checkpoint and isinstance(scheduler, dict) and scheduler.get("total_steps") is not None:
+        recorded_steps = int(scheduler["total_steps"])
+        expected_steps = resolved_schedule_steps(config)
+        if recorded_steps != expected_steps:
+            raise ValueError(
+                f"Checkpoint learning-rate length {recorded_steps} does not match {expected_steps}. "
+                "Exact resume keeps the cosine that wrote the checkpoint."
+            )
     if config.resume_checkpoint and isinstance(scheduler, dict) and scheduler.get("min_lr_ratio") is not None:
         recorded_ratio = float(scheduler["min_lr_ratio"])
         if abs(recorded_ratio - float(config.min_lr_ratio)) > 1.0e-12:
@@ -769,6 +840,8 @@ def _write_run_header(config: TrainConfig, dataset: object) -> None:
         "resolution_schedule": config.resolution_schedule,
         "decay_policy": config.decay_policy,
         "distance_frame": config.distance_frame,
+        "schedule_steps": resolved_schedule_steps(config),
+        "nonfinite_limit": config.nonfinite_limit,
         "batch_size": config.batch_size,
         "accumulation": config.accumulation,
         "epochs": config.epochs,
@@ -860,7 +933,7 @@ def _log_update(
             if not values:
                 continue
             if key in {"positives", "negatives", "positive_iou_sum", "saturated_sides"} or key.startswith(
-                ("assignment_", "zoom_", "aircraft_", "truncated_", "exposure_")
+                ("assignment_", "zoom_", "aircraft_", "truncated_", "exposure_", "positive_iou_class_")
             ):
                 parts[key] = float(sum(values))
             else:
@@ -926,6 +999,7 @@ def _log_update(
         "images_seen": int(images_seen),
         "effective_epochs": None if not eligible_images else int(images_seen) / float(eligible_images),
         "mean_positive_iou": None if not positives or iou_sum is None else float(iou_sum) / float(positives),
+        "positive_iou_by_class": _iou_by_class(parts),
         "saturated_sides": parts.get("saturated_sides"),
         "cls_tower_grad_l1": None if not tower_grads else tower_grads.get("cls_tower"),
         "box_tower_grad_l1": None if not tower_grads else tower_grads.get("box_tower"),

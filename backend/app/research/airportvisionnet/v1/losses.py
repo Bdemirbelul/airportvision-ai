@@ -102,6 +102,8 @@ def detection_loss(
     reference = torch.zeros((), device=device, dtype=torch.float32)
     positives = 0
     negatives = 0
+    positive_iou_sum = torch.zeros((), device=device, dtype=torch.float32)
+    saturated_sides = 0
     hard_negatives: list[torch.Tensor] = []
     class_hard: list[torch.Tensor] = []
     for batch_index, levels in enumerate(targets):
@@ -125,6 +127,7 @@ def detection_loss(
                 predicted = boxes[:, rows, cols].transpose(0, 1)
                 truth = target.box[:, rows, cols].transpose(0, 1)
                 overlap = box_iou(predicted, truth).diag().detach()
+                positive_iou_sum = positive_iou_sum + overlap.sum()
                 soft[target.label[rows, cols], rows, cols] = overlap
                 localization = localization + giou_loss(predicted, truth).sum()
                 distance_logits = outputs["distance_logits"][level_index][batch_index].float()
@@ -132,6 +135,7 @@ def detection_loss(
                 side_logits = distance_logits.view(4, bins, *distance_logits.shape[-2:])[:, :, rows, cols]
                 side_logits = side_logits.permute(2, 0, 1).reshape(-1, bins)
                 side_target = target.distance[:, rows, cols].transpose(0, 1).reshape(-1)
+                saturated_sides += int((side_target >= float(config.reg_max) - 1.0).sum())
                 distribution = distribution + distribution_focal(side_logits, side_target).sum()
                 reference = reference + (offset[:, rows, cols] - target.offset[:, rows, cols]).abs().sum()
             if strategy == "balanced":
@@ -213,5 +217,7 @@ def detection_loss(
         "reference": (reference.detach() / normalizer / 2.0),
         "positives": positives,
         "negatives": negatives,
+        "positive_iou_sum": positive_iou_sum.detach(),
+        "saturated_sides": saturated_sides,
         "strategy": strategy,
     }

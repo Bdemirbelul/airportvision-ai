@@ -237,6 +237,26 @@ class AirportVisionDataset(Dataset):
 
         self.fingerprint = content_fingerprint(payload)
 
+    def set_resolution(self, resolution: int) -> None:
+        """Letterbox the next sample at ``resolution``. Annotations use the same canvas.
+
+        The training schedule calls this before the next ``__getitem__``.
+        Official evaluation resolutions stay in ``SUPPORTED_RESOLUTIONS``.
+        800 is accepted here because the v1.1 training schedule uses it.
+        """
+        from app.research.airportvisionnet.v1.schedule import TRAINING_CANVASES
+
+        canvas = int(resolution)
+        if canvas not in TRAINING_CANVASES:
+            raise ValueError(
+                f"Training canvas {canvas} is outside {TRAINING_CANVASES}. "
+                "1280 stays an evaluation resolution and is not part of the v1.1 schedule."
+            )
+        self.resolution = canvas
+        policy = self.augment_policy
+        if policy is not None and hasattr(policy, "canvas_size"):
+            policy.canvas_size = canvas
+
     def set_epoch(self, epoch: int) -> None:
         self.epoch = int(epoch)
 

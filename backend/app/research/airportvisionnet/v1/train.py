@@ -108,6 +108,9 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--sampler-policy", default="uniform", choices=("uniform", "class_balanced"))
     parser.add_argument("--small-object-focus", type=float, default=0.0)
     parser.add_argument("--allow-resolution-change", action="store_true")
+    parser.add_argument("--resolution-schedule", default=None, choices=("reference-cost",))
+    parser.add_argument("--decay-policy", default="uniform", choices=("uniform", "matrix"))
+    parser.add_argument("--distance-frame", default="stride", choices=("stride", "reference"))
     parser.add_argument("--preflight", action="store_true", help="Check a manifest and the device plan. Does not train.")
     return parser
 
@@ -145,6 +148,9 @@ def config_from_args(args: argparse.Namespace) -> TrainConfig:
         sampler_policy=str(args.sampler_policy),
         small_object_focus=float(args.small_object_focus),
         allow_resolution_change=bool(args.allow_resolution_change),
+        resolution_schedule=getattr(args, "resolution_schedule", None),
+        decay_policy=str(getattr(args, "decay_policy", "uniform")),
+        distance_frame=str(getattr(args, "distance_frame", "stride")),
     )
 
 
@@ -240,7 +246,8 @@ def _real_factories() -> TrainFactories:
 
     def build_model(config: TrainConfig):
         from app.research.airportvisionnet.v1.execution import build_stage_model
-        from app.research.airportvisionnet.v1.registry import build
+        from app.research.airportvisionnet.v1.model import AirportVisionNetV1
+        from app.research.airportvisionnet.v1.registry import build, v11_config
 
         state["stage"] = config.stage
         state["config"] = config
@@ -264,7 +271,13 @@ def _real_factories() -> TrainFactories:
                 rows = [(row, from_unified_record(row)) for row in payload["samples"] if from_unified_record(row).split == "train"]
                 counts = balance_from_rows(rows)["counts"]
             overrides["positive_class_weights"] = positive_class_weights(counts)
-        return build_stage_model(config.stage, build(config.profile, **overrides))
+        if config.distance_frame == "reference":
+            detector = AirportVisionNetV1(v11_config(config.profile, **overrides))
+        elif config.distance_frame == "stride":
+            detector = build(config.profile, **overrides)
+        else:
+            raise ValueError(f"Unknown distance frame {config.distance_frame!r}.")
+        return build_stage_model(config.stage, detector)
 
     def build_optimizer(model, config: TrainConfig):
         from app.research.airportvisionnet.v1.trainer import default_optimizer
@@ -321,6 +334,10 @@ def _real_factories() -> TrainFactories:
                 "hard_negative_ratio": config.hard_negative_ratio,
                 "class_balance": config.class_balance,
                 "sampler_policy": config.sampler_policy,
+                "resolution_schedule": config.resolution_schedule,
+                "decay_policy": config.decay_policy,
+                "distance_frame": config.distance_frame,
+                "seed": config.seed,
             },
             dataset_fingerprint=content_fingerprint(manifest_payload),
             class_mapping_version="airportvision-ontology-0.5.0",
@@ -364,64 +381,72 @@ def _real_factories() -> TrainFactories:
         config = state["config"]
         if not isinstance(config, TrainConfig) or config.validate_every <= 0:
             return
-        dataset = AirportVisionDataset(str(config.manifest), "val", resolution=config.resolution, purpose="evaluate")
-        destination = Path(config.output_dir) / f"val-{int(payload['updates'])}.json"
-        cache_path = Path(config.output_dir) / f"predictions-{int(payload['updates'])}.pt"
-        fingerprint = _prediction_fingerprint(config, dataset, int(payload["updates"]))
-        print(f"val checkpoint sha256 {fingerprint['checkpoint_sha256']}", flush=True)
-        cached = _load_prediction_cache(cache_path, fingerprint)
-        timings: dict[str, float] = {"forward_s": 0.0, "decode_s": 0.0, "images": 0}
-        if cached is None:
-            loader = build_loader(dataset, batch_size=config.batch_size, workers=0, sampler="none")
-            report = run_loader_validation(
-                model,
-                loader,
-                stage=config.stage,
-                predict=decode_batch,
-                report_path=destination,
-                timings=timings,
-                cache_path=cache_path,
-                cache_fingerprint=fingerprint,
-            )
-        else:
-            print(f"val predictions loaded {cache_path}", flush=True)
-            from app.research.airportvisionnet.v1.validation import run_validation
+        def score_canvas(resolution: int, report_name: str, cache_name: str) -> dict[str, object]:
+            dataset = AirportVisionDataset(str(config.manifest), "val", resolution=resolution, purpose="evaluate")
+            destination = Path(config.output_dir) / report_name
+            cache_path = Path(config.output_dir) / cache_name
+            fingerprint = _prediction_fingerprint(config, dataset, int(payload["updates"]), resolution)
+            print(f"val checkpoint sha256 {fingerprint['checkpoint_sha256']} canvas {resolution}", flush=True)
+            cached = _load_prediction_cache(cache_path, fingerprint)
+            timings: dict[str, float] = {"forward_s": 0.0, "decode_s": 0.0, "images": 0}
+            if cached is None:
+                loader = build_loader(dataset, batch_size=config.batch_size, workers=0, sampler="none")
+                report = run_loader_validation(
+                    model,
+                    loader,
+                    stage=config.stage,
+                    predict=decode_batch,
+                    report_path=destination,
+                    timings=timings,
+                    cache_path=cache_path,
+                    cache_fingerprint=fingerprint,
+                )
+            else:
+                print(f"val predictions loaded {cache_path}", flush=True)
+                from app.research.airportvisionnet.v1.validation import run_validation
 
-            report = run_validation(
-                model,
-                [{"predictions": cached["predictions"], "truths": cached["truths"]}],
-                stage=config.stage,
+                report = run_validation(
+                    model,
+                    [{"predictions": cached["predictions"], "truths": cached["truths"]}],
+                    stage=config.stage,
+                )
+                report["predictions"] = cached["predictions"]
+                report["truths"] = cached["truths"]
+            report["updates"] = int(payload["updates"])
+            report["samples"] = len(dataset)
+            report["resolution"] = int(resolution)
+            sensitivity = _sensitivity(report.get("predictions"), report.get("truths"))
+            report["sensitivity_ap50"] = None if sensitivity is None else sensitivity.get("ap50")
+            report["sensitivity_excluded"] = None if sensitivity is None else sensitivity.get("excluded")
+            print(
+                f"val update {payload['updates']} canvas {resolution} ap50 {report['value']} ap50_95 {_nested(report, 'ap50_95')} "
+                f"fp_per_image {_nested(report, 'false_positives_per_image')} sensitivity_ap50 {report['sensitivity_ap50']}",
+                flush=True,
             )
-            report["predictions"] = cached["predictions"]
-            report["truths"] = cached["truths"]
-        report["updates"] = int(payload["updates"])
-        report["samples"] = len(dataset)
-        sensitivity = _sensitivity(report.get("predictions"), report.get("truths"))
-        report["sensitivity_ap50"] = None if sensitivity is None else sensitivity.get("ap50")
-        report["sensitivity_excluded"] = None if sensitivity is None else sensitivity.get("excluded")
-        print(
-            f"val update {payload['updates']} ap50 {report['value']} ap50_95 {_nested(report, 'ap50_95')} "
-            f"fp_per_image {_nested(report, 'false_positives_per_image')} sensitivity_ap50 {report['sensitivity_ap50']}",
-            flush=True,
-        )
-        destination.write_text(
-            json.dumps(
-                {
-                    "split": "val",
-                    "metric": report.get("metric"),
-                    "value": report.get("value"),
-                    "sensitivity_ap50": report["sensitivity_ap50"],
-                    "sensitivity_excluded": report["sensitivity_excluded"],
-                    "scores": _score_blob(report),
-                    "updates": int(payload["updates"]),
-                    "inference_s": report.get("inference_s"),
-                    "score_s": report.get("score_s"),
-                    "forward_s": timings.get("forward_s"),
-                    "decode_s": timings.get("decode_s"),
-                }
-            ),
-            encoding="utf-8",
-        )
+            destination.write_text(
+                json.dumps(
+                    {
+                        "split": "val",
+                        "resolution": int(resolution),
+                        "metric": report.get("metric"),
+                        "value": report.get("value"),
+                        "sensitivity_ap50": report["sensitivity_ap50"],
+                        "sensitivity_excluded": report["sensitivity_excluded"],
+                        "scores": _score_blob(report),
+                        "updates": int(payload["updates"]),
+                        "inference_s": report.get("inference_s"),
+                        "score_s": report.get("score_s"),
+                        "forward_s": timings.get("forward_s"),
+                        "decode_s": timings.get("decode_s"),
+                        "candidate_diagnostic": "separate from ranked AP; see summarize_stage_recall",
+                    }
+                ),
+                encoding="utf-8",
+            )
+            return report
+
+        updates = int(payload["updates"])
+        report = score_canvas(int(config.resolution), f"val-{updates}.json", f"predictions-{updates}.pt")
         best_path = Path(config.output_dir) / "best.json"
         if state.get("best_metric") is None and best_path.is_file():
             stored = json.loads(best_path.read_text(encoding="utf-8"))
@@ -434,15 +459,17 @@ def _real_factories() -> TrainFactories:
             state["best_metric"] = candidate
             state["best_update"] = int(payload["updates"])
             (Path(config.output_dir) / "best.json").write_text(
-                json.dumps({"metric": "ap50", "value": candidate, "update": int(payload["updates"]), "split": "val"}),
+                json.dumps({"metric": "ap50", "value": candidate, "update": int(payload["updates"]), "split": "val", "resolution": int(config.resolution)}),
                 encoding="utf-8",
             )
+        if config.resolution_schedule == "reference-cost" and int(config.resolution) != 960:
+            score_canvas(960, f"val-{updates}-960.json", f"predictions-{updates}-960.pt")
         return candidate
 
     return TrainFactories(open_dataset, build_model, build_optimizer, build_loader, loss_fn, checkpoint_fn, validate_fn)
 
 
-def _prediction_fingerprint(config: TrainConfig, dataset, updates: int) -> dict[str, object]:
+def _prediction_fingerprint(config: TrainConfig, dataset, updates: int, resolution: int | None = None) -> dict[str, object]:
     import hashlib
     from pathlib import Path
 
@@ -450,13 +477,16 @@ def _prediction_fingerprint(config: TrainConfig, dataset, updates: int) -> dict[
     digest = None
     if checkpoint.is_file():
         digest = hashlib.sha256(checkpoint.read_bytes()).hexdigest()
-    return {
+    fingerprint = {
         "checkpoint_sha256": digest,
         "manifest_fingerprint": getattr(dataset, "fingerprint", None),
-        "resolution": config.resolution,
+        "resolution": int(config.resolution if resolution is None else resolution),
         "decode": "evaluation",
         "updates": updates,
     }
+    if config.distance_frame != "stride":
+        fingerprint["distance_frame"] = config.distance_frame
+    return fingerprint
 
 
 def _load_prediction_cache(path, fingerprint: dict[str, object]):

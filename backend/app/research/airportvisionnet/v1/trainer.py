@@ -59,6 +59,9 @@ class TrainConfig:
     sampler_policy: str = "uniform"
     small_object_focus: float = 0.0
     allow_resolution_change: bool = False
+    resolution_schedule: str | None = None
+    decay_policy: str = "uniform"
+    distance_frame: str = "stride"
 
 
 @dataclass
@@ -107,6 +110,14 @@ def execute_training(config: TrainConfig, *, authorized: bool = False, factories
         raise ValueError("The minimum learning-rate ratio must lie in (0, 1].")
     if int(config.recovery_every) < 0:
         raise ValueError("The recovery interval cannot be negative.")
+    if config.resolution_schedule not in {None, "reference-cost"}:
+        raise ValueError("The resolution schedule must be unset or 'reference-cost'.")
+    if config.decay_policy not in {"uniform", "matrix"}:
+        raise ValueError("Decay policy must be uniform or matrix.")
+    if config.distance_frame not in {"stride", "reference"}:
+        raise ValueError("Distance frame must be stride or reference.")
+    if config.resolution_schedule and int(config.workers) != 0:
+        raise ValueError("The resolution schedule requires workers=0 so the next sample sees the new canvas.")
     if config.device.startswith("cuda") and not torch.cuda.is_available():
         raise RuntimeError("CUDA was requested and is not available. No model was moved.")
     precision = amp_plan(config.amp, config.device)
@@ -147,6 +158,8 @@ def execute_training(config: TrainConfig, *, authorized: bool = False, factories
     window_parts: list[dict[str, float]] = []
     started = __import__("time").perf_counter() - _resumed_elapsed(config)
     _write_run_header(config, dataset)
+    images_seen = 0
+    _apply_scheduled_canvas(dataset, config, controller.updates)
     if (
         factories.validate_fn is not None
         and config.validate_every > 0
@@ -169,6 +182,7 @@ def execute_training(config: TrainConfig, *, authorized: bool = False, factories
         if hasattr(dataset, "set_cursor"):
             dataset.set_cursor(samples_consumed)
         epochs_started = epoch_index + 1
+        _apply_scheduled_canvas(dataset, config, controller.updates)
         for batch in loader:
             if controller.updates >= config.max_updates:
                 stop = True
@@ -179,6 +193,7 @@ def execute_training(config: TrainConfig, *, authorized: bool = False, factories
             if valid_samples <= 0:
                 controller.note_unsupervised()
                 samples_consumed += count
+                images_seen += count
                 continue
             loss = _forward_loss(factories, model, batch, precision)
             finite_loss = bool(torch.isfinite(loss.detach()).all()) and bool(batch.get("finite", True))
@@ -188,6 +203,8 @@ def execute_training(config: TrainConfig, *, authorized: bool = False, factories
                 window_losses.clear()
                 window_parts.clear()
                 samples_consumed += count
+                images_seen += count
+                _apply_scheduled_canvas(dataset, config, controller.updates)
                 continue
             _backward(loss * scale, scaler)
             if not _grads_finite(model):
@@ -196,6 +213,8 @@ def execute_training(config: TrainConfig, *, authorized: bool = False, factories
                 window_losses.clear()
                 window_parts.clear()
                 samples_consumed += count
+                images_seen += count
+                _apply_scheduled_canvas(dataset, config, controller.updates)
                 continue
             decision = controller.observe(valid_samples=valid_samples, finite=True)
             window_losses.append(float(loss.detach()))
@@ -203,17 +222,38 @@ def execute_training(config: TrainConfig, *, authorized: bool = False, factories
             if isinstance(recorded, dict):
                 window_parts.append({key: float(value) for key, value in recorded.items() if isinstance(value, (int, float))})
             samples_consumed += count
+            images_seen += count
             if decision["discard_gradients"]:
                 _zero(optimizer)
                 window_losses.clear()
                 window_parts.clear()
+                _apply_scheduled_canvas(dataset, config, controller.updates)
                 continue
             if not decision["update"]:
                 continue
-            if not _commit_window(factories, config, controller, spec, model, optimizer, scaler, decision, epoch_index, epochs_started, samples_consumed, early, dataset, window_losses, window_parts, started):
+            if not _commit_window(
+                factories,
+                config,
+                controller,
+                spec,
+                model,
+                optimizer,
+                scaler,
+                decision,
+                epoch_index,
+                epochs_started,
+                samples_consumed,
+                early,
+                dataset,
+                window_losses,
+                window_parts,
+                started,
+                images_seen=images_seen,
+            ):
                 last_loss = float(loss.detach())
                 continue
             last_loss = float(loss.detach())
+            _apply_scheduled_canvas(dataset, config, controller.updates)
             if early.stopped or controller.updates >= config.max_updates:
                 stop = True
                 break
@@ -222,18 +262,64 @@ def execute_training(config: TrainConfig, *, authorized: bool = False, factories
         if controller.updates < config.max_updates:
             decision = controller.flush_partial()
             if decision is not None:
-                _commit_window(factories, config, controller, spec, model, optimizer, scaler, decision, epoch_index, epochs_started, samples_consumed, early, dataset, window_losses, window_parts, started)
+                _commit_window(
+                    factories,
+                    config,
+                    controller,
+                    spec,
+                    model,
+                    optimizer,
+                    scaler,
+                    decision,
+                    epoch_index,
+                    epochs_started,
+                    samples_consumed,
+                    early,
+                    dataset,
+                    window_losses,
+                    window_parts,
+                    started,
+                    images_seen=images_seen,
+                )
+                _apply_scheduled_canvas(dataset, config, controller.updates)
                 if early.stopped or controller.updates >= config.max_updates:
                     break
     return LoopResult(controller.updates, controller.skipped, controller.scheduler_steps, epochs_started, last_loss, early.stopped)
+
+
+def adamw_parameter_groups(model: nn.Module, weight_decay: float, decay_policy: str) -> list[dict[str, object]]:
+    """``uniform`` decays every parameter, which is the historical B1 layout.
+
+    ``matrix`` decays tensors of rank 2 and higher, except the per-level
+    distance bias. Biases and norm scales stay at zero decay so the logit
+    prior is not pulled toward zero.
+    """
+    if decay_policy not in {"uniform", "matrix"}:
+        raise ValueError("Decay policy must be uniform or matrix.")
+    trainable = [(name, parameter) for name, parameter in model.named_parameters() if parameter.requires_grad]
+    if decay_policy == "uniform":
+        return [{"params": [parameter for _name, parameter in trainable], "weight_decay": float(weight_decay)}]
+    decay = []
+    plain = []
+    for name, parameter in trainable:
+        if parameter.ndim >= 2 and not name.endswith("level_distance_bias"):
+            decay.append(parameter)
+        else:
+            plain.append(parameter)
+    groups: list[dict[str, object]] = []
+    if decay:
+        groups.append({"params": decay, "weight_decay": float(weight_decay)})
+    if plain:
+        groups.append({"params": plain, "weight_decay": 0.0})
+    return groups
 
 
 def default_optimizer(model: nn.Module, config: TrainConfig):
     """AdamW for an authorized run. Not used by the synthetic orchestration tests."""
     require_training_authorization(True)
     spec = OptimizerSpec(learning_rate=config.learning_rate, weight_decay=config.weight_decay)
-    parameters = [parameter for parameter in model.parameters() if parameter.requires_grad]
-    return torch.optim.AdamW(parameters, lr=spec.learning_rate, weight_decay=spec.weight_decay, betas=spec.betas)
+    groups = adamw_parameter_groups(model, spec.weight_decay, config.decay_policy)
+    return torch.optim.AdamW(groups, lr=spec.learning_rate, betas=spec.betas)
 
 
 _STAGE_TASKS = {
@@ -244,6 +330,40 @@ _STAGE_TASKS = {
     "E": ("temporal",),
     "F": ("detection", "segmentation"),
 }
+
+
+def _apply_scheduled_canvas(dataset: object, config: TrainConfig, update_index: int) -> None:
+    """Set the canvas for the next sample. A fixed-resolution run leaves the dataset alone."""
+    if not config.resolution_schedule:
+        return
+    from app.research.airportvisionnet.v1.schedule import canvas_for_update
+
+    canvas = canvas_for_update(int(update_index), int(config.seed), config.resolution_schedule)
+    setter = getattr(dataset, "set_resolution", None)
+    if setter is None:
+        raise RuntimeError("The resolution schedule needs a dataset with set_resolution.")
+    setter(canvas)
+
+
+def _head_grad_l1(model: nn.Module) -> dict[str, float]:
+    """Classification and box tower gradient sizes. Empty when the module has no detection head."""
+    heads = getattr(model, "heads", None)
+    detector = getattr(model, "detector", None)
+    if heads is None and detector is not None:
+        heads = getattr(detector, "heads", None)
+    if heads is None:
+        return {}
+    totals: dict[str, float] = {}
+    for name in ("cls_tower", "box_tower"):
+        module = getattr(heads, name, None)
+        if module is None:
+            continue
+        total = 0.0
+        for parameter in module.parameters():
+            if parameter.grad is not None:
+                total += float(parameter.grad.detach().abs().sum())
+        totals[name] = total
+    return totals
 
 
 def _valid_samples(batch: dict, stage: str = "A") -> int:
@@ -291,18 +411,50 @@ def _backward(loss: torch.Tensor, scaler: object | None) -> None:
     scaler.scale(loss).backward()
 
 
-def _commit_window(factories, config, controller, spec, model, optimizer, scaler, decision, epoch_index, epochs_started, samples_consumed, early, dataset, window_losses, window_parts, started) -> bool:
+def _commit_window(factories, config, controller, spec, model, optimizer, scaler, decision, epoch_index, epochs_started, samples_consumed, early, dataset, window_losses, window_parts, started, images_seen: int = 0) -> bool:
     """Step one closed window. Overflow does not commit and does not move the scheduler."""
     applied, grad_norm = _apply_update(model, optimizer, scaler, spec.clip_norm, float(decision["grad_multiplier"]))
+    tower_grads = _head_grad_l1(model)
+    resolution = getattr(dataset, "resolution", config.resolution)
     _zero(optimizer)
     if not applied:
         controller.abort_update("amp-overflow")
-        _log_update(config, controller, early, spec, window_losses, window_parts, grad_norm, started, applied=False, epoch=epoch_index + 1)
+        _log_update(
+            config,
+            controller,
+            early,
+            spec,
+            window_losses,
+            window_parts,
+            grad_norm,
+            started,
+            applied=False,
+            epoch=epoch_index + 1,
+            images_seen=images_seen,
+            resolution=resolution,
+            tower_grads=tower_grads,
+            eligible_images=_dataset_length(dataset),
+        )
         window_losses.clear()
         window_parts.clear()
         return False
     controller.commit()
-    _log_update(config, controller, early, spec, window_losses, window_parts, grad_norm, started, applied=True, epoch=epoch_index + 1)
+    _log_update(
+        config,
+        controller,
+        early,
+        spec,
+        window_losses,
+        window_parts,
+        grad_norm,
+        started,
+        applied=True,
+        epoch=epoch_index + 1,
+        images_seen=images_seen,
+        resolution=resolution,
+        tower_grads=tower_grads,
+        eligible_images=_dataset_length(dataset),
+    )
     window_losses.clear()
     window_parts.clear()
     _set_lr(optimizer, scheduled_learning_rate(controller.scheduler_steps - 1, spec))
@@ -493,6 +645,32 @@ def _check_resume_config(model: nn.Module, payload: dict[str, object], config: T
                 f"Checkpoint minimum learning-rate ratio {recorded_ratio} does not match {config.min_lr_ratio}. "
                 "Exact resume keeps the schedule that wrote the checkpoint."
             )
+    if config.resume_checkpoint and isinstance(stored, dict):
+        stored_schedule = stored.get("resolution_schedule")
+        if (stored_schedule or None) != (config.resolution_schedule or None):
+            raise ValueError(
+                f"Checkpoint resolution schedule {stored_schedule!r} does not match {config.resolution_schedule!r}. "
+                "Exact resume keeps the canvas sequence that wrote the checkpoint."
+            )
+        stored_decay = stored.get("decay_policy", "uniform")
+        if str(stored_decay) != str(config.decay_policy):
+            raise ValueError(
+                f"Checkpoint decay policy {stored_decay!r} does not match {config.decay_policy!r}. "
+                "AdamW group layout has to match the saved optimizer state."
+            )
+        if config.resolution_schedule:
+            sampler = payload.get("sampler_state")
+            if isinstance(sampler, dict) and sampler.get("seed") is not None and int(sampler["seed"]) != int(config.seed):
+                raise ValueError(
+                    f"Checkpoint schedule seed {sampler['seed']!r} does not match {config.seed}. "
+                    "The canvas sequence is a function of that seed and the update index."
+                )
+        stored_frame = stored.get("distance_frame", "stride")
+        if str(stored_frame) != str(config.distance_frame):
+            raise ValueError(
+                f"Checkpoint distance frame {stored_frame!r} does not match {config.distance_frame!r}. "
+                "A stride-frame checkpoint is not a trained reference-frame model."
+            )
     if isinstance(stored, dict) and "resolution" in stored and int(stored["resolution"]) != int(config.resolution):
         warm_start = not config.resume_checkpoint and config.allow_resolution_change
         if not warm_start:
@@ -588,6 +766,9 @@ def _write_run_header(config: TrainConfig, dataset: object) -> None:
         "stage": config.stage,
         "seed": config.seed,
         "resolution": config.resolution,
+        "resolution_schedule": config.resolution_schedule,
+        "decay_policy": config.decay_policy,
+        "distance_frame": config.distance_frame,
         "batch_size": config.batch_size,
         "accumulation": config.accumulation,
         "epochs": config.epochs,
@@ -644,7 +825,23 @@ def _repeat_histogram(repeats: object) -> dict[str, int] | None:
     return histogram
 
 
-def _log_update(config, controller, early, spec, window_losses, window_parts, grad_norm, started, *, applied: bool, epoch: int | None = None) -> None:
+def _log_update(
+    config,
+    controller,
+    early,
+    spec,
+    window_losses,
+    window_parts,
+    grad_norm,
+    started,
+    *,
+    applied: bool,
+    epoch: int | None = None,
+    images_seen: int = 0,
+    resolution: int | None = None,
+    tower_grads: dict[str, float] | None = None,
+    eligible_images: int | None = None,
+) -> None:
     if not config.log_metrics:
         return
     import json
@@ -662,7 +859,9 @@ def _log_update(config, controller, early, spec, window_losses, window_parts, gr
             values = [item[key] for item in window_parts if key in item]
             if not values:
                 continue
-            if key in {"positives", "negatives"} or key.startswith(("assignment_", "zoom_", "aircraft_", "truncated_", "exposure_")):
+            if key in {"positives", "negatives", "positive_iou_sum", "saturated_sides"} or key.startswith(
+                ("assignment_", "zoom_", "aircraft_", "truncated_", "exposure_")
+            ):
                 parts[key] = float(sum(values))
             else:
                 parts[key] = sum(values) / len(values)
@@ -678,6 +877,8 @@ def _log_update(config, controller, early, spec, window_losses, window_parts, gr
     if applied and controller.updates % 10 == 0:
         temperature, utilization = _gpu_telemetry()
     nonfinite = sum(1 for reason in controller.reasons if reason == "nonfinite")
+    positives = parts.get("positives") or 0.0
+    iou_sum = parts.get("positive_iou_sum")
     record = {
         "update": controller.updates,
         "epoch": epoch,
@@ -720,6 +921,15 @@ def _log_update(config, controller, early, spec, window_losses, window_parts, gr
         "zoom_accepted": parts.get("zoom_accepted"),
         "aircraft_guard_refusals": parts.get("aircraft_guard_refusals"),
         "truncated_ignore": parts.get("truncated_ignore"),
+        "resolution": int(resolution if resolution is not None else config.resolution),
+        "resolution_schedule": config.resolution_schedule,
+        "images_seen": int(images_seen),
+        "effective_epochs": None if not eligible_images else int(images_seen) / float(eligible_images),
+        "mean_positive_iou": None if not positives or iou_sum is None else float(iou_sum) / float(positives),
+        "saturated_sides": parts.get("saturated_sides"),
+        "cls_tower_grad_l1": None if not tower_grads else tower_grads.get("cls_tower"),
+        "box_tower_grad_l1": None if not tower_grads else tower_grads.get("box_tower"),
+        "decay_policy": config.decay_policy,
     }
     path = Path(config.output_dir) / "metrics.jsonl"
     path.parent.mkdir(parents=True, exist_ok=True)

@@ -43,6 +43,18 @@ def evaluation_decode_config() -> DecodeConfig:
     return DecodeConfig("evaluation", None, 300, 300, 0.5, True, False)
 
 
+def candidate_budget_sensitivity_config(candidates_per_class: int) -> DecodeConfig:
+    """A labeled pre-NMS budget that is not the primary AP protocol.
+
+    The confidence floor stays unset. ``max_detections`` stays 300, so the
+    change is only how many boxes reach NMS. Ranked AP keeps
+    ``evaluation_decode_config``.
+    """
+    if candidates_per_class < 1 or candidates_per_class == 300:
+        raise ValueError("The sensitivity cap must be a positive count other than the primary 300.")
+    return DecodeConfig("candidate-budget-sensitivity", None, int(candidates_per_class), 300, 0.5, True, False)
+
+
 def _resolve_unit_scale(outputs: dict[str, list[torch.Tensor] | torch.Tensor], unit_scale: float | None) -> float:
     if unit_scale is not None:
         if unit_scale <= 0:

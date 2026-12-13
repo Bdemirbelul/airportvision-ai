@@ -128,6 +128,8 @@ def compute_batch_loss(model: torch.nn.Module, batch: dict[str, object], stage: 
             "reference",
             "positives",
             "negatives",
+            "positive_iou_sum",
+            "saturated_sides",
         }
     }
     if "reference" in parts:

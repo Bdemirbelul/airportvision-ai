@@ -161,6 +161,40 @@ def audit_candidates(
     return {"levels": level_counts, "stages": stages, "reasons": reasons}
 
 
+def summarize_stage_recall(audits: list[dict[str, object]], label_rows: list[torch.Tensor]) -> dict[str, object]:
+    """Pre-topk, post-topk, and post-NMS localization recall.
+
+    This is a candidate diagnostic. It is not average precision. The primary
+    ranked AP keeps the official decoder and a null confidence floor.
+    """
+    if len(audits) != len(label_rows):
+        raise ValueError("Each audit needs the labels of the same image.")
+    totals = {"objects": 0, "pre_topk": 0, "post_topk": 0, "post_nms": 0}
+    for audit, labels in zip(audits, label_rows, strict=True):
+        stages = audit.get("stages")
+        if not isinstance(stages, dict):
+            raise ValueError("An audit is missing its stage overlaps.")
+        count = int(labels.shape[0])
+        totals["objects"] += count
+        for stage in ("pre_topk", "post_topk", "post_nms"):
+            recorded = stages.get(stage)
+            if not isinstance(recorded, dict):
+                raise ValueError(f"An audit is missing the {stage} stage.")
+            overlaps = recorded.get("iou")
+            if not isinstance(overlaps, list) or len(overlaps) != count:
+                raise ValueError(f"The {stage} overlaps do not match the labels.")
+            totals[stage] += sum(1 for value in overlaps if float(value) >= 0.5)
+    objects = int(totals["objects"])
+    return {
+        "role": "candidate-diagnostic",
+        "replaces_primary_ap": False,
+        "objects": objects,
+        "pre_topk": 0.0 if objects == 0 else totals["pre_topk"] / objects,
+        "post_topk": 0.0 if objects == 0 else totals["post_topk"] / objects,
+        "post_nms": 0.0 if objects == 0 else totals["post_nms"] / objects,
+    }
+
+
 def _blank(count: int) -> dict[str, list[float]]:
     return {"iou": [0.0] * count, "score": [0.0] * count}
 

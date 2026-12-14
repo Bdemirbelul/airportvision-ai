@@ -86,7 +86,11 @@ Optimizer updates, counted once per training process:
 
 | Run | Updates |
 | --- | ---: |
-| Nano v0.3.6 | 5,120 |
+| Nano v0.3.5 | 7,680 |
+| Nano v0.3.6 | 7,680 (selected checkpoint is step 5,120) |
+| Medium v0.3.8, clip 1 | 7,680 |
+| Medium v0.3.8, clip 10 | 7,680 |
+| v0.4 spatial ablations | 8,000 (five variants × 1,600; the failed fp16 attempts are not included) |
 | v0.5 16-image | 800 |
 | v0.5 spatial 128-image | 960 |
 | v0.5 Medium 128-image | 960 |
@@ -96,21 +100,21 @@ Optimizer updates, counted once per training process:
 | Campaign B3 | 2,000 |
 | v1.1 Base | 2,000 |
 | v1.1 Large | 8,000 |
-| **Sum of these stated runs** | **35,680** |
+| **Sum of these stated runs** | **69,280** |
 
-Medium’s 30-epoch runs, Experiment A, and the spatial-redesign ablations do not state an optimizer-update count in the reports used here. They are excluded rather than estimated. Checkpoint rows inside Base and Large are not added again. The abandoned first minute of B1 wrote no recovery checkpoint and is not counted.
+Experiment A states epochs and does not state an optimizer-update count. The four-image and sixteen-image memorization series state their own step counts in the v0.2 and v0.3 reports and are not in this subtotal. Checkpoint rows inside Base and Large are not added again. The abandoned first minute of B1 wrote no recovery checkpoint and is not counted. v0.5 figures are from `research/v0.5.1-confidence`, which is not the file set on this branch.
 
 Documented training time, same rule:
 
 | Run | Time |
 | --- | --- |
-| Campaign A resume, updates 1,000–10,000 | 9.0 hours. The preceding segment is not stated |
+| Campaign A training clock at update 10,000 | 38,999 s, including updates 1 through 1,000. The 9.0 hour resume is that same interval after update 1,000, whose clock was 7,025 s |
 | B1 | 12,515 s |
 | B3 | 11,175 s |
 | v1.1 Base | 12,963 s |
 | v1.1 Large | 33,077 s |
 
-The four second-denominated runs sum to 69,730 seconds, 19.37 hours. Adding the partial Campaign A resume gives about 28.4 hours of documented v1 trainer time, with the first Campaign A segment and every pre-v1 run omitted.
+Those five clocks sum to 108,729 seconds, 30.20 hours. Nano v0.3.5, Nano v0.3.6, and Medium clip 1 add 9,751 s, 9,509.92 s, and 8,988 s. They are not included in the 30.20 hours.
 
 ## 6. v1.1 results, checked against the artifacts
 
@@ -263,7 +267,7 @@ That machinery ran Base and Large to their budgets with finite gradients. Reliab
 | Model | Protocol | AP50 | Aircraft | Small | Parameters | Train cost | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | YOLO11m | Aircraft boxes, conf 0.05, 640 | 0.824 aircraft | 0.824 | Unavailable | YOLO11m | Not this project’s trainer | Not an 18-class ranked AP |
-| Medium v0.3.8 | 1,024-image multiclass | 0.028928 | 0.300906 | 0.001849 | 5,301,735 | 30 epochs, updates unstated | Different scorer |
+| Medium v0.3.8 | 1,024-image multiclass | 0.028928 | 0.300906 | 0.001849 | 5,301,735 | 7,680 updates, 8,988 s | Different scorer |
 | Spatial v0.5 | Aircraft-only, score 0.05 | 0.112 | 0.112 | ~0 | 4,709,724 | 960 steps | 13.5 FP/image |
 | B1 source-space | 18-class ranked, 640 | 0.045924 | 0.332119 | 0.044151 | 14,358,116 | Warm start, 2,000 updates, plus Campaign A | Strongest fair custom result |
 | v1.1 Base 2000 | Same as B1 source-space | 0.007547 | 0.041986 | 0.034678 | 14,358,644 | 12,963 s | Capacity control |

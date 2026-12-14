@@ -29,7 +29,7 @@ The next authorized step, when the owner wants one, is a single 2,000-update v1.
 
 The repository is an airport vision product: detection, review tools, and a path toward scene understanding. The research proposal, recorded with the YOLO11m baseline (`f937de6`, 2026-12-02), was a custom detector that does not load YOLO weights (`227774f`). The v1 architecture document states the package does not replace production and does not load v0.5 weights.
 
-The detection contract that survived into v1 is an 18-class head, strides 4/8/16/32, distribution focal distances, a class logit used as the score, and ranked average precision without a confidence floor. Later ambitions — segmentation, optical flow, tracking, scene graphs — were implemented as research modules and were not trained on airport labels.
+The detection contract that survived into v1 is an 18-class head, strides 4/8/16/32, distribution focal distances, a class logit used as the score, and ranked average precision without a confidence floor. The live analysis job does not call that detector. It runs YOLO11m, ByteTrack, AirportVision-Seg v2, and Scene Intelligence (`README.md`). The research copies of flow, tracking, and the scene graph were not trained on airport labels.
 
 ## 3. History
 
@@ -244,19 +244,19 @@ That machinery ran Base and Large to their budgets with finite gradients. Reliab
 
 | Component | Status | What it actually uses |
 | --- | --- | --- |
-| Production detection | Production approved for the YOLO path | YOLO11m / YOLO11n in `detection_studio.py` and `detection_quality.py` |
-| Custom RGB detector | Research usable as a checkpoint, not as a product | B1 or v1.1 weights. Not wired as the serving model |
-| Review and dataset tools | Implemented | Operator YOLO labels. Suggestions can come from YOLO and stay unverified until saved |
-| Segmentation head | Implemented, synthetic tests | `segmentation.py`. No trained airport checkpoint |
-| Optical flow, differencing, background, camera compensation | Implemented research modules | Geometry and classical image code under `v1/motion` and `v1/imaging`. Not a trained network |
-| Temporal fusion | Implemented, loss weight 0 in detector training | `temporal.py`, `objectives.py` |
-| Tracking | Implemented research tracker | `v1/tracking`. Not shown here on custom detections |
-| Scene graph, activity, zones | Implemented research | `v1/scene`. Not empirically validated on a trained custom detector |
-| Evidence adapters | Implemented | `v1/adapters.py` |
-| Backend and frontend | Implemented around the production pipeline | This audit did not re-test the UI |
-| Custom model replacing YOLO | Not available | The accuracy gap and the integration gap are both open |
-
-Only the custom RGB detector has a trained airport checkpoint. The rest of the research stack is code plus synthetic tests, or an external detector.
+| Production detection | Production approved as the serving detector | Ultralytics YOLO11m at 960 in `build_yolo_detector` (`analysis_jobs.py`). `customTrained` is false. Airport AP is not published (`README.md`) |
+| Production tracking | Production approved | Ultralytics ByteTrack in `services/tracker.py`. Association geometry, not a trained network |
+| Production segmentation | Production approved on AeroScapes, not on airport surfaces | AirportVision-Seg v2, `airportvision-seg-aeroscapes-v2.pt`. Test mIoU 0.3937 on 648 AeroScapes frames. `benchmarkClaimed` is false (`README.md`) |
+| Production activity | Runs on analysis jobs. Accuracy is not established | `scene-intelligence-1.1`, Theil–Sen trajectories and operator zones. The MiG-29K landing recall in the README is 0.0 |
+| Custom RGB detector | Empirically validated, research gates failed | B1 or v1.1 weights. `promote_to_production` raises. `detector_trained` stays false in `schemas/research_v1.py` |
+| Research 5-class segmentation head | Synthetically verified | `v1/segmentation.py`. The unified manifest has no segmentation supervision |
+| Optical flow, differencing, background | Synthetically verified research modules | Classical code under `v1/motion` and `v1/imaging` |
+| Camera compensation | Implemented in production activity | `estimate_video_motion`. Separate from the research Lucas–Kanade module |
+| Temporal fusion and evidence adapters | Synthetically verified, untrained | `v1/temporal.py`, `v1/adapters.py` |
+| Research Kalman tracker and scene package | Synthetically verified | `v1/tracking`, `v1/scene`. Not the production job |
+| Review and dataset tools | Implemented | Operator labels. YOLO suggestions stay unverified until saved |
+| Backend and frontend | Production approved for the YOLO job | The research card accepts a synthetic fixture only |
+| Custom detector replacing YOLO | Not available | The accuracy gap and `promote_to_production` are both closed against a swap |
 
 ## 14. Baseline table
 
@@ -281,7 +281,8 @@ These are status labels, not percentages.
 | Detection accuracy | Below the project’s own B1 bar | Source-space gates failed |
 | Generalization | Weak | Train/val source shift, sensitivity AP close to primary AP, equipment AP near zero |
 | Dataset | Usable for aircraft, worker, vest, and cone studies | Equipment classes and the source split are not a balanced 18-class problem |
-| Mathematical imaging, segmentation, temporal, tracking, scene | Implemented | Synthetic or untrained relative to airport labels |
+| Production segmentation and tracking | Production approved for AeroScapes mIoU and for ByteTrack association | Not an airport-surface or airport-MOT result |
+| Research imaging, temporal fusion, Kalman tracking, research scene graph | Implemented | Synthetic tests. Not the analysis job |
 | Product readiness of the custom net | Not a replacement | YOLO remains the serving detector |
 
 Replacing YOLO requires a custom model that wins a predeclared comparison on the same images, the same classes, and the same operating points, and a serving path that loads that checkpoint. Neither exists. B1 is the checkpoint to beat. v1.1 Large is not that checkpoint.

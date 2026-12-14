@@ -284,7 +284,9 @@ def test_primary_plan_does_not_authorize_training() -> None:
     plan = proposed_primary_campaign()
     assert plan["executes"] is False
     assert plan["training_authorized"] is False
-    assert plan["profile"] == "base"
+    assert plan["profile"] == "large"
+    assert plan["parameters"] == 23_450_432
+    assert plan["name"] == "v12-large-b1-learning-recovery"
     assert plan["decay_policy"] == "matrix"
     assert plan["max_updates"] == 2000
     with pytest.raises(TrainingNotAuthorized):

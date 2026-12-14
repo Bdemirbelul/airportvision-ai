@@ -25,6 +25,12 @@ from app.research.airportvisionnet.v1.geometry import aligned_iou, sides_from_re
 from app.research.airportvisionnet.v1.scale import distance_unit
 from app.research.airportvisionnet.v1.supervision import centers_inside, compose_ignore
 
+# Stride-frame keeps the historical 0.01 tie-break. Reference-frame adds more
+# than the maximum geometric score, so a representable nominal level is filled
+# before any other level. The geometric score itself favors a coarser stride
+# at the same pixel distance, and 0.01 does not overcome that.
+PREFERRED_LEVEL_BONUS = {"stride": 0.01, "reference": 1.0}
+
 
 @dataclass
 class LevelTarget:
@@ -269,11 +275,7 @@ def assign_image(
         row, col, sides, distance = ordinary_pack[level_index]
         valid = ordinary_valid[level_index]
         geometric = 1.0 / (1.0 + distance / stride)
-        # Stride-frame keeps the historical 0.01 tie-break. Reference-frame adds
-        # more than the maximum geometric score, so a representable nominal level
-        # is filled before any other level. The geometric score itself favors a
-        # coarser stride at the same pixel distance, and 0.01 does not overcome that.
-        bonus = 1.0 if frame == "reference" else 0.01
+        bonus = PREFERRED_LEVEL_BONUS["reference" if frame == "reference" else "stride"]
         geometric = geometric + (preferred == level_index).to(geometric.dtype)[:, None] * bonus
         level_geometry.append(geometric)
         if predictions is None:

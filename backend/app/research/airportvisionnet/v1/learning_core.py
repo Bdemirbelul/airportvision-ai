@@ -205,43 +205,157 @@ def classify_state_dict(
     }
 
 
-def proposed_primary_campaign() -> dict[str, object]:
-    """One future campaign. ``executes`` and ``training_authorized`` stay false."""
-    plan = {
+LARGE_RECOVERY_CHECKPOINT = "runs/airportvisionnet-v1/v11-large-reference/update-8000.pt"
+LARGE_RECOVERY_SHA256 = "2e5f50e6a391186cde1e9aecc49b63d5d0429fd8eb9e1cc01d25fbfb344f9ab8"
+LARGE_RECOVERY_PARAMETERS = 23_450_432
+LARGE_RECOVERY_OUTPUT = "runs/airportvisionnet-v1/v12-large-b1-learning-recovery"
+
+
+def superseded_base_campaign() -> dict[str, object]:
+    """Earlier Base proposal. The project owner did not select it."""
+    return {
         "name": "v12-base-reference-b1-objective",
+        "selected": False,
         "executes": False,
         "training_authorized": False,
         "profile": "base",
-        "mode": "v1.2",
         "parameters": PROFILE_CAPACITY["base"]["v1_1_parameters"],
-        "initialization": "migrated-b1-stride-weights",
-        "source_checkpoint": "runs/airportvisionnet-v1/campaign-b1-base/update-2000.pt",
+        "role": "scientific reference, not the primary recovery",
+    }
+
+
+def proposed_primary_campaign() -> dict[str, object]:
+    """Large recovery. ``executes`` and ``training_authorized`` stay false."""
+    plan = {
+        "name": "v12-large-b1-learning-recovery",
+        "selected": True,
+        "executes": False,
+        "training_authorized": False,
+        "profile": "large",
+        "mode": "v1.2",
+        "parameters": LARGE_RECOVERY_PARAMETERS,
+        "initialization": "v11-large-update-8000",
+        "source_checkpoint": LARGE_RECOVERY_CHECKPOINT,
+        "source_sha256": LARGE_RECOVERY_SHA256,
         "optimizer_state": "fresh",
-        "trained_reference_frame": False,
-        "level_distance_bias": "zero",
+        "trained_reference_frame": True,
+        "level_distance_bias": "preserved",
         "background_strategy": "hard_negative_per_class",
+        "hard_negative_ratio": 3,
         "class_balance": "inverse_sqrt",
+        "class_weight_cap": 8.0,
         "sampler_policy": "class_balanced",
+        "repeat_cap": 4,
         "small_object_focus": 0.0,
         "distance_frame": "reference",
         "reference_canvas": 640,
+        "preferred_level_bonus": 1.0,
         "resolution": 640,
         "resolution_schedule": None,
         "batch_size": 1,
         "accumulation": 8,
         "effective_batch_size": 8,
+        "precision": "bf16",
         "learning_rate": 1.0e-5,
         "min_lr_ratio": 0.1,
+        "floor_learning_rate": 1.0e-6,
         "weight_decay": 0.05,
         "decay_policy": "matrix",
         "warmup_steps": 100,
+        "schedule_steps": 2000,
         "max_updates": 2000,
+        "validate_every": 1000,
+        "checkpoint_every": 500,
+        "recovery_every": 250,
+        "epochs_ceiling": 12,
         "seed": 4101,
+        "output_dir": LARGE_RECOVERY_OUTPUT,
         "primary_metric": "source-space ranked AP50 at 640",
-        "comparison_checkpoint": "campaign-b1-update-2000 source-space 0.045923793407148646",
-        "why_not_large": "Matched 2000-update v1.1 Base and Large differed by about 0.002 AP50, both far below B1.",
-        "why_not_xl": "XL was never trained. Parameter count is not evidence.",
+        "continuation_reference_ap50": 0.019735836292842947,
+        "historical_reference_ap50": 0.045923793407148646,
+        "base_role": "scientific reference",
+        "xl_role": "archived",
     }
     if plan["executes"] or plan["training_authorized"]:
-        raise RuntimeError("The v1.2 plan must not authorize training.")
+        raise RuntimeError("The v1.2 Large recovery must not authorize training.")
+    if plan["parameters"] != PROFILE_CAPACITY["large"]["v1_1_parameters"]:
+        raise RuntimeError("The Large recovery parameter count drifted from the v1.1 Large module.")
+    if plan["output_dir"] == "runs/airportvisionnet-v1/v11-large-reference":
+        raise RuntimeError("The recovery output would overwrite the historical Large run.")
     return plan
+
+
+def large_recovery_argv(*, execute: bool = False) -> list[str]:
+    """CLI for the Large recovery. The default list does not authorize or execute training.
+
+    ``--init-checkpoint`` loads weights and leaves the optimizer new. ``--resume``
+    would also demand the saved 8,000-step cosine and the reference-cost canvas
+    schedule, so it is not part of this command.
+    """
+    from app.research.airportvisionnet.v1.campaign_plan import MANIFEST_RELATIVE
+
+    prefix = ["--authorize-training", "--execute"] if execute else ["--plan"]
+    return prefix + [
+        "--profile",
+        "large",
+        "--stage",
+        "A",
+        "--distance-frame",
+        "reference",
+        "--resolution",
+        "640",
+        "--manifest",
+        MANIFEST_RELATIVE,
+        "--batch-size",
+        "1",
+        "--accumulation",
+        "8",
+        "--epochs",
+        "12",
+        "--max-updates",
+        "2000",
+        "--learning-rate",
+        "1e-5",
+        "--weight-decay",
+        "0.05",
+        "--warmup-steps",
+        "100",
+        "--min-lr-ratio",
+        "0.1",
+        "--schedule-steps",
+        "2000",
+        "--seed",
+        "4101",
+        "--device",
+        "cuda",
+        "--amp",
+        "bf16",
+        "--workers",
+        "0",
+        "--validate-every",
+        "1000",
+        "--checkpoint-every",
+        "500",
+        "--recovery-every",
+        "250",
+        "--early-stop-patience",
+        "5",
+        "--background-strategy",
+        "hard_negative_per_class",
+        "--hard-negative-ratio",
+        "3",
+        "--class-balance",
+        "inverse_sqrt",
+        "--sampler-policy",
+        "class_balanced",
+        "--small-object-focus",
+        "0",
+        "--decay-policy",
+        "matrix",
+        "--nonfinite-limit",
+        "8",
+        "--init-checkpoint",
+        LARGE_RECOVERY_CHECKPOINT,
+        "--output-dir",
+        LARGE_RECOVERY_OUTPUT,
+    ]

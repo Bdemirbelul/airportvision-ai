@@ -1,5 +1,7 @@
 # AirportVisionNet v1.2 — Training readiness
 
+The project owner later selected Large as the primary research model. The Base campaign in this note is a superseded reference. The selected plan is `v12-large-b1-learning-recovery`, recorded in `airportvisionnet-v1.2-large-campaign-preflight.md`.
+
 Audit date: 2026-12-14. Nothing in this package trains. `proposed_primary_campaign()` returns `executes: false` and `training_authorized: false`. `require_training_authorization(False)` still raises `TrainingNotAuthorized`. The production YOLO11m pipeline, ByteTrack, and AirportVision-Seg are outside this preset.
 
 ## Shared learning settings for any future unified run

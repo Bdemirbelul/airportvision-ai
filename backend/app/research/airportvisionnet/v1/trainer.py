@@ -995,7 +995,7 @@ def _log_update(
             values = [item[key] for item in window_parts if key in item]
             if not values:
                 continue
-            if key in {"positives", "negatives", "positive_iou_sum", "saturated_sides"} or key.startswith(
+            if key in {"positives", "negatives", "positive_iou_sum", "quality_target_sum", "offset_abs_sum", "saturated_sides"} or key.startswith(
                 ("assignment_", "zoom_", "aircraft_", "truncated_", "exposure_", "positive_iou_class_")
             ):
                 parts[key] = float(sum(values))
@@ -1072,6 +1072,15 @@ def _log_update(
         "effective_epochs": None if not eligible_images else int(images_seen) / float(eligible_images),
         "effective_epochs_eligible": eligible_processed / float(ELIGIBLE_TRAIN_IMAGES),
         "mean_positive_iou": None if not positives or iou_sum is None else float(iou_sum) / float(positives),
+        "mean_quality_target": None
+        if not positives or parts.get("quality_target_sum") is None
+        else float(parts["quality_target_sum"]) / float(positives),
+        "mean_offset_l1": None
+        if not positives or parts.get("offset_abs_sum") is None
+        else float(parts["offset_abs_sum"]) / float(positives) / 2.0,
+        "positives_per_object": None
+        if not parts.get("assignment_objects")
+        else float(positives) / float(parts["assignment_objects"]),
         "positive_iou_by_class": _iou_by_class(parts),
         "saturated_sides": parts.get("saturated_sides"),
         "cls_tower_grad_l1": None if not tower_grads else tower_grads.get("cls_tower"),

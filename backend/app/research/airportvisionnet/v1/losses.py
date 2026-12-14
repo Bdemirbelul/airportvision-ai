@@ -104,6 +104,7 @@ def detection_loss(
     negatives = 0
     positive_iou_sum = torch.zeros((), device=device, dtype=torch.float32)
     class_iou_sum = torch.zeros(int(config.num_classes), device=device, dtype=torch.float32)
+    offset_abs_sum = torch.zeros((), device=device, dtype=torch.float32)
     saturated_sides = 0
     hard_negatives: list[torch.Tensor] = []
     class_hard: list[torch.Tensor] = []
@@ -145,7 +146,9 @@ def detection_loss(
                 side_target = target.distance[:, rows, cols].transpose(0, 1).reshape(-1)
                 saturated_sides += int((side_target >= float(config.reg_max) - 1.0).sum())
                 distribution = distribution + distribution_focal(side_logits, side_target).sum()
-                reference = reference + (offset[:, rows, cols] - target.offset[:, rows, cols]).abs().sum()
+                offset_error = (offset[:, rows, cols] - target.offset[:, rows, cols]).abs()
+                offset_abs_sum = offset_abs_sum + offset_error.sum()
+                reference = reference + offset_error.sum()
             if strategy == "balanced":
                 positive_point = F.binary_cross_entropy_with_logits(cls_logits, soft, reduction="none")
                 negative_point = positive_point
@@ -226,6 +229,8 @@ def detection_loss(
         "positives": positives,
         "negatives": negatives,
         "positive_iou_sum": positive_iou_sum.detach(),
+        "quality_target_sum": positive_iou_sum.detach(),
+        "offset_abs_sum": offset_abs_sum.detach(),
         "saturated_sides": saturated_sides,
         "strategy": strategy,
         **{f"positive_iou_class_{index}": class_iou_sum[index].detach() for index in range(int(class_iou_sum.numel()))},

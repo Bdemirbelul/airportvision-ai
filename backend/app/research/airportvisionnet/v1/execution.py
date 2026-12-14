@@ -129,6 +129,8 @@ def compute_batch_loss(model: torch.nn.Module, batch: dict[str, object], stage: 
             "positives",
             "negatives",
             "positive_iou_sum",
+            "quality_target_sum",
+            "offset_abs_sum",
             "saturated_sides",
         }
         or key.startswith("positive_iou_class_")

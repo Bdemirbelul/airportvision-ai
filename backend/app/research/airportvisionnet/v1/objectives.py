@@ -118,6 +118,11 @@ def multitask_loss(
         report["localization"] = detected["localization"]
         report["distribution"] = detected["distribution"]
         report["reference"] = detected["reference"]
+        for key, value in detected.items():
+            if key in {"positive_iou_sum", "quality_target_sum", "offset_abs_sum", "saturated_sides"} or str(key).startswith(
+                "positive_iou_class_"
+            ):
+                report[key] = value.detach() if isinstance(value, torch.Tensor) else value
         report["active_tasks"] = int(report["active_tasks"]) + 1
     if availability.segmentation:
         if segmentation_outputs is None or segmentation_target is None:

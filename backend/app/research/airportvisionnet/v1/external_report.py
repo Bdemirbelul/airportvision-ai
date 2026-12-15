@@ -144,7 +144,7 @@ def source_registry() -> dict[str, object]:
                 "download_date": DOWNLOAD_DATE,
                 "license_listing": "cc-by-nc-4.0",
                 "commercial_eligibility": "research-only",
-                "annotation_generation": "automatic SAM3 and YOLO pseudo-labels; the data.yaml says val repeats train",
+                "annotation_generation": "images/train: 2466 images and 3826 automatic boxes. test_3class: 254 images and 263 hand boxes in aircraft, person, and ground_vehicle. Neither group is admitted.",
                 "decision": "QUARANTINE",
             },
             {
@@ -221,7 +221,15 @@ def write_reports(
             },
             "images_by_top_folder": groups["images_by_top_folder"],
             "label_splits": label_split_counts(nasa_root),
+            "manual_test_counts": nasa_group_counts(nasa_root).get("test", {}),
+            "label_groups": {
+                "train": "automatic, not admitted",
+                "test_3class": "hand-labeled 3-class, not admitted",
+            },
         }
+        train_counts = nasa_group_counts(nasa_root).get("train")
+        if train_counts:
+            nasa["inspection"]["pseudo_label_counts"] = train_counts
     else:
         nasa["download_status"] = "incomplete-or-absent"
         nasa["raw_images"] = 0
@@ -407,6 +415,41 @@ def tree_sha256(root: Path) -> str:
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
         rows.append(f"{path.relative_to(root).as_posix()}\t{path.stat().st_size}\t{digest}")
     return hashlib.sha256("\n".join(rows).encode("utf-8")).hexdigest()
+
+
+def nasa_group_counts(root: Path) -> dict[str, dict[str, int]]:
+    """Count train boxes by the 23 names and test boxes by the 3 hand labels."""
+    metadata = root / "metadata.csv"
+    if not metadata.is_file():
+        return {}
+    import csv
+
+    train_names = _yaml_names(root / "data.yaml")
+    test_names = _yaml_names(root / "test_3class" / "data.yaml") or ["aircraft", "person", "ground_vehicle"]
+    train: dict[str, int] = {name: 0 for name in train_names}
+    test: dict[str, int] = {name: 0 for name in test_names}
+    with metadata.open(encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader(handle):
+            image = root / row["file_name"]
+            relative = image.relative_to(root)
+            parts = list(relative.parts)
+            if "images" in parts:
+                parts[parts.index("images")] = "labels"
+                label = root.joinpath(*parts).with_suffix(".txt")
+            else:
+                label = image.with_suffix(".txt")
+            if not label.is_file():
+                continue
+            names = train_names if row["split"] == "train" else test_names
+            target = train if row["split"] == "train" else test
+            for line in label.read_text(encoding="utf-8").splitlines():
+                fields = line.split()
+                if len(fields) != 5 or not fields[0].isdigit():
+                    continue
+                class_id = int(fields[0])
+                if class_id < len(names):
+                    target[names[class_id]] += 1
+    return {"train": train, "test": test}
 
 
 def label_split_counts(root: Path) -> dict[str, object]:

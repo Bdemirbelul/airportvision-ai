@@ -4,15 +4,21 @@
     {
       "id": "nasa-aeroconf",
       "decision": "QUARANTINE",
-      "reason": "Labels are automatic pseudo-labels, validation repeats training, and the licence is CC BY-NC 4.0.",
+      "reason": "Train holds 3826 automatic boxes. Test holds 263 hand boxes in aircraft, person, and ground_vehicle. Neither group was admitted. The licence is CC BY-NC 4.0 and val repeats train.",
       "rejected_boxes": 4089,
-      "provisional_boxes_not_admitted": 4089
+      "automatic_training_boxes": 3826,
+      "manual_test_boxes": 263,
+      "provisional_boxes_not_admitted": 3826
     },
     {
       "id": "nagano-real1",
-      "decision": "BLOCKED",
-      "rejected_boxes": 0,
-      "reason": "Official export returned 401."
+      "decision": "QUARANTINE",
+      "images": 1446,
+      "unique_filename_stems": 537,
+      "polygon_instances": 9110,
+      "rejected_boxes": 9110,
+      "accepted_boxes": 0,
+      "reason": "Polygon export from one webcam. Same stems cross the publisher splits. Webcam reuse rights are unresolved. Opened extents are partial. No official box was admitted.",
     },
     {
       "id": "ait-apron",
@@ -22,15 +28,21 @@
     },
     {
       "id": "airport-ground-vehicles",
-      "decision": "BLOCKED",
-      "rejected_boxes": 0,
-      "reason": "Official export returned 401."
+      "decision": "QUARANTINE",
+      "images": 2946,
+      "unique_filename_stems": 982,
+      "rejected_boxes": 13832,
+      "accepted_boxes": 0,
+      "reason": "Three augmented copies of each source image. Close-up perspective. Belt loader is not ramp-loader. Opened fuel-tanker and catering examples were not clean official boxes.",
     },
     {
       "id": "airplane-turnaround-9740",
-      "decision": "BLOCKED",
-      "rejected_boxes": 0,
-      "reason": "Official export returned 401."
+      "decision": "REJECTED",
+      "images": 9740,
+      "unique_filename_stems": 4473,
+      "rejected_boxes": 56478,
+      "accepted_boxes": 0,
+      "reason": "Perceptual overlap with the existing turnaround images cannot be separated. Opened rare-class boxes include belt loaders labeled ramp_loader, a fuselage patch labeled ground_power, and a tractor cab labeled baggage_truck.",
     },
     {
       "id": "aircraft-turnaround-activity",

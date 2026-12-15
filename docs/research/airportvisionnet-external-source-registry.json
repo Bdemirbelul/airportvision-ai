@@ -1,6 +1,7 @@
 {
   "recorded_on": "2026-12-15",
   "credentials_used": false,
+  "roboflow_api_key": "present-not-printed",
   "sources": [
     {
       "id": "nagano-real1",
@@ -15,14 +16,16 @@
         "coco_export_page": "login dialog"
       },
       "archive_sha256": null,
-      "download_status": "blocked",
-      "raw_images": 0,
-      "decoded_images": 0,
-      "license_listing": "CC BY 4.0 on the Roboflow project and on the paper",
+      "download_status": "downloaded-yolov8-polygons",
+      "raw_images": 1446,
+      "decoded_images": 1446,
+      "unique_filename_stems": 537,
+      "polygon_instances": 9110,
+      "license_listing": "CC BY 4.0 in the downloaded data.yaml and on the paper",
       "underlying_media": "Webcam footage cited as webcamtaxi.com Shinshu Matsumoto Airport. That site's reuse terms were not retrieved as a grant.",
       "commercial_eligibility": "unresolved",
-      "annotation_generation": "manual bounding boxes, according to the paper; files were not downloaded",
-      "decision": "BLOCKED"
+      "annotation_generation": "Publisher polygons. Instance counts match the paper. Opened extents were partial. Not admitted.",
+      "decision": "QUARANTINE"
     },
     {
       "id": "ait-apron",
@@ -32,7 +35,7 @@
       "taxonomy_blob": "0a7776cd9e085aa40dfcd1aef87ab33b2c5083ac",
       "download_date": "2026-12-15",
       "archive_sha256": null,
-      "download_status": "blocked-registration",
+      "download_status": "approval-pending",
       "raw_images": 0,
       "decoded_images": 0,
       "license_listing": "Non-commercial research, teaching, publication, or personal experimentation. Registration and approval required.",
@@ -48,13 +51,14 @@
       "http_status": 401,
       "download_date": "2026-12-15",
       "archive_sha256": null,
-      "download_status": "blocked",
-      "raw_images": 0,
-      "decoded_images": 0,
-      "license_listing": "MIT was listed on a previous public page. This session's API call returned 401 before a file or license body was downloaded.",
-      "commercial_eligibility": "unresolved",
-      "annotation_generation": "not downloaded",
-      "decision": "BLOCKED"
+      "download_status": "downloaded-yolov8",
+      "raw_images": 2946,
+      "decoded_images": 2946,
+      "unique_filename_stems": 982,
+      "license_listing": "MIT in the downloaded data.yaml",
+      "commercial_eligibility": "publisher-declared MIT; images are augmented close-ups",
+      "annotation_generation": "Mixed boxes and polygons. Three augmented copies per source stem. Not admitted.",
+      "decision": "QUARANTINE"
     },
     {
       "id": "airplane-turnaround-9740",
@@ -66,12 +70,14 @@
       "http_status": 401,
       "download_date": "2026-12-15",
       "archive_sha256": null,
-      "download_status": "blocked",
-      "raw_images": 0,
-      "decoded_images": 0,
-      "leakage_against_locked_splits": "not measured; no images were downloaded",
+      "download_status": "downloaded-canonical-v1",
+      "raw_images": 9740,
+      "decoded_images": 9740,
+      "unique_filename_stems": 4473,
+      "boxes": 56478,
+      "leakage_against_locked_splits": "sha256 overlap 0; 5531 files within average-hash distance 6 of the existing 1002 turnaround images; a 240-file sample had 18 distance-0 matches",
       "reported_map50_not_used": 0.978,
-      "decision": "BLOCKED"
+      "decision": "REJECTED"
     },
     {
       "id": "nasa-aeroconf",
@@ -81,7 +87,7 @@
       "download_date": "2026-12-15",
       "license_listing": "cc-by-nc-4.0",
       "commercial_eligibility": "research-only",
-      "annotation_generation": "automatic SAM3 and YOLO pseudo-labels; the data.yaml says val repeats train",
+      "annotation_generation": "images/train: 2466 images and 3826 automatic SAM3 and YOLO boxes. test_3class: 254 images and 263 hand boxes in aircraft, person, and ground_vehicle. data.yaml val repeats train. Neither group was admitted.",
       "decision": "QUARANTINE",
       "raw_images": 2720,
       "decoded_images": 2720,
@@ -111,23 +117,38 @@
         "rejected_boxes": 4089,
         "repairs_applied": 0,
         "pseudo_label_counts": {
-          "Safety Vehicle": 102,
-          "Business Aircraft": 878,
-          "Cargo Aircraft": 243,
+          "Safety Vehicle": 47,
+          "Business Aircraft": 837,
+          "Cargo Aircraft": 76,
           "Common Aircraft": 378,
           "Container Trolley": 112,
+          "Conveyer Vehicle": 0,
           "Helicopter": 25,
+          "Loading Ramp": 0,
+          "Loading Vehicle": 0,
+          "Other Objects": 0,
+          "Other Vehicles": 0,
           "Passenger Bus": 23,
           "Passenger Stairway": 102,
           "Person": 447,
           "Standard Car": 925,
           "Tank Truck": 19,
           "Taxiing Vehicle": 135,
+          "Traffic Barrier": 0,
           "Traffic Cone": 10,
           "Traffic Cone Light": 5,
           "Traffic Sign": 469,
           "Transport Container": 102,
           "Transport Vehicle": 114
+        },
+        "manual_test_counts": {
+          "aircraft": 55,
+          "person": 41,
+          "ground_vehicle": 167
+        },
+        "label_groups": {
+          "train": "automatic, not admitted",
+          "test_3class": "hand-labeled 3-class, not admitted"
         },
         "images_by_top_folder": {
           "images": 2466,

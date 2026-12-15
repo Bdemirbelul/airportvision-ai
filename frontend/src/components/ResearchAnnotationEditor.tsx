@@ -104,6 +104,34 @@ export function ResearchAnnotationEditor() {
     update(candidate, "Exported a review file. The training manifest was not changed.");
   }
 
+  function importFrame() {
+    const candidate = { ...active, annotatorId: annotator };
+    const blocker = reviewExportBlocker(candidate);
+    if (blocker) {
+      setNotice(blocker);
+      return;
+    }
+    void fetch(apiUrl("/api/research/multiclass-review/import"), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(candidate),
+    })
+      .then(async (response) => {
+        const body = (await response.json().catch(() => null)) as { detail?: string; written?: boolean; accepted_boxes?: number; release?: string } | null;
+        if (!response.ok) {
+          setNotice(typeof body?.detail === "string" ? body.detail : "The review import was refused.");
+          return;
+        }
+        if (!body?.written) {
+          setNotice("The review was checked. No official box was written.");
+          return;
+        }
+        update(candidate, `Imported ${body.accepted_boxes ?? 0} reviewed boxes into ${body.release ?? "the successor manifest"}.`);
+        setNotice(`Reviewed boxes were written to ${body.release ?? "the successor manifest"}. Validation and test were not changed.`);
+      })
+      .catch(() => setNotice("The review import could not reach the research API."));
+  }
+
   function onKey(event: KeyboardEvent) {
     const action = reviewShortcut(event.key);
     if (event.key === "[") setClassName((current) => cycleClass(current, -1));
@@ -166,6 +194,7 @@ export function ResearchAnnotationEditor() {
           <button type="button" className="rounded border border-line px-2 py-1" onClick={() => selected && update({ ...active, boxes: active.boxes.map((box) => box.id === selected ? { ...box, verified: true, origin: "human" } : box) }, "Verified one human box.")}>Verify box</button>
           <button type="button" className="rounded border border-line px-2 py-1" onClick={() => selected && update({ ...active, boxes: active.boxes.filter((box) => box.id !== selected) }, "Deleted a box.")}>Delete box</button>
           <button type="button" data-testid="review-export" className="rounded border border-cyan px-2 py-1 text-cyan" onClick={exportFrame}>Export review</button>
+          <button type="button" data-testid="review-import" className="rounded border border-cyan px-2 py-1 text-cyan" onClick={importFrame}>Import reviewed</button>
         </div>
         <ol className="mt-3 max-h-40 overflow-auto">
           {active.history.map((line, lineIndex) => <li key={`${active.id}-${lineIndex}`}>{line}</li>)}

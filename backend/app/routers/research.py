@@ -124,6 +124,24 @@ def get_multiclass_image(id: str) -> Response:
     return FileResponse(path)
 
 
+@router.post("/multiclass-review/import")
+def import_multiclass_review(payload: dict[str, object]) -> dict[str, object]:
+    from app.research.airportvisionnet.v1.class_review import write_successor
+    from app.research.unified import UNIFIED_RELEASE
+
+    root = Path(__file__).resolve().parents[2] / "data" / "external" / "unified"
+    source = root / UNIFIED_RELEASE / "manifest.json"
+    destination = root / "airport-unified-v2.0.0" / "manifest.json"
+    if not source.is_file():
+        raise HTTPException(status_code=404, detail="The unified manifest is not on this machine.")
+    try:
+        return write_successor(source, destination, payload)
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
 @router.get("/splits/{dataset_id}")
 def get_splits(dataset_id: str, request: Request) -> dict[str, object]:
     try:

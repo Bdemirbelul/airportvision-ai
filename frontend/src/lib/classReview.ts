@@ -49,7 +49,7 @@ export function nextSequenceIndex(frames: { sequenceId: string }[], index: numbe
 }
 
 export function reviewExportBlocker(frame: ClassFrame): string | null {
-  if (frame.practice) return "A practice canvas is not an airport image and cannot be exported as a label.";
+  if (frame.practice) return "A practice canvas is not an airport image and cannot enter the training manifest.";
   if (frame.annotatorId.trim().length < 2) return "Enter an annotator id before export.";
   if (frame.status === "unreviewed") return "Choose verified, verified-empty, partial, or rejected before export.";
   if (frame.status === "verified-empty" && frame.boxes.length > 0) return "Remove boxes before marking the frame verified-empty.";

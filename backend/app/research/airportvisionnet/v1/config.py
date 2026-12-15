@@ -17,6 +17,12 @@ STRIDES: tuple[int, ...] = (4, 8, 16, 32)
 # fit a range can still use another level when that level's bins can represent it.
 SIZE_RANGES: tuple[tuple[float, float], ...] = ((0.0, 64.0), (64.0, 128.0), (128.0, 256.0), (256.0, 1.0e9))
 SCORE_MODES: tuple[str, ...] = ("joint", "factorized")
+# ``legacy`` is the historical center-sample assigner. The other two names are
+# v1.3 candidates. They do not run unless a caller selects them.
+ASSIGNMENT_MODES: tuple[str, ...] = ("legacy", "geometry_adaptive", "task_aligned")
+# How far a task-aligned score may move away from geometry. ``progressive``
+# reads ``assignment_progress``. None of these values is stored in a checkpoint.
+ASSIGNMENT_TRANSITIONS: tuple[str, ...] = ("geometric", "geometry_dominant", "prediction", "progressive")
 BACKGROUND_STRATEGIES: tuple[str, ...] = (
     "quality_focal",
     "balanced",
@@ -81,6 +87,24 @@ class ModelConfig:
     # untrained v1.3 candidate s(c) = p(c) * q ** quality_exponent.
     score_mode: str = "joint"
     quality_exponent: float = 1.0
+    # Historical assignment. Opt-in modes do not change a checkpoint load.
+    assignment_mode: str = "legacy"
+    assignment_transition: str = "geometric"
+    # Used only when ``assignment_transition`` is ``progressive``. A caller sets
+    # it. Loading a checkpoint does not.
+    assignment_progress: float = 0.0
+    # A level coarser than P2 is too coarse when its stride exceeds this multiple
+    # of the object span. 0.5 requires the object to cover at least two cells.
+    # P2 is never removed by this test, so a sub-cell object can still be supervised.
+    geometry_coarse_factor: float = 0.5
+    # Reference-frame max side at or below this value is placed before larger
+    # objects during conflict resolution. 64 matches the first nominal size bin.
+    small_object_span: float = 64.0
+    # Requested positives are about ``covered_cells / divisor``, then clipped
+    # to ``[1, assign_topk]`` when any valid cell exists. The divisor stops a
+    # large box from requesting every interior cell. ``assign_topk`` stops the
+    # count from growing with the canvas.
+    positive_budget_divisor: int = 4
 
     def __post_init__(self) -> None:
         if len(self.stage_channels) != 4 or len(self.stage_depths) != 4:
@@ -128,6 +152,18 @@ class ModelConfig:
             raise ValueError("quality_exponent must be finite and at least 0. It composes the detection score. It is not a loss weight.")
         if self.reference_canvas % 32 != 0 or self.reference_canvas < 32:
             raise ValueError("The reference canvas must be a multiple of 32.")
+        if self.assignment_mode not in ASSIGNMENT_MODES:
+            raise ValueError(f"assignment_mode must be one of {ASSIGNMENT_MODES}. The historical mode is legacy.")
+        if self.assignment_transition not in ASSIGNMENT_TRANSITIONS:
+            raise ValueError(f"assignment_transition must be one of {ASSIGNMENT_TRANSITIONS}.")
+        if not math.isfinite(self.assignment_progress) or not 0.0 <= self.assignment_progress <= 1.0:
+            raise ValueError("assignment_progress must lie in [0, 1]. It is an explicit transition state, not a training step.")
+        if not math.isfinite(self.geometry_coarse_factor) or self.geometry_coarse_factor <= 0:
+            raise ValueError("geometry_coarse_factor must be finite and positive.")
+        if not math.isfinite(self.small_object_span) or self.small_object_span <= 0:
+            raise ValueError("small_object_span must be finite and positive.")
+        if self.positive_budget_divisor < 1:
+            raise ValueError("positive_budget_divisor must be at least 1.")
 
     def to_dict(self) -> dict[str, object]:
         return asdict(self)

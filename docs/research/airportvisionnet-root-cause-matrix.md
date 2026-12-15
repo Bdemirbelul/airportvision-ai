@@ -209,3 +209,33 @@ The offline matcher reproduces the published AP50 values: B1 0.04592379340714864
 An oracle that reorders the surviving post-NMS boxes by ground-truth same-class IoU reaches 0.556221 on B1, 0.488797 on v1.1 Large, and 0.477456 on the v1.2 recovery. That oracle is an analysis of the candidate pool. It is not detector AP50, and it uses ground truth that inference does not see. The two Large pools do not clear 0.50 even under that reordering. Stage recall says the pre-topk pool already misses objects (B1 overall 0.897660, v1.1 Large 0.886633). The v1.2 recovery has no stage-recall file. Ranking changes cannot restore boxes the decoder dropped.
 
 On `update-8000.pt`, the class-bias mean is −4.589771 against the prior logit −4.595120. The bias stayed near 0.01 probability. The elevated false-positive scores in the prediction cache are not a leftover of the bias initializer.
+
+## Phase 3 measurements (2026-12-15)
+
+These readings come from the historical assigner, from the opt-in candidates, and from the saved stage-recall files. They do not change published AP50, and they do not select an assignment mode.
+
+### 14. The reference-level bonus and the fixed budget put small-object cells on coarse levels
+
+| | |
+| --- | --- |
+| Hypothesis | A bonus of 1.0 forces a representable nominal level to take every positive, and `assign_topk` 8 gives a cone the same cell count as an aircraft. Spare cone cells then land on coarse strides. |
+| Support | On a synthetic 640 reference-frame scene, six 10-pixel cones receive 48 legacy positives: 39 on P2, 3 on P3, 4 on P4, and 2 on P5. A 420-pixel aircraft receives all 8 legacy positives on P5. Geometry-adaptive, which is opt-in, keeps those cone positives on P2 (12 cells, budget 2) and splits the aircraft across P3 and P4. |
+| Contradiction | The same scenes still place every object under the legacy assigner. B1 used this assigner and remains the strongest checkpoint. The synthetic difference is not an AP50 measurement. Saved cone pre-topk recall is already 0.667820 on B1 and 0.577855 on v1.1 Large, so many cones never become a decoded box at IoU 0.50. |
+| Missing | A locked-protocol run of `geometry_adaptive` or `task_aligned`. Training is locked, so that run does not exist. |
+| Confidence | High that the legacy budget and bonus behave as the synthetic counts show. Low that changing them reaches AP50 0.50. |
+| Impact | Unknown until a run exists. The default assigner is still legacy. |
+| Cheapest check | Already implemented. Do not train it as the next step by itself. |
+| Architecture change required | No change to the default. The new modes add no parameters. Joint Large remains 23,450,432. Factorized Large remains 23,450,241. |
+
+### 15. Post-NMS oracle headroom is not assignment coverage
+
+| | |
+| --- | --- |
+| Hypothesis | Reordering the saved post-NMS boxes would reach AP50 0.50, so assignment is not the remaining gap. |
+| Support | The Phase 2 oracle reaches 0.556221 on B1's saved boxes. |
+| Contradiction | The same oracle reaches 0.488797 on v1.1 Large and 0.477456 on the v1.2 recovery. Pre-topk recall is 0.897660 and 0.886633. Cone pre-topk recall is the weak stage. The oracle cannot restore a dropped box, and it is not detector AP50. |
+| Missing | IoU 0.75 stage recall, per-object maximum IoU, and size-specific decoded recall. The v1.2 recovery has no stage-recall file. Validation-set assignment coverage was not measured. |
+| Confidence | High that the two Large pools, as saved, do not contain an oracle path to 0.50. |
+| Impact | Limits what a ranking-only change can do with the current decoder. |
+| Cheapest check | Already recorded in `airportvisionnet-v1.3-candidate-coverage-diagnostic.json`. |
+| Architecture change required | No decoder change in this phase. |

@@ -18,6 +18,10 @@ class AssignmentReport:
     positives_per_class: list[int] = field(default_factory=list)
     preferred_levels: list[int] = field(default_factory=list)
     reasons: list[str] = field(default_factory=list)
+    strategy: str = "legacy"
+    positive_budgets: list[int] = field(default_factory=list)
+    objects_per_level: list[int] = field(default_factory=lambda: [0, 0, 0, 0])
+    coverage_lost: int = 0
 
     def as_dict(self) -> dict[str, object]:
         return {
@@ -32,4 +36,8 @@ class AssignmentReport:
             "positivesPerClass": list(self.positives_per_class),
             "preferredLevels": list(self.preferred_levels),
             "reasons": list(self.reasons),
+            "strategy": self.strategy,
+            "positiveBudgets": list(self.positive_budgets),
+            "objectsPerLevel": list(self.objects_per_level),
+            "coverageLost": self.coverage_lost,
         }

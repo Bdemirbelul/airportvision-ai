@@ -1,0 +1,1089 @@
+{
+  "measurement_kind": "synthetic assignment coverage",
+  "optimizer_updates": 0,
+  "training_authorized": false,
+  "is_detector_ap50": false,
+  "canvas": 640,
+  "distance_frame": "reference",
+  "scenes": {
+    "cone": {
+      "legacy": {
+        "strategy": "legacy",
+        "placed": 1,
+        "unmatched": 0,
+        "unrepresentable": 0,
+        "outside_canvas": 0,
+        "collisions": 0,
+        "coverage_lost": 0,
+        "fallback_cells": 0,
+        "positives_per_level": [
+          8,
+          0,
+          0,
+          0
+        ],
+        "positive_budgets": [],
+        "preferred_levels": [
+          0
+        ],
+        "reasons": [],
+        "positives": 8
+      },
+      "geometry_adaptive": {
+        "strategy": "geometry_adaptive",
+        "placed": 1,
+        "unmatched": 0,
+        "unrepresentable": 0,
+        "outside_canvas": 0,
+        "collisions": 0,
+        "coverage_lost": 0,
+        "fallback_cells": 0,
+        "positives_per_level": [
+          2,
+          0,
+          0,
+          0
+        ],
+        "positive_budgets": [
+          2
+        ],
+        "preferred_levels": [
+          0
+        ],
+        "reasons": [],
+        "positives": 2
+      },
+      "task_aligned_geometric_transition": {
+        "strategy": "task_aligned",
+        "placed": 1,
+        "unmatched": 0,
+        "unrepresentable": 0,
+        "outside_canvas": 0,
+        "collisions": 0,
+        "coverage_lost": 0,
+        "fallback_cells": 0,
+        "positives_per_level": [
+          2,
+          0,
+          0,
+          0
+        ],
+        "positive_budgets": [
+          2
+        ],
+        "preferred_levels": [
+          0
+        ],
+        "reasons": [],
+        "positives": 2
+      }
+    },
+    "worker": {
+      "legacy": {
+        "strategy": "legacy",
+        "placed": 1,
+        "unmatched": 0,
+        "unrepresentable": 0,
+        "outside_canvas": 0,
+        "collisions": 0,
+        "coverage_lost": 0,
+        "fallback_cells": 0,
+        "positives_per_level": [
+          8,
+          0,
+          0,
+          0
+        ],
+        "positive_budgets": [],
+        "preferred_levels": [
+          0
+        ],
+        "reasons": [],
+        "positives": 8
+      },
+      "geometry_adaptive": {
+        "strategy": "geometry_adaptive",
+        "placed": 1,
+        "unmatched": 0,
+        "unrepresentable": 0,
+        "outside_canvas": 0,
+        "collisions": 0,
+        "coverage_lost": 0,
+        "fallback_cells": 0,
+        "positives_per_level": [
+          4,
+          4,
+          0,
+          0
+        ],
+        "positive_budgets": [
+          8
+        ],
+        "preferred_levels": [
+          0
+        ],
+        "reasons": [],
+        "positives": 8
+      },
+      "task_aligned_geometric_transition": {
+        "strategy": "task_aligned",
+        "placed": 1,
+        "unmatched": 0,
+        "unrepresentable": 0,
+        "outside_canvas": 0,
+        "collisions": 0,
+        "coverage_lost": 0,
+        "fallback_cells": 0,
+        "positives_per_level": [
+          4,
+          4,
+          0,
+          0
+        ],
+        "positive_budgets": [
+          8
+        ],
+        "preferred_levels": [
+          0
+        ],
+        "reasons": [],
+        "positives": 8
+      }
+    },
+    "aircraft": {
+      "legacy": {
+        "strategy": "legacy",
+        "placed": 1,
+        "unmatched": 0,
+        "unrepresentable": 0,
+        "outside_canvas": 0,
+        "collisions": 0,
+        "coverage_lost": 0,
+        "fallback_cells": 0,
+        "positives_per_level": [
+          0,
+          0,
+          0,
+          8
+        ],
+        "positive_budgets": [],
+        "preferred_levels": [
+          3
+        ],
+        "reasons": [],
+        "positives": 8
+      },
+      "geometry_adaptive": {
+        "strategy": "geometry_adaptive",
+        "placed": 1,
+        "unmatched": 0,
+        "unrepresentable": 0,
+        "outside_canvas": 0,
+        "collisions": 0,
+        "coverage_lost": 0,
+        "fallback_cells": 0,
+        "positives_per_level": [
+          0,
+          4,
+          4,
+          0
+        ],
+        "positive_budgets": [
+          8
+        ],
+        "preferred_levels": [
+          3
+        ],
+        "reasons": [],
+        "positives": 8
+      },
+      "task_aligned_geometric_transition": {
+        "strategy": "task_aligned",
+        "placed": 1,
+        "unmatched": 0,
+        "unrepresentable": 0,
+        "outside_canvas": 0,
+        "collisions": 0,
+        "coverage_lost": 0,
+        "fallback_cells": 0,
+        "positives_per_level": [
+          0,
+          4,
+          4,
+          0
+        ],
+        "positive_budgets": [
+          8
+        ],
+        "preferred_levels": [
+          3
+        ],
+        "reasons": [],
+        "positives": 8
+      }
+    },
+    "thin_aircraft": {
+      "legacy": {
+        "strategy": "legacy",
+        "placed": 1,
+        "unmatched": 0,
+        "unrepresentable": 0,
+        "outside_canvas": 0,
+        "collisions": 0,
+        "coverage_lost": 0,
+        "fallback_cells": 0,
+        "positives_per_level": [
+          0,
+          2,
+          2,
+          4
+        ],
+        "positive_budgets": [],
+        "preferred_levels": [
+          3
+        ],
+        "reasons": [],
+        "positives": 8
+      },
+      "geometry_adaptive": {
+        "strategy": "geometry_adaptive",
+        "placed": 1,
+        "unmatched": 0,
+        "unrepresentable": 0,
+        "outside_canvas": 0,
+        "collisions": 0,
+        "coverage_lost": 0,
+        "fallback_cells": 0,
+        "positives_per_level": [
+          0,
+          6,
+          1,
+          1
+        ],
+        "positive_budgets": [
+          8
+        ],
+        "preferred_levels": [
+          3
+        ],
+        "reasons": [],
+        "positives": 8
+      },
+      "task_aligned_geometric_transition": {
+        "strategy": "task_aligned",
+        "placed": 1,
+        "unmatched": 0,
+        "unrepresentable": 0,
+        "outside_canvas": 0,
+        "collisions": 0,
+        "coverage_lost": 0,
+        "fallback_cells": 0,
+        "positives_per_level": [
+          0,
+          6,
+          1,
+          1
+        ],
+        "positive_budgets": [
+          8
+        ],
+        "preferred_levels": [
+          3
+        ],
+        "reasons": [],
+        "positives": 8
+      }
+    },
+    "border": {
+      "legacy": {
+        "strategy": "legacy",
+        "placed": 1,
+        "unmatched": 0,
+        "unrepresentable": 0,
+        "outside_canvas": 0,
+        "collisions": 0,
+        "coverage_lost": 0,
+        "fallback_cells": 0,
+        "positives_per_level": [
+          8,
+          0,
+          0,
+          0
+        ],
+        "positive_budgets": [],
+        "preferred_levels": [
+          0
+        ],
+        "reasons": [],
+        "positives": 8
+      },
+      "geometry_adaptive": {
+        "strategy": "geometry_adaptive",
+        "placed": 1,
+        "unmatched": 0,
+        "unrepresentable": 0,
+        "outside_canvas": 0,
+        "collisions": 0,
+        "coverage_lost": 0,
+        "fallback_cells": 0,
+        "positives_per_level": [
+          7,
+          1,
+          0,
+          0
+        ],
+        "positive_budgets": [
+          8
+        ],
+        "preferred_levels": [
+          0
+        ],
+        "reasons": [],
+        "positives": 8
+      },
+      "task_aligned_geometric_transition": {
+        "strategy": "task_aligned",
+        "placed": 1,
+        "unmatched": 0,
+        "unrepresentable": 0,
+        "outside_canvas": 0,
+        "collisions": 0,
+        "coverage_lost": 0,
+        "fallback_cells": 0,
+        "positives_per_level": [
+          7,
+          1,
+          0,
+          0
+        ],
+        "positive_budgets": [
+          8
+        ],
+        "preferred_levels": [
+          0
+        ],
+        "reasons": [],
+        "positives": 8
+      }
+    },
+    "partial_crop": {
+      "legacy": {
+        "strategy": "legacy",
+        "placed": 1,
+        "unmatched": 0,
+        "unrepresentable": 0,
+        "outside_canvas": 0,
+        "collisions": 0,
+        "coverage_lost": 0,
+        "fallback_cells": 0,
+        "positives_per_level": [
+          0,
+          8,
+          0,
+          0
+        ],
+        "positive_budgets": [],
+        "preferred_levels": [
+          1
+        ],
+        "reasons": [],
+        "positives": 8
+      },
+      "geometry_adaptive": {
+        "strategy": "geometry_adaptive",
+        "placed": 1,
+        "unmatched": 0,
+        "unrepresentable": 0,
+        "outside_canvas": 0,
+        "collisions": 0,
+        "coverage_lost": 0,
+        "fallback_cells": 0,
+        "positives_per_level": [
+          6,
+          2,
+          0,
+          0
+        ],
+        "positive_budgets": [
+          8
+        ],
+        "preferred_levels": [
+          1
+        ],
+        "reasons": [],
+        "positives": 8
+      },
+      "task_aligned_geometric_transition": {
+        "strategy": "task_aligned",
+        "placed": 1,
+        "unmatched": 0,
+        "unrepresentable": 0,
+        "outside_canvas": 0,
+        "collisions": 0,
+        "coverage_lost": 0,
+        "fallback_cells": 0,
+        "positives_per_level": [
+          6,
+          2,
+          0,
+          0
+        ],
+        "positive_budgets": [
+          8
+        ],
+        "preferred_levels": [
+          1
+        ],
+        "reasons": [],
+        "positives": 8
+      }
+    },
+    "center_outside": {
+      "legacy": {
+        "strategy": "legacy",
+        "placed": 0,
+        "unmatched": 1,
+        "unrepresentable": 0,
+        "outside_canvas": 1,
+        "collisions": 0,
+        "coverage_lost": 0,
+        "fallback_cells": 0,
+        "positives_per_level": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "positive_budgets": [],
+        "preferred_levels": [
+          1
+        ],
+        "reasons": [
+          "object 0 has its center outside the canvas"
+        ],
+        "positives": 0
+      },
+      "geometry_adaptive": {
+        "strategy": "geometry_adaptive",
+        "placed": 0,
+        "unmatched": 1,
+        "unrepresentable": 0,
+        "outside_canvas": 1,
+        "collisions": 0,
+        "coverage_lost": 0,
+        "fallback_cells": 0,
+        "positives_per_level": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "positive_budgets": [
+          0
+        ],
+        "preferred_levels": [
+          1
+        ],
+        "reasons": [
+          "object 0 has its center outside the canvas"
+        ],
+        "positives": 0
+      },
+      "task_aligned_geometric_transition": {
+        "strategy": "task_aligned",
+        "placed": 0,
+        "unmatched": 1,
+        "unrepresentable": 0,
+        "outside_canvas": 1,
+        "collisions": 0,
+        "coverage_lost": 0,
+        "fallback_cells": 0,
+        "positives_per_level": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "positive_budgets": [
+          0
+        ],
+        "preferred_levels": [
+          1
+        ],
+        "reasons": [
+          "object 0 has its center outside the canvas"
+        ],
+        "positives": 0
+      }
+    },
+    "unrepresentable": {
+      "legacy": {
+        "strategy": "legacy",
+        "placed": 0,
+        "unmatched": 1,
+        "unrepresentable": 1,
+        "outside_canvas": 0,
+        "collisions": 0,
+        "coverage_lost": 0,
+        "fallback_cells": 0,
+        "positives_per_level": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "positive_budgets": [],
+        "preferred_levels": [
+          3
+        ],
+        "reasons": [
+          "object 0 is not representable: every side exceeds reg_max on every stride"
+        ],
+        "positives": 0
+      },
+      "geometry_adaptive": {
+        "strategy": "geometry_adaptive",
+        "placed": 0,
+        "unmatched": 1,
+        "unrepresentable": 1,
+        "outside_canvas": 0,
+        "collisions": 0,
+        "coverage_lost": 0,
+        "fallback_cells": 0,
+        "positives_per_level": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "positive_budgets": [
+          0
+        ],
+        "preferred_levels": [
+          3
+        ],
+        "reasons": [
+          "object 0 is not representable: no stride has a valid side inside reg_max"
+        ],
+        "positives": 0
+      },
+      "task_aligned_geometric_transition": {
+        "strategy": "task_aligned",
+        "placed": 0,
+        "unmatched": 1,
+        "unrepresentable": 1,
+        "outside_canvas": 0,
+        "collisions": 0,
+        "coverage_lost": 0,
+        "fallback_cells": 0,
+        "positives_per_level": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "positive_budgets": [
+          0
+        ],
+        "preferred_levels": [
+          3
+        ],
+        "reasons": [
+          "object 0 is not representable: no stride has a valid side inside reg_max"
+        ],
+        "positives": 0
+      }
+    },
+    "overlapping_aircraft": {
+      "legacy": {
+        "strategy": "legacy",
+        "placed": 2,
+        "unmatched": 0,
+        "unrepresentable": 0,
+        "outside_canvas": 0,
+        "collisions": 3,
+        "coverage_lost": 0,
+        "fallback_cells": 0,
+        "positives_per_level": [
+          0,
+          0,
+          0,
+          16
+        ],
+        "positive_budgets": [],
+        "preferred_levels": [
+          3,
+          3
+        ],
+        "reasons": [],
+        "positives": 16
+      },
+      "geometry_adaptive": {
+        "strategy": "geometry_adaptive",
+        "placed": 2,
+        "unmatched": 0,
+        "unrepresentable": 0,
+        "outside_canvas": 0,
+        "collisions": 0,
+        "coverage_lost": 0,
+        "fallback_cells": 0,
+        "positives_per_level": [
+          0,
+          12,
+          3,
+          1
+        ],
+        "positive_budgets": [
+          8,
+          8
+        ],
+        "preferred_levels": [
+          3,
+          3
+        ],
+        "reasons": [],
+        "positives": 16
+      },
+      "task_aligned_geometric_transition": {
+        "strategy": "task_aligned",
+        "placed": 2,
+        "unmatched": 0,
+        "unrepresentable": 0,
+        "outside_canvas": 0,
+        "collisions": 0,
+        "coverage_lost": 0,
+        "fallback_cells": 0,
+        "positives_per_level": [
+          0,
+          12,
+          3,
+          1
+        ],
+        "positive_budgets": [
+          8,
+          8
+        ],
+        "preferred_levels": [
+          3,
+          3
+        ],
+        "reasons": [],
+        "positives": 16
+      }
+    },
+    "aircraft_and_worker": {
+      "legacy": {
+        "strategy": "legacy",
+        "placed": 2,
+        "unmatched": 0,
+        "unrepresentable": 0,
+        "outside_canvas": 0,
+        "collisions": 0,
+        "coverage_lost": 0,
+        "fallback_cells": 0,
+        "positives_per_level": [
+          8,
+          0,
+          0,
+          8
+        ],
+        "positive_budgets": [],
+        "preferred_levels": [
+          3,
+          0
+        ],
+        "reasons": [],
+        "positives": 16
+      },
+      "geometry_adaptive": {
+        "strategy": "geometry_adaptive",
+        "placed": 2,
+        "unmatched": 0,
+        "unrepresentable": 0,
+        "outside_canvas": 0,
+        "collisions": 1,
+        "coverage_lost": 0,
+        "fallback_cells": 0,
+        "positives_per_level": [
+          7,
+          7,
+          2,
+          0
+        ],
+        "positive_budgets": [
+          8,
+          8
+        ],
+        "preferred_levels": [
+          3,
+          0
+        ],
+        "reasons": [],
+        "positives": 16
+      },
+      "task_aligned_geometric_transition": {
+        "strategy": "task_aligned",
+        "placed": 2,
+        "unmatched": 0,
+        "unrepresentable": 0,
+        "outside_canvas": 0,
+        "collisions": 1,
+        "coverage_lost": 0,
+        "fallback_cells": 0,
+        "positives_per_level": [
+          7,
+          7,
+          2,
+          0
+        ],
+        "positive_budgets": [
+          8,
+          8
+        ],
+        "preferred_levels": [
+          3,
+          0
+        ],
+        "reasons": [],
+        "positives": 16
+      }
+    },
+    "aircraft_and_tug": {
+      "legacy": {
+        "strategy": "legacy",
+        "placed": 2,
+        "unmatched": 0,
+        "unrepresentable": 0,
+        "outside_canvas": 0,
+        "collisions": 0,
+        "coverage_lost": 0,
+        "fallback_cells": 0,
+        "positives_per_level": [
+          0,
+          8,
+          0,
+          8
+        ],
+        "positive_budgets": [],
+        "preferred_levels": [
+          3,
+          1
+        ],
+        "reasons": [],
+        "positives": 16
+      },
+      "geometry_adaptive": {
+        "strategy": "geometry_adaptive",
+        "placed": 2,
+        "unmatched": 0,
+        "unrepresentable": 0,
+        "outside_canvas": 0,
+        "collisions": 0,
+        "coverage_lost": 0,
+        "fallback_cells": 0,
+        "positives_per_level": [
+          6,
+          7,
+          2,
+          1
+        ],
+        "positive_budgets": [
+          8,
+          8
+        ],
+        "preferred_levels": [
+          3,
+          1
+        ],
+        "reasons": [],
+        "positives": 16
+      },
+      "task_aligned_geometric_transition": {
+        "strategy": "task_aligned",
+        "placed": 2,
+        "unmatched": 0,
+        "unrepresentable": 0,
+        "outside_canvas": 0,
+        "collisions": 0,
+        "coverage_lost": 0,
+        "fallback_cells": 0,
+        "positives_per_level": [
+          6,
+          7,
+          2,
+          1
+        ],
+        "positive_budgets": [
+          8,
+          8
+        ],
+        "preferred_levels": [
+          3,
+          1
+        ],
+        "reasons": [],
+        "positives": 16
+      }
+    },
+    "dense_cones": {
+      "legacy": {
+        "strategy": "legacy",
+        "placed": 6,
+        "unmatched": 0,
+        "unrepresentable": 0,
+        "outside_canvas": 0,
+        "collisions": 0,
+        "coverage_lost": 0,
+        "fallback_cells": 0,
+        "positives_per_level": [
+          39,
+          3,
+          4,
+          2
+        ],
+        "positive_budgets": [],
+        "preferred_levels": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "reasons": [],
+        "positives": 48
+      },
+      "geometry_adaptive": {
+        "strategy": "geometry_adaptive",
+        "placed": 6,
+        "unmatched": 0,
+        "unrepresentable": 0,
+        "outside_canvas": 0,
+        "collisions": 0,
+        "coverage_lost": 0,
+        "fallback_cells": 0,
+        "positives_per_level": [
+          12,
+          0,
+          0,
+          0
+        ],
+        "positive_budgets": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "preferred_levels": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "reasons": [],
+        "positives": 12
+      },
+      "task_aligned_geometric_transition": {
+        "strategy": "task_aligned",
+        "placed": 6,
+        "unmatched": 0,
+        "unrepresentable": 0,
+        "outside_canvas": 0,
+        "collisions": 0,
+        "coverage_lost": 0,
+        "fallback_cells": 0,
+        "positives_per_level": [
+          12,
+          0,
+          0,
+          0
+        ],
+        "positive_budgets": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "preferred_levels": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "reasons": [],
+        "positives": 12
+      }
+    }
+  },
+  "empty_image_positives": 0,
+  "empty_image_strategy": "geometry_adaptive",
+  "resolution_reference_side_80": {
+    "640": {
+      "legacy": {
+        "strategy": "legacy",
+        "placed": 1,
+        "unmatched": 0,
+        "unrepresentable": 0,
+        "outside_canvas": 0,
+        "collisions": 0,
+        "coverage_lost": 0,
+        "fallback_cells": 0,
+        "positives_per_level": [
+          0,
+          8,
+          0,
+          0
+        ],
+        "positive_budgets": [],
+        "preferred_levels": [
+          1
+        ],
+        "reasons": [],
+        "positives": 8
+      },
+      "geometry_adaptive": {
+        "strategy": "geometry_adaptive",
+        "placed": 1,
+        "unmatched": 0,
+        "unrepresentable": 0,
+        "outside_canvas": 0,
+        "collisions": 0,
+        "coverage_lost": 0,
+        "fallback_cells": 0,
+        "positives_per_level": [
+          4,
+          4,
+          0,
+          0
+        ],
+        "positive_budgets": [
+          8
+        ],
+        "preferred_levels": [
+          1
+        ],
+        "reasons": [],
+        "positives": 8
+      }
+    },
+    "800": {
+      "legacy": {
+        "strategy": "legacy",
+        "placed": 1,
+        "unmatched": 0,
+        "unrepresentable": 0,
+        "outside_canvas": 0,
+        "collisions": 0,
+        "coverage_lost": 0,
+        "fallback_cells": 0,
+        "positives_per_level": [
+          0,
+          8,
+          0,
+          0
+        ],
+        "positive_budgets": [],
+        "preferred_levels": [
+          1
+        ],
+        "reasons": [],
+        "positives": 8
+      },
+      "geometry_adaptive": {
+        "strategy": "geometry_adaptive",
+        "placed": 1,
+        "unmatched": 0,
+        "unrepresentable": 0,
+        "outside_canvas": 0,
+        "collisions": 0,
+        "coverage_lost": 0,
+        "fallback_cells": 0,
+        "positives_per_level": [
+          4,
+          3,
+          0,
+          1
+        ],
+        "positive_budgets": [
+          8
+        ],
+        "preferred_levels": [
+          1
+        ],
+        "reasons": [],
+        "positives": 8
+      }
+    },
+    "960": {
+      "legacy": {
+        "strategy": "legacy",
+        "placed": 1,
+        "unmatched": 0,
+        "unrepresentable": 0,
+        "outside_canvas": 0,
+        "collisions": 0,
+        "coverage_lost": 0,
+        "fallback_cells": 0,
+        "positives_per_level": [
+          0,
+          8,
+          0,
+          0
+        ],
+        "positive_budgets": [],
+        "preferred_levels": [
+          1
+        ],
+        "reasons": [],
+        "positives": 8
+      },
+      "geometry_adaptive": {
+        "strategy": "geometry_adaptive",
+        "placed": 1,
+        "unmatched": 0,
+        "unrepresentable": 0,
+        "outside_canvas": 0,
+        "collisions": 0,
+        "coverage_lost": 0,
+        "fallback_cells": 0,
+        "positives_per_level": [
+          4,
+          4,
+          0,
+          0
+        ],
+        "positive_budgets": [
+          8
+        ],
+        "preferred_levels": [
+          1
+        ],
+        "reasons": [],
+        "positives": 8
+      }
+    }
+  },
+  "rules": {
+    "coarse_level": "A level coarser than P2 is eligible when stride <= geometry_coarse_factor * span. P2 is always eligible on this test.",
+    "geometry_coarse_factor": 0.5,
+    "positive_budget": "k = min(assign_topk, valid_cells, max(1, covered_cells // positive_budget_divisor)) when a valid cell exists.",
+    "positive_budget_divisor": 4,
+    "assign_topk_ceiling": 8,
+    "small_object_span_reference": 64.0,
+    "task_formula": "A = (1 - w) * G + w * p^alpha * IoU^beta * G, with p the semantic probability. Factorized quality is not multiplied.",
+    "uninformative_predictions": "When the best candidate IoU is below min_predicted_iou, w is treated as 0."
+  },
+  "checkpoint_sha256": {
+    "b1": "ca768ade6929881e36e019c2d901809f107831b63cace0f5847b49fdacbfc32a",
+    "v11_large_8000": "2e5f50e6a391186cde1e9aecc49b63d5d0429fd8eb9e1cc01d25fbfb344f9ab8",
+    "v12_large_recovery_2000": "8b1500b4e61a0668bb732ad813cfffc1ed316d01ce781a0d96d5bfde14603a81"
+  }
+}

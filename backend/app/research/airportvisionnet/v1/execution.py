@@ -234,6 +234,8 @@ def _detection_targets(model: torch.nn.Module, batch: dict[str, object]) -> list
         ignore = torch.zeros((0, 4), dtype=torch.float32, device=images.device)
         if isinstance(ignores, list) and isinstance(ignores[index], torch.Tensor):
             ignore = ignores[index]
+        # Mode and transition come from the model config. Predictions are not
+        # passed, so task-aligned matching stays on its geometric fallback.
         levels, report = assign_image(
             box,
             label,

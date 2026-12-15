@@ -345,6 +345,37 @@ def phase2_classification_plan() -> dict[str, object]:
     return plan
 
 
+def phase3_assignment_plan() -> dict[str, object]:
+    """Opt-in assignment candidates. This plan cannot train and cannot overwrite a checkpoint."""
+    plan = {
+        "name": "v13-phase3-assignment",
+        "executes": False,
+        "training_authorized": False,
+        "profile": "large",
+        "historical_assignment_mode": "legacy",
+        "candidate_modes": ("geometry_adaptive", "task_aligned"),
+        "historical_parameters": LARGE_RECOVERY_PARAMETERS,
+        "factorized_parameters": LARGE_RECOVERY_PARAMETERS - 191,
+        "parameter_budget": LARGE_RECOVERY_PARAMETERS,
+        "transition_stored_in_checkpoint": False,
+        "optimizer_updates": 0,
+        "production_promotion": False,
+        "checkpoint_writes": False,
+        "winning_assignment_mode": None,
+    }
+    if plan["executes"] or plan["training_authorized"] or plan["production_promotion"] or plan["checkpoint_writes"]:
+        raise RuntimeError("Phase 3 must not authorize training, promotion, or checkpoint writes.")
+    if plan["historical_parameters"] != PROFILE_CAPACITY["large"]["v1_1_parameters"]:
+        raise RuntimeError("The historical Large parameter count drifted.")
+    if plan["parameter_budget"] != PROFILE_CAPACITY["large"]["v1_1_parameters"]:
+        raise RuntimeError("The parameter budget is the historical Large count.")
+    if plan["winning_assignment_mode"] is not None:
+        raise RuntimeError("Phase 3 does not select an assignment mode without a measured AP50.")
+    if plan["transition_stored_in_checkpoint"]:
+        raise RuntimeError("Assignment transition state must not be stored in a checkpoint.")
+    return plan
+
+
 def large_recovery_argv(*, execute: bool = False) -> list[str]:
     """CLI for the Large recovery. The default list does not authorize or execute training.
 

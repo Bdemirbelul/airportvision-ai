@@ -176,7 +176,7 @@ def _paint_ignore(levels: list[LevelTarget], boxes: torch.Tensor) -> None:
         level.ignore = level.ignore & ~level.positive
 
 
-def assign_image(
+def _assign_legacy(
     boxes: torch.Tensor,
     labels: torch.Tensor,
     ignore_boxes: torch.Tensor,
@@ -191,6 +191,7 @@ def assign_image(
     labels = labels.to(device=device)
     supervised = supervised.to(device=device, dtype=torch.bool)
     report = AssignmentReport(objects=int(boxes.shape[0]) if boxes.ndim == 2 else 0)
+    report.strategy = "legacy"
     report.positives_per_class = [0 for _ in range(config.num_classes)]
     ignore_regions = compose_ignore(ignore_boxes.to(device=device, dtype=torch.float32), boxes, labels, supervised)
     levels: list[LevelTarget] = []
@@ -451,3 +452,23 @@ def assign_image(
         report.reasons.append(f"{report.unmatched} supervised objects remained unmatched")
     _paint_ignore(levels, active_boxes[~outside] if bool((~outside).any()) else active_boxes[:0])
     return levels, report
+
+
+def assign_image(
+    boxes: torch.Tensor,
+    labels: torch.Tensor,
+    ignore_boxes: torch.Tensor,
+    supervised: torch.Tensor,
+    image_size: tuple[int, int],
+    config: ModelConfig,
+    predictions: dict[str, list[torch.Tensor]] | None = None,
+) -> tuple[list[LevelTarget], AssignmentReport]:
+    """Dispatch assignment. The default mode is the historical legacy assigner."""
+    mode = str(getattr(config, "assignment_mode", "legacy"))
+    if mode == "legacy":
+        return _assign_legacy(boxes, labels, ignore_boxes, supervised, image_size, config, predictions)
+    if mode not in ("geometry_adaptive", "task_aligned"):
+        raise ValueError(f"assignment_mode must be legacy, geometry_adaptive, or task_aligned. Received {mode!r}.")
+    from app.research.airportvisionnet.v1.assignment_dynamic import assign_dynamic
+
+    return assign_dynamic(boxes, labels, ignore_boxes, supervised, image_size, config, predictions, mode)

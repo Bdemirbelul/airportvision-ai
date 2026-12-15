@@ -1,0 +1,210 @@
+{
+  "measurement_kind": "candidate-pool stages from saved diagnostics",
+  "optimizer_updates": 0,
+  "training_authorized": false,
+  "is_detector_ap50": false,
+  "stage_definitions": {
+    "raw_decoded": "Not stored separately from the valid decoded pool.",
+    "score_filtered": "Not a stage. The locked protocol confidence floor is null.",
+    "pre_topk": "Valid decoded boxes before the per-class top-k. Recall is at IoU 0.50.",
+    "post_topk": "Boxes kept by the per-class top-k, before NMS.",
+    "pre_nms": "The saved stage files do not store a separate pre-NMS list beyond post-topk.",
+    "post_nms": "Boxes kept by class-wise NMS.",
+    "final_retained": "Under the locked protocol this is the post-NMS list."
+  },
+  "missing": [
+    "IoU 0.75 recall is not in the saved stage-recall files.",
+    "Per-object maximum same-class IoU is not stored.",
+    "Object-size decoded recall is not stored.",
+    "v1.2 Large recovery has no stage-recall file.",
+    "Assignment coverage on the validation set was not measured. The synthetic file is a different measurement."
+  ],
+  "stage_recall": {
+    "b1": {
+      "present": true,
+      "path": "C:\\Users\\bdemi\\source\\repos\\airportvision-ai\\backend\\runs\\airportvisionnet-v1\\b1-source-space\\stage-recall.json",
+      "replaces_primary_ap": false,
+      "coordinate_frame": "network canvas, where top-k and NMS decide",
+      "confidence_floor": null,
+      "iou_threshold_of_this_file": 0.5,
+      "canvases": {
+        "640": {
+          "overall": {
+            "objects": 7436,
+            "pre_topk": 0.8976600322754169,
+            "post_topk": 0.7470414201183432,
+            "post_nms": 0.6545185583647122
+          },
+          "focus": {
+            "aircraft": {
+              "objects": 2490,
+              "pre_topk": 0.9473895582329317,
+              "post_topk": 0.8726907630522088,
+              "post_nms": 0.8076305220883534
+            },
+            "worker": {
+              "objects": 799,
+              "pre_topk": 0.7847309136420526,
+              "post_topk": 0.5569461827284106,
+              "post_nms": 0.4831038798498123
+            },
+            "safety-vest": {
+              "objects": 563,
+              "pre_topk": 0.7761989342806395,
+              "post_topk": 0.5737122557726465,
+              "post_nms": 0.4920071047957371
+            },
+            "cone": {
+              "objects": 289,
+              "pre_topk": 0.6678200692041523,
+              "post_topk": 0.3460207612456747,
+              "post_nms": 0.2560553633217993
+            }
+          }
+        },
+        "960": {
+          "overall": {
+            "objects": 7436,
+            "pre_topk": 0.8566433566433567,
+            "post_topk": 0.6861215707369553,
+            "post_nms": 0.5508337816030123
+          },
+          "focus": {
+            "aircraft": {
+              "objects": 2490,
+              "pre_topk": 0.7959839357429719,
+              "post_topk": 0.7140562248995984,
+              "post_nms": 0.5763052208835341
+            },
+            "worker": {
+              "objects": 799,
+              "pre_topk": 0.7984981226533167,
+              "post_topk": 0.4755944931163955,
+              "post_nms": 0.31789737171464333
+            },
+            "safety-vest": {
+              "objects": 563,
+              "pre_topk": 0.8010657193605684,
+              "post_topk": 0.47957371225577267,
+              "post_nms": 0.3783303730017762
+            },
+            "cone": {
+              "objects": 289,
+              "pre_topk": 0.7993079584775087,
+              "post_topk": 0.4913494809688581,
+              "post_nms": 0.314878892733564
+            }
+          }
+        }
+      }
+    },
+    "v11_large_8000": {
+      "present": true,
+      "path": "C:\\Users\\bdemi\\source\\repos\\airportvision-ai\\backend\\runs\\airportvisionnet-v1\\v11-large-reference\\stage-recall-8000.json",
+      "replaces_primary_ap": false,
+      "coordinate_frame": "network canvas, where top-k and NMS decide",
+      "confidence_floor": null,
+      "iou_threshold_of_this_file": 0.5,
+      "canvases": {
+        "640": {
+          "overall": {
+            "objects": 7436,
+            "pre_topk": 0.8866325981710597,
+            "post_topk": 0.691635287789134,
+            "post_nms": 0.5903711672942442
+          },
+          "focus": {
+            "aircraft": {
+              "objects": 2490,
+              "pre_topk": 0.9397590361445783,
+              "post_topk": 0.8582329317269076,
+              "post_nms": 0.761847389558233
+            },
+            "worker": {
+              "objects": 799,
+              "pre_topk": 0.7909887359198998,
+              "post_topk": 0.5256570713391739,
+              "post_nms": 0.4455569461827284
+            },
+            "safety-vest": {
+              "objects": 563,
+              "pre_topk": 0.7850799289520426,
+              "post_topk": 0.5506216696269982,
+              "post_nms": 0.46714031971580816
+            },
+            "cone": {
+              "objects": 289,
+              "pre_topk": 0.5778546712802768,
+              "post_topk": 0.5190311418685121,
+              "post_nms": 0.3771626297577855
+            }
+          }
+        },
+        "960": {
+          "overall": {
+            "objects": 7436,
+            "pre_topk": 0.9254975793437332,
+            "post_topk": 0.6754975793437332,
+            "post_nms": 0.5458579881656804
+          },
+          "focus": {
+            "aircraft": {
+              "objects": 2490,
+              "pre_topk": 0.9618473895582329,
+              "post_topk": 0.8706827309236947,
+              "post_nms": 0.7269076305220884
+            },
+            "worker": {
+              "objects": 799,
+              "pre_topk": 0.8785982478097623,
+              "post_topk": 0.5707133917396746,
+              "post_nms": 0.493116395494368
+            },
+            "safety-vest": {
+              "objects": 563,
+              "pre_topk": 0.8845470692717584,
+              "post_topk": 0.6269982238010657,
+              "post_nms": 0.5541740674955595
+            },
+            "cone": {
+              "objects": 289,
+              "pre_topk": 0.7335640138408305,
+              "post_topk": 0.5743944636678201,
+              "post_nms": 0.5155709342560554
+            }
+          }
+        }
+      }
+    },
+    "v12_large_recovery": {
+      "present": false,
+      "path": "C:\\Users\\bdemi\\source\\repos\\airportvision-ai\\backend\\runs\\airportvisionnet-v1\\v12-large-b1-learning-recovery\\stage-recall.json"
+    }
+  },
+  "post_nms_ranking_excerpt": {
+    "present": true,
+    "campaigns": {
+      "b1_source_space_640": {
+        "pool": "saved post-NMS decoded boxes",
+        "ap50": 0.045923793407148646,
+        "oracle_ap50_post_nms": 0.5562206723843369,
+        "oracle_is_detector_ap50": false,
+        "images": 1439
+      },
+      "v11_large_8000_640": {
+        "pool": "saved post-NMS decoded boxes",
+        "ap50": 0.019735836292842947,
+        "oracle_ap50_post_nms": 0.48879720612557115,
+        "oracle_is_detector_ap50": false,
+        "images": 1439
+      },
+      "v12_large_recovery_2000_640": {
+        "pool": "saved post-NMS decoded boxes",
+        "ap50": 0.023082340150016784,
+        "oracle_ap50_post_nms": 0.4774564738243301,
+        "oracle_is_detector_ap50": false,
+        "images": 1439
+      }
+    }
+  }
+}

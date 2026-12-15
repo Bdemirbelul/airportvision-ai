@@ -33,7 +33,18 @@ def build_run_plan(args: argparse.Namespace, *, authorized: bool) -> dict[str, o
         "reason": "No manifest was supplied, so annotation coverage was not inspected and the corpus was not opened.",
     }
     manifest_reference = args.manifest
-    if args.manifest:
+    if str(getattr(args, "variant", "18")) == "core3":
+        from app.research.airportvisionnet.v1.core3 import CORE3_PARAMETERS
+
+        support = {
+            "available": "core3-detection",
+            "requirement": "aircraft, person, and truck with class-specific supervision",
+            "reason": "The three-class manifest is read by Core3Dataset. The 18-class contract is not applied.",
+        }
+        rgb_parameters = CORE3_PARAMETERS
+    else:
+        rgb_parameters = RGB_PARAMETERS[profile] + (528 if str(getattr(args, "distance_frame", "stride")) == "reference" else 0)
+    if args.manifest and str(getattr(args, "variant", "18")) != "core3":
         import json as json_module
         from pathlib import Path
 
@@ -43,8 +54,9 @@ def build_run_plan(args: argparse.Namespace, *, authorized: bool) -> dict[str, o
     memory = estimate_training_memory(profile, batch_size, int(args.resolution), amp=args.amp != "off")
     return {
         "profile": profile,
-        "rgb_parameters": RGB_PARAMETERS[profile] + (528 if str(getattr(args, "distance_frame", "stride")) == "reference" else 0),
-        "complete_parameters": COMPLETE_PARAMETERS[profile],
+        "variant": str(getattr(args, "variant", "18")),
+        "rgb_parameters": rgb_parameters,
+        "complete_parameters": rgb_parameters if str(getattr(args, "variant", "18")) == "core3" else COMPLETE_PARAMETERS[profile],
         "stage": args.stage,
         "objective": STAGE_OBJECTIVES[str(args.stage)],
         "required_tasks": support,
@@ -107,6 +119,7 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--class-balance", default="none", choices=("none", "inverse_sqrt"))
     parser.add_argument("--sampler-policy", default="uniform", choices=("uniform", "class_balanced", "sequence_capped", "source_balanced"))
     parser.add_argument("--learning-mode", default="historical", choices=("historical", "v1.5"))
+    parser.add_argument("--variant", default="18", choices=("18", "core3"))
     parser.add_argument("--small-object-focus", type=float, default=0.0)
     parser.add_argument("--allow-resolution-change", action="store_true")
     parser.add_argument("--resolution-schedule", default=None, choices=("reference-cost",))
@@ -157,6 +170,7 @@ def config_from_args(args: argparse.Namespace) -> TrainConfig:
         schedule_steps=int(getattr(args, "schedule_steps", 0)),
         nonfinite_limit=int(getattr(args, "nonfinite_limit", 0)),
         learning_mode=str(getattr(args, "learning_mode", "historical")),
+        variant=str(getattr(args, "variant", "18")),
     )
 
 
@@ -226,6 +240,13 @@ def _real_factories() -> TrainFactories:
         state["config"] = config
         if not config.manifest:
             raise RuntimeError("No manifest path.")
+        if config.variant == "core3":
+            from app.research.airportvisionnet.v1.core3_dataset import Core3Dataset
+            from app.research.airportvisionnet.v1.core3_v11 import repeat_for
+
+            dataset = Core3Dataset(config.manifest, "train", resolution=config.resolution)
+            dataset.sample_repeats = [repeat_for(row) for row in dataset.rows]
+            return dataset
         from app.research.airportvisionnet.v1.learning import balance_from_rows
         from app.research.airportvisionnet.v1.sampling import AugmentPolicy
 
@@ -283,6 +304,8 @@ def _real_factories() -> TrainFactories:
 
         state["stage"] = config.stage
         state["config"] = config
+        if config.variant == "core3" and config.learning_mode != "v1.5":
+            raise ValueError("The three-class detector is the v1.5 Large head. Other learning modes stay at 18 classes.")
         overrides: dict[str, object] = {
             "background_strategy": config.background_strategy,
             "hard_negative_ratio": config.hard_negative_ratio,
@@ -303,11 +326,19 @@ def _real_factories() -> TrainFactories:
                 rows = [(row, from_unified_record(row)) for row in payload["samples"] if from_unified_record(row).split == "train"]
                 counts = balance_from_rows(rows)["counts"]
             overrides["positive_class_weights"] = positive_class_weights(counts)
-        if config.learning_mode == "v1.5":
+        if config.learning_mode == "v1.5" and config.variant == "core3":
+            from app.research.airportvisionnet.v1.core3 import core3_config
+
+            if config.profile != "large":
+                raise ValueError("The three-class candidate is Large only.")
+            detector = AirportVisionNetV1(core3_config())
+        elif config.learning_mode == "v1.5":
             from app.research.airportvisionnet.v1.learning_core import v15_large_config
 
             if config.profile != "large":
                 raise ValueError("The v1.5 candidate is Large only.")
+            if config.variant != "18":
+                raise ValueError("v1.5 without --variant core3 stays the 18-class detector.")
             detector = AirportVisionNetV1(v15_large_config())
         elif config.distance_frame == "reference":
             detector = AirportVisionNetV1(v11_config(config.profile, **overrides))

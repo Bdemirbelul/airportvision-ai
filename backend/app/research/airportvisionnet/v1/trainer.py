@@ -66,6 +66,8 @@ class TrainConfig:
     nonfinite_limit: int = 0
     # ``historical`` builds the v1.1 reference model. ``v1.5`` builds the integrated candidate.
     learning_mode: str = "historical"
+    # ``18`` is the frozen head. ``core3`` is the three-class head and does not change the default.
+    variant: str = "18"
 
 
 @dataclass

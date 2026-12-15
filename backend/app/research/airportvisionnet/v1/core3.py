@@ -18,6 +18,7 @@ CORE_CLASSES: tuple[tuple[int, str], ...] = ((0, "aircraft"), (1, "person"), (2,
 CORE_NAMES = tuple(name for _index, name in CORE_CLASSES)
 CORE_INDEX = {name: index for index, name in CORE_CLASSES}
 FROZEN_PARAMETERS = 23_450_241
+CORE3_PARAMETERS = 23_424_306
 # COCO category names. These are not the 18-class official map.
 CORE_FROM_COCO = {"airplane": "aircraft", "person": "person", "truck": "truck"}
 NOT_PERSON = frozenset({"worker", "safety-vest", "ramp agent", "passenger"})

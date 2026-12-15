@@ -239,3 +239,59 @@ These readings come from the historical assigner, from the opt-in candidates, an
 | Impact | Limits what a ranking-only change can do with the current decoder. |
 | Cheapest check | Already recorded in `airportvisionnet-v1.3-candidate-coverage-diagnostic.json`. |
 | Architecture change required | No decoder change in this phase. |
+
+## v1.4 integration (2026-12-15)
+
+v1.4 does not add a measured AP50. The candidate is one Large configuration: factorized scores, hybrid negatives, quality targets on the negatives that strategy selects, task-aligned assignment with detached predictions, and CIoU. The neck is the existing bidirectional fusion. The locked decoder is unchanged. Training remains locked. Joint Large stays 23,450,432 parameters. The candidate is 23,450,241.
+
+### 16. The trainer did not pass predictions into task-aligned assignment
+
+| | |
+| --- | --- |
+| Hypothesis | `assignment_mode="task_aligned"` was a dead switch because `compute_batch_loss` built targets without the forward outputs. |
+| Support | Before this change, `_detection_targets` called `assign_image` with no prediction argument. The comment in that function said task-aligned matching stayed on the geometric fallback. |
+| Contradiction | None for the integration gap. Whether prediction-aware assignment improves AP50 is unmeasured. |
+| Missing | A locked-protocol run. |
+| Confidence | Confirmed as a defect in the execution path. Closed for the v1.4 candidate: detached decoded boxes and semantic sigmoids are passed when the mode is `task_aligned` and the transition weight is above 0. Legacy and geometry-adaptive still receive no predictions. |
+| Impact | The task-aligned mode could not see the model until this wiring. |
+| Cheapest check | `test_trainer_passes_predictions_only_for_task_aligned_assignment`. |
+| Architecture change required | Done on the candidate path. The default assigner remains legacy. |
+
+### 17. Finest-stride eligibility does not put a grid center inside a sub-cell box
+
+| | |
+| --- | --- |
+| Hypothesis | A cone smaller than one P2 cell can have no grid center inside it, so "eligible for stride 4" is not the same as "representable by a cell center". |
+| Support | Cell centers sit at half-stride. A 1-pixel box between those centers contains none of them. The dynamic assigner already falls back to the nearest cell and writes distances from the object center, and it refuses the object when those distances leave `[0, reg_max]`. |
+| Contradiction | The fallback is not a new module. A synthetic 1-pixel box at `(100.2, 100.2, 101.2, 101.2)` is placed, uses the fallback, and keeps finite sides inside the regression range. |
+| Missing | How often validation cones have no in-box grid center. That count was not computed from the missing live manifest. |
+| Confidence | Confirmed as geometry. The fallback is the representation. It is not a guarantee that every small object is representable. |
+| Impact | Objects whose sides do not fit the bins stay unmatched. They are not clamped. |
+| Cheapest check | `test_subcell_object_uses_the_nearest_cell_without_clamping`. |
+| Architecture change required | No new head. Invalid targets stay unmatched. |
+
+### 18. Most of the Large pre-topk to post-NMS recall drop is the per-class top-k
+
+| | |
+| --- | --- |
+| Hypothesis | The 0.296 drop from Large pre-topk recall 0.886633 to post-NMS recall 0.590371 is NMS suppression. |
+| Support | NMS does remove a further 0.101264 after the top-k. |
+| Contradiction | The saved stage-recall file has no confidence floor. The drop from pre-topk 0.886633 to post-topk 0.691635 is 0.194997. That is the larger share. Cone pre-topk is already 0.577855, so many cones never enter the pool. |
+| Missing | IoU 0.75 coverage and a per-object maximum IoU. Those fields are not in the stage-recall files. The v1.2 recovery has no stage-recall file. |
+| Confidence | High for the split of the saved 640 recall. The split is not an AP50. |
+| Impact | A different NMS cannot restore boxes the top-k already dropped, and changing the 300-candidate budget would be a protocol change. The official decoder stays `evaluation_decode_config`. |
+| Cheapest check | `airportvisionnet-v1.4-candidate-pool-diagnostics.json`. |
+| Architecture change required | No change to the locked decoder. |
+
+### 19. Positive-relative and class-balanced budgets mis-cover absent and rare classes
+
+| | |
+| --- | --- |
+| Hypothesis | `positive_relative` gives an absent class only `r` negatives, and `class_balanced_hard_negative` copies the busiest class onto every class. |
+| Support | On inputs `[0, 80]` with ratio 3, the two historical formulas return `[3, 240]` and `[240, 240]`. |
+| Contradiction | Neither formula was the trained Large recipe. `quality_focal` and `hard_negative_per_class` are unchanged. |
+| Missing | A trained comparison. |
+| Confidence | High for the arithmetic. Low that the hybrid replacement reaches AP50 0.50. |
+| Impact | Unknown until a run exists. The v1.4 hybrid returns `[32, 64]` on that example: floor 32 for the absent class, cap 64 for the busy class. Half of the selected cells are the hardest. The rest are a deterministic stride through the remainder, so one narrow set of hard cells does not take the whole budget. |
+| Cheapest check | `test_hybrid_budget_protects_absent_classes_and_caps_busy_classes`. |
+| Architecture change required | Opt-in `hybrid_background`. Historical strategies keep their formulas. |

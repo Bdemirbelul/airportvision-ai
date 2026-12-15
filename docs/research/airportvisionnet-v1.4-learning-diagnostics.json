@@ -1,0 +1,60 @@
+{
+  "plan": {
+    "name": "v14-large-integrated",
+    "executes": false,
+    "training_authorized": false,
+    "profile": "large",
+    "mode": "v1.4",
+    "historical_parameters": 23450432,
+    "candidate_parameters_at_most": 23450432,
+    "score_mode": "factorized",
+    "assignment_mode": "task_aligned",
+    "assignment_transition": "geometry_dominant",
+    "background_strategy": "hybrid_background",
+    "localization_loss": "ciou",
+    "quality_on_selected_negatives": true,
+    "evaluation_protocol": "locked source-space ranked AP50 at 640",
+    "decoder": "evaluation_decode_config",
+    "initialization": "scratch factorized head; no silent load of a joint checkpoint",
+    "learning_rate": 1e-05,
+    "warmup_steps": 200,
+    "weight_decay": 0.05,
+    "decay_excludes": [
+      "bias",
+      "norm"
+    ],
+    "batch_size": 1,
+    "accumulation": 8,
+    "effective_batch_size": 8,
+    "precision": "bf16",
+    "max_updates": 8000,
+    "resolution": 640,
+    "seed": 4101,
+    "optimizer_updates": 0,
+    "production_promotion": false,
+    "checkpoint_writes": false,
+    "winning_mode": null
+  },
+  "budgets": {
+    "measurement_kind": "negative-budget arithmetic",
+    "is_detector_ap50": false,
+    "optimizer_updates": 0,
+    "hybrid_absent_and_present": [
+      32,
+      32
+    ],
+    "hybrid_busy_and_rare": [
+      64,
+      32
+    ],
+    "positive_relative_same_inputs": [
+      3,
+      30
+    ],
+    "class_balanced_same_inputs": [
+      30,
+      30
+    ],
+    "reading": "hybrid gives an absent class the floor (32), not r=3 and not the other class's count. A busy class stops at the cap (64). positive_relative gives the absent class 3. class_balanced gives both classes 30."
+  }
+}

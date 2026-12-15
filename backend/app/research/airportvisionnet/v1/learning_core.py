@@ -82,6 +82,19 @@ LEARNING_MODES: dict[str, dict[str, object]] = {
         "background_strategy": "positive_relative",
         "role": "Reference frame with one positive-relative negative budget per class per image. Not a trained mode.",
     },
+    "v1.4": {
+        "distance_frame": "reference",
+        "level_distance_bias": True,
+        "background_strategy": "hybrid_background",
+        "score_mode": "factorized",
+        "assignment_mode": "task_aligned",
+        "assignment_transition": "geometry_dominant",
+        "localization_loss": "ciou",
+        "quality_on_selected_negatives": True,
+        "background_floor": 32,
+        "background_cap": 64,
+        "role": "Integrated Large candidate. Not a trained mode and not a measured AP50.",
+    },
 }
 
 SHARED_ACTIVE = (
@@ -373,6 +386,55 @@ def phase3_assignment_plan() -> dict[str, object]:
         raise RuntimeError("Phase 3 does not select an assignment mode without a measured AP50.")
     if plan["transition_stored_in_checkpoint"]:
         raise RuntimeError("Assignment transition state must not be stored in a checkpoint.")
+    return plan
+
+
+def v14_large_config():
+    """The integrated candidate. Historical ``build`` and ``v11_config`` stay unchanged."""
+    return config_for("large", "v1.4")
+
+
+def v14_campaign_plan() -> dict[str, object]:
+    """Future campaign description. Constructing this plan does not train."""
+    plan = {
+        "name": "v14-large-integrated",
+        "executes": False,
+        "training_authorized": False,
+        "profile": "large",
+        "mode": "v1.4",
+        "historical_parameters": LARGE_RECOVERY_PARAMETERS,
+        "candidate_parameters_at_most": LARGE_RECOVERY_PARAMETERS,
+        "score_mode": "factorized",
+        "assignment_mode": "task_aligned",
+        "assignment_transition": "geometry_dominant",
+        "background_strategy": "hybrid_background",
+        "localization_loss": "ciou",
+        "quality_on_selected_negatives": True,
+        "evaluation_protocol": "locked source-space ranked AP50 at 640",
+        "decoder": "evaluation_decode_config",
+        "initialization": "scratch factorized head; no silent load of a joint checkpoint",
+        "learning_rate": 1.0e-5,
+        "warmup_steps": 200,
+        "weight_decay": 0.05,
+        "decay_excludes": ("bias", "norm"),
+        "batch_size": 1,
+        "accumulation": 8,
+        "effective_batch_size": 8,
+        "precision": "bf16",
+        "max_updates": 8000,
+        "resolution": 640,
+        "seed": 4101,
+        "optimizer_updates": 0,
+        "production_promotion": False,
+        "checkpoint_writes": False,
+        "winning_mode": None,
+    }
+    if plan["executes"] or plan["training_authorized"] or plan["production_promotion"] or plan["checkpoint_writes"]:
+        raise RuntimeError("The v1.4 plan must not authorize training, promotion, or checkpoint writes.")
+    if plan["winning_mode"] is not None:
+        raise RuntimeError("v1.4 does not declare a winner before a measured AP50.")
+    if plan["decoder"] != "evaluation_decode_config":
+        raise RuntimeError("The locked evaluation decoder must stay the official metric path.")
     return plan
 
 

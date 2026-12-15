@@ -1,0 +1,126 @@
+{
+  "measurement_kind": "saved stage-recall decomposition",
+  "is_detector_ap50": false,
+  "optimizer_updates": 0,
+  "locked_decoder": {
+    "name": "evaluation",
+    "confidence_threshold": null,
+    "candidates_per_class": 300,
+    "max_detections": 300,
+    "nms_iou": 0.5
+  },
+  "score_filtered_stage": "absent because the locked protocol has no confidence floor",
+  "iou_0_75": "not stored in the stage-recall files",
+  "campaigns": {
+    "b1": {
+      "present": true,
+      "pre_topk": 0.8976600322754169,
+      "post_topk": 0.7470414201183432,
+      "post_nms": 0.6545185583647122,
+      "lost_at_topk": 0.15061861215707373,
+      "lost_at_nms": 0.092522861753631,
+      "iou": 0.5,
+      "confidence_floor": null,
+      "replaces_primary_ap": false,
+      "classes": {
+        "aircraft": {
+          "objects": 2490,
+          "pre_topk": 0.9473895582329317,
+          "post_topk": 0.8726907630522088,
+          "post_nms": 0.8076305220883534,
+          "lost_at_topk": 0.07469879518072287,
+          "lost_at_nms": 0.06506024096385543
+        },
+        "tug": {
+          "objects": 268,
+          "pre_topk": 0.9664179104477612,
+          "post_topk": 0.8283582089552238,
+          "post_nms": 0.7089552238805971,
+          "lost_at_topk": 0.13805970149253732,
+          "lost_at_nms": 0.11940298507462677
+        },
+        "worker": {
+          "objects": 799,
+          "pre_topk": 0.7847309136420526,
+          "post_topk": 0.5569461827284106,
+          "post_nms": 0.4831038798498123,
+          "lost_at_topk": 0.22778473091364204,
+          "lost_at_nms": 0.07384230287859828
+        },
+        "safety-vest": {
+          "objects": 563,
+          "pre_topk": 0.7761989342806395,
+          "post_topk": 0.5737122557726465,
+          "post_nms": 0.4920071047957371,
+          "lost_at_topk": 0.20248667850799296,
+          "lost_at_nms": 0.08170515097690939
+        },
+        "cone": {
+          "objects": 289,
+          "pre_topk": 0.6678200692041523,
+          "post_topk": 0.3460207612456747,
+          "post_nms": 0.2560553633217993,
+          "lost_at_topk": 0.32179930795847755,
+          "lost_at_nms": 0.08996539792387542
+        }
+      }
+    },
+    "v11_large_8000": {
+      "present": true,
+      "pre_topk": 0.8866325981710597,
+      "post_topk": 0.691635287789134,
+      "post_nms": 0.5903711672942442,
+      "lost_at_topk": 0.1949973103819257,
+      "lost_at_nms": 0.10126412049488975,
+      "iou": 0.5,
+      "confidence_floor": null,
+      "replaces_primary_ap": false,
+      "classes": {
+        "aircraft": {
+          "objects": 2490,
+          "pre_topk": 0.9397590361445783,
+          "post_topk": 0.8582329317269076,
+          "post_nms": 0.761847389558233,
+          "lost_at_topk": 0.08152610441767072,
+          "lost_at_nms": 0.09638554216867468
+        },
+        "tug": {
+          "objects": 268,
+          "pre_topk": 0.8955223880597015,
+          "post_topk": 0.5149253731343284,
+          "post_nms": 0.4701492537313433,
+          "lost_at_topk": 0.3805970149253731,
+          "lost_at_nms": 0.04477611940298509
+        },
+        "worker": {
+          "objects": 799,
+          "pre_topk": 0.7909887359198998,
+          "post_topk": 0.5256570713391739,
+          "post_nms": 0.4455569461827284,
+          "lost_at_topk": 0.2653316645807259,
+          "lost_at_nms": 0.08010012515644555
+        },
+        "safety-vest": {
+          "objects": 563,
+          "pre_topk": 0.7850799289520426,
+          "post_topk": 0.5506216696269982,
+          "post_nms": 0.46714031971580816,
+          "lost_at_topk": 0.23445825932504438,
+          "lost_at_nms": 0.08348134991119005
+        },
+        "cone": {
+          "objects": 289,
+          "pre_topk": 0.5778546712802768,
+          "post_topk": 0.5190311418685121,
+          "post_nms": 0.3771626297577855,
+          "lost_at_topk": 0.05882352941176472,
+          "lost_at_nms": 0.1418685121107266
+        }
+      }
+    },
+    "v12_large_recovery": {
+      "present": false,
+      "path": "C:\\Users\\bdemi\\source\\repos\\airportvision-ai\\backend\\runs\\airportvisionnet-v1\\v12-large-b1-learning-recovery\\stage-recall.json"
+    }
+  }
+}

@@ -314,6 +314,7 @@ def assign_dynamic(
     supervised = supervised.to(device=device, dtype=torch.bool)
     report = AssignmentReport(objects=int(boxes.shape[0]) if boxes.ndim == 2 else 0)
     report.strategy = mode
+    report.predictions_received = predictions is not None
     report.positives_per_class = [0 for _ in range(config.num_classes)]
     ignore_regions = compose_ignore(ignore_boxes.to(device=device, dtype=torch.float32), boxes, labels, supervised)
     levels, shapes = _blank_levels(image_size, supervised, ignore_regions, device)

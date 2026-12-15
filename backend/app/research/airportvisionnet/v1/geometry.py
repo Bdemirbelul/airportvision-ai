@@ -8,6 +8,8 @@ Targets outside ``[0, reg_max]`` are not clamped by these functions.
 
 from __future__ import annotations
 
+import math
+
 import torch
 
 
@@ -121,6 +123,38 @@ def giou_loss(prediction: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
     enclose_rb = torch.maximum(prediction[:, 2:], target[:, 2:])
     enclose = (enclose_rb - enclose_lt).clamp(min=0).prod(dim=-1)
     return 1.0 - (iou - (enclose - union) / enclose.clamp(min=1e-6))
+
+
+def ciou_loss(prediction: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
+    """Complete IoU loss. Center distance is inside the enclosing box.
+
+    The aspect-ratio weight is detached. A zero-area side is clamped away from
+    the arctangent so an empty prediction stays finite.
+    """
+    prediction = prediction.float()
+    target = target.float()
+    if prediction.numel() == 0:
+        return prediction.new_zeros((0,))
+    lt = torch.maximum(prediction[:, :2], target[:, :2])
+    rb = torch.minimum(prediction[:, 2:], target[:, 2:])
+    inter = (rb - lt).clamp(min=0).prod(dim=-1)
+    area_p = (prediction[:, 2] - prediction[:, 0]).clamp(min=0) * (prediction[:, 3] - prediction[:, 1]).clamp(min=0)
+    area_t = (target[:, 2] - target[:, 0]).clamp(min=0) * (target[:, 3] - target[:, 1]).clamp(min=0)
+    union = area_p + area_t - inter
+    iou = inter / union.clamp(min=1e-6)
+    enclose_lt = torch.minimum(prediction[:, :2], target[:, :2])
+    enclose_rb = torch.maximum(prediction[:, 2:], target[:, 2:])
+    c2 = ((enclose_rb - enclose_lt) ** 2).sum(dim=-1).clamp(min=1.0e-6)
+    center_p = (prediction[:, :2] + prediction[:, 2:]) * 0.5
+    center_t = (target[:, :2] + target[:, 2:]) * 0.5
+    rho2 = ((center_p - center_t) ** 2).sum(dim=-1)
+    width_p = (prediction[:, 2] - prediction[:, 0]).clamp(min=1.0e-6)
+    height_p = (prediction[:, 3] - prediction[:, 1]).clamp(min=1.0e-6)
+    width_t = (target[:, 2] - target[:, 0]).clamp(min=1.0e-6)
+    height_t = (target[:, 3] - target[:, 1]).clamp(min=1.0e-6)
+    aspect = (4.0 / (math.pi ** 2)) * (torch.atan(width_t / height_t) - torch.atan(width_p / height_p)) ** 2
+    alpha = (aspect / (1.0 - iou + aspect).clamp(min=1.0e-6)).detach()
+    return 1.0 - iou + rho2 / c2 + alpha * aspect
 
 
 def sides_from_reference(

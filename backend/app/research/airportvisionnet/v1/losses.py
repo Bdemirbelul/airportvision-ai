@@ -17,7 +17,10 @@ negative class-cells that the active strategy actually supervises.
 For ``quality_focal``, ``balanced``, and ``focal_background``, every verified
 background class-cell enters ``Z-``. For ``hard_negative`` and
 ``hard_negative_per_class``, ``Z-`` is the selected budget, with the historical
-per-level rule left unchanged. For ``positive_relative`` and
+per-level rule left unchanged. For ``hybrid_background``, the budget is
+the larger of the positive-relative count and ``background_floor``, then
+capped by ``background_cap``. Half of that budget is the hardest cells and
+the rest is a deterministic stride. For ``positive_relative`` and
 ``class_balanced_hard_negative``, ``Z-`` is the per-image budget from
 ``negative_supervision.py``. No extra coefficient is applied.
 
@@ -40,9 +43,10 @@ from torch.nn import functional as F
 
 from app.research.airportvisionnet.v1.assignment import LevelTarget
 from app.research.airportvisionnet.v1.config import ModelConfig
-from app.research.airportvisionnet.v1.geometry import box_iou, giou_loss, level_boxes
+from app.research.airportvisionnet.v1.geometry import box_iou, ciou_loss, giou_loss, level_boxes
 from app.research.airportvisionnet.v1.negative_supervision import (
     POSITIVE_BUDGET_STRATEGIES,
+    hybrid_negative_indices,
     image_negative_budget,
     select_hard_negatives,
 )
@@ -106,6 +110,8 @@ def detection_loss(
     device = outputs["cls_logits"][0].device
     strategy = config.background_strategy
     score_mode = str(getattr(config, "score_mode", "joint"))
+    box_loss = ciou_loss if str(getattr(config, "localization_loss", "giou")) == "ciou" else giou_loss
+    supervise_negative_quality = score_mode == "factorized" and bool(getattr(config, "quality_on_selected_negatives", False))
     canvas = int(outputs["cls_logits"][0].shape[-2]) * int(outputs["strides"][0])
     unit_scale = distance_unit(getattr(config, "distance_frame", "stride"), canvas, int(getattr(config, "reference_canvas", 640)))
     stored_scale = outputs.get("distance_unit_scale")
@@ -126,6 +132,7 @@ def detection_loss(
     positives = 0
     negatives = 0
     quality_sum = torch.zeros((), device=device, dtype=torch.float32)
+    negative_quality_count = 0
     positive_iou_sum = torch.zeros((), device=device, dtype=torch.float32)
     class_iou_sum = torch.zeros(int(config.num_classes), device=device, dtype=torch.float32)
     offset_abs_sum = torch.zeros((), device=device, dtype=torch.float32)
@@ -144,6 +151,7 @@ def detection_loss(
     for batch_index, levels in enumerate(targets):
         image_positives = [0] * num_classes
         image_negative_values: list[list[torch.Tensor]] = [[] for _ in range(num_classes)]
+        image_negative_quality: list[list[torch.Tensor]] = [[] for _ in range(num_classes)]
         for level_index, target in enumerate(levels):
             cls_logits = outputs["cls_logits"][level_index][batch_index].float()
             boxes, offset, _distances = level_boxes(
@@ -185,7 +193,7 @@ def detection_loss(
                     quality_sum = quality_sum + F.binary_cross_entropy_with_logits(
                         quality_map[rows, cols], overlap, reduction="sum"
                     )
-                localization = localization + giou_loss(predicted, truth).sum()
+                localization = localization + box_loss(predicted, truth).sum()
                 distance_logits = outputs["distance_logits"][level_index][batch_index].float()
                 bins = config.reg_max + 1
                 side_logits = distance_logits.view(4, bins, *distance_logits.shape[-2:])[:, :, rows, cols]
@@ -246,10 +254,19 @@ def detection_loss(
                     if retain_classification:
                         per_class_negative_live[class_index].append(class_hard[-1])
             elif strategy in POSITIVE_BUDGET_STRATEGIES:
+                quality_map = None
+                if supervise_negative_quality:
+                    quality_levels = outputs.get("quality_logits")
+                    if not isinstance(quality_levels, list):
+                        raise RuntimeError("Quality on selected negatives requires quality logits.")
+                    quality_map = quality_levels[level_index][batch_index].float()
+                    quality_map = quality_map.reshape(quality_map.shape[-2], quality_map.shape[-1])
                 for class_index in range(num_classes):
                     mask = negative_channel[class_index]
                     if int(mask.sum()) > 0:
                         image_negative_values[class_index].append(negative_point[class_index][mask])
+                        if quality_map is not None:
+                            image_negative_quality[class_index].append(quality_map[mask])
             elif int(negative_channel.sum()) > 0:
                 cls_neg = cls_neg + negative_point[negative_channel].sum()
                 negatives += int(negative_channel.sum())
@@ -262,12 +279,34 @@ def detection_loss(
                             per_class_negative_live[class_index].append(negative_point[class_index][mask])
         if strategy in POSITIVE_BUDGET_STRATEGIES:
             available = [sum(int(part.numel()) for part in parts) for parts in image_negative_values]
-            limits = image_negative_budget(strategy, image_positives, available, int(config.hard_negative_ratio))
+            limits = image_negative_budget(
+                strategy,
+                image_positives,
+                available,
+                int(config.hard_negative_ratio),
+                floor=int(getattr(config, "background_floor", 32)),
+                cap=int(getattr(config, "background_cap", 64)) if strategy == "hybrid_background" else None,
+            )
             for class_index, limit in enumerate(limits):
                 parts = image_negative_values[class_index]
                 if not parts or limit <= 0:
                     continue
-                chosen_values = select_hard_negatives(torch.cat(parts), limit)
+                stacked = torch.cat(parts)
+                if strategy == "hybrid_background":
+                    chosen_index = hybrid_negative_indices(stacked, limit)
+                    chosen_values = stacked.index_select(0, chosen_index)
+                else:
+                    chosen_index = None
+                    chosen_values = select_hard_negatives(stacked, limit)
+                if supervise_negative_quality and image_negative_quality[class_index]:
+                    quality_stacked = torch.cat(image_negative_quality[class_index])
+                    if chosen_index is None:
+                        chosen_index = torch.topk(stacked.detach(), int(chosen_values.numel())).indices
+                    quality_chosen = quality_stacked.index_select(0, chosen_index)
+                    quality_sum = quality_sum + F.binary_cross_entropy_with_logits(
+                        quality_chosen, torch.zeros_like(quality_chosen), reduction="sum"
+                    )
+                    negative_quality_count += int(quality_chosen.numel())
                 class_hard.append(chosen_values)
                 selected_negatives_per_class[class_index] += int(chosen_values.numel())
                 if retain_classification and chosen_values.numel():
@@ -304,8 +343,9 @@ def detection_loss(
         negative_term = cls_neg / negatives if negatives else cls_neg
         classification = positive_term + negative_term
     quality_term = quality_sum.detach() * 0.0
-    if score_mode == "factorized" and positives > 0:
-        quality_term = quality_sum / positives
+    quality_cells = positives + negative_quality_count if supervise_negative_quality else positives
+    if score_mode == "factorized" and quality_cells > 0:
+        quality_term = quality_sum / quality_cells
         classification = classification + quality_term
     normalizer = max(positives, 1)
     total = (

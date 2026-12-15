@@ -97,7 +97,7 @@ def compute_batch_loss(model: torch.nn.Module, batch: dict[str, object], stage: 
     detection_targets = None
     model._assignment_reports = []  # type: ignore[attr-defined]
     if availability.detection:
-        detection_targets = _detection_targets(model, batch)
+        detection_targets = _detection_targets(model, batch, detection_outputs)
     segmentation_target = _segmentation_target(batch, images) if availability.segmentation else None
     temporal_flows = batch.get("temporal_flows") if availability.temporal else None
     report = multitask_loss(
@@ -210,7 +210,46 @@ def _batch_availability(batch: dict[str, object], request: TaskRequest) -> TaskA
     )
 
 
-def _detection_targets(model: torch.nn.Module, batch: dict[str, object]) -> list:
+def _assignment_predictions(config: object, outputs: dict, batch_index: int) -> dict[str, list[torch.Tensor]] | None:
+    """Detached decoded boxes and semantic probabilities for task-aligned assignment.
+
+    The semantic probability is the class sigmoid. Factorized quality is not
+    included, so localization is not counted twice beside the assignment IoU.
+    Legacy and geometry-adaptive modes receive nothing. A zero transition
+    weight also receives nothing and stays geometric.
+    """
+    if str(getattr(config, "assignment_mode", "legacy")) != "task_aligned":
+        return None
+    from app.research.airportvisionnet.v1.assignment_dynamic import transition_weight
+    from app.research.airportvisionnet.v1.decode import _resolve_unit_scale, authoritative_score
+    from app.research.airportvisionnet.v1.geometry import level_boxes
+
+    if transition_weight(config) <= 0.0:  # type: ignore[arg-type]
+        return None
+    scale = _resolve_unit_scale(outputs, None)
+    boxes: list[torch.Tensor] = []
+    scores: list[torch.Tensor] = []
+    cls_levels = outputs["cls_logits"]
+    assert isinstance(cls_levels, list)
+    for level, stride_tensor in enumerate(outputs["strides"]):
+        stride = int(stride_tensor.item())
+        decoded, _offset, _distance = level_boxes(
+            outputs["distance_logits"][level][batch_index : batch_index + 1].detach(),
+            outputs["offset_logits"][level][batch_index : batch_index + 1].detach(),
+            stride,
+            int(getattr(config, "reg_max")),
+            scale,
+        )
+        boxes.append(decoded[0].detach())
+        scores.append(authoritative_score(cls_levels[level][batch_index]).detach())
+    return {"boxes": boxes, "scores": scores}
+
+
+def _detection_targets(
+    model: torch.nn.Module,
+    batch: dict[str, object],
+    detection_outputs: dict | None = None,
+) -> list:
     config = _config(model)
     images = batch["images"]
     assert isinstance(images, torch.Tensor)
@@ -234,8 +273,9 @@ def _detection_targets(model: torch.nn.Module, batch: dict[str, object]) -> list
         ignore = torch.zeros((0, 4), dtype=torch.float32, device=images.device)
         if isinstance(ignores, list) and isinstance(ignores[index], torch.Tensor):
             ignore = ignores[index]
-        # Mode and transition come from the model config. Predictions are not
-        # passed, so task-aligned matching stays on its geometric fallback.
+        predictions = None
+        if detection_outputs is not None:
+            predictions = _assignment_predictions(config, detection_outputs, index)
         levels, report = assign_image(
             box,
             label,
@@ -243,6 +283,7 @@ def _detection_targets(model: torch.nn.Module, batch: dict[str, object]) -> list
             covered.to(device=images.device),
             (int(images.shape[-2]), int(images.shape[-1])),
             config,
+            predictions,
         )
         reports = getattr(model, "_assignment_reports", None)
         if not isinstance(reports, list):

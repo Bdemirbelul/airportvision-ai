@@ -2,9 +2,9 @@
 
 v1 is a new research package at `backend/app/research/airportvisionnet/v1/`. It does not replace the production detector, and it does not load v0.5.0 or v0.5.1 weights. Those checkpoints and reports stay where they are.
 
-The design takes the measured v0.5 lessons as constraints. Global attention is not the box center. Stride 4 stays in the detector. A box smaller than a cell still has a reference point. Background is supervised only where the annotation says it is background. The classification probability is the only score, because a second quality head that is multiplied at inference disagreed with the thing the loss had trained.
+The design takes the measured v0.5 lessons as constraints. Global attention is not the box center. Stride 4 stays in the detector. A box smaller than a cell still has a reference point. Background is supervised only where the annotation says it is background. The default score is still the classification probability. The integrated research candidate is v1.4 Large, documented in `airportvisionnet-v1.4-integrated-design.md`. It is not trained, and it does not replace this default or the production detector.
 
-Training is locked. See `airportvisionnet-v1.0-roadmap.md`. Nothing in this package has been trained, and no validation AP was computed.
+Training is locked. Historical runs and their AP50 values are in `airportvisionnet-current-checkpoint-inventory.md`. This document describes the v1.0 design. It is not the v1.4 candidate.
 
 ## Data flow
 

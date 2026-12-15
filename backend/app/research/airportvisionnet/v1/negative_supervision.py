@@ -51,6 +51,7 @@ import torch
 POSITIVE_BUDGET_STRATEGIES: tuple[str, ...] = (
     "positive_relative",
     "class_balanced_hard_negative",
+    "hybrid_background",
 )
 
 
@@ -59,6 +60,8 @@ def image_negative_budget(
     positives_per_class: list[int],
     available_per_class: list[int],
     ratio: int,
+    floor: int = 0,
+    cap: int | None = None,
 ) -> list[int]:
     """One integer budget per class. The result is never larger than the cells that exist."""
     if strategy not in POSITIVE_BUDGET_STRATEGIES:
@@ -72,6 +75,13 @@ def image_negative_budget(
         raise ValueError("A positive count cannot be negative.")
     if strategy == "positive_relative":
         raw = [ratio * max(count, 1) for count in positives]
+    elif strategy == "hybrid_background":
+        if floor < 1 or cap is None or cap < floor:
+            raise ValueError("hybrid_background needs a positive floor and a cap at least that large.")
+        # max(positive-relative, floor) gives an absent class more than r cells.
+        # The cap blocks the busiest class from copying its count onto everyone
+        # and blocks the budget from growing with the canvas.
+        raw = [min(int(cap), max(ratio * max(count, 1), int(floor))) for count in positives]
     else:
         reference = max(positives) if positives else 0
         raw = [ratio * max(reference, 1) for _ in positives]
@@ -94,3 +104,34 @@ def select_hard_negatives(values: torch.Tensor, limit: int) -> torch.Tensor:
     keep = min(count, int(limit))
     index = torch.topk(values.detach(), keep, sorted=True).indices
     return values.index_select(0, index)
+
+
+def hybrid_negative_indices(values: torch.Tensor, limit: int) -> torch.Tensor:
+    """Half the budget is the hardest cells. The rest is a stride through the remainder.
+
+    Ranking uses detached values. The returned indices address the original
+    tensor, so a later ``index_select`` keeps the live gradient. The stride
+    is deterministic and does not depend on the canvas size.
+    """
+    if values.ndim != 1:
+        raise ValueError("Hybrid selection expects a flat vector of losses.")
+    count = int(values.numel())
+    if count == 0 or limit <= 0:
+        return torch.zeros(0, dtype=torch.long, device=values.device)
+    keep = min(count, int(limit))
+    hard_count = min(keep, max(1, (keep + 1) // 2))
+    hard = torch.topk(values.detach(), hard_count, sorted=True).indices
+    if hard_count == keep:
+        return hard
+    available = torch.ones(count, dtype=torch.bool, device=values.device)
+    available[hard] = False
+    rest = torch.arange(count, device=values.device)[available]
+    need = keep - hard_count
+    if int(rest.numel()) <= need:
+        extra = rest
+    else:
+        step = float(rest.numel()) / float(need)
+        positions = (torch.arange(need, device=values.device, dtype=torch.float32) * step).long()
+        positions = positions.clamp(max=int(rest.numel()) - 1)
+        extra = rest[positions]
+    return torch.cat((hard, extra))

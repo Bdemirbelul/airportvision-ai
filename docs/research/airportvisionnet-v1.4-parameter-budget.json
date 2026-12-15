@@ -1,0 +1,27 @@
+{
+  "candidate_parameters": 23450241,
+  "historical_joint_large": 23450432,
+  "within_budget": true,
+  "component_counts": {
+    "backbone": 15538944,
+    "neck": 6319512,
+    "heads": 1591785
+  },
+  "score_mode": "factorized",
+  "assignment_mode": "task_aligned",
+  "background_strategy": "hybrid_background",
+  "localization_loss": "ciou",
+  "memory": {
+    "measured": true,
+    "canvas": 640,
+    "batch": 1,
+    "path": "compute_batch_loss",
+    "loss_finite": true,
+    "predictions_received": true,
+    "peak_bytes": 2587045376,
+    "peak_gib": 2.4093737602233887,
+    "optimizer_constructed": false,
+    "optimizer_step": false,
+    "note": "Peak is one detection forward, target build, loss, and backward. It excludes optimizer state."
+  }
+}

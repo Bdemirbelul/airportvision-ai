@@ -87,3 +87,7 @@ Phase 2 re-read the three research files and left them unchanged:
 `promote_to_production` still raises. The production path remains YOLO11m.
 
 Phase 3 does not add parameters and does not store an assignment mode in the checkpoint. `assignment_mode` defaults to `legacy`. `assignment_transition` and `assignment_progress` are caller config. Loading `update-8000.pt` into the joint Large module leaves both at their defaults and does not advance a transition. The three hashes above were re-read after Phase 3 and still match.
+
+## v1.4 candidate
+
+v1.4 Large is the factorized module at 23,450,241 parameters. It does not have a checkpoint. A joint file still does not load into it. `assignment_mode`, `assignment_transition`, `background_strategy`, `localization_loss`, and `quality_on_selected_negatives` are caller config. None of them is stored by loading `update-8000.pt`. The v1.4 tests re-read that file when it is present and require the Phase 3 digest. No historical file is rewritten. `promote_to_production` still raises. Production detection remains YOLO11m.

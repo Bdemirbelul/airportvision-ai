@@ -22,6 +22,7 @@ class AssignmentReport:
     positive_budgets: list[int] = field(default_factory=list)
     objects_per_level: list[int] = field(default_factory=lambda: [0, 0, 0, 0])
     coverage_lost: int = 0
+    predictions_received: bool = False
 
     def as_dict(self) -> dict[str, object]:
         return {
@@ -40,4 +41,5 @@ class AssignmentReport:
             "positiveBudgets": list(self.positive_budgets),
             "objectsPerLevel": list(self.objects_per_level),
             "coverageLost": self.coverage_lost,
+            "predictionsReceived": self.predictions_received,
         }

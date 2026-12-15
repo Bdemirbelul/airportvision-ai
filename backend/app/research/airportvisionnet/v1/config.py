@@ -32,7 +32,11 @@ BACKGROUND_STRATEGIES: tuple[str, ...] = (
     # v1.3. Opt-in. The five names above keep their historical reductions.
     "positive_relative",
     "class_balanced_hard_negative",
+    # v1.4. Opt-in. Hard negatives plus a fixed floor, capped so the budget
+    # does not grow with the canvas or with the busiest class.
+    "hybrid_background",
 )
+LOCALIZATION_LOSSES: tuple[str, ...] = ("giou", "ciou")
 
 
 def norm_groups(channels: int) -> int:
@@ -73,6 +77,10 @@ class ModelConfig:
     assign_pool: int = 32
     background_strategy: str = "quality_focal"
     hard_negative_ratio: int = 3
+    # Used only by ``hybrid_background``. Floor is the minimum verified
+    # negatives per class. Cap stops that budget from following the busiest class.
+    background_floor: int = 32
+    background_cap: int = 64
     positive_class_weights: tuple[float, ...] | None = None
     min_predicted_iou: float = 0.1
     nominal_batch_size: int = 2
@@ -87,6 +95,11 @@ class ModelConfig:
     # untrained v1.3 candidate s(c) = p(c) * q ** quality_exponent.
     score_mode: str = "joint"
     quality_exponent: float = 1.0
+    # Historical box loss is GIoU. CIoU is the v1.4 candidate.
+    localization_loss: str = "giou"
+    # When true, factorized mode also trains the quality logit toward 0 on the
+    # negatives the active strategy selected. Joint mode ignores the flag.
+    quality_on_selected_negatives: bool = False
     # Historical assignment. Opt-in modes do not change a checkpoint load.
     assignment_mode: str = "legacy"
     assignment_transition: str = "geometric"
@@ -164,6 +177,12 @@ class ModelConfig:
             raise ValueError("small_object_span must be finite and positive.")
         if self.positive_budget_divisor < 1:
             raise ValueError("positive_budget_divisor must be at least 1.")
+        if self.localization_loss not in LOCALIZATION_LOSSES:
+            raise ValueError(f"localization_loss must be one of {LOCALIZATION_LOSSES}. The historical loss is giou.")
+        if self.background_floor < 1 or self.background_cap < self.background_floor:
+            raise ValueError("background_cap must be at least background_floor, and the floor must be at least 1.")
+        if not isinstance(self.quality_on_selected_negatives, bool):
+            raise ValueError("quality_on_selected_negatives must be a boolean.")
 
     def to_dict(self) -> dict[str, object]:
         return asdict(self)

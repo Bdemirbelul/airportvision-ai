@@ -1,0 +1,108 @@
+{
+  "measurement_kind": "synthetic localization round trip",
+  "is_detector_ap50": false,
+  "optimizer_updates": 0,
+  "historical_box_loss": "giou",
+  "candidate_box_loss": "ciou",
+  "identical_box_ciou": 0.0,
+  "shifted_box_giou": 0.5032694935798645,
+  "shifted_box_ciou": 0.49045902490615845,
+  "roundtrips": [
+    {
+      "canvas": 640.0,
+      "side": 12.0,
+      "stride": 4.0,
+      "max_side_bins": 2.0,
+      "representable": true,
+      "roundtrip_error_px": 0.0
+    },
+    {
+      "canvas": 640.0,
+      "side": 40.0,
+      "stride": 4.0,
+      "max_side_bins": 5.5,
+      "representable": true,
+      "roundtrip_error_px": 0.0
+    },
+    {
+      "canvas": 640.0,
+      "side": 80.0,
+      "stride": 8.0,
+      "max_side_bins": 5.5,
+      "representable": true,
+      "roundtrip_error_px": 0.0
+    },
+    {
+      "canvas": 640.0,
+      "side": 400.0,
+      "stride": 16.0,
+      "max_side_bins": 13.0,
+      "representable": true,
+      "roundtrip_error_px": 0.0
+    },
+    {
+      "canvas": 800.0,
+      "side": 12.0,
+      "stride": 4.0,
+      "max_side_bins": 1.600000023841858,
+      "representable": true,
+      "roundtrip_error_px": 0.0
+    },
+    {
+      "canvas": 800.0,
+      "side": 40.0,
+      "stride": 4.0,
+      "max_side_bins": 4.400000095367432,
+      "representable": true,
+      "roundtrip_error_px": 0.0
+    },
+    {
+      "canvas": 800.0,
+      "side": 100.0,
+      "stride": 8.0,
+      "max_side_bins": 5.400000095367432,
+      "representable": true,
+      "roundtrip_error_px": 0.0
+    },
+    {
+      "canvas": 800.0,
+      "side": 500.0,
+      "stride": 16.0,
+      "max_side_bins": 12.899999618530273,
+      "representable": true,
+      "roundtrip_error_px": 0.0
+    },
+    {
+      "canvas": 960.0,
+      "side": 12.0,
+      "stride": 4.0,
+      "max_side_bins": 1.3333333730697632,
+      "representable": true,
+      "roundtrip_error_px": 0.0
+    },
+    {
+      "canvas": 960.0,
+      "side": 40.0,
+      "stride": 4.0,
+      "max_side_bins": 3.6666667461395264,
+      "representable": true,
+      "roundtrip_error_px": 0.0
+    },
+    {
+      "canvas": 960.0,
+      "side": 120.0,
+      "stride": 8.0,
+      "max_side_bins": 5.333333492279053,
+      "representable": true,
+      "roundtrip_error_px": 0.0
+    },
+    {
+      "canvas": 960.0,
+      "side": 600.0,
+      "stride": 16.0,
+      "max_side_bins": 12.833333015441895,
+      "representable": true,
+      "roundtrip_error_px": 0.0
+    }
+  ]
+}

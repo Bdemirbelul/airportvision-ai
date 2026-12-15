@@ -356,3 +356,35 @@ def describe_factorized_transfer(joint_state: dict, factorized_model: object) ->
         "shape_mismatch": mismatched,
         "loads_as_trained_factorized_detector": False,
     }
+
+
+def load_shape_matched_initialization(joint_state: dict, factorized_model: object, *, acknowledge_untrained_factorized: bool) -> dict[str, object]:
+    """Copy matching joint tensors into a factorized module. The result is not trained.
+
+    Quality weights and any tensor the joint checkpoint does not contain stay
+    at their factorized initialization. This does not write a checkpoint and
+    does not call ``load_research_weights``.
+    """
+    from torch import nn
+
+    if not acknowledge_untrained_factorized:
+        raise ValueError(
+            "Copying a joint checkpoint into a factorized module requires "
+            "acknowledge_untrained_factorized=True. The copy is an initialization, not a trained factorized detector."
+        )
+    report = describe_factorized_transfer(joint_state, factorized_model)
+    if not isinstance(factorized_model, nn.Module):
+        raise TypeError("The destination is a module.")
+    destination = factorized_model.state_dict()
+    copied: list[str] = []
+    for name in report["copied"]:
+        assert isinstance(name, str)
+        destination[name] = joint_state[name].detach().to(device=destination[name].device, dtype=destination[name].dtype).clone()
+        copied.append(name)
+    factorized_model.load_state_dict(destination)
+    return {
+        "copied": copied,
+        "newly_initialized": report["newly_initialized"],
+        "checkpoint_only": report["checkpoint_only"],
+        "loads_as_trained_factorized_detector": False,
+    }

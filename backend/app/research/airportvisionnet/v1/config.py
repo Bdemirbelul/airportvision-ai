@@ -37,6 +37,7 @@ BACKGROUND_STRATEGIES: tuple[str, ...] = (
     "hybrid_background",
 )
 LOCALIZATION_LOSSES: tuple[str, ...] = ("giou", "ciou")
+RANKING_LOSSES: tuple[str, ...] = ("none", "pairwise_capped")
 
 
 def norm_groups(channels: int) -> int:
@@ -100,6 +101,9 @@ class ModelConfig:
     # When true, factorized mode also trains the quality logit toward 0 on the
     # negatives the active strategy selected. Joint mode ignores the flag.
     quality_on_selected_negatives: bool = False
+    # ``none`` keeps the historical classification reduction. ``pairwise_capped``
+    # is the v1.5 candidate. It is not a measured AP50 gain.
+    ranking_loss: str = "none"
     # Historical assignment. Opt-in modes do not change a checkpoint load.
     assignment_mode: str = "legacy"
     assignment_transition: str = "geometric"
@@ -183,6 +187,8 @@ class ModelConfig:
             raise ValueError("background_cap must be at least background_floor, and the floor must be at least 1.")
         if not isinstance(self.quality_on_selected_negatives, bool):
             raise ValueError("quality_on_selected_negatives must be a boolean.")
+        if self.ranking_loss not in RANKING_LOSSES:
+            raise ValueError(f"ranking_loss must be one of {RANKING_LOSSES}. The historical loss is none.")
 
     def to_dict(self) -> dict[str, object]:
         return asdict(self)

@@ -95,6 +95,20 @@ LEARNING_MODES: dict[str, dict[str, object]] = {
         "background_cap": 64,
         "role": "Integrated Large candidate. Not a trained mode and not a measured AP50.",
     },
+    "v1.5": {
+        "distance_frame": "reference",
+        "level_distance_bias": True,
+        "background_strategy": "hybrid_background",
+        "score_mode": "factorized",
+        "assignment_mode": "task_aligned",
+        "assignment_transition": "geometry_dominant",
+        "localization_loss": "ciou",
+        "quality_on_selected_negatives": True,
+        "background_floor": 32,
+        "background_cap": 128,
+        "ranking_loss": "pairwise_capped",
+        "role": "Final integrated Large candidate. Not a trained mode and not a measured AP50.",
+    },
 }
 
 SHARED_ACTIVE = (
@@ -434,6 +448,62 @@ def v14_campaign_plan() -> dict[str, object]:
     if plan["winning_mode"] is not None:
         raise RuntimeError("v1.4 does not declare a winner before a measured AP50.")
     if plan["decoder"] != "evaluation_decode_config":
+        raise RuntimeError("The locked evaluation decoder must stay the official metric path.")
+    return plan
+
+
+def v15_large_config():
+    """The v1.5 candidate. Historical builders and the v1.4 config stay unchanged."""
+    return config_for("large", "v1.5")
+
+
+def v15_campaign_plan() -> dict[str, object]:
+    """Future campaign. Constructing this plan does not train or step an optimizer."""
+    plan = {
+        "name": "v15-large-integrated",
+        "executes": False,
+        "training_authorized": False,
+        "profile": "large",
+        "mode": "v1.5",
+        "learning_mode": "v1.5",
+        "historical_parameters": LARGE_RECOVERY_PARAMETERS,
+        "candidate_parameters_at_most": LARGE_RECOVERY_PARAMETERS,
+        "score_mode": "factorized",
+        "assignment_mode": "task_aligned",
+        "assignment_transition": "geometry_dominant",
+        "background_strategy": "hybrid_background",
+        "background_floor": 32,
+        "background_cap": 128,
+        "localization_loss": "ciou",
+        "ranking_loss": "pairwise_capped",
+        "quality_on_selected_negatives": True,
+        "sampler_policy": "sequence_capped",
+        "evaluation_protocol": "locked 18-class source-space AP50 at 640",
+        "official_decoder": "evaluation_decode_config",
+        "diagnostic_decoder": "diagnostic_area_reserved_config",
+        "initialization": "scratch factorized module; shape-matched copy is an explicit untrained initialization",
+        "learning_rate": 1.0e-5,
+        "warmup_steps": 500,
+        "weight_decay": 0.05,
+        "decay_excludes": ("bias", "norm"),
+        "batch_size": 1,
+        "accumulation": 8,
+        "effective_batch_size": 8,
+        "precision": "bf16",
+        "max_updates": 12000,
+        "resolution": 640,
+        "seed": 4101,
+        "ema": False,
+        "optimizer_updates": 0,
+        "production_promotion": False,
+        "checkpoint_writes": False,
+        "winning_mode": None,
+    }
+    if plan["executes"] or plan["training_authorized"] or plan["production_promotion"] or plan["checkpoint_writes"]:
+        raise RuntimeError("The v1.5 plan must not authorize training, promotion, or checkpoint writes.")
+    if plan["winning_mode"] is not None:
+        raise RuntimeError("v1.5 does not declare a winner before a measured AP50.")
+    if plan["official_decoder"] != "evaluation_decode_config":
         raise RuntimeError("The locked evaluation decoder must stay the official metric path.")
     return plan
 

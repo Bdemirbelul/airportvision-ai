@@ -105,7 +105,8 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--background-strategy", default="quality_focal")
     parser.add_argument("--hard-negative-ratio", type=int, default=3)
     parser.add_argument("--class-balance", default="none", choices=("none", "inverse_sqrt"))
-    parser.add_argument("--sampler-policy", default="uniform", choices=("uniform", "class_balanced"))
+    parser.add_argument("--sampler-policy", default="uniform", choices=("uniform", "class_balanced", "sequence_capped"))
+    parser.add_argument("--learning-mode", default="historical", choices=("historical", "v1.5"))
     parser.add_argument("--small-object-focus", type=float, default=0.0)
     parser.add_argument("--allow-resolution-change", action="store_true")
     parser.add_argument("--resolution-schedule", default=None, choices=("reference-cost",))
@@ -155,6 +156,7 @@ def config_from_args(args: argparse.Namespace) -> TrainConfig:
         distance_frame=str(getattr(args, "distance_frame", "stride")),
         schedule_steps=int(getattr(args, "schedule_steps", 0)),
         nonfinite_limit=int(getattr(args, "nonfinite_limit", 0)),
+        learning_mode=str(getattr(args, "learning_mode", "historical")),
     )
 
 
@@ -239,13 +241,34 @@ def _real_factories() -> TrainFactories:
             seed=config.seed,
             preserve_sequences=config.stage == "E",
         )
-        if config.class_balance != "none" or config.sampler_policy == "class_balanced":
+        if config.class_balance != "none" or config.sampler_policy in {"class_balanced", "sequence_capped"}:
             balance = balance_from_rows(dataset.rows)
             state["class_counts"] = balance["counts"]
             dataset.class_counts = balance["counts"]
             dataset.class_weights = balance["weights"]
             if config.sampler_policy == "class_balanced":
                 dataset.sample_repeats = balance["repeats"]
+            elif config.sampler_policy == "sequence_capped":
+                from app.research.airportvisionnet.v1.learning import sequence_capped_repeats
+                from app.research.airportvisionnet.vocabulary import CANONICAL_TO_DETECTION, SOURCE_SUPERVISED_DETECTION
+
+                sequence_ids = [str(row.get("sequence_id") or row.get("image") or index) for index, (row, _contract) in enumerate(dataset.rows)]
+                per_image = []
+                width = len(balance["counts"])
+                for row, contract in dataset.rows:
+                    counts = [0 for _ in range(width)]
+                    source = str(getattr(contract, "source", None) or row.get("source") or "")
+                    allowed = SOURCE_SUPERVISED_DETECTION.get(source, frozenset())
+                    if (getattr(contract, "detection", None) or row.get("detection_supervision")) == "available":
+                        for box in row.get("detection_boxes") or []:
+                            if not isinstance(box, dict):
+                                continue
+                            class_id = box.get("classId")
+                            if class_id is None or int(class_id) not in allowed or int(class_id) not in CANONICAL_TO_DETECTION:
+                                continue
+                            counts[CANONICAL_TO_DETECTION[int(class_id)]] += 1
+                    per_image.append(counts)
+                dataset.sample_repeats = sequence_capped_repeats(per_image, balance["counts"], sequence_ids)
         return dataset
 
     def build_model(config: TrainConfig):
@@ -275,7 +298,13 @@ def _real_factories() -> TrainFactories:
                 rows = [(row, from_unified_record(row)) for row in payload["samples"] if from_unified_record(row).split == "train"]
                 counts = balance_from_rows(rows)["counts"]
             overrides["positive_class_weights"] = positive_class_weights(counts)
-        if config.distance_frame == "reference":
+        if config.learning_mode == "v1.5":
+            from app.research.airportvisionnet.v1.learning_core import v15_large_config
+
+            if config.profile != "large":
+                raise ValueError("The v1.5 candidate is Large only.")
+            detector = AirportVisionNetV1(v15_large_config())
+        elif config.distance_frame == "reference":
             detector = AirportVisionNetV1(v11_config(config.profile, **overrides))
         elif config.distance_frame == "stride":
             detector = build(config.profile, **overrides)
@@ -295,6 +324,8 @@ def _real_factories() -> TrainFactories:
             mode = "sequence"
         elif config.sampler_policy == "class_balanced":
             mode = "class_balanced"
+        elif config.sampler_policy == "sequence_capped":
+            mode = "sequence_capped"
         else:
             mode = "epoch"
         return make_loader(dataset, batch_size=config.batch_size, workers=config.workers, sampler=mode, seed=config.seed)

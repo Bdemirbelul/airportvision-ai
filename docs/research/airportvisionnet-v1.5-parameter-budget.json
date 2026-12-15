@@ -1,0 +1,21 @@
+{
+  "candidate_parameters": 23450241,
+  "historical_joint_large": 23450432,
+  "within_budget": true,
+  "ranking_loss": "pairwise_capped",
+  "background_cap": 128,
+  "memory_640": {
+    "measured": true,
+    "canvas": 640,
+    "batch": 1,
+    "path": "compute_batch_loss",
+    "loss_finite": true,
+    "predictions_received": true,
+    "peak_bytes": 2630283264,
+    "peak_gib": 2.4496421813964844,
+    "optimizer_constructed": false,
+    "optimizer_step": false
+  },
+  "adamw_state_estimate_gib": 0.17471791058778763,
+  "adamw_state_is_estimate": true
+}

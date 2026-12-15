@@ -91,3 +91,5 @@ Phase 3 does not add parameters and does not store an assignment mode in the che
 ## v1.4 candidate
 
 v1.4 Large is the factorized module at 23,450,241 parameters. It does not have a checkpoint. A joint file still does not load into it. `assignment_mode`, `assignment_transition`, `background_strategy`, `localization_loss`, and `quality_on_selected_negatives` are caller config. None of them is stored by loading `update-8000.pt`. The v1.4 tests re-read that file when it is present and require the Phase 3 digest. No historical file is rewritten. `promote_to_production` still raises. Production detection remains YOLO11m.
+
+v1.5 uses the same factorized parameter count, 23,450,241. It still has no checkpoint. `load_research_weights` still refuses a joint file. `load_shape_matched_initialization` copies matching tensors only when the caller sets `acknowledge_untrained_factorized=True`, leaves the quality convolution at its random initialization, and reports `loads_as_trained_factorized_detector` false. It does not write a file. The historical checkpoints were not modified.

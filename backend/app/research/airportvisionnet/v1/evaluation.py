@@ -258,6 +258,32 @@ def _size_ids(boxes: torch.Tensor) -> np.ndarray:
     return np.where(area.numpy() < small, 0, np.where(area.numpy() < medium, 1, 2)).astype(np.int64)
 
 
+def official_ap_contract() -> dict[str, object]:
+    """The locked AP50 denominator. This does not change the metric.
+
+    The mean includes every class that has at least one ground-truth box on
+    the evaluated split. A class with no ground truth returns no AP and is
+    left out of the average. The five ground-source classes are not a
+    substitute denominator.
+    """
+    from app.research.airportvisionnet.v1.learning import CLASS_NAMES
+    from app.research.airportvisionnet.vocabulary import DETECTION_CLASSES, SOURCE_SUPERVISED_DETECTION
+
+    ground = SOURCE_SUPERVISED_DETECTION["airport-ground-operations"]
+    names = {class_id: name for class_id, name in DETECTION_CLASSES}
+    return {
+        "class_count": len(CLASS_NAMES),
+        "names": list(CLASS_NAMES),
+        "aggregation": "unweighted mean of classes with at least one ground-truth box",
+        "absent_class": "excluded",
+        "iou": 0.5,
+        "interpolation": "101-point",
+        "confidence_floor": None,
+        "decoder": "evaluation_decode_config",
+        "ground_source_classes_are_not_the_denominator": [names[class_id] for class_id in sorted(ground)],
+    }
+
+
 def detection_scores(
     predictions: list[dict[str, object]],
     truths: list[dict[str, object]],

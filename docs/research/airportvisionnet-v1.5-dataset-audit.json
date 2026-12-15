@@ -1,0 +1,412 @@
+{
+  "path": "C:\\Users\\bdemi\\source\\repos\\airportvision-ai\\backend\\data\\external\\unified\\airport-unified-v1.0.0\\manifest.json",
+  "samples": 9764,
+  "pixels_opened": false,
+  "splits_modified": false,
+  "official_ap": {
+    "class_count": 18,
+    "names": [
+      "aircraft",
+      "tug",
+      "connected-boarding-bridge",
+      "cargo-loading-equipment",
+      "connected-catering-truck",
+      "connected-pushback-tug",
+      "worker",
+      "safety-vest",
+      "cone",
+      "baggage-truck",
+      "catering-truck",
+      "fuel-truck",
+      "ground-power-unit",
+      "jet-bridge",
+      "ramp-loader",
+      "rolling-stairway",
+      "stairway",
+      "tank-hose"
+    ],
+    "aggregation": "unweighted mean of classes with at least one ground-truth box",
+    "absent_class": "excluded",
+    "iou": 0.5,
+    "interpolation": "101-point",
+    "confidence_floor": null,
+    "decoder": "evaluation_decode_config",
+    "ground_source_classes_are_not_the_denominator": [
+      "aircraft",
+      "tug",
+      "worker",
+      "safety-vest",
+      "cone"
+    ]
+  },
+  "source_supervision": {
+    "airport-ground-operations": [
+      "aircraft",
+      "cone",
+      "safety-vest",
+      "tug",
+      "worker"
+    ],
+    "diploma-2": [
+      "aircraft",
+      "baggage-truck",
+      "catering-truck",
+      "fuel-truck",
+      "ground-power-unit",
+      "jet-bridge",
+      "ramp-loader",
+      "rolling-stairway",
+      "stairway",
+      "tank-hose",
+      "tug"
+    ],
+    "aircraft-turnaround": [
+      "aircraft",
+      "cargo-loading-equipment",
+      "connected-boarding-bridge",
+      "connected-catering-truck",
+      "connected-pushback-tug"
+    ]
+  },
+  "per_class": {
+    "aircraft": {
+      "train_boxes": 16938,
+      "val_boxes": 2490,
+      "test_boxes": 3317,
+      "train_images": 6803,
+      "val_images": 1401,
+      "test_images": 1373,
+      "train_sequences": 54,
+      "val_sequences": 51,
+      "test_sequences": 58,
+      "sizes_all_splits": {
+        "small": 8748,
+        "medium": 2807,
+        "large": 11190
+      }
+    },
+    "tug": {
+      "train_boxes": 700,
+      "val_boxes": 268,
+      "test_boxes": 574,
+      "train_images": 202,
+      "val_images": 261,
+      "test_images": 406,
+      "train_sequences": 7,
+      "val_sequences": 7,
+      "test_sequences": 11,
+      "sizes_all_splits": {
+        "small": 552,
+        "medium": 431,
+        "large": 559
+      }
+    },
+    "connected-boarding-bridge": {
+      "train_boxes": 242,
+      "val_boxes": 361,
+      "test_boxes": 37,
+      "train_images": 196,
+      "val_images": 245,
+      "test_images": 36,
+      "train_sequences": 8,
+      "val_sequences": 6,
+      "test_sequences": 8,
+      "sizes_all_splits": {
+        "large": 410,
+        "small": 97,
+        "medium": 133
+      }
+    },
+    "cargo-loading-equipment": {
+      "train_boxes": 174,
+      "val_boxes": 127,
+      "test_boxes": 31,
+      "train_images": 140,
+      "val_images": 127,
+      "test_images": 21,
+      "train_sequences": 7,
+      "val_sequences": 6,
+      "test_sequences": 4,
+      "sizes_all_splits": {
+        "large": 228,
+        "medium": 97,
+        "small": 7
+      }
+    },
+    "connected-catering-truck": {
+      "train_boxes": 93,
+      "val_boxes": 119,
+      "test_boxes": 28,
+      "train_images": 79,
+      "val_images": 85,
+      "test_images": 17,
+      "train_sequences": 11,
+      "val_sequences": 9,
+      "test_sequences": 7,
+      "sizes_all_splits": {
+        "large": 170,
+        "medium": 62,
+        "small": 8
+      }
+    },
+    "connected-pushback-tug": {
+      "train_boxes": 179,
+      "val_boxes": 241,
+      "test_boxes": 61,
+      "train_images": 163,
+      "val_images": 223,
+      "test_images": 61,
+      "train_sequences": 5,
+      "val_sequences": 5,
+      "test_sequences": 3,
+      "sizes_all_splits": {
+        "large": 250,
+        "medium": 205,
+        "small": 26
+      }
+    },
+    "worker": {
+      "train_boxes": 15432,
+      "val_boxes": 799,
+      "test_boxes": 2413,
+      "train_images": 5837,
+      "val_images": 74,
+      "test_images": 437,
+      "train_sequences": 3,
+      "val_sequences": 1,
+      "test_sequences": 1,
+      "sizes_all_splits": {
+        "medium": 4913,
+        "small": 13731
+      }
+    },
+    "safety-vest": {
+      "train_boxes": 10207,
+      "val_boxes": 563,
+      "test_boxes": 1526,
+      "train_images": 4389,
+      "val_images": 74,
+      "test_images": 400,
+      "train_sequences": 3,
+      "val_sequences": 1,
+      "test_sequences": 1,
+      "sizes_all_splits": {
+        "small": 12259,
+        "medium": 37
+      }
+    },
+    "cone": {
+      "train_boxes": 3394,
+      "val_boxes": 289,
+      "test_boxes": 814,
+      "train_images": 1283,
+      "val_images": 74,
+      "test_images": 302,
+      "train_sequences": 1,
+      "val_sequences": 1,
+      "test_sequences": 1,
+      "sizes_all_splits": {
+        "small": 4497
+      }
+    },
+    "baggage-truck": {
+      "train_boxes": 14,
+      "val_boxes": 198,
+      "test_boxes": 551,
+      "train_images": 14,
+      "val_images": 189,
+      "test_images": 425,
+      "train_sequences": 6,
+      "val_sequences": 11,
+      "test_sequences": 11,
+      "sizes_all_splits": {
+        "medium": 101,
+        "large": 662
+      }
+    },
+    "catering-truck": {
+      "train_boxes": 21,
+      "val_boxes": 165,
+      "test_boxes": 105,
+      "train_images": 21,
+      "val_images": 135,
+      "test_images": 102,
+      "train_sequences": 9,
+      "val_sequences": 7,
+      "test_sequences": 7,
+      "sizes_all_splits": {
+        "large": 244,
+        "medium": 47
+      }
+    },
+    "fuel-truck": {
+      "train_boxes": 66,
+      "val_boxes": 282,
+      "test_boxes": 425,
+      "train_images": 66,
+      "val_images": 282,
+      "test_images": 412,
+      "train_sequences": 27,
+      "val_sequences": 29,
+      "test_sequences": 28,
+      "sizes_all_splits": {
+        "large": 765,
+        "medium": 8
+      }
+    },
+    "ground-power-unit": {
+      "train_boxes": 19,
+      "val_boxes": 329,
+      "test_boxes": 236,
+      "train_images": 19,
+      "val_images": 329,
+      "test_images": 236,
+      "train_sequences": 9,
+      "val_sequences": 15,
+      "test_sequences": 17,
+      "sizes_all_splits": {
+        "medium": 461,
+        "large": 18,
+        "small": 105
+      }
+    },
+    "jet-bridge": {
+      "train_boxes": 29,
+      "val_boxes": 183,
+      "test_boxes": 434,
+      "train_images": 28,
+      "val_images": 183,
+      "test_images": 433,
+      "train_sequences": 12,
+      "val_sequences": 12,
+      "test_sequences": 17,
+      "sizes_all_splits": {
+        "large": 646
+      }
+    },
+    "ramp-loader": {
+      "train_boxes": 4,
+      "val_boxes": 369,
+      "test_boxes": 817,
+      "train_images": 4,
+      "val_images": 289,
+      "test_images": 603,
+      "train_sequences": 2,
+      "val_sequences": 4,
+      "test_sequences": 6,
+      "sizes_all_splits": {
+        "large": 1079,
+        "medium": 111
+      }
+    },
+    "rolling-stairway": {
+      "train_boxes": 33,
+      "val_boxes": 244,
+      "test_boxes": 253,
+      "train_images": 33,
+      "val_images": 243,
+      "test_images": 226,
+      "train_sequences": 13,
+      "val_sequences": 14,
+      "test_sequences": 16,
+      "sizes_all_splits": {
+        "large": 525,
+        "medium": 5
+      }
+    },
+    "stairway": {
+      "train_boxes": 13,
+      "val_boxes": 285,
+      "test_boxes": 459,
+      "train_images": 10,
+      "val_images": 281,
+      "test_images": 450,
+      "train_sequences": 4,
+      "val_sequences": 9,
+      "test_sequences": 9,
+      "sizes_all_splits": {
+        "large": 757
+      }
+    },
+    "tank-hose": {
+      "train_boxes": 36,
+      "val_boxes": 124,
+      "test_boxes": 95,
+      "train_images": 33,
+      "val_images": 121,
+      "test_images": 92,
+      "train_sequences": 14,
+      "val_sequences": 20,
+      "test_sequences": 16,
+      "sizes_all_splits": {
+        "large": 18,
+        "small": 131,
+        "medium": 106
+      }
+    }
+  },
+  "images_by_source": {
+    "train": {
+      "airport-ground-operations": 6370,
+      "diploma-2": 126,
+      "aircraft-turnaround": 339
+    },
+    "val": {
+      "airport-ground-operations": 74,
+      "diploma-2": 856,
+      "aircraft-turnaround": 535
+    },
+    "test": {
+      "airport-ground-operations": 448,
+      "diploma-2": 888,
+      "aircraft-turnaround": 128
+    }
+  },
+  "boxes_by_source": {
+    "train": {
+      "airport-ground-operations": 45351,
+      "diploma-2": 387,
+      "aircraft-turnaround": 1856
+    },
+    "val": {
+      "airport-ground-operations": 1803,
+      "diploma-2": 3436,
+      "aircraft-turnaround": 2197
+    },
+    "test": {
+      "airport-ground-operations": 6920,
+      "diploma-2": 4870,
+      "aircraft-turnaround": 386
+    }
+  },
+  "missing_detection_images": {
+    "val": 26,
+    "test": 20,
+    "train": 10
+  },
+  "verified_empty_images": {},
+  "quarantined_images": {
+    "train": 3721,
+    "test": 679,
+    "val": 647
+  },
+  "invalid_or_unknown_boxes": 0,
+  "sequence_ids_in_more_than_one_split": [],
+  "stems_in_more_than_one_split": [],
+  "repeated_split_paths": {},
+  "train_boxes_below_40": {
+    "baggage-truck": 14,
+    "catering-truck": 21,
+    "ground-power-unit": 19,
+    "jet-bridge": 29,
+    "ramp-loader": 4,
+    "rolling-stairway": 33,
+    "stairway": 13,
+    "tank-hose": 36
+  },
+  "acquisition_requirements": [
+    "More training images from diploma-2 and aircraft-turnaround. Sampling cannot turn 126 diploma training images into the validation domain without repeating them.",
+    "Real labels for baggage-truck, ramp-loader, stairway, and the other equipment classes that have fewer than 40 training boxes. Do not invent those boxes.",
+    "A review of ground-source frames for unlabeled equipment before any class is treated as verified background."
+  ]
+}

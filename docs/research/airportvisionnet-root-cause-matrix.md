@@ -295,3 +295,11 @@ v1.4 does not add a measured AP50. The candidate is one Large configuration: fac
 | Impact | Unknown until a run exists. The v1.4 hybrid returns `[32, 64]` on that example: floor 32 for the absent class, cap 64 for the busy class. Half of the selected cells are the hardest. The rest are a deterministic stride through the remainder, so one narrow set of hard cells does not take the whole budget. |
 | Cheapest check | `test_hybrid_budget_protects_absent_classes_and_caps_busy_classes`. |
 | Architecture change required | Opt-in `hybrid_background`. Historical strategies keep their formulas. |
+
+## v1.5 (2026-12-15)
+
+The official AP50 is the unweighted mean of every class with at least one ground-truth box. The live validation split has all 18 classes. The five ground-source classes are not the denominator. Eight equipment classes have fewer than 40 training boxes. If those eight stay at AP 0, the other ten must average 0.90 before the 18-class mean reaches 0.50. That is a data constraint, not a decoder trick.
+
+Training images are 6,370 ground, 126 diploma, and 339 turnaround. Validation images are 74 ground, 856 diploma, and 535 turnaround. No sequence id and no image stem crosses a split. Ten training images and 26 validation images are marked `absent` rather than verified-empty. Quarantine boxes are ignore regions: 3,721 training images carry them.
+
+v1.5 keeps the locked decoder. A separate diagnostic allocator reserves a quarter of each class budget for boxes of area at most 32² and uses IoU 0.70 when the current box is small. It is not the reported AP. The hybrid cap on the candidate is 128, still independent of the canvas. A capped pairwise term pushes the composed score of a positive above a selected negative and saturates at 1. The sub-cell fallback writes non-negative sides from the object center and an offset that puts the decoded reference on that center. A zero update budget now loads a checkpoint and returns before the cosine, and a shape mismatch still raises. No AP50 was measured.

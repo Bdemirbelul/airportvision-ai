@@ -64,6 +64,8 @@ class TrainConfig:
     distance_frame: str = "stride"
     schedule_steps: int = 0
     nonfinite_limit: int = 0
+    # ``historical`` builds the v1.1 reference model. ``v1.5`` builds the integrated candidate.
+    learning_mode: str = "historical"
 
 
 @dataclass
@@ -104,8 +106,10 @@ def execute_training(config: TrainConfig, *, authorized: bool = False, factories
         raise ValueError(f"Background strategy must be one of {BACKGROUND_STRATEGIES}.")
     if config.class_balance not in {"none", "inverse_sqrt"}:
         raise ValueError("Class balance must be none or inverse_sqrt.")
-    if config.sampler_policy not in {"uniform", "class_balanced"}:
-        raise ValueError("Sampler policy must be uniform or class_balanced.")
+    if config.sampler_policy not in {"uniform", "class_balanced", "sequence_capped"}:
+        raise ValueError("Sampler policy must be uniform, class_balanced, or sequence_capped.")
+    if config.learning_mode not in {"historical", "v1.5"}:
+        raise ValueError("Learning mode must be historical or v1.5.")
     if not 0.0 <= float(config.small_object_focus) <= 1.0 or int(config.hard_negative_ratio) < 1:
         raise ValueError("Small-object focus must lie in [0, 1] and the hard-negative ratio must be positive.")
     if not 0.0 < float(config.min_lr_ratio) <= 1.0:
@@ -136,6 +140,8 @@ def execute_training(config: TrainConfig, *, authorized: bool = False, factories
     optimizer = factories.build_optimizer(model, config)
     scaler = _scaler(config, precision, factories)
     resumed = _resume(model, optimizer, scaler, config)
+    if int(config.max_updates) == 0:
+        return LoopResult(int(resumed["updates"]), 0, int(resumed["scheduler_steps"]), int(resumed["epochs_completed"]), None, False)
     controller = UpdateController(config.accumulation)
     controller.updates = resumed["updates"]
     controller.scheduler_steps = resumed["scheduler_steps"]
@@ -680,8 +686,12 @@ def resolved_schedule_steps(config: TrainConfig) -> int:
     """
     requested = int(config.schedule_steps)
     budget = int(config.max_updates)
-    if requested < 0 or budget < 1:
-        raise ValueError("The learning-rate length and the update budget must be positive.")
+    if requested < 0 or budget < 0:
+        raise ValueError("The learning-rate length and the update budget cannot be negative.")
+    if budget == 0:
+        if requested != 0:
+            raise ValueError("A zero update budget is a resume check. It cannot carry a positive cosine length.")
+        return 0
     span = budget if requested == 0 else requested
     if span < budget:
         raise ValueError(

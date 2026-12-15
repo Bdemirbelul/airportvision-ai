@@ -31,6 +31,9 @@ class DecodeConfig:
     nms_iou: float
     class_aware: bool
     clip_to_canvas: bool
+    # ``flat`` is the locked per-class top-k. ``area_reserved`` is a diagnostic
+    # allocator. It is not the official AP protocol.
+    selection: str = "flat"
 
 
 def operational_decode_config() -> DecodeConfig:
@@ -40,7 +43,18 @@ def operational_decode_config() -> DecodeConfig:
 
 def evaluation_decode_config() -> DecodeConfig:
     """Rank every finite candidate. The threshold stays unset on purpose."""
-    return DecodeConfig("evaluation", None, 300, 300, 0.5, True, False)
+    return DecodeConfig("evaluation", None, 300, 300, 0.5, True, False, "flat")
+
+
+def diagnostic_area_reserved_config() -> DecodeConfig:
+    """Same budgets as the locked decoder, with a different allocator.
+
+    A quarter of each class budget is reserved for boxes whose area is at most
+    32² pixels. Small-box NMS uses IoU 0.70 so neighboring small objects are
+    not suppressed by the large-object threshold. This is not ``evaluation_decode_config``
+    and it must not be reported as locked-protocol AP50.
+    """
+    return DecodeConfig("diagnostic-area-reserved", None, 300, 300, 0.5, True, False, "area_reserved")
 
 
 def candidate_budget_sensitivity_config(candidates_per_class: int) -> DecodeConfig:
@@ -138,6 +152,77 @@ def suppress_overlaps(
             if implementation == "torchvision":
                 raise
     return reference_nms(boxes.float(), scores.float(), limit, maximum)
+
+
+def _stable_first(scores: torch.Tensor, indices: torch.Tensor, keep: int) -> torch.Tensor:
+    """Highest score first. Equal scores keep the earlier index."""
+    if int(indices.numel()) <= keep:
+        return indices
+    chosen = scores[indices]
+    order = torch.argsort(chosen, descending=True, stable=True)
+    return indices[order[:keep]]
+
+
+def _retain_area_reserved(scores: torch.Tensor, labels: torch.Tensor, boxes: torch.Tensor, per_class: int) -> torch.Tensor:
+    """Per-class budget with a reserved slice for small boxes.
+
+    The total stays ``per_class``. Small means area at most 32². Ties break
+    toward the earlier index. The leftover budget is the highest remaining
+    scores, small or large.
+    """
+    if scores.numel() == 0:
+        return torch.zeros(0, dtype=torch.long, device=scores.device)
+    pieces: list[torch.Tensor] = []
+    small_area = 32.0 * 32.0
+    for class_id in labels.unique(sorted=True):
+        selected = torch.nonzero(labels == class_id, as_tuple=False).flatten()
+        if int(selected.numel()) <= per_class:
+            pieces.append(selected)
+            continue
+        widths = (boxes[selected, 2] - boxes[selected, 0]).clamp(min=0)
+        heights = (boxes[selected, 3] - boxes[selected, 1]).clamp(min=0)
+        small = widths * heights <= small_area
+        reserve = max(1, int(per_class) // 4)
+        kept_small = _stable_first(scores, selected[small], min(reserve, int(small.sum())))
+        used = torch.zeros(int(scores.numel()), dtype=torch.bool, device=scores.device)
+        used[kept_small] = True
+        rest = selected[~used[selected]]
+        kept_rest = _stable_first(scores, rest, int(per_class) - int(kept_small.numel()))
+        pieces.append(torch.cat((kept_small, kept_rest)))
+    return torch.cat(pieces) if pieces else torch.zeros(0, dtype=torch.long, device=scores.device)
+
+
+def reference_nms_size_aware(
+    boxes: torch.Tensor,
+    scores: torch.Tensor,
+    limit_large: float,
+    limit_small: float,
+    maximum: int,
+    small_area: float = 1024.0,
+) -> torch.Tensor:
+    """Greedy NMS. A small current box suppresses only above ``limit_small``."""
+    if boxes.numel() == 0:
+        return torch.zeros(0, dtype=torch.long, device=boxes.device)
+    order = torch.argsort(scores, descending=True, stable=True)
+    keep: list[int] = []
+    while order.numel() and len(keep) < maximum:
+        current = int(order[0].item())
+        keep.append(current)
+        if order.numel() == 1:
+            break
+        width = (boxes[current, 2] - boxes[current, 0]).clamp(min=0)
+        height = (boxes[current, 3] - boxes[current, 1]).clamp(min=0)
+        limit = limit_small if float(width * height) <= small_area else limit_large
+        left = torch.maximum(boxes[current, 0], boxes[order[1:], 0])
+        top = torch.maximum(boxes[current, 1], boxes[order[1:], 1])
+        right = torch.minimum(boxes[current, 2], boxes[order[1:], 2])
+        bottom = torch.minimum(boxes[current, 3], boxes[order[1:], 3])
+        inter = (right - left).clamp(min=0) * (bottom - top).clamp(min=0)
+        area_c = width * height
+        area_o = (boxes[order[1:], 2] - boxes[order[1:], 0]).clamp(min=0) * (boxes[order[1:], 3] - boxes[order[1:], 1]).clamp(min=0)
+        iou = inter / (area_c + area_o - inter).clamp(min=1e-6)
+        order = order[1:][iou <= limit]
+    return torch.tensor(keep, dtype=torch.long, device=boxes.device)
 
 
 def _retain(scores: torch.Tensor, labels: torch.Tensor, per_class: int, class_aware: bool) -> torch.Tensor:
@@ -257,7 +342,10 @@ def decode_detections(
             flat_scores = flat_scores[valid]
             labels = labels[valid]
             if flat_scores.numel():
-                chosen = _retain(flat_scores, labels, per_class, class_aware)
+                if config is not None and config.selection == "area_reserved":
+                    chosen = _retain_area_reserved(flat_scores, labels, flat_boxes, per_class)
+                else:
+                    chosen = _retain(flat_scores, labels, per_class, class_aware)
                 flat_boxes = flat_boxes[chosen]
                 flat_scores = flat_scores[chosen]
                 labels = labels[chosen]
@@ -278,7 +366,10 @@ def decode_detections(
             kept_labels = []
             for class_id in labels.unique(sorted=True):
                 selected = labels == class_id
-                keep = suppress_overlaps(boxes[selected], scores[selected], nms_iou, max_detections)
+                if config is not None and config.selection == "area_reserved":
+                    keep = reference_nms_size_aware(boxes[selected], scores[selected], nms_iou, 0.70, max_detections)
+                else:
+                    keep = suppress_overlaps(boxes[selected], scores[selected], nms_iou, max_detections)
                 kept_boxes.append(boxes[selected][keep])
                 kept_scores.append(scores[selected][keep])
                 kept_labels.append(labels[selected][keep])

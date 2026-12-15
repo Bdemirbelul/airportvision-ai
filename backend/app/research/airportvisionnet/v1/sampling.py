@@ -183,6 +183,32 @@ class ClassBalancedSampler(Sampler[int]):
         return iter(order[cursor:])
 
 
+class SequenceCappedSampler(ClassBalancedSampler):
+    """Class-balanced repeats, except a repeat of zero omits that frame.
+
+    ``ClassBalancedSampler`` treats zero as one. This sampler is the v1.5
+    long-sequence path. A uniform or class-balanced epoch does not use it.
+    """
+
+    def _order(self) -> list[int]:
+        epoch = int(getattr(self.dataset, "epoch", 0))
+        if epoch == self._cached_epoch:
+            return self._cached_order
+        repeats = getattr(self.dataset, "sample_repeats", None)
+        count = len(self.dataset)  # type: ignore[arg-type]
+        if not isinstance(repeats, list) or len(repeats) != count:
+            raise ValueError("Sequence-capped sampling needs one repeat count per dataset row.")
+        expanded = [index for index, repeat in enumerate(repeats) for _ in range(max(0, int(repeat)))]
+        if not expanded:
+            raise ValueError("Sequence capping removed every training image.")
+        generator = torch.Generator()
+        generator.manual_seed(self.seed + epoch)
+        permutation = torch.randperm(len(expanded), generator=generator).tolist()
+        self._cached_epoch = epoch
+        self._cached_order = [expanded[index] for index in permutation]
+        return self._cached_order
+
+
 def _cursor(dataset: object) -> int:
     cursor = getattr(dataset, "cursor", 0)
     if cursor is None:

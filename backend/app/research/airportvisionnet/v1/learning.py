@@ -80,6 +80,47 @@ def sample_repeats(per_image: Sequence[Sequence[int]], corpus: Sequence[int], *,
     return repeats
 
 
+def sequence_capped_repeats(
+    per_image: Sequence[Sequence[int]],
+    corpus: Sequence[int],
+    sequence_ids: Sequence[str],
+    *,
+    length_limit: int = 400,
+    stride: int = 8,
+    rare_count: int = 200,
+    cap: int = REPEAT_CAP,
+) -> list[int]:
+    """Keep every short sequence. Thin long sequences without dropping rare objects.
+
+    A sequence longer than ``length_limit`` keeps frames that contain a class
+    with fewer than ``rare_count`` training objects, and every ``stride``-th
+    remaining frame. Other frames in that sequence are omitted from the epoch.
+    The omitted frames stay in the manifest. This does not change validation.
+    """
+    if stride < 1 or length_limit < 1 or rare_count < 1:
+        raise ValueError("Stride, length limit, and rare-count must be positive.")
+    if len(sequence_ids) != len(per_image):
+        raise ValueError("Each image needs one sequence id.")
+    base = sample_repeats(per_image, corpus, cap=cap)
+    groups: dict[str, list[int]] = {}
+    for index, sequence_id in enumerate(sequence_ids):
+        groups.setdefault(str(sequence_id), []).append(index)
+    rare = {class_index for class_index, count in enumerate(corpus) if 0 < int(count) < rare_count}
+    repeats = list(base)
+    for indexes in groups.values():
+        if len(indexes) <= length_limit:
+            continue
+        for position, index in enumerate(indexes):
+            counts = per_image[index]
+            if any(int(counts[class_index]) > 0 for class_index in rare if class_index < len(counts)):
+                repeats[index] = max(1, int(base[index]))
+            elif position % stride == 0:
+                repeats[index] = 1
+            else:
+                repeats[index] = 0
+    return repeats
+
+
 def _box_class(box: dict, allowed: frozenset[int]) -> int | None:
     class_id = box.get("classId")
     if class_id is None or int(class_id) not in allowed or int(class_id) not in CANONICAL_TO_DETECTION:

@@ -59,3 +59,7 @@ No reviewed box was admitted. The training counts and the rare-class deficit are
   "propagation": "ran"
 }
 ```
+
+## Commons extension
+
+A later run appended Wikimedia Commons files. The queue now holds 147 images and 1,555 provisional boxes. Accepted boxes remain 0. Four Commons files were removed from the queue after an average-hash collision with locked validation or test frames. See `airportvisionnet-expansion-campaign.md`.

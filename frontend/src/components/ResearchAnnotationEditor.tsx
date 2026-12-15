@@ -229,7 +229,8 @@ export function ResearchAnnotationEditor() {
           <svg className="absolute inset-0 h-full w-full" viewBox={`0 0 ${active.width} ${active.height}`}>
             {active.boxes.map((box) => {
               const rect = yoloToPixels(box, active.width, active.height);
-              return <rect key={box.id} x={rect.x} y={rect.y} width={rect.w} height={rect.h} fill={box.id === selected ? "rgba(92,225,255,0.25)" : "rgba(250,204,21,0.15)"} stroke={box.verified ? "#22c55e" : "#facc15"} onClick={(event) => { event.stopPropagation(); setSelected(box.id); }} />;
+              const stroke = box.verified ? "#22c55e" : box.agreement === "conflict" ? "#f87171" : box.agreement === "propagated" ? "#c084fc" : "#facc15";
+              return <rect key={box.id} x={rect.x} y={rect.y} width={rect.w} height={rect.h} fill={box.id === selected ? "rgba(92,225,255,0.25)" : "rgba(250,204,21,0.15)"} stroke={stroke} onClick={(event) => { event.stopPropagation(); setSelected(box.id); }} />;
             })}
           </svg>
         </div>
@@ -248,7 +249,7 @@ export function ResearchAnnotationEditor() {
           {active.boxes.map((box) => (
             <li key={box.id}>
               <button type="button" className={box.id === selected ? "text-cyan" : ""} onClick={() => setSelected(box.id)}>
-                {box.className} · {box.verified ? "accepted" : "provisional"}
+                {box.className} · {box.verified ? "accepted" : box.agreement || "provisional"}
               </button>
             </li>
           ))}

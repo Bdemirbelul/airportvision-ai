@@ -1,0 +1,16 @@
+{
+  "executes": false,
+  "training_authorized": false,
+  "eligible_training_images": 6825,
+  "effective_batch_size": 8,
+  "updates_per_epoch": 854,
+  "prepared_epochs": 8,
+  "prepared_update_budget": 6832,
+  "previous_plan_max_updates": 12000,
+  "resolution_schedule": [
+    640,
+    800,
+    960
+  ],
+  "optimizer_updates": 0
+}

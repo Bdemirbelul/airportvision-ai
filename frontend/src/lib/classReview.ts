@@ -6,6 +6,7 @@ export interface ClassBox extends ReviewBox {
   cy: number;
   width: number;
   height: number;
+  agreement?: string;
 }
 
 export interface ClassFrame {

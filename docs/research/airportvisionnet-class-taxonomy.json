@@ -1,0 +1,264 @@
+{
+  "classes": [
+    {
+      "class": "aircraft",
+      "appearance_prompt": "airplane",
+      "aliases": [
+        "aircraft",
+        "aeroplane"
+      ],
+      "not_this_class": [
+        "jet bridge",
+        "vehicle"
+      ],
+      "connected_state_requires_visible_aircraft_contact": false,
+      "downgrade_when_contact_is_not_visible": null,
+      "rare": false
+    },
+    {
+      "class": "tug",
+      "appearance_prompt": "pushback tug tractor",
+      "aliases": [
+        "tow tug",
+        "pushback tractor"
+      ],
+      "not_this_class": [
+        "baggage cart",
+        "belt loader"
+      ],
+      "connected_state_requires_visible_aircraft_contact": false,
+      "downgrade_when_contact_is_not_visible": null,
+      "rare": false
+    },
+    {
+      "class": "connected-boarding-bridge",
+      "appearance_prompt": "jet bridge connected to the aircraft",
+      "aliases": [
+        "aerobridge connected"
+      ],
+      "not_this_class": [
+        "mobile stairs",
+        "building"
+      ],
+      "connected_state_requires_visible_aircraft_contact": true,
+      "downgrade_when_contact_is_not_visible": "jet-bridge",
+      "rare": false
+    },
+    {
+      "class": "cargo-loading-equipment",
+      "appearance_prompt": "pallet cargo loader",
+      "aliases": [
+        "cargo loader"
+      ],
+      "not_this_class": [
+        "belt loader",
+        "conveyor belt vehicle",
+        "baggage cart"
+      ],
+      "connected_state_requires_visible_aircraft_contact": false,
+      "downgrade_when_contact_is_not_visible": null,
+      "rare": false
+    },
+    {
+      "class": "connected-catering-truck",
+      "appearance_prompt": "catering truck connected to the aircraft",
+      "aliases": [
+        "hi lift catering truck connected"
+      ],
+      "not_this_class": [
+        "fuel truck"
+      ],
+      "connected_state_requires_visible_aircraft_contact": true,
+      "downgrade_when_contact_is_not_visible": "catering-truck",
+      "rare": false
+    },
+    {
+      "class": "connected-pushback-tug",
+      "appearance_prompt": "pushback tug connected to the aircraft nose gear",
+      "aliases": [
+        "tow tug connected"
+      ],
+      "not_this_class": [
+        "fuel truck",
+        "belt loader"
+      ],
+      "connected_state_requires_visible_aircraft_contact": true,
+      "downgrade_when_contact_is_not_visible": "tug",
+      "rare": false
+    },
+    {
+      "class": "worker",
+      "appearance_prompt": "airport ground crew worker",
+      "aliases": [
+        "ramp agent"
+      ],
+      "not_this_class": [
+        "passenger",
+        "safety vest only"
+      ],
+      "connected_state_requires_visible_aircraft_contact": false,
+      "downgrade_when_contact_is_not_visible": null,
+      "rare": false
+    },
+    {
+      "class": "safety-vest",
+      "appearance_prompt": "high visibility safety vest",
+      "aliases": [
+        "reflective vest"
+      ],
+      "not_this_class": [
+        "the whole person",
+        "cone"
+      ],
+      "connected_state_requires_visible_aircraft_contact": false,
+      "downgrade_when_contact_is_not_visible": null,
+      "rare": false
+    },
+    {
+      "class": "cone",
+      "appearance_prompt": "traffic cone",
+      "aliases": [
+        "safety cone"
+      ],
+      "not_this_class": [
+        "light pole",
+        "sign"
+      ],
+      "connected_state_requires_visible_aircraft_contact": false,
+      "downgrade_when_contact_is_not_visible": null,
+      "rare": false
+    },
+    {
+      "class": "baggage-truck",
+      "appearance_prompt": "baggage truck",
+      "aliases": [
+        "baggage lorry"
+      ],
+      "not_this_class": [
+        "baggage cart",
+        "baggage container",
+        "tug cab only"
+      ],
+      "connected_state_requires_visible_aircraft_contact": false,
+      "downgrade_when_contact_is_not_visible": null,
+      "rare": true
+    },
+    {
+      "class": "catering-truck",
+      "appearance_prompt": "catering truck",
+      "aliases": [
+        "hi lift catering truck"
+      ],
+      "not_this_class": [
+        "fuel truck",
+        "cargo container"
+      ],
+      "connected_state_requires_visible_aircraft_contact": false,
+      "downgrade_when_contact_is_not_visible": null,
+      "rare": true
+    },
+    {
+      "class": "fuel-truck",
+      "appearance_prompt": "fuel tanker truck",
+      "aliases": [
+        "fuel bowser"
+      ],
+      "not_this_class": [
+        "fuel hose",
+        "water truck"
+      ],
+      "connected_state_requires_visible_aircraft_contact": false,
+      "downgrade_when_contact_is_not_visible": null,
+      "rare": false
+    },
+    {
+      "class": "ground-power-unit",
+      "appearance_prompt": "ground power unit",
+      "aliases": [
+        "gpu cart",
+        "aircraft power cart"
+      ],
+      "not_this_class": [
+        "the aircraft",
+        "fuel truck"
+      ],
+      "connected_state_requires_visible_aircraft_contact": false,
+      "downgrade_when_contact_is_not_visible": null,
+      "rare": true
+    },
+    {
+      "class": "jet-bridge",
+      "appearance_prompt": "passenger jet bridge",
+      "aliases": [
+        "aerobridge",
+        "passenger boarding bridge"
+      ],
+      "not_this_class": [
+        "mobile stairs",
+        "terminal building"
+      ],
+      "connected_state_requires_visible_aircraft_contact": false,
+      "downgrade_when_contact_is_not_visible": null,
+      "rare": true
+    },
+    {
+      "class": "ramp-loader",
+      "appearance_prompt": "cargo high loader",
+      "aliases": [
+        "main deck loader"
+      ],
+      "not_this_class": [
+        "belt loader",
+        "conveyor loader",
+        "baggage cart"
+      ],
+      "connected_state_requires_visible_aircraft_contact": false,
+      "downgrade_when_contact_is_not_visible": null,
+      "rare": true
+    },
+    {
+      "class": "rolling-stairway",
+      "appearance_prompt": "mobile passenger stairs",
+      "aliases": [
+        "airstairs vehicle",
+        "rolling stairs"
+      ],
+      "not_this_class": [
+        "jet bridge",
+        "fixed building stairs"
+      ],
+      "connected_state_requires_visible_aircraft_contact": false,
+      "downgrade_when_contact_is_not_visible": null,
+      "rare": true
+    },
+    {
+      "class": "stairway",
+      "appearance_prompt": "fixed stairway",
+      "aliases": [
+        "built-in stairs"
+      ],
+      "not_this_class": [
+        "mobile passenger stairs",
+        "aircraft"
+      ],
+      "connected_state_requires_visible_aircraft_contact": false,
+      "downgrade_when_contact_is_not_visible": null,
+      "rare": true
+    },
+    {
+      "class": "tank-hose",
+      "appearance_prompt": "fuel hose",
+      "aliases": [
+        "refuelling hose"
+      ],
+      "not_this_class": [
+        "the whole fuel truck",
+        "cable"
+      ],
+      "connected_state_requires_visible_aircraft_contact": false,
+      "downgrade_when_contact_is_not_visible": null,
+      "rare": true
+    }
+  ],
+  "rule": "A prompt is not a label. Connection is not inferred when contact is not visible."
+}

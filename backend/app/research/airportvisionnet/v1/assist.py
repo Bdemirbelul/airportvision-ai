@@ -636,6 +636,85 @@ def run(ground_limit: int = 24, quarantine_limit: int = 12) -> dict[str, object]
     return queue
 
 
+def extend_sources(records: list[tuple[str, str, Path]]) -> dict[str, object]:
+    """Run the assistants on new files and append provisional boxes to the queue."""
+    import torch
+
+    backend = Path(__file__).resolve().parents[4]
+    sources = backend / "data" / "external" / "sources"
+    repo = backend.parent
+    destination = repo / "docs" / "research"
+    queue_path = destination / "airportvisionnet-proposal-queue.json"
+    existing = json.loads(queue_path.read_text(encoding="utf-8")) if queue_path.is_file() else {"items": []}
+    known = {str(item.get("sha256")) for item in existing.get("items", [])}
+    manifest = backend / "data" / "external" / "unified" / "airport-unified-v1.0.0" / "manifest.json"
+    occupied: set[str] = set()
+    if manifest.is_file():
+        occupied = {str(sample.get("sha256")) for sample in json.loads(manifest.read_text(encoding="utf-8"))["samples"]}
+    fresh: list[tuple[str, str, Path]] = []
+    skipped_overlap = 0
+    for image_id, source, path in records:
+        if not path.is_file() or path_is_blocked(path.as_posix()):
+            continue
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        if digest in occupied:
+            skipped_overlap += 1
+            continue
+        if digest in known:
+            continue
+        known.add(digest)
+        fresh.append((image_id, source, path))
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    status: dict[str, object] = {"device": device, "new_images": len(fresh), "skipped_existing_hash": skipped_overlap}
+    proposals: dict[str, list[dict[str, object]]] = {path.as_posix(): [] for _image_id, _source, path in fresh}
+    paths = [path for _image_id, _source, path in fresh]
+    if paths:
+        try:
+            dino = detect_grounding_dino(paths, device)
+            status["grounding_dino"] = "ran"
+        except Exception as exc:  # noqa: BLE001
+            dino = {}
+            status["grounding_dino"] = f"failed: {exc.__class__.__name__}: {exc}"
+        try:
+            florence = detect_florence(paths, device)
+            status["florence"] = "ran"
+        except Exception as exc:  # noqa: BLE001
+            florence = {}
+            status["florence"] = f"failed: {exc.__class__.__name__}: {exc}"
+        for path in paths:
+            key = path.as_posix()
+            proposals[key] = compare_detections([*dino.get(key, []), *florence.get(key, [])])
+        try:
+            refine_sam2(paths, proposals, device)
+            status["sam2"] = "ran"
+        except Exception as exc:  # noqa: BLE001
+            status["sam2"] = f"failed: {exc.__class__.__name__}: {exc}"
+    added = build_queue(fresh, proposals, sources) if fresh else {"items": []}
+    items = [*existing.get("items", []), *added.get("items", [])]
+    counts = {name: 0 for name in official_names()}
+    for item in items:
+        for box in item.get("proposals", []):
+            name = str(box.get("className"))
+            if name in counts:
+                counts[name] += 1
+    queue = {
+        "verified_labels": 0,
+        "accepted_boxes": 0,
+        "images": len(items),
+        "proposals": sum(len(item.get("proposals", [])) for item in items),
+        "class_counts": counts,
+        "items": items,
+        "model_status": {**existing.get("model_status", {}), "extension": status},
+        "training_authorized": False,
+        "successor_manifest": "not-created",
+    }
+    queue_path.write_text(json.dumps(queue), encoding="utf-8")
+    sheet = [(path, proposals.get(path.as_posix(), [])) for _image_id, _source, path in fresh if proposals.get(path.as_posix())]
+    _contact_sheet(sheet[:12], destination / "airportvisionnet-proposal-contacts" / "commons.jpg")
+    print(json.dumps({"images": queue["images"], "proposals": queue["proposals"], "extension": status}))
+    return queue
+
+
 def proposal_image(queue_path: Path, image_id: str, sources_root: Path) -> Path:
     queue = json.loads(queue_path.read_text(encoding="utf-8"))
     match = next((item for item in queue["items"] if item["id"] == image_id or item["sha256"] == image_id), None)

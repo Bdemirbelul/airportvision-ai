@@ -121,6 +121,127 @@ def sequence_capped_repeats(
     return repeats
 
 
+def source_balanced_repeats(
+    per_image: Sequence[Sequence[int]],
+    corpus: Sequence[int],
+    sequence_ids: Sequence[str],
+    sources: Sequence[str],
+    *,
+    length_limit: int = 400,
+    stride: int = 8,
+    rare_count: int = 200,
+    cap: int = REPEAT_CAP,
+    minority_cap: int = 4,
+    dominant_sources: Sequence[str] = ("airport-ground-operations",),
+) -> list[int]:
+    """Sequence cap, then a bounded lift for the minority camera sources.
+
+    Ground frames keep at most one draw. Diploma and turnaround frames that
+    survive the sequence cap are drawn at most ``minority_cap`` times. The
+    cap does not invent boxes, and a class with a handful of images stays a
+    handful of images.
+    """
+    if minority_cap < 1:
+        raise ValueError("The minority-source cap must be positive.")
+    if len(sources) != len(per_image):
+        raise ValueError("Each image needs one source.")
+    base = sequence_capped_repeats(
+        per_image,
+        corpus,
+        sequence_ids,
+        length_limit=length_limit,
+        stride=stride,
+        rare_count=rare_count,
+        cap=cap,
+    )
+    dominant = set(dominant_sources)
+    rare = {class_index for class_index, count in enumerate(corpus) if 0 < int(count) < rare_count}
+    repeats: list[int] = []
+    for index, count in enumerate(base):
+        kept = int(count)
+        if kept <= 0:
+            repeats.append(0)
+            continue
+        counts = per_image[index]
+        holds_rare = any(int(counts[class_index]) > 0 for class_index in rare if class_index < len(counts))
+        if str(sources[index]) in dominant:
+            repeats.append(min(kept, 1))
+        elif holds_rare:
+            repeats.append(minority_cap)
+        else:
+            repeats.append(min(minority_cap, max(1, kept)))
+    return repeats
+
+
+def suppress_near_duplicates(
+    repeats: Sequence[int],
+    sequence_ids: Sequence[str],
+    frame_indexes: Sequence[int],
+    hashes: Sequence[int | None],
+    per_image: Sequence[Sequence[int]],
+    corpus: Sequence[int],
+    *,
+    hamming_limit: int = 6,
+    rare_count: int = 200,
+) -> list[int]:
+    """Drop a later near-copy inside one sequence unless it holds a rare class.
+
+    ``hashes`` are 64-bit average hashes. ``None`` means the image was not
+    opened, and that frame is left unchanged. This does not delete the file.
+    """
+    if hamming_limit < 0 or hamming_limit > 64:
+        raise ValueError("Hamming limit must lie in [0, 64].")
+    width = len(repeats)
+    if not (len(sequence_ids) == len(frame_indexes) == len(hashes) == len(per_image) == width):
+        raise ValueError("Near-duplicate suppression needs one record per image.")
+    rare = {class_index for class_index, count in enumerate(corpus) if 0 < int(count) < rare_count}
+    groups: dict[str, list[int]] = {}
+    for index, sequence_id in enumerate(sequence_ids):
+        groups.setdefault(str(sequence_id), []).append(index)
+    kept = [int(value) for value in repeats]
+    for indexes in groups.values():
+        ordered = sorted(indexes, key=lambda index: (int(frame_indexes[index]), index))
+        previous: int | None = None
+        for index in ordered:
+            digest = hashes[index]
+            if previous is None or digest is None or hashes[previous] is None or kept[index] <= 0:
+                if kept[index] > 0 and digest is not None:
+                    previous = index
+                continue
+            distance = int(digest ^ int(hashes[previous])).bit_count()
+            counts = per_image[index]
+            holds_rare = any(int(counts[class_index]) > 0 for class_index in rare if class_index < len(counts))
+            if distance <= hamming_limit and not holds_rare:
+                kept[index] = 0
+            elif kept[index] > 0:
+                previous = index
+    return kept
+
+
+def sampling_diversity(repeats: Sequence[int], sequence_ids: Sequence[str], sources: Sequence[str]) -> dict[str, int]:
+    """Unique images and sequences that a repeat schedule actually draws."""
+    if not (len(repeats) == len(sequence_ids) == len(sources)):
+        raise ValueError("Diversity needs one source and sequence per repeat.")
+    images = sequences = draws = 0
+    seen_sequences: set[str] = set()
+    by_source: dict[str, int] = {}
+    for repeat, sequence_id, source in zip(repeats, sequence_ids, sources, strict=True):
+        count = int(repeat)
+        if count <= 0:
+            continue
+        images += 1
+        draws += count
+        seen_sequences.add(str(sequence_id))
+        by_source[str(source)] = by_source.get(str(source), 0) + 1
+    sequences = len(seen_sequences)
+    return {
+        "unique_images": images,
+        "unique_sequences": sequences,
+        "draws": draws,
+        **{f"images_{name}": count for name, count in sorted(by_source.items())},
+    }
+
+
 def _box_class(box: dict, allowed: frozenset[int]) -> int | None:
     class_id = box.get("classId")
     if class_id is None or int(class_id) not in allowed or int(class_id) not in CANONICAL_TO_DETECTION:
@@ -157,6 +278,7 @@ def balance_from_rows(rows: Sequence[tuple[dict, object]]) -> dict[str, object]:
         "reference_count": reference_count(corpus) if any(corpus) else 0,
         "weights": list(positive_class_weights(corpus)) if any(corpus) else [1.0 for _ in corpus],
         "repeats": sample_repeats(per_image, corpus) if any(corpus) else [1 for _ in per_image],
+        "per_image": per_image,
     }
 
 

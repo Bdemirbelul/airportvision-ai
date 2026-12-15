@@ -106,8 +106,8 @@ def execute_training(config: TrainConfig, *, authorized: bool = False, factories
         raise ValueError(f"Background strategy must be one of {BACKGROUND_STRATEGIES}.")
     if config.class_balance not in {"none", "inverse_sqrt"}:
         raise ValueError("Class balance must be none or inverse_sqrt.")
-    if config.sampler_policy not in {"uniform", "class_balanced", "sequence_capped"}:
-        raise ValueError("Sampler policy must be uniform, class_balanced, or sequence_capped.")
+    if config.sampler_policy not in {"uniform", "class_balanced", "sequence_capped", "source_balanced"}:
+        raise ValueError("Sampler policy must be uniform, class_balanced, sequence_capped, or source_balanced.")
     if config.learning_mode not in {"historical", "v1.5"}:
         raise ValueError("Learning mode must be historical or v1.5.")
     if not 0.0 <= float(config.small_object_focus) <= 1.0 or int(config.hard_negative_ratio) < 1:

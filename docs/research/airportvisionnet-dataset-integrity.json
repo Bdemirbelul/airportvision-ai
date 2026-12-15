@@ -1,0 +1,586 @@
+{
+  "manifest": "C:\\Users\\bdemi\\source\\repos\\airportvision-ai\\backend\\data\\external\\unified\\airport-unified-v1.0.0\\manifest.json",
+  "pixels_opened": 9764,
+  "samples": 9764,
+  "unreadable": [],
+  "size_mismatch": [],
+  "sha256_mismatch": [],
+  "duplicate_file_extras": 3,
+  "boxes_outside_frame": 0,
+  "boxes_outside_examples": [],
+  "boxes_under_2px": 2800,
+  "boxes_under_2px_examples": [
+    "03_sample_000211_jpg.rf.930f2fe31bb7f5025049c06f68146e88.jpg: aircraft 0.50x1.00",
+    "05_sample_000649_jpg.rf.551d54eb5fc407e5dde43cdbd1115007.jpg: aircraft 2.00x1.00",
+    "05_sample_000859_jpg.rf.7156c8495e6c02b4f8c56796a7848f73.jpg: aircraft 1.00x1.00",
+    "03_sample_000221_jpg.rf.341ff781e1225ec08f3bf4418fbb0530.jpg: aircraft 0.50x2.00",
+    "03_sample_000221_jpg.rf.341ff781e1225ec08f3bf4418fbb0530.jpg: worker 0.50x3.50",
+    "05_sample_000309_jpg.rf.826bd0bd5a13771503677bedb97396b0.jpg: aircraft 1.94x4.46",
+    "03_sample_000219_jpg.rf.14f0383c1dd8a22cda33b9a97e1a29c4.jpg: aircraft 0.50x1.00",
+    "03_sample_000219_jpg.rf.14f0383c1dd8a22cda33b9a97e1a29c4.jpg: aircraft 1.50x1.00",
+    "03_sample_000219_jpg.rf.14f0383c1dd8a22cda33b9a97e1a29c4.jpg: aircraft 2.00x1.00",
+    "03_sample_000219_jpg.rf.14f0383c1dd8a22cda33b9a97e1a29c4.jpg: aircraft 2.50x1.78",
+    "03_sample_000220_jpg.rf.e229c1ed10cf96ac4c0cc305e716f073.jpg: aircraft 0.50x2.00",
+    "05_sample_000289_jpg.rf.72bd6055e556d5dd168c854a9a0d1d65.jpg: tug 1.00x2.00",
+    "05_sample_000889_jpg.rf.7eb0cdff080ced9536e098d601600971.jpg: aircraft 0.50x5.50",
+    "03_sample_000821_jpg.rf.baa59b41316da7a55dbdf87f4d3e8deb.jpg: aircraft 1.50x9.78",
+    "03_sample_000821_jpg.rf.baa59b41316da7a55dbdf87f4d3e8deb.jpg: aircraft 4.00x1.00",
+    "03_sample_001453_jpg.rf.9903497f9010d82da65dc4e06a71da9b.jpg: safety-vest 1.56x15.96",
+    "03_sample_000202_jpg.rf.0575503987f86a332c6dda0776730e17.jpg: aircraft 2.00x0.89",
+    "03_sample_000202_jpg.rf.0575503987f86a332c6dda0776730e17.jpg: aircraft 3.00x0.89",
+    "03_sample_000202_jpg.rf.0575503987f86a332c6dda0776730e17.jpg: aircraft 1.50x2.00",
+    "03_sample_000058_jpg.rf.3736fa354d8ced35f696b2296b4ae921.jpg: aircraft 2.00x1.78",
+    "05_sample_000673_jpg.rf.28e9d64e2c4a7ebb87e53eef5e77b9d4.jpg: aircraft 1.12x8.86",
+    "05_sample_000837_jpg.rf.454fdbda7e821ead05afbe3e6f513565.jpg: worker 1.50x4.50",
+    "03_sample_001456_jpg.rf.41e1154ccb24309b8f69cc4ba7e93b7e.jpg: aircraft 1.50x3.56",
+    "03_sample_001456_jpg.rf.41e1154ccb24309b8f69cc4ba7e93b7e.jpg: aircraft 7.50x0.91"
+  ],
+  "unknown_class": [],
+  "unverified_detection_examples": [
+    "Screenshot-618-_png.rf.9a50c74f21ab73b762bf3e69849f0e8f.jpg",
+    "Screenshot-618-_png.rf.9a50c74f21ab73b762bf3e69849f0e8f.jpg",
+    "Screenshot-618-_png.rf.9a50c74f21ab73b762bf3e69849f0e8f.jpg",
+    "Screenshot-618-_png.rf.9a50c74f21ab73b762bf3e69849f0e8f.jpg",
+    "Screenshot-618-_png.rf.9a50c74f21ab73b762bf3e69849f0e8f.jpg",
+    "Screenshot-618-_png.rf.9a50c74f21ab73b762bf3e69849f0e8f.jpg",
+    "Screenshot-618-_png.rf.9a50c74f21ab73b762bf3e69849f0e8f.jpg",
+    "Screenshot-618-_png.rf.9a50c74f21ab73b762bf3e69849f0e8f.jpg",
+    "Screenshot-618-_png.rf.9a50c74f21ab73b762bf3e69849f0e8f.jpg",
+    "Screenshot-618-_png.rf.9a50c74f21ab73b762bf3e69849f0e8f.jpg",
+    "Screenshot-618-_png.rf.9a50c74f21ab73b762bf3e69849f0e8f.jpg",
+    "Screenshot-618-_png.rf.9a50c74f21ab73b762bf3e69849f0e8f.jpg",
+    "Screenshot-618-_png.rf.9a50c74f21ab73b762bf3e69849f0e8f.jpg",
+    "Screenshot-618-_png.rf.9a50c74f21ab73b762bf3e69849f0e8f.jpg",
+    "Screenshot-618-_png.rf.9a50c74f21ab73b762bf3e69849f0e8f.jpg",
+    "X2Download-app-Air-Asia-A320-200-Turnaround-timelapse-720p-mp4_000079360_jpg.rf.9a270044391024f987bb36a287ddf3ce.jpg",
+    "X2Download-app-Air-Asia-A320-200-Turnaround-timelapse-720p-mp4_000079360_jpg.rf.9a270044391024f987bb36a287ddf3ce.jpg",
+    "X2Download-app-Air-Asia-A320-200-Turnaround-timelapse-720p-mp4_000079360_jpg.rf.9a270044391024f987bb36a287ddf3ce.jpg",
+    "X2Download-app-Air-Asia-A320-200-Turnaround-timelapse-720p-mp4_000079360_jpg.rf.9a270044391024f987bb36a287ddf3ce.jpg",
+    "videoplayback-2-mp4_000075141_jpg.rf.9a853a0f47401f4d7318488d03ea4b8e.jpg",
+    "videoplayback-2-mp4_000075141_jpg.rf.9a853a0f47401f4d7318488d03ea4b8e.jpg",
+    "videoplayback-2-mp4_000075141_jpg.rf.9a853a0f47401f4d7318488d03ea4b8e.jpg",
+    "videoplayback-2-mp4_000075141_jpg.rf.9a853a0f47401f4d7318488d03ea4b8e.jpg",
+    "Screenshot-652-_png.rf.99fe2778ad7944da853bbcaa584a4820.jpg"
+  ],
+  "detection_verification": {
+    "verified": 62767,
+    "unset": 4439
+  },
+  "consecutive_near_duplicate_pairs": 8455,
+  "near_duplicate_examples": [
+    "train:ground:03:0-0:03_sample_000817_jpg.rf.c34aa274e144679208d59602afc9b607.jpg",
+    "train:ground:03:0-0:03_sample_001147_jpg.rf.f04b90ef53e8d380198b531bca01a091.jpg",
+    "train:ground:03:0-0:03_sample_001148_jpg.rf.e5cf37144b1b591bb0daa6d72726cc0f.jpg",
+    "train:ground:03:0-0:03_sample_001149_jpg.rf.f72b41d8106952aa6348b8b23be381fe.jpg",
+    "train:ground:03:0-0:03_sample_001927_jpg.rf.456e0dc002feea1bebb50ba4bb488f2d.jpg",
+    "train:ground:03:0-0:03_sample_001928_jpg.rf.ad623f077c96cd86bf2d96cc9e2b1352.jpg",
+    "train:ground:03:0-0:03_sample_001834_jpg.rf.003e971b5366480fa65f5743ba5e5476.jpg",
+    "train:ground:03:0-0:03_sample_001850_jpg.rf.d22bdb1a05a673a843dfb68b9e10cc1e.jpg",
+    "train:ground:03:0-0:03_sample_001851_jpg.rf.7c9c9d6643d76d5094c32dc3ce1f166d.jpg",
+    "train:ground:03:0-0:03_sample_001852_jpg.rf.ef96f938484dff5d9b2570d094322019.jpg",
+    "train:ground:03:0-0:03_sample_001853_jpg.rf.ecbca6cd0fd085f3e15bba30fad614bb.jpg",
+    "train:ground:03:0-0:03_sample_001860_jpg.rf.8b4f6d6f4a8155b847025455147862fe.jpg",
+    "train:ground:03:0-0:03_sample_001869_jpg.rf.c0d70a623e6e9cfc9877b14a147960c3.jpg",
+    "train:ground:03:0-0:03_sample_001884_jpg.rf.58b8d5e30bb6a2dcbeb3c3915e0ae596.jpg",
+    "train:ground:03:0-0:03_sample_000004_jpg.rf.10c55ea786ae5690393b961288594079.jpg",
+    "train:ground:03:0-0:03_sample_001891_jpg.rf.5c5c1d8ec805f6423a859646e4f85c4e.jpg",
+    "train:ground:03:0-0:03_sample_001891_jpg.rf.7746a912a337d4e929a7e05dd8d38d6d.jpg",
+    "train:ground:03:0-0:03_sample_001892_jpg.rf.a6781a4b31e5e20960e72bb54cec05e7.jpg",
+    "train:ground:03:0-0:03_sample_001889_jpg.rf.df0b25a3bacff72f22472642635ec702.jpg",
+    "train:ground:03:0-0:03_sample_001888_jpg.rf.b87016226a2c3154b222ce664a133924.jpg",
+    "train:ground:03:0-0:03_sample_001889_jpg.rf.5ca787ecb59353a81cd1fca99842e23c.jpg",
+    "train:ground:03:0-0:03_sample_001812_jpg.rf.a93c7afec0cd6a40c15bb6e08749b468.jpg",
+    "train:ground:03:0-0:03_sample_001886_jpg.rf.41bf8ab4c68f1c6b20c121b717673e5a.jpg",
+    "train:ground:03:0-0:03_sample_001887_jpg.rf.ae78e732869c3786c0fecbee1f9f3641.jpg"
+  ],
+  "split_images": {
+    "train": 6835,
+    "test": 1464,
+    "val": 1465
+  },
+  "eligible_available_or_empty": {
+    "train": 6825,
+    "test": 1444,
+    "val": 1439
+  },
+  "absent_or_missing": {
+    "val": 26,
+    "test": 20,
+    "train": 10
+  },
+  "verified_empty": {},
+  "quarantine_images": {
+    "train": 3721,
+    "test": 679,
+    "val": 647
+  },
+  "quarantine_names": {
+    "ground support equipment": 12473,
+    "person": 2566
+  },
+  "quarantine_verification": {
+    "ambiguous": 15039
+  },
+  "inventory": [
+    {
+      "class": "aircraft",
+      "boxes": {
+        "train": 16938,
+        "test": 3317,
+        "val": 2490
+      },
+      "images": {
+        "train": 6803,
+        "test": 1373,
+        "val": 1401
+      },
+      "sequences": {
+        "train": 54,
+        "val": 51,
+        "test": 58
+      },
+      "sources": {
+        "airport-ground-operations": 17774,
+        "diploma-2": 2225,
+        "aircraft-turnaround": 2746
+      },
+      "sizes": {
+        "small": 8748,
+        "medium": 2807,
+        "large": 11190
+      }
+    },
+    {
+      "class": "tug",
+      "boxes": {
+        "train": 700,
+        "test": 574,
+        "val": 268
+      },
+      "images": {
+        "train": 202,
+        "test": 406,
+        "val": 261
+      },
+      "sequences": {
+        "train": 7,
+        "val": 7,
+        "test": 11
+      },
+      "sources": {
+        "airport-ground-operations": 863,
+        "diploma-2": 679
+      },
+      "sizes": {
+        "small": 552,
+        "medium": 431,
+        "large": 559
+      }
+    },
+    {
+      "class": "connected-boarding-bridge",
+      "boxes": {
+        "val": 361,
+        "test": 37,
+        "train": 242
+      },
+      "images": {
+        "val": 245,
+        "test": 36,
+        "train": 196
+      },
+      "sequences": {
+        "train": 8,
+        "val": 6,
+        "test": 8
+      },
+      "sources": {
+        "aircraft-turnaround": 640
+      },
+      "sizes": {
+        "large": 410,
+        "small": 97,
+        "medium": 133
+      }
+    },
+    {
+      "class": "cargo-loading-equipment",
+      "boxes": {
+        "val": 127,
+        "train": 174,
+        "test": 31
+      },
+      "images": {
+        "val": 127,
+        "train": 140,
+        "test": 21
+      },
+      "sequences": {
+        "train": 7,
+        "val": 6,
+        "test": 4
+      },
+      "sources": {
+        "aircraft-turnaround": 332
+      },
+      "sizes": {
+        "large": 228,
+        "medium": 97,
+        "small": 7
+      }
+    },
+    {
+      "class": "connected-catering-truck",
+      "boxes": {
+        "val": 119,
+        "test": 28,
+        "train": 93
+      },
+      "images": {
+        "val": 85,
+        "test": 17,
+        "train": 79
+      },
+      "sequences": {
+        "train": 11,
+        "val": 9,
+        "test": 7
+      },
+      "sources": {
+        "aircraft-turnaround": 240
+      },
+      "sizes": {
+        "large": 170,
+        "medium": 62,
+        "small": 8
+      }
+    },
+    {
+      "class": "connected-pushback-tug",
+      "boxes": {
+        "test": 61,
+        "val": 241,
+        "train": 179
+      },
+      "images": {
+        "test": 61,
+        "val": 223,
+        "train": 163
+      },
+      "sequences": {
+        "train": 5,
+        "val": 5,
+        "test": 3
+      },
+      "sources": {
+        "aircraft-turnaround": 481
+      },
+      "sizes": {
+        "large": 250,
+        "medium": 205,
+        "small": 26
+      }
+    },
+    {
+      "class": "worker",
+      "boxes": {
+        "train": 15432,
+        "test": 2413,
+        "val": 799
+      },
+      "images": {
+        "train": 5837,
+        "test": 437,
+        "val": 74
+      },
+      "sequences": {
+        "train": 3,
+        "val": 1,
+        "test": 1
+      },
+      "sources": {
+        "airport-ground-operations": 18644
+      },
+      "sizes": {
+        "medium": 4913,
+        "small": 13731
+      }
+    },
+    {
+      "class": "safety-vest",
+      "boxes": {
+        "train": 10207,
+        "test": 1526,
+        "val": 563
+      },
+      "images": {
+        "train": 4389,
+        "test": 400,
+        "val": 74
+      },
+      "sequences": {
+        "train": 3,
+        "val": 1,
+        "test": 1
+      },
+      "sources": {
+        "airport-ground-operations": 12296
+      },
+      "sizes": {
+        "small": 12259,
+        "medium": 37
+      }
+    },
+    {
+      "class": "cone",
+      "boxes": {
+        "train": 3394,
+        "test": 814,
+        "val": 289
+      },
+      "images": {
+        "train": 1283,
+        "test": 302,
+        "val": 74
+      },
+      "sequences": {
+        "train": 1,
+        "val": 1,
+        "test": 1
+      },
+      "sources": {
+        "airport-ground-operations": 4497
+      },
+      "sizes": {
+        "small": 4497
+      }
+    },
+    {
+      "class": "baggage-truck",
+      "boxes": {
+        "val": 198,
+        "test": 551,
+        "train": 14
+      },
+      "images": {
+        "val": 189,
+        "test": 425,
+        "train": 14
+      },
+      "sequences": {
+        "train": 6,
+        "val": 11,
+        "test": 11
+      },
+      "sources": {
+        "diploma-2": 763
+      },
+      "sizes": {
+        "medium": 101,
+        "large": 662
+      }
+    },
+    {
+      "class": "catering-truck",
+      "boxes": {
+        "val": 165,
+        "train": 21,
+        "test": 105
+      },
+      "images": {
+        "val": 135,
+        "train": 21,
+        "test": 102
+      },
+      "sequences": {
+        "train": 9,
+        "val": 7,
+        "test": 7
+      },
+      "sources": {
+        "diploma-2": 291
+      },
+      "sizes": {
+        "large": 244,
+        "medium": 47
+      }
+    },
+    {
+      "class": "fuel-truck",
+      "boxes": {
+        "train": 66,
+        "test": 425,
+        "val": 282
+      },
+      "images": {
+        "train": 66,
+        "test": 412,
+        "val": 282
+      },
+      "sequences": {
+        "train": 27,
+        "val": 29,
+        "test": 28
+      },
+      "sources": {
+        "diploma-2": 773
+      },
+      "sizes": {
+        "large": 765,
+        "medium": 8
+      }
+    },
+    {
+      "class": "ground-power-unit",
+      "boxes": {
+        "val": 329,
+        "test": 236,
+        "train": 19
+      },
+      "images": {
+        "val": 329,
+        "test": 236,
+        "train": 19
+      },
+      "sequences": {
+        "train": 9,
+        "val": 15,
+        "test": 17
+      },
+      "sources": {
+        "diploma-2": 584
+      },
+      "sizes": {
+        "medium": 461,
+        "large": 18,
+        "small": 105
+      }
+    },
+    {
+      "class": "jet-bridge",
+      "boxes": {
+        "val": 183,
+        "test": 434,
+        "train": 29
+      },
+      "images": {
+        "val": 183,
+        "test": 433,
+        "train": 28
+      },
+      "sequences": {
+        "train": 12,
+        "val": 12,
+        "test": 17
+      },
+      "sources": {
+        "diploma-2": 646
+      },
+      "sizes": {
+        "large": 646
+      }
+    },
+    {
+      "class": "ramp-loader",
+      "boxes": {
+        "val": 369,
+        "test": 817,
+        "train": 4
+      },
+      "images": {
+        "val": 289,
+        "test": 603,
+        "train": 4
+      },
+      "sequences": {
+        "train": 2,
+        "val": 4,
+        "test": 6
+      },
+      "sources": {
+        "diploma-2": 1190
+      },
+      "sizes": {
+        "large": 1079,
+        "medium": 111
+      }
+    },
+    {
+      "class": "rolling-stairway",
+      "boxes": {
+        "test": 253,
+        "val": 244,
+        "train": 33
+      },
+      "images": {
+        "test": 226,
+        "val": 243,
+        "train": 33
+      },
+      "sequences": {
+        "train": 13,
+        "val": 14,
+        "test": 16
+      },
+      "sources": {
+        "diploma-2": 530
+      },
+      "sizes": {
+        "large": 525,
+        "medium": 5
+      }
+    },
+    {
+      "class": "stairway",
+      "boxes": {
+        "test": 459,
+        "val": 285,
+        "train": 13
+      },
+      "images": {
+        "test": 450,
+        "val": 281,
+        "train": 10
+      },
+      "sequences": {
+        "train": 4,
+        "val": 9,
+        "test": 9
+      },
+      "sources": {
+        "diploma-2": 757
+      },
+      "sizes": {
+        "large": 757
+      }
+    },
+    {
+      "class": "tank-hose",
+      "boxes": {
+        "train": 36,
+        "test": 95,
+        "val": 124
+      },
+      "images": {
+        "train": 33,
+        "test": 92,
+        "val": 121
+      },
+      "sequences": {
+        "train": 14,
+        "val": 20,
+        "test": 16
+      },
+      "sources": {
+        "diploma-2": 255
+      },
+      "sizes": {
+        "large": 18,
+        "small": 131,
+        "medium": 106
+      }
+    }
+  ],
+  "annotation_completeness": "not established; pixels were opened and boxes were checked, missing objects were not exhaustively labeled",
+  "quarantine_promoted": 0
+}

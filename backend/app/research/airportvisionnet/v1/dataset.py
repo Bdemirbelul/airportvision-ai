@@ -417,12 +417,12 @@ def build_loader(
         from app.research.airportvisionnet.v1.sampling import ClassBalancedSampler
 
         batch_sampler = ClassBalancedSampler(dataset, seed)
-    elif sampler == "sequence_capped":
+    elif sampler in {"sequence_capped", "source_balanced"}:
         from app.research.airportvisionnet.v1.sampling import SequenceCappedSampler
 
         batch_sampler = SequenceCappedSampler(dataset, seed)
     elif sampler != "none":
-        raise ValueError("Sampler must be none, epoch, sequence, class_balanced, or sequence_capped.")
+        raise ValueError("Sampler must be none, epoch, sequence, class_balanced, sequence_capped, or source_balanced.")
     return DataLoader(
         dataset,
         batch_size=batch_size,

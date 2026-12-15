@@ -18,6 +18,7 @@ import {
   type Corner,
   type NormBox,
 } from "../lib/detectionBoxes.ts";
+import { OFFICIAL_DETECTION_CLASSES, RARE_REVIEW_CLASSES } from "../lib/unifiedReview.ts";
 import { errorDetail } from "../lib/upload.ts";
 
 type StudioStatus = "unlabeled" | "labeled" | "verified-empty" | "needs-review" | "invalid";
@@ -600,6 +601,15 @@ export function DatasetStudio() {
           <p className="mt-1 max-w-3xl text-xs text-muted">
             Class 0 is aircraft. Boxes save as YOLO files. Activity labels stay in their own store. Model suggestions stay unverified until you save and approve.
           </p>
+          <details className="mt-2 max-w-3xl text-xs text-muted" data-testid="unified-review-queue">
+            <summary className="cursor-pointer text-ink">18-class research queue</summary>
+            <p className="mt-1">
+              This panel does not write the aircraft YOLO files. Official classes: {OFFICIAL_DETECTION_CLASSES.join(", ")}.
+              Rare-class review order: {RARE_REVIEW_CLASSES.join(", ")}.
+              Keys in the research queue are S save, E verified empty, P partial, N next rare frame, X reject.
+              A detector box or a quarantine proposal stays provisional until a person verifies that box. Quarantine names person and ground support equipment are not official classes.
+            </p>
+          </details>
         </div>
         <label className="text-sm text-muted">
           Dataset

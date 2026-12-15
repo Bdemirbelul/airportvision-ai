@@ -1,0 +1,147 @@
+{
+  "dataset": "airport-unified-v1.0.0",
+  "successor": null,
+  "successor_reason": "No newly verified annotations were added. airport-unified-v2.0.0 was not built.",
+  "quarantine_promoted": 0,
+  "planning_targets_are_not_scientific_minima": true,
+  "sources_are_boxes_across_all_splits": true,
+  "classes": [
+    {
+      "class": "baggage-truck",
+      "existing_verified_train_boxes": 14,
+      "recoverable_verified_boxes": 0,
+      "newly_verified_boxes": 0,
+      "planning_target_boxes": 500,
+      "remaining_box_deficit_at_500": 486,
+      "train_images": 14,
+      "train_sequences": 6,
+      "planning_target_images": 100,
+      "remaining_image_deficit_at_100": 86,
+      "sources": {
+        "diploma-2": 763
+      },
+      "suitable_for_reliable_learning": false,
+      "reason": "Train boxes and independent sequences are far below the planning target. Quarantine labels are not official classes and were not promoted."
+    },
+    {
+      "class": "catering-truck",
+      "existing_verified_train_boxes": 21,
+      "recoverable_verified_boxes": 0,
+      "newly_verified_boxes": 0,
+      "planning_target_boxes": 500,
+      "remaining_box_deficit_at_500": 479,
+      "train_images": 21,
+      "train_sequences": 9,
+      "planning_target_images": 100,
+      "remaining_image_deficit_at_100": 79,
+      "sources": {
+        "diploma-2": 291
+      },
+      "suitable_for_reliable_learning": false,
+      "reason": "Train boxes and independent sequences are far below the planning target. Quarantine labels are not official classes and were not promoted."
+    },
+    {
+      "class": "ground-power-unit",
+      "existing_verified_train_boxes": 19,
+      "recoverable_verified_boxes": 0,
+      "newly_verified_boxes": 0,
+      "planning_target_boxes": 500,
+      "remaining_box_deficit_at_500": 481,
+      "train_images": 19,
+      "train_sequences": 9,
+      "planning_target_images": 100,
+      "remaining_image_deficit_at_100": 81,
+      "sources": {
+        "diploma-2": 584
+      },
+      "suitable_for_reliable_learning": false,
+      "reason": "Train boxes and independent sequences are far below the planning target. Quarantine labels are not official classes and were not promoted."
+    },
+    {
+      "class": "jet-bridge",
+      "existing_verified_train_boxes": 29,
+      "recoverable_verified_boxes": 0,
+      "newly_verified_boxes": 0,
+      "planning_target_boxes": 500,
+      "remaining_box_deficit_at_500": 471,
+      "train_images": 28,
+      "train_sequences": 12,
+      "planning_target_images": 100,
+      "remaining_image_deficit_at_100": 72,
+      "sources": {
+        "diploma-2": 646
+      },
+      "suitable_for_reliable_learning": false,
+      "reason": "Train boxes and independent sequences are far below the planning target. Quarantine labels are not official classes and were not promoted."
+    },
+    {
+      "class": "ramp-loader",
+      "existing_verified_train_boxes": 4,
+      "recoverable_verified_boxes": 0,
+      "newly_verified_boxes": 0,
+      "planning_target_boxes": 500,
+      "remaining_box_deficit_at_500": 496,
+      "train_images": 4,
+      "train_sequences": 2,
+      "planning_target_images": 100,
+      "remaining_image_deficit_at_100": 96,
+      "sources": {
+        "diploma-2": 1190
+      },
+      "suitable_for_reliable_learning": false,
+      "reason": "Train boxes and independent sequences are far below the planning target. Quarantine labels are not official classes and were not promoted."
+    },
+    {
+      "class": "rolling-stairway",
+      "existing_verified_train_boxes": 33,
+      "recoverable_verified_boxes": 0,
+      "newly_verified_boxes": 0,
+      "planning_target_boxes": 500,
+      "remaining_box_deficit_at_500": 467,
+      "train_images": 33,
+      "train_sequences": 13,
+      "planning_target_images": 100,
+      "remaining_image_deficit_at_100": 67,
+      "sources": {
+        "diploma-2": 530
+      },
+      "suitable_for_reliable_learning": false,
+      "reason": "Train boxes and independent sequences are far below the planning target. Quarantine labels are not official classes and were not promoted."
+    },
+    {
+      "class": "stairway",
+      "existing_verified_train_boxes": 13,
+      "recoverable_verified_boxes": 0,
+      "newly_verified_boxes": 0,
+      "planning_target_boxes": 500,
+      "remaining_box_deficit_at_500": 487,
+      "train_images": 10,
+      "train_sequences": 4,
+      "planning_target_images": 100,
+      "remaining_image_deficit_at_100": 90,
+      "sources": {
+        "diploma-2": 757
+      },
+      "suitable_for_reliable_learning": false,
+      "reason": "Train boxes and independent sequences are far below the planning target. Quarantine labels are not official classes and were not promoted."
+    },
+    {
+      "class": "tank-hose",
+      "existing_verified_train_boxes": 36,
+      "recoverable_verified_boxes": 0,
+      "newly_verified_boxes": 0,
+      "planning_target_boxes": 500,
+      "remaining_box_deficit_at_500": 464,
+      "train_images": 33,
+      "train_sequences": 14,
+      "planning_target_images": 100,
+      "remaining_image_deficit_at_100": 67,
+      "sources": {
+        "diploma-2": 255
+      },
+      "suitable_for_reliable_learning": false,
+      "reason": "Train boxes and independent sequences are far below the planning target. Quarantine labels are not official classes and were not promoted."
+    }
+  ],
+  "locked_splits_modified": false
+}

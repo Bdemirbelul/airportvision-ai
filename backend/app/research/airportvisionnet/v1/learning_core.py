@@ -317,6 +317,34 @@ def phase1_supervision_plan() -> dict[str, object]:
     return plan
 
 
+def phase2_classification_plan() -> dict[str, object]:
+    """Factorized score candidate. This plan cannot train and cannot overwrite a checkpoint."""
+    plan = {
+        "name": "v13-phase2-classification",
+        "executes": False,
+        "training_authorized": False,
+        "profile": "large",
+        "historical_score_mode": "joint",
+        "candidate_score_mode": "factorized",
+        "historical_parameters": LARGE_RECOVERY_PARAMETERS,
+        "parameter_budget": LARGE_RECOVERY_PARAMETERS,
+        "candidate_formula": "s(c) = p(c) * q ** alpha",
+        "alpha_default": 1.0,
+        "alpha_role": "score composition, not a loss weight and not a tuned constant",
+        "optimizer_updates": 0,
+        "production_promotion": False,
+        "checkpoint_writes": False,
+        "winning_supervision_mode": None,
+    }
+    if plan["executes"] or plan["training_authorized"] or plan["production_promotion"] or plan["checkpoint_writes"]:
+        raise RuntimeError("Phase 2 must not authorize training, promotion, or checkpoint writes.")
+    if plan["historical_parameters"] != PROFILE_CAPACITY["large"]["v1_1_parameters"]:
+        raise RuntimeError("The historical Large parameter count drifted.")
+    if plan["winning_supervision_mode"] is not None:
+        raise RuntimeError("Phase 2 does not select a supervision mode without a measured AP50.")
+    return plan
+
+
 def large_recovery_argv(*, execute: bool = False) -> list[str]:
     """CLI for the Large recovery. The default list does not authorize or execute training.
 

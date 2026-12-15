@@ -16,6 +16,7 @@ STRIDES: tuple[int, ...] = (4, 8, 16, 32)
 # Nominal max(width, height) handled first at each stride. A box that does not
 # fit a range can still use another level when that level's bins can represent it.
 SIZE_RANGES: tuple[tuple[float, float], ...] = ((0.0, 64.0), (64.0, 128.0), (128.0, 256.0), (256.0, 1.0e9))
+SCORE_MODES: tuple[str, ...] = ("joint", "factorized")
 BACKGROUND_STRATEGIES: tuple[str, ...] = (
     "quality_focal",
     "balanced",
@@ -76,6 +77,10 @@ class ModelConfig:
     distance_frame: str = "stride"
     reference_canvas: int = 640
     level_distance_bias: bool = False
+    # ``joint`` is the historical quality-aware class logit. ``factorized`` is the
+    # untrained v1.3 candidate s(c) = p(c) * q ** quality_exponent.
+    score_mode: str = "joint"
+    quality_exponent: float = 1.0
 
     def __post_init__(self) -> None:
         if len(self.stage_channels) != 4 or len(self.stage_depths) != 4:
@@ -117,6 +122,10 @@ class ModelConfig:
             raise ValueError("Future batch and accumulation steps must be positive.")
         if self.distance_frame not in {"stride", "reference"}:
             raise ValueError("distance_frame must be 'stride' (v1.0 canvas stride units) or 'reference' (v1.1).")
+        if self.score_mode not in SCORE_MODES:
+            raise ValueError(f"score_mode must be one of {SCORE_MODES}. The historical mode is joint.")
+        if not math.isfinite(self.quality_exponent) or self.quality_exponent < 0:
+            raise ValueError("quality_exponent must be finite and at least 0. It composes the detection score. It is not a loss weight.")
         if self.reference_canvas % 32 != 0 or self.reference_canvas < 32:
             raise ValueError("The reference canvas must be a multiple of 32.")
 

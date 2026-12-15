@@ -105,6 +105,7 @@ def detection_loss(
     """
     device = outputs["cls_logits"][0].device
     strategy = config.background_strategy
+    score_mode = str(getattr(config, "score_mode", "joint"))
     canvas = int(outputs["cls_logits"][0].shape[-2]) * int(outputs["strides"][0])
     unit_scale = distance_unit(getattr(config, "distance_frame", "stride"), canvas, int(getattr(config, "reference_canvas", 640)))
     stored_scale = outputs.get("distance_unit_scale")
@@ -124,6 +125,7 @@ def detection_loss(
     reference = torch.zeros((), device=device, dtype=torch.float32)
     positives = 0
     negatives = 0
+    quality_sum = torch.zeros((), device=device, dtype=torch.float32)
     positive_iou_sum = torch.zeros((), device=device, dtype=torch.float32)
     class_iou_sum = torch.zeros(int(config.num_classes), device=device, dtype=torch.float32)
     offset_abs_sum = torch.zeros((), device=device, dtype=torch.float32)
@@ -172,7 +174,17 @@ def detection_loss(
                             class_iou_sum[class_index] = class_iou_sum[class_index] + iou_values[class_ids == class_index].sum()
                 if retain_classification:
                     quality_values.append(overlap.detach().reshape(-1))
-                soft[target.label[rows, cols], rows, cols] = overlap
+                semantic_target = overlap if score_mode == "joint" else torch.ones_like(overlap)
+                soft[target.label[rows, cols], rows, cols] = semantic_target
+                if score_mode == "factorized":
+                    quality_levels = outputs.get("quality_logits")
+                    if not isinstance(quality_levels, list):
+                        raise RuntimeError("Factorized score mode requires quality logits. The joint head does not emit them.")
+                    quality_map = quality_levels[level_index][batch_index].float()
+                    quality_map = quality_map.reshape(quality_map.shape[-2], quality_map.shape[-1])
+                    quality_sum = quality_sum + F.binary_cross_entropy_with_logits(
+                        quality_map[rows, cols], overlap, reduction="sum"
+                    )
                 localization = localization + giou_loss(predicted, truth).sum()
                 distance_logits = outputs["distance_logits"][level_index][batch_index].float()
                 bins = config.reg_max + 1
@@ -291,6 +303,10 @@ def detection_loss(
         positive_term = cls_pos / positive_mass
         negative_term = cls_neg / negatives if negatives else cls_neg
         classification = positive_term + negative_term
+    quality_term = quality_sum.detach() * 0.0
+    if score_mode == "factorized" and positives > 0:
+        quality_term = quality_sum / positives
+        classification = classification + quality_term
     normalizer = max(positives, 1)
     total = (
         config.loss_cls * classification
@@ -313,6 +329,8 @@ def detection_loss(
         "offset_abs_sum": offset_abs_sum.detach(),
         "saturated_sides": saturated_sides,
         "strategy": strategy,
+        "score_mode": score_mode,
+        "quality": quality_term.detach(),
         "positives_per_class": positives_per_class,
         "selected_negatives_per_class": selected_negatives_per_class,
         "ignored_locations": ignored_locations,

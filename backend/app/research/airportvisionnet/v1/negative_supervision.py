@@ -29,6 +29,19 @@ The two modes match on an empty image. They differ when positive counts
 differ: ``positive_relative`` scales each class by its own positives, and
 ``class_balanced_hard_negative`` gives every class the budget of the busiest
 class so a rare class is not given a smaller negative set.
+
+These limits are not resolved by picking a mode. No mode has a measured AP50.
+
+- ``positive_relative`` gives an absent class only ``r`` negatives on that
+  image. A large background can contain more than ``r`` hard cells, so the
+  class can be under-covered. The same ``r`` cells are still supervised when
+  the class is absent.
+- ``class_balanced_hard_negative`` copies the busiest class's budget onto
+  every class, including classes with no object in the image. A rare class
+  can receive a large negative set on an image dominated by another class.
+- ``hard_negative_per_class`` repeats the budget on every pyramid level, so
+  an empty level still contributes ``r`` negatives. That is the historical
+  B1 rule and is left unchanged.
 """
 
 from __future__ import annotations

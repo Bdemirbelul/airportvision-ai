@@ -171,3 +171,41 @@ Open, and not the next experiment:
 
 - Learning rate, warm start, assignment bonus, and dataset rebalancing.
 - Another Base campaign or a larger profile. Capacity remains rejected, and v1.3 does not add parameters.
+
+## Phase 2 measurements (2026-12-15)
+
+These readings come from the code and from offline probes. They do not change the published AP50 numbers, and they do not select a supervision mode.
+
+### 12. The joint target entangles class identity with box overlap
+
+| | |
+| --- | --- |
+| Hypothesis | Training the only class logit toward detached IoU makes a correct class with a poor box look like a low score, and it gives inference no separate localization-quality estimate. |
+| Support | `losses.py` writes the positive joint target from detached IoU. `decode.py` scores that same logit with a sigmoid. The saved-box audit correlates score with best same-class IoU at Pearson 0.140913 (B1), 0.154592 (v1.1 Large), and 0.120981 (v1.2 recovery). |
+| Contradiction | No factorized checkpoint has been trained, so the split has no AP50. A weak correlation is also what a badly calibrated joint score looks like. v0.5.1 already showed that multiplying a second quality by a class logit trained to IoU disagreed with training. The new candidate avoids that product-as-loss. It does not prove the split helps. |
+| Missing | A locked-protocol comparison of `joint` and `factorized` from the same initialization. Training is locked, so that comparison has not been run. |
+| Confidence | High that the joint target mixes the two questions. Low that splitting them will reach AP50 0.50. |
+| Impact | Unknown until a run exists. The candidate is implemented and under the parameter ceiling. |
+| Cheapest check | Already implemented as opt-in `score_mode="factorized"`. Do not train it as the next step by itself. |
+| Architecture change required | The default remains the joint head at 23,450,432 parameters. Factorized Large is 23,450,241. The 384 dropped GroupNorm affine parameters pay for the 193-parameter quality convolution. |
+
+### 13. Classification and regression gradients oppose each other in the fused maps
+
+| | |
+| --- | --- |
+| Hypothesis | Because both towers read the same fused maps, the classification gradient cancels the regression gradient and that cancellation caused the AP50 gap. |
+| Support | The towers are separate, so the fused maps are the only shared tensors. A cosine can be computed there. |
+| Contradiction | On a synthetic 64 canvas, random joint Large defined a cosine on 0 of 4 levels. The historical `update-8000.pt` probe defined three levels at 0.288713, 0.119601, and 0.077222, mean 0.161846. Those values are positive. They are not evidence of opposition, and the canvas is not the training resolution. |
+| Missing | A cosine measured on real training images at 640. That measurement would still be a probe, not an AP50 result. |
+| Confidence | Low. Interference is not established. |
+| Impact | Not identified. |
+| Cheapest check | Already recorded in `airportvisionnet-v1.3-gradient-diagnostic.json`. |
+| Architecture change required | No change was made to separate the fused maps. The factorized quality convolution reads the classification tower only. |
+
+### What the saved boxes can and cannot support
+
+The offline matcher reproduces the published AP50 values: B1 0.045923793407148646, v1.1 Large 0.019735836292842947, v1.2 recovery 0.023082340150016784. Background boxes dominate the decoded set (5,780,154 / 4,464,245 / 4,591,148). Duplicates are a few thousand. Wrong-class and poor-localization boxes are each about 10^5.
+
+An oracle that reorders the surviving post-NMS boxes by ground-truth same-class IoU reaches 0.556221 on B1, 0.488797 on v1.1 Large, and 0.477456 on the v1.2 recovery. That oracle is an analysis of the candidate pool. It is not detector AP50, and it uses ground truth that inference does not see. The two Large pools do not clear 0.50 even under that reordering. Stage recall says the pre-topk pool already misses objects (B1 overall 0.897660, v1.1 Large 0.886633). The v1.2 recovery has no stage-recall file. Ranking changes cannot restore boxes the decoder dropped.
+
+On `update-8000.pt`, the class-bias mean is −4.589771 against the prior logit −4.595120. The bias stayed near 0.01 probability. The elevated false-positive scores in the prediction cache are not a leftover of the bias initializer.

@@ -325,3 +325,34 @@ def write_reference(directory: str | Path, kind: str, checkpoint: str | Path, re
 
 def promote_to_production(_path: str | Path) -> None:
     raise RuntimeError("Production promotion is not implemented. A research checkpoint stays on the research branch.")
+
+
+def describe_factorized_transfer(joint_state: dict, factorized_model: object) -> dict[str, object]:
+    """Say which joint-head tensors match a factorized module.
+
+    This does not copy weights and does not write a checkpoint. The factorized
+    quality convolution is new. The dropped classification-norm affine is not
+    loaded. A matching copy is not a trained factorized detector.
+    """
+    from torch import nn
+
+    if not isinstance(factorized_model, nn.Module):
+        raise TypeError("The destination is a module.")
+    model_state = factorized_model.state_dict()
+    copied: list[str] = []
+    mismatched: list[str] = []
+    fresh = sorted(set(model_state) - set(joint_state))
+    for name in sorted(set(model_state) & set(joint_state)):
+        left = joint_state[name]
+        right = model_state[name]
+        if tuple(getattr(left, "shape", ())) == tuple(getattr(right, "shape", ())):
+            copied.append(name)
+        else:
+            mismatched.append(name)
+    return {
+        "copied": copied,
+        "checkpoint_only": sorted(set(joint_state) - set(model_state)),
+        "newly_initialized": fresh,
+        "shape_mismatch": mismatched,
+        "loads_as_trained_factorized_detector": False,
+    }

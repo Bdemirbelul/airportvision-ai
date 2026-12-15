@@ -1,0 +1,880 @@
+{
+  "measurement_kind": "offline audit of saved post-NMS predictions",
+  "optimizer_updates": 0,
+  "training_authorized": false,
+  "ap50_from_this_phase_is_not_a_new_training_result": true,
+  "candidate_pool_limit": "The prediction files are the decoded boxes after per-class top-k and NMS. The oracle reorders those boxes. It cannot restore a box the decoder dropped.",
+  "campaigns": {
+    "b1_source_space_640": {
+      "pool": "saved post-NMS decoded boxes",
+      "uses_ground_truth_for_inference": false,
+      "oracle_uses_ground_truth": true,
+      "oracle_is_detector_ap50": false,
+      "images": 1439,
+      "ap50": 0.045923793407148646,
+      "oracle_ap50_post_nms": 0.5562206723843369,
+      "score_best_iou_pearson": 0.14091263193868725,
+      "categories": {
+        "true_positive": 4859,
+        "duplicate": 3093,
+        "wrong_class": 103101,
+        "poor_localization": 117349,
+        "background": 5780154,
+        "ignored_unmatched": 95705
+      },
+      "category_score_p50": {
+        "true_positive": {
+          "n": 4859,
+          "min": 0.009295154362916946,
+          "p50": 0.32947373390197754,
+          "p90": 0.7560212969779968,
+          "max": 0.8957077860832214,
+          "mean": 0.37689628337655023
+        },
+        "background": {
+          "n": 5780154,
+          "min": 7.129258301574737e-05,
+          "p50": 0.0800749883055687,
+          "p90": 0.21069418191909797,
+          "max": 0.9040000438690186,
+          "mean": 0.1002488596021834
+        },
+        "wrong_class": {
+          "n": 103101,
+          "min": 0.00011026659194612876,
+          "p50": 0.1482727974653244,
+          "p90": 0.4098290205001831,
+          "max": 0.8568379282951355,
+          "mean": 0.18737372144484807
+        },
+        "poor_localization": {
+          "n": 117349,
+          "min": 0.0006430951179936528,
+          "p50": 0.13262762129306793,
+          "p90": 0.32553425431251526,
+          "max": 0.869856059551239,
+          "mean": 0.15880735883108765
+        },
+        "duplicate": {
+          "n": 3093,
+          "min": 0.004034052137285471,
+          "p50": 0.19553031027317047,
+          "p90": 0.45003525614738477,
+          "max": 0.8017101883888245,
+          "mean": 0.2306071731248058
+        }
+      },
+      "size_score_p50": {
+        "small": {
+          "true_positive": {
+            "n": 640,
+            "min": 0.009295154362916946,
+            "p50": 0.141147643327713,
+            "p90": 0.7013528108596803,
+            "max": 0.8075248003005981,
+            "mean": 0.2513661359975231
+          },
+          "false_positive": {
+            "n": 552113,
+            "min": 0.0010038318578153849,
+            "p50": 0.08842645585536957,
+            "p90": 0.18639890551567076,
+            "max": 0.9040000438690186,
+            "mean": 0.1017700864565486
+          }
+        },
+        "medium": {
+          "true_positive": {
+            "n": 591,
+            "min": 0.02959996648132801,
+            "p50": 0.2055213898420334,
+            "p90": 0.7081361413002014,
+            "max": 0.8476005792617798,
+            "mean": 0.2891037191867879
+          },
+          "false_positive": {
+            "n": 2224948,
+            "min": 0.00015488057397305965,
+            "p50": 0.0889616496860981,
+            "p90": 0.20291051268577576,
+            "max": 0.8452374339103699,
+            "mean": 0.10571667263746462
+          }
+        },
+        "large": {
+          "true_positive": {
+            "n": 3628,
+            "min": 0.010968651622533798,
+            "p50": 0.390498548746109,
+            "p90": 0.7634768307209014,
+            "max": 0.8957077860832214,
+            "mean": 0.41334190073011334
+          },
+          "false_positive": {
+            "n": 3226636,
+            "min": 7.129258301574737e-05,
+            "p50": 0.07174321264028549,
+            "p90": 0.23468564450740814,
+            "max": 0.869856059551239,
+            "mean": 0.10125676727169172
+          }
+        }
+      },
+      "false_positives_per_image_at_score": {
+        "0.05": 2843.2738012508685,
+        "0.25": 287.2133425990271,
+        "0.5": 16.07991660875608
+      },
+      "precision_at_recall": {
+        "0.10": 0.4781491002570694,
+        "0.50": 0.0027783174664853315
+      },
+      "recall_at_false_positives_per_image": {
+        "1": 0.1172673480365788,
+        "10": 0.20279720279720279,
+        "100": 0.3176438945669715
+      },
+      "per_class": {
+        "aircraft": {
+          "ground_truth": 2490,
+          "objects_with_a_same_class_box_at_iou_0.50": 2011,
+          "max_recall_of_saved_boxes": 0.8076305220883534,
+          "ap50": 0.3321192345220738,
+          "oracle_ap50_post_nms": 0.7047174221871264,
+          "auprc_best_iou_at_least_0.50": 0.30032952646091277,
+          "true_positive_score": {
+            "n": 2008,
+            "min": 0.010968651622533798,
+            "p50": 0.5710593163967133,
+            "p90": 0.7866094231605529,
+            "max": 0.8957077860832214,
+            "mean": 0.5158149752704672
+          },
+          "false_positive_score": {
+            "n": 293180,
+            "min": 0.0006052430253475904,
+            "p50": 0.11286308243870735,
+            "p90": 0.26177074015140545,
+            "max": 0.869856059551239,
+            "mean": 0.13567233220370473
+          },
+          "precision_at_recall_0.50": 0.2564894932014833
+        },
+        "worker": {
+          "ground_truth": 799,
+          "objects_with_a_same_class_box_at_iou_0.50": 386,
+          "max_recall_of_saved_boxes": 0.4831038798498123,
+          "ap50": 0.09990083655461197,
+          "oracle_ap50_post_nms": 0.4430796473908289,
+          "auprc_best_iou_at_least_0.50": 0.1562041730900445,
+          "true_positive_score": {
+            "n": 381,
+            "min": 0.02959996648132801,
+            "p50": 0.20587104558944702,
+            "p90": 0.748449444770813,
+            "max": 0.8476005792617798,
+            "mean": 0.3021165401848361
+          },
+          "false_positive_score": {
+            "n": 382911,
+            "min": 0.0001923239469761029,
+            "p50": 0.045333169400691986,
+            "p90": 0.12982001900672913,
+            "max": 0.9040000438690186,
+            "mean": 0.06009419243274379
+          },
+          "precision_at_recall_0.50": null
+        },
+        "safety-vest": {
+          "ground_truth": 563,
+          "objects_with_a_same_class_box_at_iou_0.50": 277,
+          "max_recall_of_saved_boxes": 0.4920071047957371,
+          "ap50": 0.1389003652117698,
+          "oracle_ap50_post_nms": 0.46177787790889124,
+          "auprc_best_iou_at_least_0.50": 0.21189705010452067,
+          "true_positive_score": {
+            "n": 277,
+            "min": 0.01857239566743374,
+            "p50": 0.2116832584142685,
+            "p90": 0.7512362718582153,
+            "max": 0.8042089343070984,
+            "mean": 0.3193827417716115
+          },
+          "false_positive_score": {
+            "n": 381574,
+            "min": 7.129258301574737e-05,
+            "p50": 0.019944624044001102,
+            "p90": 0.0681142456829548,
+            "max": 0.8428962230682373,
+            "mean": 0.030226063466417617
+          },
+          "precision_at_recall_0.50": null
+        },
+        "cone": {
+          "ground_truth": 289,
+          "objects_with_a_same_class_box_at_iou_0.50": 74,
+          "max_recall_of_saved_boxes": 0.2560553633217993,
+          "ap50": 0.00024002252986090393,
+          "oracle_ap50_post_nms": 0.24550525561054173,
+          "auprc_best_iou_at_least_0.50": 0.00090078238054044,
+          "true_positive_score": {
+            "n": 74,
+            "min": 0.009295154362916946,
+            "p50": 0.0326453372836113,
+            "p90": 0.08034562095999719,
+            "max": 0.1567298024892807,
+            "mean": 0.043561223630063435
+          },
+          "false_positive_score": {
+            "n": 418431,
+            "min": 0.00010432698036311194,
+            "p50": 0.0122670978307724,
+            "p90": 0.036535680294036865,
+            "max": 0.5779626965522766,
+            "mean": 0.017675181623991645
+          },
+          "precision_at_recall_0.50": null
+        }
+      },
+      "per_class_ap50": {
+        "aircraft": 0.3321192345220738,
+        "tug": 0.0007181085585228476,
+        "connected-boarding-bridge": 0.001086141142757525,
+        "cargo-loading-equipment": 0.009263569023082929,
+        "connected-catering-truck": 0.017970358600876736,
+        "connected-pushback-tug": 0.0066103191542251395,
+        "worker": 0.09990083655461197,
+        "safety-vest": 0.1389003652117698,
+        "cone": 0.00024002252986090393,
+        "baggage-truck": 0.05495574038172971,
+        "catering-truck": 0.002220627831021812,
+        "fuel-truck": 0.011320572790120793,
+        "ground-power-unit": 0.039894024124676,
+        "jet-bridge": 0.022576732351194857,
+        "ramp-loader": 0.0008907797353687458,
+        "rolling-stairway": 0.013999575470477026,
+        "stairway": 0.010044193797500918,
+        "tank-hose": 0.0639170795488041
+      },
+      "per_class_oracle_ap50_post_nms": {
+        "aircraft": 0.7047174221871264,
+        "tug": 0.6288576180424289,
+        "connected-boarding-bridge": 0.3604828219425747,
+        "cargo-loading-equipment": 0.7181486231020774,
+        "connected-catering-truck": 0.6231578416777019,
+        "connected-pushback-tug": 0.6713520237928555,
+        "worker": 0.4430796473908289,
+        "safety-vest": 0.46177787790889124,
+        "cone": 0.24550525561054173,
+        "baggage-truck": 0.6180103703517299,
+        "catering-truck": 0.6769710487286962,
+        "fuel-truck": 0.7786839101764564,
+        "ground-power-unit": 0.2983255796828416,
+        "jet-bridge": 0.7072218190421484,
+        "ramp-loader": 0.500124260988736,
+        "rolling-stairway": 0.654286260641701,
+        "stairway": 0.7136726981441196,
+        "tank-hose": 0.20759702350661008
+      },
+      "path": "C:\\Users\\bdemi\\source\\repos\\airportvision-ai\\backend\\runs\\airportvisionnet-v1\\b1-source-space\\predictions-0.pt"
+    },
+    "v11_large_8000_640": {
+      "pool": "saved post-NMS decoded boxes",
+      "uses_ground_truth_for_inference": false,
+      "oracle_uses_ground_truth": true,
+      "oracle_is_detector_ap50": false,
+      "images": 1439,
+      "ap50": 0.019735836292842947,
+      "oracle_ap50_post_nms": 0.48879720612557115,
+      "score_best_iou_pearson": 0.1545918620150598,
+      "categories": {
+        "true_positive": 4384,
+        "duplicate": 2880,
+        "wrong_class": 96508,
+        "poor_localization": 102077,
+        "background": 4464245,
+        "ignored_unmatched": 92547
+      },
+      "category_score_p50": {
+        "true_positive": {
+          "n": 4384,
+          "min": 0.01999819278717041,
+          "p50": 0.7020349502563477,
+          "p90": 0.886139577627182,
+          "max": 0.9649391770362854,
+          "mean": 0.6425803081246337
+        },
+        "background": {
+          "n": 4464245,
+          "min": 0.0001260940480278805,
+          "p50": 0.20783190429210663,
+          "p90": 0.5497016310691833,
+          "max": 0.9661843776702881,
+          "mean": 0.2521737692343277
+        },
+        "wrong_class": {
+          "n": 96508,
+          "min": 0.00017438779468648136,
+          "p50": 0.3574078232049942,
+          "p90": 0.7603574097156525,
+          "max": 0.9631248116493225,
+          "mean": 0.3875878141285858
+        },
+        "poor_localization": {
+          "n": 102077,
+          "min": 0.005984447430819273,
+          "p50": 0.4150451719760895,
+          "p90": 0.7442205429077149,
+          "max": 0.9650871753692627,
+          "mean": 0.4168352326458378
+        },
+        "duplicate": {
+          "n": 2880,
+          "min": 0.030902959406375885,
+          "p50": 0.5778236389160156,
+          "p90": 0.8151902556419373,
+          "max": 0.9090284109115601,
+          "mean": 0.5487181365852141
+        }
+      },
+      "size_score_p50": {
+        "small": {
+          "true_positive": {
+            "n": 627,
+            "min": 0.11932526528835297,
+            "p50": 0.4448162913322449,
+            "p90": 0.7558007717132568,
+            "max": 0.8509151935577393,
+            "mean": 0.46602344512939453
+          },
+          "false_positive": {
+            "n": 355568,
+            "min": 0.004425155930221081,
+            "p50": 0.23956719040870667,
+            "p90": 0.5055416345596313,
+            "max": 0.904967188835144,
+            "mean": 0.26769050708632647
+          }
+        },
+        "medium": {
+          "true_positive": {
+            "n": 495,
+            "min": 0.08855085074901581,
+            "p50": 0.5969172716140747,
+            "p90": 0.8083607435226441,
+            "max": 0.9158236980438232,
+            "mean": 0.5997828513985932
+          },
+          "false_positive": {
+            "n": 1474582,
+            "min": 0.0017744258511811495,
+            "p50": 0.2551473081111908,
+            "p90": 0.554699665307999,
+            "max": 0.9661843776702881,
+            "mean": 0.2821324561822713
+          }
+        },
+        "large": {
+          "true_positive": {
+            "n": 3262,
+            "min": 0.01999819278717041,
+            "p50": 0.7699679136276245,
+            "p90": 0.8921611428260803,
+            "max": 0.9649391770362854,
+            "mean": 0.6830112995953281
+          },
+          "false_positive": {
+            "n": 2835560,
+            "min": 0.0001260940480278805,
+            "p50": 0.1838134229183197,
+            "p90": 0.5798732995986939,
+            "max": 0.9650871753692627,
+            "mean": 0.24548617971467382
+          }
+        }
+      },
+      "false_positives_per_image_at_score": {
+        "0.05": 2677.5510771369004,
+        "0.25": 1444.189020152884,
+        "0.5": 479.3015983321751
+      },
+      "precision_at_recall": {
+        "0.10": 0.04655819774718398,
+        "0.50": 0.002671817712757319
+      },
+      "recall_at_false_positives_per_image": {
+        "1": 0.005110274341043572,
+        "10": 0.09454007530930608,
+        "100": 0.285771920387305
+      },
+      "per_class": {
+        "aircraft": {
+          "ground_truth": 2490,
+          "objects_with_a_same_class_box_at_iou_0.50": 1897,
+          "max_recall_of_saved_boxes": 0.761847389558233,
+          "ap50": 0.14226837512578488,
+          "oracle_ap50_post_nms": 0.6597551512773082,
+          "auprc_best_iou_at_least_0.50": 0.16729773293304628,
+          "true_positive_score": {
+            "n": 1893,
+            "min": 0.10360193252563477,
+            "p50": 0.8436508178710938,
+            "p90": 0.8985125422477722,
+            "max": 0.9494669437408447,
+            "mean": 0.7923194628840581
+          },
+          "false_positive_score": {
+            "n": 220147,
+            "min": 0.004859090782701969,
+            "p50": 0.4822021722793579,
+            "p90": 0.7055378437042237,
+            "max": 0.9650871753692627,
+            "mean": 0.45202479617733815
+          },
+          "precision_at_recall_0.50": 0.16261755485893417
+        },
+        "worker": {
+          "ground_truth": 799,
+          "objects_with_a_same_class_box_at_iou_0.50": 356,
+          "max_recall_of_saved_boxes": 0.4455569461827284,
+          "ap50": 0.015473559383339042,
+          "oracle_ap50_post_nms": 0.4100568239728579,
+          "auprc_best_iou_at_least_0.50": 0.02836200276283386,
+          "true_positive_score": {
+            "n": 354,
+            "min": 0.18245749175548553,
+            "p50": 0.5831877291202545,
+            "p90": 0.7825832843780517,
+            "max": 0.8330264687538147,
+            "mean": 0.567231831198695
+          },
+          "false_positive_score": {
+            "n": 364885,
+            "min": 0.0015491461381316185,
+            "p50": 0.15774427354335785,
+            "p90": 0.4633622407913208,
+            "max": 0.8669775724411011,
+            "mean": 0.2057879625371529
+          },
+          "precision_at_recall_0.50": null
+        },
+        "safety-vest": {
+          "ground_truth": 563,
+          "objects_with_a_same_class_box_at_iou_0.50": 263,
+          "max_recall_of_saved_boxes": 0.46714031971580816,
+          "ap50": 0.05153004834526339,
+          "oracle_ap50_post_nms": 0.389623457884132,
+          "auprc_best_iou_at_least_0.50": 0.08063274970294608,
+          "true_positive_score": {
+            "n": 263,
+            "min": 0.1326470673084259,
+            "p50": 0.47812753915786743,
+            "p90": 0.7900803565979004,
+            "max": 0.8509151935577393,
+            "mean": 0.47970120784447673
+          },
+          "false_positive_score": {
+            "n": 402863,
+            "min": 0.0006184566300362349,
+            "p50": 0.06838437914848328,
+            "p90": 0.3012445211410522,
+            "max": 0.8894110321998596,
+            "mean": 0.11699913512282152
+          },
+          "precision_at_recall_0.50": null
+        },
+        "cone": {
+          "ground_truth": 289,
+          "objects_with_a_same_class_box_at_iou_0.50": 109,
+          "max_recall_of_saved_boxes": 0.3771626297577855,
+          "ap50": 0.0024354614528380504,
+          "oracle_ap50_post_nms": 0.32582222919701453,
+          "auprc_best_iou_at_least_0.50": 0.0067832985822809215,
+          "true_positive_score": {
+            "n": 109,
+            "min": 0.11932526528835297,
+            "p50": 0.2232321798801422,
+            "p90": 0.3414374768733978,
+            "max": 0.4790593981742859,
+            "mean": 0.23719563287332518
+          },
+          "false_positive_score": {
+            "n": 411939,
+            "min": 0.0001260940480278805,
+            "p50": 0.034464456140995026,
+            "p90": 0.11510951668024064,
+            "max": 0.7230802774429321,
+            "mean": 0.052530188712476854
+          },
+          "precision_at_recall_0.50": null
+        }
+      },
+      "per_class_ap50": {
+        "aircraft": 0.14226837512578488,
+        "tug": 0.0007872937238296117,
+        "connected-boarding-bridge": 0.014245802661969313,
+        "cargo-loading-equipment": 0.049295552212784394,
+        "connected-catering-truck": 0.003545872793041439,
+        "connected-pushback-tug": 0.010867772200026804,
+        "worker": 0.015473559383339042,
+        "safety-vest": 0.05153004834526339,
+        "cone": 0.0024354614528380504,
+        "baggage-truck": 0.004684575179070655,
+        "catering-truck": 0.00431514266955642,
+        "fuel-truck": 0.007949936658384416,
+        "ground-power-unit": 0.0002349493518608523,
+        "jet-bridge": 0.014760303711520598,
+        "ramp-loader": 0.0004741094872405965,
+        "rolling-stairway": 0.02799711741881689,
+        "stairway": 0.003470689410386133,
+        "tank-hose": 0.0009084914854595943
+      },
+      "per_class_oracle_ap50_post_nms": {
+        "aircraft": 0.6597551512773082,
+        "tug": 0.42236498666206523,
+        "connected-boarding-bridge": 0.45452906876852295,
+        "cargo-loading-equipment": 0.6968714513940819,
+        "connected-catering-truck": 0.5273693564493418,
+        "connected-pushback-tug": 0.6758979089432295,
+        "worker": 0.4100568239728579,
+        "safety-vest": 0.389623457884132,
+        "cone": 0.32582222919701453,
+        "baggage-truck": 0.500113514238969,
+        "catering-truck": 0.7089225810034971,
+        "fuel-truck": 0.7830242795867509,
+        "ground-power-unit": 0.09807580654277155,
+        "jet-bridge": 0.7749177962111796,
+        "ramp-loader": 0.33018416194790035,
+        "rolling-stairway": 0.2838875347047234,
+        "stairway": 0.5130757484804253,
+        "tank-hose": 0.2438578529955087
+      },
+      "path": "C:\\Users\\bdemi\\source\\repos\\airportvision-ai\\backend\\runs\\airportvisionnet-v1\\v11-large-reference\\predictions-8000.pt"
+    },
+    "v12_large_recovery_2000_640": {
+      "pool": "saved post-NMS decoded boxes",
+      "uses_ground_truth_for_inference": false,
+      "oracle_uses_ground_truth": true,
+      "oracle_is_detector_ap50": false,
+      "images": 1439,
+      "ap50": 0.023082340150016784,
+      "oracle_ap50_post_nms": 0.4774564738243301,
+      "score_best_iou_pearson": 0.12098145966346385,
+      "categories": {
+        "true_positive": 4319,
+        "duplicate": 2865,
+        "wrong_class": 93077,
+        "poor_localization": 105495,
+        "background": 4591148,
+        "ignored_unmatched": 89589
+      },
+      "category_score_p50": {
+        "true_positive": {
+          "n": 4319,
+          "min": 0.01565137505531311,
+          "p50": 0.37020328640937805,
+          "p90": 0.7077725052833558,
+          "max": 0.9012985229492188,
+          "mean": 0.387901480045945
+        },
+        "background": {
+          "n": 4591148,
+          "min": 9.32779676077189e-06,
+          "p50": 0.08057687804102898,
+          "p90": 0.2814971655607224,
+          "max": 0.925133466720581,
+          "mean": 0.11700580289094635
+        },
+        "wrong_class": {
+          "n": 93077,
+          "min": 1.4284685676102526e-05,
+          "p50": 0.13163943588733673,
+          "p90": 0.42346578836441046,
+          "max": 0.8528782725334167,
+          "mean": 0.1792634148527783
+        },
+        "poor_localization": {
+          "n": 105495,
+          "min": 0.004323002882301807,
+          "p50": 0.14264944195747375,
+          "p90": 0.3977439641952515,
+          "max": 0.916469156742096,
+          "mean": 0.18360143456840855
+        },
+        "duplicate": {
+          "n": 2865,
+          "min": 0.01230277307331562,
+          "p50": 0.22792558372020721,
+          "p90": 0.4999814033508301,
+          "max": 0.7744206190109253,
+          "mean": 0.26213961078786985
+        }
+      },
+      "size_score_p50": {
+        "small": {
+          "true_positive": {
+            "n": 622,
+            "min": 0.0208707544952631,
+            "p50": 0.14383013546466827,
+            "p90": 0.619727486371994,
+            "max": 0.8010958433151245,
+            "mean": 0.2321841021328925
+          },
+          "false_positive": {
+            "n": 287445,
+            "min": 0.0009528515511192381,
+            "p50": 0.11557544022798538,
+            "p90": 0.2934975981712341,
+            "max": 0.8443809151649475,
+            "mean": 0.14046258856545465
+          }
+        },
+        "medium": {
+          "true_positive": {
+            "n": 567,
+            "min": 0.030314702540636063,
+            "p50": 0.294308602809906,
+            "p90": 0.7094152450561526,
+            "max": 0.8304969668388367,
+            "mean": 0.34997686339670386
+          },
+          "false_positive": {
+            "n": 1555576,
+            "min": 9.820357809076086e-05,
+            "p50": 0.11002904921770096,
+            "p90": 0.31849275529384613,
+            "max": 0.925133466720581,
+            "mean": 0.14324083483591635
+          }
+        },
+        "large": {
+          "true_positive": {
+            "n": 3130,
+            "min": 0.01565137505531311,
+            "p50": 0.4354797601699829,
+            "p90": 0.7138527691364288,
+            "max": 0.9012985229492188,
+            "mean": 0.42571600614883265
+          },
+          "false_positive": {
+            "n": 2949564,
+            "min": 9.32779676077189e-06,
+            "p50": 0.06013776734471321,
+            "p90": 0.2641456037759784,
+            "max": 0.9235794544219971,
+            "mean": 0.1053711831508669
+          }
+        }
+      },
+      "false_positives_per_image_at_score": {
+        "0.05": 2073.3578874218206,
+        "0.25": 447.72758860319664,
+        "0.5": 51.58790826963169
+      },
+      "precision_at_recall": {
+        "0.10": 0.05894469973062906,
+        "0.50": 0.0018932980406554947
+      },
+      "recall_at_false_positives_per_image": {
+        "1": 0.0034965034965034965,
+        "10": 0.11054330285099516,
+        "100": 0.2524206562668101
+      },
+      "per_class": {
+        "aircraft": {
+          "ground_truth": 2490,
+          "objects_with_a_same_class_box_at_iou_0.50": 1870,
+          "max_recall_of_saved_boxes": 0.751004016064257,
+          "ap50": 0.13310181160703766,
+          "oracle_ap50_post_nms": 0.652331132579978,
+          "auprc_best_iou_at_least_0.50": 0.14461665504221025,
+          "true_positive_score": {
+            "n": 1867,
+            "min": 0.03250850364565849,
+            "p50": 0.5369994044303894,
+            "p90": 0.7173195242881775,
+            "max": 0.8833034038543701,
+            "mean": 0.5001205245385083
+          },
+          "false_positive_score": {
+            "n": 233546,
+            "min": 0.003384553361684084,
+            "p50": 0.16151722520589828,
+            "p90": 0.3445926904678345,
+            "max": 0.9083236455917358,
+            "mean": 0.18246359755442482
+          },
+          "precision_at_recall_0.50": 0.10754081368230112
+        },
+        "worker": {
+          "ground_truth": 799,
+          "objects_with_a_same_class_box_at_iou_0.50": 348,
+          "max_recall_of_saved_boxes": 0.4355444305381727,
+          "ap50": 0.06569753646313269,
+          "oracle_ap50_post_nms": 0.41398162324468424,
+          "auprc_best_iou_at_least_0.50": 0.10481846705640419,
+          "true_positive_score": {
+            "n": 346,
+            "min": 0.030314702540636063,
+            "p50": 0.21636798977851868,
+            "p90": 0.7244755029678345,
+            "max": 0.8304969668388367,
+            "mean": 0.30829708883269674
+          },
+          "false_positive_score": {
+            "n": 334741,
+            "min": 0.00011394622561056167,
+            "p50": 0.02639973722398281,
+            "p90": 0.17394642531871796,
+            "max": 0.8443809151649475,
+            "mean": 0.06336067215580811
+          },
+          "precision_at_recall_0.50": null
+        },
+        "safety-vest": {
+          "ground_truth": 563,
+          "objects_with_a_same_class_box_at_iou_0.50": 257,
+          "max_recall_of_saved_boxes": 0.4564831261101243,
+          "ap50": 0.05659270334665712,
+          "oracle_ap50_post_nms": 0.4059201189559678,
+          "auprc_best_iou_at_least_0.50": 0.0890296404216412,
+          "true_positive_score": {
+            "n": 257,
+            "min": 0.0208707544952631,
+            "p50": 0.17197708785533905,
+            "p90": 0.6620653152465821,
+            "max": 0.7927942276000977,
+            "mean": 0.2602059594953454
+          },
+          "false_positive_score": {
+            "n": 380533,
+            "min": 3.524838393786922e-05,
+            "p50": 0.01586468517780304,
+            "p90": 0.09971312582492826,
+            "max": 0.844966471195221,
+            "mean": 0.03722557931832015
+          },
+          "precision_at_recall_0.50": null
+        },
+        "cone": {
+          "ground_truth": 289,
+          "objects_with_a_same_class_box_at_iou_0.50": 119,
+          "max_recall_of_saved_boxes": 0.4117647058823529,
+          "ap50": 0.0037423073448799313,
+          "oracle_ap50_post_nms": 0.3748591173696711,
+          "auprc_best_iou_at_least_0.50": 0.00906785104343842,
+          "true_positive_score": {
+            "n": 119,
+            "min": 0.021935442462563515,
+            "p50": 0.061948880553245544,
+            "p90": 0.10304138213396072,
+            "max": 0.14333082735538483,
+            "mean": 0.06821606759013248
+          },
+          "false_positive_score": {
+            "n": 380978,
+            "min": 9.32779676077189e-06,
+            "p50": 0.008756119292229414,
+            "p90": 0.027958426065742965,
+            "max": 0.500899076461792,
+            "mean": 0.013323309329940896
+          },
+          "precision_at_recall_0.50": null
+        }
+      },
+      "per_class_ap50": {
+        "aircraft": 0.13310181160703766,
+        "tug": 0.0006762610884701804,
+        "connected-boarding-bridge": 0.004111348792995974,
+        "cargo-loading-equipment": 0.06247819317275069,
+        "connected-catering-truck": 0.00448380442043422,
+        "connected-pushback-tug": 0.014053365286557902,
+        "worker": 0.06569753646313269,
+        "safety-vest": 0.05659270334665712,
+        "cone": 0.0037423073448799313,
+        "baggage-truck": 0.013113893637324089,
+        "catering-truck": 0.002879029299741234,
+        "fuel-truck": 0.0051095096551652995,
+        "ground-power-unit": 0.01262166302840088,
+        "jet-bridge": 0.003840782130773312,
+        "ramp-loader": 0.00045127746166554264,
+        "rolling-stairway": 0.012114314375151102,
+        "stairway": 0.008299755784668019,
+        "tank-hose": 0.012114565804496269
+      },
+      "per_class_oracle_ap50_post_nms": {
+        "aircraft": 0.652331132579978,
+        "tug": 0.3761996255769851,
+        "connected-boarding-bridge": 0.45623172561653064,
+        "cargo-loading-equipment": 0.6756703839529211,
+        "connected-catering-truck": 0.5781226985261607,
+        "connected-pushback-tug": 0.735074031780575,
+        "worker": 0.41398162324468424,
+        "safety-vest": 0.4059201189559678,
+        "cone": 0.3748591173696711,
+        "baggage-truck": 0.49512732918986346,
+        "catering-truck": 0.6627339043365076,
+        "fuel-truck": 0.6808553286777479,
+        "ground-power-unit": 0.16231823731823733,
+        "jet-bridge": 0.5514981774538311,
+        "ramp-loader": 0.30230665325853906,
+        "rolling-stairway": 0.4008439817279036,
+        "stairway": 0.43476088689983405,
+        "tank-hose": 0.2353815723720034
+      },
+      "path": "C:\\Users\\bdemi\\source\\repos\\airportvision-ai\\backend\\runs\\airportvisionnet-v1\\v12-large-b1-learning-recovery\\predictions-2000.pt"
+    }
+  },
+  "stage_recall_canvas_frame": {
+    "b1": {
+      "present": true,
+      "replaces_primary_ap": false,
+      "coordinate_frame": "network canvas, where top-k and NMS decide",
+      "overall": {
+        "objects": 7436,
+        "pre_topk": 0.8976600322754169,
+        "post_topk": 0.7470414201183432,
+        "post_nms": 0.6545185583647122
+      },
+      "aircraft": {
+        "objects": 2490,
+        "pre_topk": 0.9473895582329317,
+        "post_topk": 0.8726907630522088,
+        "post_nms": 0.8076305220883534
+      },
+      "cone": {
+        "objects": 289,
+        "pre_topk": 0.6678200692041523,
+        "post_topk": 0.3460207612456747,
+        "post_nms": 0.2560553633217993
+      }
+    },
+    "v11_large_8000": {
+      "present": true,
+      "replaces_primary_ap": false,
+      "coordinate_frame": "network canvas, where top-k and NMS decide",
+      "overall": {
+        "objects": 7436,
+        "pre_topk": 0.8866325981710597,
+        "post_topk": 0.691635287789134,
+        "post_nms": 0.5903711672942442
+      },
+      "aircraft": {
+        "objects": 2490,
+        "pre_topk": 0.9397590361445783,
+        "post_topk": 0.8582329317269076,
+        "post_nms": 0.761847389558233
+      },
+      "cone": {
+        "objects": 289,
+        "pre_topk": 0.5778546712802768,
+        "post_topk": 0.5190311418685121,
+        "post_nms": 0.3771626297577855
+      }
+    },
+    "v12_large_recovery": {
+      "present": false,
+      "path": "C:\\Users\\bdemi\\source\\repos\\airportvision-ai\\backend\\runs\\airportvisionnet-v1\\v12-large-b1-learning-recovery\\stage-recall.json"
+    }
+  }
+}

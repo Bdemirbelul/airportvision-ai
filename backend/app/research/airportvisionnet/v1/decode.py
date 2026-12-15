@@ -70,8 +70,29 @@ def _resolve_unit_scale(outputs: dict[str, list[torch.Tensor] | torch.Tensor], u
 
 
 def authoritative_score(cls_logits: torch.Tensor) -> torch.Tensor:
-    """Object presence, class identity, and localization quality in one probability."""
+    """Historical detection score: the sigmoid of the class logit."""
     return cls_logits.float().sigmoid()
+
+
+def composed_detection_score(
+    cls_logits: torch.Tensor,
+    quality_logits: torch.Tensor | None = None,
+    exponent: float = 1.0,
+) -> torch.Tensor:
+    """Detection score. Joint mode is ``p(c)``. Factorized mode is ``p(c) * q ** exponent``.
+
+    ``q`` is clamped away from 0 before the power so a saturated quality logit
+    stays finite. Ground truth is not an input.
+    """
+    semantic = cls_logits.float().sigmoid()
+    if quality_logits is None:
+        return semantic
+    if exponent < 0:
+        raise ValueError("The quality exponent must be at least 0.")
+    quality = quality_logits.float().reshape(1, *semantic.shape[-2:]).sigmoid().clamp(1.0e-6, 1.0)
+    if exponent == 0.0:
+        return semantic
+    return semantic * quality.pow(float(exponent))
 
 
 def reference_nms(boxes: torch.Tensor, scores: torch.Tensor, limit: float, maximum: int) -> torch.Tensor:
@@ -208,7 +229,15 @@ def decode_detections(
                 reg_max,
                 resolved_scale,
             )
-            scores = authoritative_score(outputs["cls_logits"][level][batch_index])
+            quality_levels = outputs.get("quality_logits")
+            quality = None
+            if isinstance(quality_levels, list):
+                quality = quality_levels[level][batch_index]
+            exponent_tensor = outputs.get("quality_exponent")
+            exponent = 1.0
+            if isinstance(exponent_tensor, torch.Tensor) and exponent_tensor.numel():
+                exponent = float(exponent_tensor.detach().reshape(-1)[0])
+            scores = composed_detection_score(outputs["cls_logits"][level][batch_index], quality, exponent)
             classes, rows, cols = scores.shape
             flat_scores = scores.permute(1, 2, 0).reshape(-1)
             flat_boxes = boxes[0].permute(1, 2, 0).reshape(rows * cols, 1, 4).expand(rows * cols, classes, 4).reshape(-1, 4)

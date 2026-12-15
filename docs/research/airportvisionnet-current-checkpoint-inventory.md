@@ -71,3 +71,17 @@ Source-space AP50 at 640 is 0.045923793407148646. Aircraft AP50 is 0.33211923452
 v1.1 Large update 8000 is the best v1.1 checkpoint and is weaker on that protocol (0.019735836292842947). Historical Medium and v0.5 numbers use different heads, different training sets, and, for v0.5, an aircraft-only contract. They are not alternatives to B1 on this protocol.
 
 Production detection remains YOLO11m / YOLO11n (`backend/app/services/detection_studio.py`, `backend/app/services/detection_quality.py`). None of these custom checkpoints replace it.
+
+## v1.3 head compatibility
+
+Phase 2 re-read the three research files and left them unchanged:
+
+| File | SHA-256 | Bytes |
+| --- | --- | ---: |
+| `campaign-b1-base/update-2000.pt` | `ca768ade6929881e36e019c2d901809f107831b63cace0f5847b49fdacbfc32a` | 172,687,781 |
+| `v11-large-reference/update-8000.pt` | `2e5f50e6a391186cde1e9aecc49b63d5d0429fd8eb9e1cc01d25fbfb344f9ab8` | 281,838,357 |
+| `v12-large-b1-learning-recovery/update-2000.pt` | `8b1500b4e61a0668bb732ad813cfffc1ed316d01ce781a0d96d5bfde14603a81` | 281,838,357 |
+
+`load_research_weights` is still strict. The joint Large module is 23,450,432 parameters and is the module those files load into. The opt-in factorized Large module is 23,450,241 parameters. A joint file does not load into it: `heads.cls_tower.1.norm.weight` and `heads.cls_tower.1.norm.bias` have no destination, and `heads.quality.weight` and `heads.quality.bias` have no source. `describe_factorized_transfer` reports that split and sets `loads_as_trained_factorized_detector` false. It does not copy weights and does not write a checkpoint. Shape-matched tensors, including `heads.cls.weight`, could be copied by a later explicit step. That copy would not be a trained factorized detector, because the quality convolution would still be newly initialized.
+
+`promote_to_production` still raises. The production path remains YOLO11m.

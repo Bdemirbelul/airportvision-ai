@@ -24,6 +24,10 @@ def initialize(module: nn.Module, config: ModelConfig) -> None:
     heads = module.heads
     nn.init.normal_(heads.cls.weight, std=1e-4)
     nn.init.constant_(heads.cls.bias, class_bias)
+    quality = getattr(heads, "quality", None)
+    if isinstance(quality, nn.Conv2d):
+        nn.init.normal_(quality.weight, std=1e-4)
+        nn.init.zeros_(quality.bias)
     nn.init.normal_(heads.dist.weight, std=1e-4)
     nn.init.zeros_(heads.dist.bias)
     bins = config.reg_max + 1

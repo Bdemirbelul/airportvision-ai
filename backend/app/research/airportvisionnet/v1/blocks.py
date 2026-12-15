@@ -27,10 +27,18 @@ class DropPath(nn.Module):
 
 
 class ConvNormAct(nn.Module):
-    def __init__(self, in_channels: int, out_channels: int, kernel: int = 3, stride: int = 1, groups: int = 1) -> None:
+    def __init__(
+        self,
+        in_channels: int,
+        out_channels: int,
+        kernel: int = 3,
+        stride: int = 1,
+        groups: int = 1,
+        affine: bool = True,
+    ) -> None:
         super().__init__()
         self.conv = nn.Conv2d(in_channels, out_channels, kernel, stride, kernel // 2, groups=groups, bias=False)
-        self.norm = nn.GroupNorm(norm_groups(out_channels), out_channels)
+        self.norm = nn.GroupNorm(norm_groups(out_channels), out_channels, affine=affine)
         self.act = nn.SiLU()
 
     def forward(self, features: torch.Tensor) -> torch.Tensor:

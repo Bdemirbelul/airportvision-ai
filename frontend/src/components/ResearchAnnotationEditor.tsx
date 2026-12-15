@@ -28,7 +28,9 @@ export function ResearchAnnotationEditor() {
   const stageRef = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; y: number } | null>(null);
   const frame = frames[index] ?? PRACTICE;
-  const visible = rareOnly ? frames.filter((item) => item.sequenceId !== "practice") : frames;
+  const visible = rareOnly
+    ? frames.filter((item) => item.boxes.some((box) => (RARE_REVIEW_CLASSES as readonly string[]).includes(box.className)))
+    : frames;
   const active = visible[index] ?? frame;
 
   useEffect(() => {
@@ -51,9 +53,54 @@ export function ResearchAnnotationEditor() {
             practice: false,
           })),
         ]);
-        setNotice("Quarantine images are loaded. Their names stay unassigned until you verify a box.");
+        setNotice("Quarantine images are loaded. Detector boxes stay provisional until you press Accept box.");
+        return body.items ?? [];
       })
-      .catch(() => undefined);
+      .catch(() => [])
+      .then((quarantine) =>
+        fetch(apiUrl("/api/research/proposals"))
+          .then((response) => (response.ok ? response.json() : null))
+          .then((payload: { items?: { id: string; source: string; width: number; height: number; proposals?: ClassBox[] }[] } | null) => {
+            const proposed = (payload?.items ?? [])
+              .filter((item) => item.proposals?.length)
+              .map((item) => ({
+                id: item.id,
+                sequenceId: item.source,
+                imageUrl: apiUrl(`/api/research/proposals/image?id=${encodeURIComponent(item.id)}`),
+                width: item.width,
+                height: item.height,
+                status: "unreviewed" as const,
+                annotatorId: "",
+                boxes: (item.proposals ?? []).map((box, boxIndex) => ({
+                  ...box,
+                  id: `${item.id}-${boxIndex}`,
+                  origin: "detector" as const,
+                  verified: false,
+                })),
+                history: ["Loaded provisional detector boxes. They are not verified labels."],
+                practice: false,
+              }));
+            const proposalById = new Map(proposed.map((item) => [item.id, item]));
+            const quarantineFrames = (quarantine ?? []).map((item) => {
+              const match = proposalById.get(item.id);
+              return {
+                id: item.id,
+                sequenceId: item.sequenceId,
+                imageUrl: apiUrl(`/api/research/multiclass-review/image?id=${encodeURIComponent(item.id)}`),
+                width: item.width,
+                height: item.height,
+                status: "unreviewed" as const,
+                annotatorId: "",
+                boxes: match?.boxes ?? [],
+                history: [match ? "Loaded provisional detector boxes. They are not verified labels." : `Opened quarantine image ${item.id.slice(0, 12)}. No class was assigned.`],
+                practice: false,
+              };
+            });
+            const seen = new Set(quarantineFrames.map((item) => item.id));
+            setFrames([PRACTICE, ...quarantineFrames, ...proposed.filter((item) => !seen.has(item.id))]);
+          })
+          .catch(() => undefined),
+      );
   }, []);
 
   const completeness = useMemo(() => classCompleteness(active.boxes, RARE_REVIEW_CLASSES), [active.boxes]);
@@ -166,7 +213,7 @@ export function ResearchAnnotationEditor() {
           {visible.map((item, itemIndex) => (
             <li key={item.id}>
               <button type="button" className={`block w-full truncate px-1 py-1 text-left ${item.id === active.id ? "text-cyan" : "text-muted"}`} onClick={() => setIndex(itemIndex)}>
-                {item.practice ? "Practice canvas" : `${item.sequenceId} · pending`}
+                {item.practice ? "Practice canvas" : `${item.sequenceId} · ${item.boxes.length} provisional`}
               </button>
             </li>
           ))}
@@ -188,14 +235,24 @@ export function ResearchAnnotationEditor() {
         </div>
       </div>
       <div className="text-xs text-muted xl:col-span-3">
-        <p>Status: {active.status}. Boxes stay unverified until you press Verify box.</p>
+        <p>Status: {active.status}. Boxes stay provisional until you press Accept box.</p>
         <p className="mt-2">Completeness: {Object.entries(completeness).map(([name, state]) => `${name} ${state}`).join(", ") || "none"}.</p>
         <div className="mt-2 flex flex-wrap gap-2">
-          <button type="button" className="rounded border border-line px-2 py-1" onClick={() => selected && update({ ...active, boxes: active.boxes.map((box) => box.id === selected ? { ...box, verified: true, origin: "human" } : box) }, "Verified one human box.")}>Verify box</button>
-          <button type="button" className="rounded border border-line px-2 py-1" onClick={() => selected && update({ ...active, boxes: active.boxes.filter((box) => box.id !== selected) }, "Deleted a box.")}>Delete box</button>
+          <button type="button" className="rounded border border-line px-2 py-1" onClick={() => selected && update({ ...active, boxes: active.boxes.map((box) => box.id === selected ? { ...box, verified: true, origin: "human" } : box) }, "Accepted one box after review. It is a human label.")}>Accept box</button>
+          <button type="button" className="rounded border border-line px-2 py-1" onClick={() => selected && update({ ...active, boxes: active.boxes.filter((box) => box.id !== selected) }, "Rejected a detector box.")}>Reject box</button>
+          <button type="button" className="rounded border border-line px-2 py-1" onClick={() => selected && update({ ...active, boxes: active.boxes.map((box) => box.id === selected ? { ...box, className, verified: false, origin: "detector" } : box) }, `Corrected the class to ${className}. The box stays provisional.`)}>Correct class</button>
           <button type="button" data-testid="review-export" className="rounded border border-cyan px-2 py-1 text-cyan" onClick={exportFrame}>Export review</button>
           <button type="button" data-testid="review-import" className="rounded border border-cyan px-2 py-1 text-cyan" onClick={importFrame}>Import reviewed</button>
         </div>
+        <ul className="mt-3 max-h-32 overflow-auto">
+          {active.boxes.map((box) => (
+            <li key={box.id}>
+              <button type="button" className={box.id === selected ? "text-cyan" : ""} onClick={() => setSelected(box.id)}>
+                {box.className} · {box.verified ? "accepted" : "provisional"}
+              </button>
+            </li>
+          ))}
+        </ul>
         <ol className="mt-3 max-h-40 overflow-auto">
           {active.history.map((line, lineIndex) => <li key={`${active.id}-${lineIndex}`}>{line}</li>)}
         </ol>

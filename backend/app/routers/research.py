@@ -3,6 +3,7 @@
 These routes do not change the production detector and do not start training.
 """
 
+import json
 from pathlib import Path
 
 from fastapi import APIRouter, HTTPException, Request
@@ -121,6 +122,49 @@ def get_multiclass_image(id: str) -> Response:
         raise HTTPException(status_code=403, detail=str(exc)) from exc
     except FileNotFoundError as exc:
         raise HTTPException(status_code=404, detail="That training image is not available.") from exc
+    return FileResponse(path)
+
+
+@router.get("/proposals")
+def get_proposals() -> dict[str, object]:
+    queue = Path(__file__).resolve().parents[3] / "docs" / "research" / "airportvisionnet-proposal-queue.json"
+    if not queue.is_file():
+        return {"images": 0, "proposals": 0, "items": [], "accepted_boxes": 0}
+    payload = json.loads(queue.read_text(encoding="utf-8"))
+    items = []
+    for item in payload.get("items", []):
+        items.append(
+            {
+                "id": item.get("id"),
+                "sha256": item.get("sha256"),
+                "source": item.get("source"),
+                "width": item.get("width"),
+                "height": item.get("height"),
+                "proposals": item.get("proposals", []),
+            }
+        )
+    return {
+        "images": payload.get("images", 0),
+        "proposals": payload.get("proposals", 0),
+        "accepted_boxes": payload.get("accepted_boxes", 0),
+        "class_counts": payload.get("class_counts", {}),
+        "model_status": payload.get("model_status", {}),
+        "items": items,
+    }
+
+
+@router.get("/proposals/image")
+def get_proposal_image(id: str) -> Response:
+    from fastapi.responses import FileResponse
+
+    from app.research.airportvisionnet.v1.assist import proposal_image
+
+    queue = Path(__file__).resolve().parents[3] / "docs" / "research" / "airportvisionnet-proposal-queue.json"
+    sources = Path(__file__).resolve().parents[2] / "data" / "external" / "sources"
+    try:
+        path = proposal_image(queue, id, sources)
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail="That proposal image is not available.") from exc
     return FileResponse(path)
 
 

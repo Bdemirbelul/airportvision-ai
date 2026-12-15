@@ -125,14 +125,24 @@ def get_multiclass_image(id: str) -> Response:
     return FileResponse(path)
 
 
+def _proposal_queues() -> list[Path]:
+    root = Path(__file__).resolve().parents[3] / "docs" / "research"
+    return [root / "airportvisionnet-proposal-queue.json", root / "airportvisionnet-human-reference-queue.json"]
+
+
 @router.get("/proposals")
 def get_proposals() -> dict[str, object]:
-    queue = Path(__file__).resolve().parents[3] / "docs" / "research" / "airportvisionnet-proposal-queue.json"
-    if not queue.is_file():
+    from app.research.airportvisionnet.v1.open_vocab_teachers import combined_review_items
+
+    queues = _proposal_queues()
+    if not queues[0].is_file():
         return {"images": 0, "proposals": 0, "items": [], "accepted_boxes": 0}
-    payload = json.loads(queue.read_text(encoding="utf-8"))
+    payload = json.loads(queues[0].read_text(encoding="utf-8"))
+    human_items = []
+    if queues[1].is_file():
+        human_items = list(json.loads(queues[1].read_text(encoding="utf-8")).get("items") or [])
     items = []
-    for item in payload.get("items", []):
+    for item in combined_review_items(list(payload.get("items") or []), human_items):
         items.append(
             {
                 "id": item.get("id"),
@@ -144,8 +154,8 @@ def get_proposals() -> dict[str, object]:
             }
         )
     return {
-        "images": payload.get("images", 0),
-        "proposals": payload.get("proposals", 0),
+        "images": len(items),
+        "proposals": sum(len(item["proposals"]) for item in items),
         "accepted_boxes": payload.get("accepted_boxes", 0),
         "class_counts": payload.get("class_counts", {}),
         "model_status": payload.get("model_status", {}),
@@ -159,12 +169,19 @@ def get_proposal_image(id: str) -> Response:
 
     from app.research.airportvisionnet.v1.assist import proposal_image
 
-    queue = Path(__file__).resolve().parents[3] / "docs" / "research" / "airportvisionnet-proposal-queue.json"
     sources = Path(__file__).resolve().parents[2] / "data" / "external" / "sources"
-    try:
-        path = proposal_image(queue, id, sources)
-    except FileNotFoundError as exc:
-        raise HTTPException(status_code=404, detail="That proposal image is not available.") from exc
+    missing: FileNotFoundError | None = None
+    path = None
+    for queue in _proposal_queues():
+        if not queue.is_file():
+            continue
+        try:
+            path = proposal_image(queue, id, sources)
+            break
+        except FileNotFoundError as exc:
+            missing = exc
+    if path is None:
+        raise HTTPException(status_code=404, detail="That proposal image is not available.") from missing
     return FileResponse(path)
 
 

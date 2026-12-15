@@ -1,0 +1,100 @@
+{
+  "measurement_kind": "synthetic supervision probe plus previously saved ranking excerpt",
+  "optimizer_updates": 0,
+  "training_authorized": false,
+  "ap50_measured_by_this_phase": null,
+  "synthetic_positive_relative": {
+    "strategy": "positive_relative",
+    "positives": 8,
+    "negatives": 27,
+    "positives_per_class": [
+      8,
+      0
+    ],
+    "selected_negatives_per_class": [
+      24,
+      3
+    ],
+    "classification_positive": 0.3158886432647705,
+    "classification_negative": 1.0086345128001994e-06,
+    "classification": 0.3158896565437317,
+    "ignored_locations": 82,
+    "verified_background_locations": 508,
+    "positive_negative_overlap": 0,
+    "foreground_gradient_norm": 0.3658229112625122,
+    "background_gradient_norm": 9.274891453969758e-06,
+    "foreground_background_gradient_ratio": 39442.28491277231,
+    "per_class_negative_gradient_norms": [
+      0.0002464286517351866,
+      4.4410113332560286e-05
+    ],
+    "per_level_classification_gradient_norms": [
+      0.005458885803818703,
+      0.04696182906627655,
+      0.002139437012374401,
+      5.0663169531617314e-05
+    ],
+    "backbone_gradient_norm": 0.18036866188049316,
+    "classification_head_gradient_norm": 0.36503657698631287,
+    "quality_targets": {
+      "count": 8,
+      "min": 0.05985255166888237,
+      "max": 0.6234006285667419,
+      "mean": 0.32377588748931885
+    },
+    "finite_loss": true,
+    "nonfinite_parameters": [],
+    "invalid_overlap": false,
+    "optimizer_step": false
+  },
+  "resolution_positive_relative": [
+    {
+      "canvas": 640,
+      "positives": 1,
+      "positive_relative_negatives": 3,
+      "quality_focal_negatives": 33999,
+      "positive_relative_finite": true,
+      "quality_focal_finite": true
+    },
+    {
+      "canvas": 800,
+      "positives": 1,
+      "positive_relative_negatives": 3,
+      "quality_focal_negatives": 53124,
+      "positive_relative_finite": true,
+      "quality_focal_finite": true
+    },
+    {
+      "canvas": 960,
+      "positives": 1,
+      "positive_relative_negatives": 3,
+      "quality_focal_negatives": 76499,
+      "positive_relative_finite": true,
+      "quality_focal_finite": true
+    }
+  ],
+  "saved_ranking_excerpt": {
+    "present": true,
+    "path": "C:\\Users\\bdemi\\source\\repos\\airportvision-ai\\docs\\research\\airportvisionnet-ranking-diagnostic.json",
+    "campaigns": {
+      "b1_source_space_640": {
+        "aircraft_false_positive_score_p50": 0.11176063120365143,
+        "aircraft_auprc": 0.28952435313944075,
+        "aircraft_objects_with_box": 2008,
+        "aircraft_objects": 2490
+      },
+      "v11_large_8000_640": {
+        "aircraft_false_positive_score_p50": 0.47870656847953796,
+        "aircraft_auprc": 0.14916588036546988,
+        "aircraft_objects_with_box": 1893,
+        "aircraft_objects": 2490
+      },
+      "v11_base_2000_640": {
+        "aircraft_false_positive_score_p50": 0.48941314220428467,
+        "aircraft_auprc": 0.05446847745355249,
+        "aircraft_objects_with_box": 1702,
+        "aircraft_objects": 2490
+      }
+    }
+  }
+}

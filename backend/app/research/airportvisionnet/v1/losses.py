@@ -8,9 +8,18 @@ unsupervised regions contribute nothing.
 ``LevelTarget.supervised``. Positive and negative quality-focal terms are
 normalized separately:
 
-``Z+`` is the number of supervised positive class-cells.
-``Z-`` is the number of supervised negative class-cells.
-``L_cls = sum(M * QFL on positives) / Z+ + sum(M * QFL on negatives) / Z-``.
+``Z+`` is the number of supervised positive class-cells, or the sum of the
+positive class weights when those weights are set. ``Z-`` is the number of
+negative class-cells that the active strategy actually supervises.
+
+``L_cls = sum(QFL on positives) / Z+ + sum(QFL on the supervised negatives) / Z-``.
+
+For ``quality_focal``, ``balanced``, and ``focal_background``, every verified
+background class-cell enters ``Z-``. For ``hard_negative`` and
+``hard_negative_per_class``, ``Z-`` is the selected budget, with the historical
+per-level rule left unchanged. For ``positive_relative`` and
+``class_balanced_hard_negative``, ``Z-`` is the per-image budget from
+``negative_supervision.py``. No extra coefficient is applied.
 
 Optional positive class weights replace the positive denominator with the sum
 of those weights, so the positive term stays a weighted mean. Weights of 1
@@ -32,6 +41,11 @@ from torch.nn import functional as F
 from app.research.airportvisionnet.v1.assignment import LevelTarget
 from app.research.airportvisionnet.v1.config import ModelConfig
 from app.research.airportvisionnet.v1.geometry import box_iou, giou_loss, level_boxes
+from app.research.airportvisionnet.v1.negative_supervision import (
+    POSITIVE_BUDGET_STRATEGIES,
+    image_negative_budget,
+    select_hard_negatives,
+)
 from app.research.airportvisionnet.v1.scale import distance_unit
 
 
@@ -71,15 +85,23 @@ def detection_loss(
     outputs: dict[str, list[torch.Tensor] | torch.Tensor],
     targets: list[list[LevelTarget]],
     config: ModelConfig,
-) -> dict[str, torch.Tensor | int]:
+    *,
+    retain_classification: bool = False,
+) -> dict[str, object]:
     """One background strategy is active. The default is quality focal loss.
 
     ``balanced`` uses plain BCE with separate positive and negative means.
     ``hard_negative`` keeps quality focal loss and limits background to the
     hardest cells across all classes. ``hard_negative_per_class`` uses the
-    same ratio inside each class. ``focal_background`` applies focal modulation
-    only on verified background. Object interiors, ignore regions, and
-    unsupervised classes never enter the negative set.
+    same ratio inside each class, once per pyramid level, which is the B1 rule.
+    ``focal_background`` applies focal modulation only on verified background.
+    ``positive_relative`` and ``class_balanced_hard_negative`` use one budget
+    per class per image. Object interiors, ignore regions, and unsupervised
+    classes never enter the negative set.
+
+    ``retain_classification`` keeps the live positive and negative means for a
+    diagnostic backward. Training leaves it false, and the returned logged
+    terms stay detached either way.
     """
     device = outputs["cls_logits"][0].device
     strategy = config.background_strategy
@@ -107,8 +129,19 @@ def detection_loss(
     offset_abs_sum = torch.zeros((), device=device, dtype=torch.float32)
     saturated_sides = 0
     hard_negatives: list[torch.Tensor] = []
+    hard_negative_classes: list[torch.Tensor] = []
     class_hard: list[torch.Tensor] = []
+    num_classes = int(outputs["cls_logits"][0].shape[1])
+    positives_per_class = [0] * num_classes
+    selected_negatives_per_class = [0] * num_classes
+    ignored_locations = 0
+    verified_background_locations = 0
+    overlap_locations = 0
+    quality_values: list[torch.Tensor] = []
+    per_class_negative_live: list[list[torch.Tensor]] = [[] for _ in range(num_classes)]
     for batch_index, levels in enumerate(targets):
+        image_positives = [0] * num_classes
+        image_negative_values: list[list[torch.Tensor]] = [[] for _ in range(num_classes)]
         for level_index, target in enumerate(levels):
             cls_logits = outputs["cls_logits"][level_index][batch_index].float()
             boxes, offset, _distances = level_boxes(
@@ -137,6 +170,8 @@ def detection_loss(
                         class_index = int(class_id)
                         if 0 <= class_index < int(class_iou_sum.numel()):
                             class_iou_sum[class_index] = class_iou_sum[class_index] + iou_values[class_ids == class_index].sum()
+                if retain_classification:
+                    quality_values.append(overlap.detach().reshape(-1))
                 soft[target.label[rows, cols], rows, cols] = overlap
                 localization = localization + giou_loss(predicted, truth).sum()
                 distance_logits = outputs["distance_logits"][level_index][batch_index].float()
@@ -164,6 +199,9 @@ def detection_loss(
                 positive_channel[target.label[rows, cols], rows, cols] = True
             positive_channel = positive_channel & supervised.view(-1, 1, 1)
             negative_channel = supervised.view(-1, 1, 1) & ~ignore.unsqueeze(0) & ~positive_channel
+            ignored_locations += int(ignore.sum())
+            verified_background_locations += int(negative_channel.sum())
+            overlap_locations += int((positive_channel & negative_channel).sum())
             if int(positive_channel.sum()) > 0:
                 if class_weights is None:
                     cls_pos = cls_pos + positive_point[positive_channel].sum()
@@ -173,8 +211,14 @@ def detection_loss(
                     cls_pos = cls_pos + (positive_point * weight_map)[positive_channel].sum()
                     positive_mass = positive_mass + weight_map[positive_channel].sum()
                 positives += int(positive_channel.sum())
+                for class_index in range(num_classes):
+                    count = int(positive_channel[class_index].sum())
+                    positives_per_class[class_index] += count
+                    image_positives[class_index] += count
             if int(negative_channel.sum()) > 0 and strategy == "hard_negative":
                 hard_negatives.append(negative_point[negative_channel])
+                class_index_map = torch.arange(num_classes, device=device).view(-1, 1, 1).expand_as(negative_channel)
+                hard_negative_classes.append(class_index_map[negative_channel])
             elif int(negative_channel.sum()) > 0 and strategy == "hard_negative_per_class":
                 for class_index in range(int(negative_channel.shape[0])):
                     mask = negative_channel[class_index]
@@ -186,15 +230,51 @@ def detection_loss(
                     limit = min(available, max(config.hard_negative_ratio * max(class_positives, 1), 1))
                     chosen = torch.topk(values.detach(), limit).indices
                     class_hard.append(values[chosen])
+                    selected_negatives_per_class[class_index] += int(class_hard[-1].numel())
+                    if retain_classification:
+                        per_class_negative_live[class_index].append(class_hard[-1])
+            elif strategy in POSITIVE_BUDGET_STRATEGIES:
+                for class_index in range(num_classes):
+                    mask = negative_channel[class_index]
+                    if int(mask.sum()) > 0:
+                        image_negative_values[class_index].append(negative_point[class_index][mask])
             elif int(negative_channel.sum()) > 0:
                 cls_neg = cls_neg + negative_point[negative_channel].sum()
                 negatives += int(negative_channel.sum())
+                for class_index in range(num_classes):
+                    selected_negatives_per_class[class_index] += int(negative_channel[class_index].sum())
+                if retain_classification:
+                    for class_index in range(num_classes):
+                        mask = negative_channel[class_index]
+                        if int(mask.sum()) > 0:
+                            per_class_negative_live[class_index].append(negative_point[class_index][mask])
+        if strategy in POSITIVE_BUDGET_STRATEGIES:
+            available = [sum(int(part.numel()) for part in parts) for parts in image_negative_values]
+            limits = image_negative_budget(strategy, image_positives, available, int(config.hard_negative_ratio))
+            for class_index, limit in enumerate(limits):
+                parts = image_negative_values[class_index]
+                if not parts or limit <= 0:
+                    continue
+                chosen_values = select_hard_negatives(torch.cat(parts), limit)
+                class_hard.append(chosen_values)
+                selected_negatives_per_class[class_index] += int(chosen_values.numel())
+                if retain_classification and chosen_values.numel():
+                    per_class_negative_live[class_index].append(chosen_values)
     if hard_negatives:
         stacked = torch.cat(hard_negatives)
         limit = min(int(stacked.numel()), max(config.hard_negative_ratio * max(positives, 1), 1))
         chosen = torch.topk(stacked.detach(), limit).indices
         cls_neg = stacked[chosen].sum()
         negatives = limit
+        chosen_ids = torch.cat(hard_negative_classes)[chosen]
+        for class_index, count in enumerate(torch.bincount(chosen_ids.to(torch.long), minlength=num_classes).tolist()):
+            selected_negatives_per_class[class_index] += int(count)
+        if retain_classification:
+            chosen_values = stacked[chosen]
+            for class_index in range(num_classes):
+                picked = chosen_values[chosen_ids == class_index]
+                if int(picked.numel()) > 0:
+                    per_class_negative_live[class_index].append(picked)
     if class_hard:
         stacked = torch.cat(class_hard)
         cls_neg = cls_neg + stacked.sum()
@@ -218,7 +298,7 @@ def detection_loss(
         + config.loss_dfl * distribution / normalizer / 4.0
         + config.loss_aux * reference / normalizer / 2.0
     )
-    return {
+    report: dict[str, object] = {
         "total": total,
         "classification": classification.detach(),
         "classification_positive": positive_term.detach(),
@@ -233,5 +313,27 @@ def detection_loss(
         "offset_abs_sum": offset_abs_sum.detach(),
         "saturated_sides": saturated_sides,
         "strategy": strategy,
+        "positives_per_class": positives_per_class,
+        "selected_negatives_per_class": selected_negatives_per_class,
+        "ignored_locations": ignored_locations,
+        "verified_background_locations": verified_background_locations,
+        "positive_negative_overlap": overlap_locations,
         **{f"positive_iou_class_{index}": class_iou_sum[index].detach() for index in range(int(class_iou_sum.numel()))},
     }
+    if retain_classification:
+        report["classification_positive_live"] = positive_term
+        report["classification_negative_live"] = negative_term
+        live: list[torch.Tensor] = []
+        for terms in per_class_negative_live:
+            if not terms:
+                live.append(cls_neg.detach() * 0.0)
+                continue
+            reduced = terms[0].reshape(-1).sum()
+            for term in terms[1:]:
+                reduced = reduced + term.reshape(-1).sum()
+            live.append(reduced)
+        report["per_class_negative_live"] = live
+        report["quality_target_values"] = (
+            torch.cat(quality_values) if quality_values else positive_iou_sum.detach().reshape(0)
+        )
+    return report

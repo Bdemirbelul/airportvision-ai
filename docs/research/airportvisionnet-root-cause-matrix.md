@@ -25,12 +25,12 @@ Confidence is a reading of the existing evidence, not a probability. “Confirme
 | --- | --- |
 | Hypothesis | `quality_focal` with `Z-` equal to every supervised background cell makes the negative gradient on a rare high-score cell vanish in the mean. B1’s `hard_negative_per_class` keeps about three hard cells per positive per class, so those gradients are not diluted. |
 | Support | `losses.py` `detection_loss`. v1.1 ran `quality_focal` (`campaign_plan.py`, run headers). B1 ran `hard_negative_per_class` (`airportvisionnet-v1.0-campaign-b1-results.md`). Large update 8000 classification loss is 0.005848 while FP/image at 0.50 is 479. A small mean is what an easy-negative average looks like. B1 classification loss was 0.031 with FP/image at 0.50 of 16.05. v0.5.1 already found that a separate negative mean and focal background reduced false positives on the aircraft-only task. |
-| Contradiction | B1 also changed the learning rate, the sampler, and the initialization. The objective was not the only change between A and B1, and it was not the only change between B1 and v1.1. |
-| Missing | A v1.1 run that changes only `background_strategy`. |
-| Confidence | High as a mechanism. Medium as the sole cause, because it is confounded. |
+| Contradiction | B1 also changed the learning rate, the sampler, and the initialization. The v1.2 Large recovery then ran `hard_negative_per_class` from the v1.1 Large checkpoint and reached source-space AP50 0.023082, above Large update 8000 (0.019736) and still below B1 (0.045924). That run also changed the learning rate, the sampler, and the class weights, so it does not isolate the background rule. It does show that restoring the B1 rule on Large was not sufficient. |
+| Missing | A single-change comparison of `quality_focal`, `hard_negative_per_class`, `positive_relative`, and `class_balanced_hard_negative` from the same Large checkpoint. Training is locked, so that comparison has not been run. |
+| Confidence | High as a mechanism. The v1.2 recovery lowers the chance that this mechanism is the sole cause. |
 | Impact | Large, if the v0.5.1 and B1 false-positive movements generalize. |
-| Cheapest check | One Base run, 2,000 updates, identical to the finished v1.1 Base recipe except `hard_negative_per_class` and the inverse-sqrt positive weights. |
-| Architecture change required | No. |
+| Cheapest check | The v1.3 modes are implemented and covered by tests. No training run is authorized. The earlier Base-only proposal is not the next step. |
+| Architecture change required | The default loss is unchanged. `positive_relative` and `class_balanced_hard_negative` are opt-in. |
 
 ### 3. Scratch initialization plus a soft IoU target delays positive classification
 
@@ -158,10 +158,16 @@ Confirmed, and already measured:
 - Capacity and the source-space protocol do not explain the gap.
 - Positive IoU and regression saturation were dropped in `objectives.py` `multitask_loss` before `execution.py` could log them. The optimized loss is unchanged. The training log cannot support a regression-quality claim.
 
-Open, and worth one experiment:
+Open, and not settled by the v1.2 Large recovery:
 
-- Whether restoring hard-negative-per-class supervision, with the existing inverse-sqrt weights, on the finished v1.1 Base recipe moves aircraft AUPRC and FP/image at 0.50.
+- The recovery used `hard_negative_per_class`, inverse-sqrt weights, and the class-balanced sampler together. AP50 moved from 0.019736 to 0.023082. Aircraft AP50 moved from 0.142268 to 0.133102. The background rule was not isolated, and the result does not reach B1.
+
+Measured on synthetic maps during v1.3, with one positive cell and no optimizer step:
+
+- `quality_focal` supervises 33,999 background class-cells at 640, 53,124 at 800, and 76,499 at 960.
+- `positive_relative` supervises 3 background class-cells at each of those canvases (`hard_negative_ratio` 3 times one positive).
 
 Open, and not the next experiment:
 
 - Learning rate, warm start, assignment bonus, and dataset rebalancing.
+- Another Base campaign or a larger profile. Capacity remains rejected, and v1.3 does not add parameters.

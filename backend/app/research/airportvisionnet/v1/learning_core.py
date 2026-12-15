@@ -76,6 +76,12 @@ LEARNING_MODES: dict[str, dict[str, object]] = {
         "background_strategy": "hard_negative_per_class",
         "role": "Reference-frame geometry with the B1 per-class hard-negative rule",
     },
+    "v1.3": {
+        "distance_frame": "reference",
+        "level_distance_bias": True,
+        "background_strategy": "positive_relative",
+        "role": "Reference frame with one positive-relative negative budget per class per image. Not a trained mode.",
+    },
 }
 
 SHARED_ACTIVE = (
@@ -282,6 +288,32 @@ def proposed_primary_campaign() -> dict[str, object]:
         raise RuntimeError("The Large recovery parameter count drifted from the v1.1 Large module.")
     if plan["output_dir"] == "runs/airportvisionnet-v1/v11-large-reference":
         raise RuntimeError("The recovery output would overwrite the historical Large run.")
+    return plan
+
+
+def phase1_supervision_plan() -> dict[str, object]:
+    """v1.3 supervision reconstruction. This plan cannot train and cannot overwrite a checkpoint."""
+    plan = {
+        "name": "v13-phase1-supervision",
+        "executes": False,
+        "training_authorized": False,
+        "profile": "large",
+        "mode": "v1.3",
+        "parameters": LARGE_RECOVERY_PARAMETERS,
+        "default_build_strategy": "quality_focal",
+        "historical_b1_strategy": "hard_negative_per_class",
+        "mode_strategy": "positive_relative",
+        "optional_strategy": "class_balanced_hard_negative",
+        "optimizer_updates": 0,
+        "production_promotion": False,
+        "checkpoint_writes": False,
+    }
+    if plan["executes"] or plan["training_authorized"] or plan["production_promotion"] or plan["checkpoint_writes"]:
+        raise RuntimeError("Phase 1 must not authorize training, promotion, or checkpoint writes.")
+    if plan["parameters"] != PROFILE_CAPACITY["large"]["v1_1_parameters"]:
+        raise RuntimeError("The Large parameter count drifted from the v1.1 Large module.")
+    if plan["default_build_strategy"] != "quality_focal":
+        raise RuntimeError("The historical build default must stay quality focal loss.")
     return plan
 
 

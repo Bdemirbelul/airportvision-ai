@@ -22,6 +22,9 @@ BACKGROUND_STRATEGIES: tuple[str, ...] = (
     "hard_negative",
     "hard_negative_per_class",
     "focal_background",
+    # v1.3. Opt-in. The five names above keep their historical reductions.
+    "positive_relative",
+    "class_balanced_hard_negative",
 )
 
 

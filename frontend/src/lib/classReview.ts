@@ -7,6 +7,7 @@ export interface ClassBox extends ReviewBox {
   width: number;
   height: number;
   agreement?: string;
+  tier?: "gold" | "silver" | "quarantine";
 }
 
 export interface ClassFrame {

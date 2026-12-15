@@ -249,7 +249,7 @@ export function ResearchAnnotationEditor() {
           {active.boxes.map((box) => (
             <li key={box.id}>
               <button type="button" className={box.id === selected ? "text-cyan" : ""} onClick={() => setSelected(box.id)}>
-                {box.className} · {box.verified ? "accepted" : box.agreement || "provisional"}
+                {box.className} · {box.tier || (box.verified ? "gold" : "quarantine")} · {box.verified ? "accepted" : box.agreement || "provisional"}
               </button>
             </li>
           ))}

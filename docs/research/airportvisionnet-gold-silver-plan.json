@@ -1,0 +1,17 @@
+{
+  "executes": false,
+  "training_authorized": false,
+  "student": "AirportVisionNet v1.5 Large",
+  "parameters": 23450241,
+  "optimizer_updates": 0,
+  "gold_boxes": 45738,
+  "historical_unverified_boxes": 1856,
+  "silver_boxes": 0,
+  "lambda_silver": 0.35,
+  "lambda_note": "A later comparison may use L_gold + 0.35 * L_silver. The weight is unused while Silver boxes are zero.",
+  "eligible_training_images": 6825,
+  "effective_batch_size": 8,
+  "updates_per_epoch": 854,
+  "validation_metrics": ["AP50", "AP50-95", "per-class AP50", "precision", "recall", "false positives per image", "small-object recall", "candidate coverage", "ranking quality"],
+  "production_promotion": false
+}

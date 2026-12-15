@@ -18,6 +18,7 @@ import {
   type Corner,
   type NormBox,
 } from "../lib/detectionBoxes.ts";
+import { ResearchAnnotationEditor } from "./ResearchAnnotationEditor.tsx";
 import { OFFICIAL_DETECTION_CLASSES, RARE_REVIEW_CLASSES } from "../lib/unifiedReview.ts";
 import { errorDetail } from "../lib/upload.ts";
 
@@ -134,6 +135,7 @@ export function DatasetStudio() {
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [confirmEmpty, setConfirmEmpty] = useState(false);
+  const [studioMode, setStudioMode] = useState<"aircraft" | "research">("aircraft");
   const idRef = useRef(1);
 
   const dirty = useMemo(() => {
@@ -610,6 +612,10 @@ export function DatasetStudio() {
               A detector box or a quarantine proposal stays provisional until a person verifies that box. Quarantine names person and ground support equipment are not official classes.
             </p>
           </details>
+          <div className="mt-2 flex gap-2" role="group" aria-label="Annotation studio mode">
+            <button type="button" data-testid="studio-aircraft" className={`rounded border px-2 py-1 text-xs ${studioMode === "aircraft" ? "border-cyan text-cyan" : "border-line text-muted"}`} onClick={() => setStudioMode("aircraft")}>Aircraft labels</button>
+            <button type="button" data-testid="studio-research" className={`rounded border px-2 py-1 text-xs ${studioMode === "research" ? "border-cyan text-cyan" : "border-line text-muted"}`} onClick={() => setStudioMode("research")}>18-class research editor</button>
+          </div>
         </div>
         <label className="text-sm text-muted">
           Dataset
@@ -682,6 +688,7 @@ export function DatasetStudio() {
         </div>
       ) : null}
 
+      {studioMode === "research" ? <ResearchAnnotationEditor /> : <>
       <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Annotation filters">
         {FILTERS.map((item) => (
           <button
@@ -939,6 +946,7 @@ export function DatasetStudio() {
           )}
         </div>
       </div>
+      </>}
     </section>
   );
 }

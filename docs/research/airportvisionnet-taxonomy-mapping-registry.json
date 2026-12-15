@@ -1,0 +1,274 @@
+{
+  "ontology": "airportvision-ontology-0.5.0",
+  "official_detection_classes": [
+    "aircraft",
+    "tug",
+    "connected-boarding-bridge",
+    "cargo-loading-equipment",
+    "connected-catering-truck",
+    "connected-pushback-tug",
+    "worker",
+    "safety-vest",
+    "cone",
+    "baggage-truck",
+    "catering-truck",
+    "fuel-truck",
+    "ground-power-unit",
+    "jet-bridge",
+    "ramp-loader",
+    "rolling-stairway",
+    "stairway",
+    "tank-hose"
+  ],
+  "apron_fine_names_from_github_blob_0a7776cd": [
+    "Airside Safety Vehicle",
+    "Ambulance Vehicle",
+    "Business Jet",
+    "Cargo Airplane",
+    "Cleaning Vehicle",
+    "Common Aircraft",
+    "Container Trolley",
+    "Container Trolley Type A",
+    "Container Trolley Type B",
+    "Container Trolley Type C",
+    "Conveyer Vehicle",
+    "Fire Truck",
+    "Forklift",
+    "Helicopter",
+    "Loading Ramp",
+    "Loading Vehicle",
+    "Other Objects",
+    "Other Vehicles",
+    "Passenger Bus",
+    "Passenger Jet",
+    "Passenger Stairway",
+    "Pedestrian Crossing",
+    "Person Wearing Reflective Vests",
+    "Rescue Helicopter",
+    "Sanitary Truck",
+    "Snowplow",
+    "Speed Limit 30",
+    "Standard Car",
+    "Standard Truck",
+    "Tank Truck",
+    "Taxiing Vehicle",
+    "Tow Vehicle",
+    "Tractor",
+    "Traffic Barrier",
+    "Traffic Cone",
+    "Traffic Cone - Off",
+    "Traffic Cone - On",
+    "Traffic Cone - Standard",
+    "Traffic Sign",
+    "Transport Container",
+    "Transport Vehicle",
+    "Warning Sign",
+    "Person"
+  ],
+  "verified_equivalent_count": 0,
+  "mappings": [
+    {
+      "raw": "aerobridge",
+      "status": "HUMAN_REVIEW_REQUIRED",
+      "candidate": "jet-bridge",
+      "reason": "A jet bridge is a candidate. The connected-boarding-bridge class is only the attached state, and this export was not inspected box by box.",
+      "images_inspected": 0
+    },
+    {
+      "raw": "airplane",
+      "status": "HUMAN_REVIEW_REQUIRED",
+      "candidate": "aircraft",
+      "reason": "The class name matches aircraft. The boxes in this export were not opened, so the mapping stays unverified.",
+      "images_inspected": 0
+    },
+    {
+      "raw": "baggage container",
+      "status": "INCOMPATIBLE",
+      "candidate": null,
+      "reason": "A baggage container is not a baggage truck.",
+      "images_inspected": 0
+    },
+    {
+      "raw": "baggage_truck",
+      "status": "HUMAN_REVIEW_REQUIRED",
+      "candidate": "baggage-truck",
+      "reason": "The diploma export uses this name for a baggage truck. A new source still needs its own boxes reviewed.",
+      "images_inspected": 0
+    },
+    {
+      "raw": "belt loader",
+      "status": "HUMAN_REVIEW_REQUIRED",
+      "candidate": null,
+      "reason": "The diploma mapping states that a ramp loader is not relabeled as a belt loader. The names are not accepted as the same object.",
+      "images_inspected": 0
+    },
+    {
+      "raw": "belt loader roof",
+      "status": "INCOMPATIBLE",
+      "candidate": null,
+      "reason": "A roof region is not the whole ramp loader or belt loader.",
+      "images_inspected": 0
+    },
+    {
+      "raw": "belt_loader",
+      "status": "HUMAN_REVIEW_REQUIRED",
+      "candidate": null,
+      "reason": "A belt loader is not accepted as a ramp loader.",
+      "images_inspected": 0
+    },
+    {
+      "raw": "catering_truck",
+      "status": "HUMAN_REVIEW_REQUIRED",
+      "candidate": "catering-truck",
+      "reason": "Catering truck is not the connected-catering-truck class unless the source says the truck is connected.",
+      "images_inspected": 0
+    },
+    {
+      "raw": "container trolley",
+      "status": "INCOMPATIBLE",
+      "candidate": null,
+      "reason": "A container trolley is a cart, not a baggage truck.",
+      "images_inspected": 0
+    },
+    {
+      "raw": "conveyer vehicle",
+      "status": "HUMAN_REVIEW_REQUIRED",
+      "candidate": null,
+      "reason": "A conveyer vehicle is not accepted as a ramp loader.",
+      "images_inspected": 0
+    },
+    {
+      "raw": "fleet number",
+      "status": "INCOMPATIBLE",
+      "candidate": null,
+      "reason": "A fleet number is not an equipment class.",
+      "images_inspected": 0
+    },
+    {
+      "raw": "fmc_loader",
+      "status": "AMBIGUOUS",
+      "candidate": null,
+      "reason": "An FMC loader can be cargo equipment or a loader. One official class is not established.",
+      "images_inspected": 0
+    },
+    {
+      "raw": "fuel line",
+      "status": "HUMAN_REVIEW_REQUIRED",
+      "candidate": "tank-hose",
+      "reason": "A fuel line may be a hose, a ground marking, or a partial extent. It is not accepted as tank-hose.",
+      "images_inspected": 0
+    },
+    {
+      "raw": "fuel tanker",
+      "status": "HUMAN_REVIEW_REQUIRED",
+      "candidate": "fuel-truck",
+      "reason": "A fuel tanker may be a fuel truck. The box extent was not reviewed.",
+      "images_inspected": 0
+    },
+    {
+      "raw": "fuel tube",
+      "status": "HUMAN_REVIEW_REQUIRED",
+      "candidate": "tank-hose",
+      "reason": "A fuel tube may be a hose. The object extent was not reviewed.",
+      "images_inspected": 0
+    },
+    {
+      "raw": "fuel_tanker",
+      "status": "HUMAN_REVIEW_REQUIRED",
+      "candidate": "fuel-truck",
+      "reason": "A fuel tanker may be a fuel truck. The box was not reviewed.",
+      "images_inspected": 0
+    },
+    {
+      "raw": "gpu_unit",
+      "status": "HUMAN_REVIEW_REQUIRED",
+      "candidate": "ground-power-unit",
+      "reason": "A GPU unit may be a ground power unit. The physical object was not reviewed.",
+      "images_inspected": 0
+    },
+    {
+      "raw": "license plate",
+      "status": "INCOMPATIBLE",
+      "candidate": null,
+      "reason": "A plate is not an equipment class.",
+      "images_inspected": 0
+    },
+    {
+      "raw": "loading ramp",
+      "status": "AMBIGUOUS",
+      "candidate": null,
+      "reason": "A loading ramp may be a stair, a belt, or a ramp. It is not one official class.",
+      "images_inspected": 0
+    },
+    {
+      "raw": "passenger stairway",
+      "status": "HUMAN_REVIEW_REQUIRED",
+      "candidate": null,
+      "reason": "The source does not say whether the stairway rolls. Rolling-stairway and stairway stay separate.",
+      "images_inspected": 0
+    },
+    {
+      "raw": "person",
+      "status": "INCOMPATIBLE",
+      "candidate": null,
+      "reason": "Person is omitted from the detector. It is not worker.",
+      "images_inspected": 0
+    },
+    {
+      "raw": "person wearing reflective vests",
+      "status": "INCOMPATIBLE",
+      "candidate": null,
+      "reason": "A person wearing a vest is not the vest class and is not automatically worker.",
+      "images_inspected": 0
+    },
+    {
+      "raw": "pushback_tractor",
+      "status": "HUMAN_REVIEW_REQUIRED",
+      "candidate": "tug",
+      "reason": "Pushback tractor is not the connected-only pushback class unless connection is the annotation rule.",
+      "images_inspected": 0
+    },
+    {
+      "raw": "tank truck",
+      "status": "HUMAN_REVIEW_REQUIRED",
+      "candidate": "fuel-truck",
+      "reason": "A tank truck may be a fuel truck or another tanker. The picture was not reviewed.",
+      "images_inspected": 0
+    },
+    {
+      "raw": "tow tug",
+      "status": "HUMAN_REVIEW_REQUIRED",
+      "candidate": "tug",
+      "reason": "The source does not say the tug is connected, so connected-pushback-tug is the wrong class. Tug still needs a box review.",
+      "images_inspected": 0
+    },
+    {
+      "raw": "tractor",
+      "status": "HUMAN_REVIEW_REQUIRED",
+      "candidate": "tug",
+      "reason": "The ontology already says a tractor may be a tug and that the words are not the same object.",
+      "images_inspected": 0
+    },
+    {
+      "raw": "traffic cone",
+      "status": "HUMAN_REVIEW_REQUIRED",
+      "candidate": "cone",
+      "reason": "A traffic cone may be the cone class. The apron cone variants include lights and signs, so the specific id still needs review.",
+      "images_inspected": 0
+    },
+    {
+      "raw": "transport container",
+      "status": "INCOMPATIBLE",
+      "candidate": null,
+      "reason": "A container is not a baggage truck.",
+      "images_inspected": 0
+    },
+    {
+      "raw": "window",
+      "status": "INCOMPATIBLE",
+      "candidate": null,
+      "reason": "A window is not an equipment class.",
+      "images_inspected": 0
+    }
+  ]
+}

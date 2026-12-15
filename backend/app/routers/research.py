@@ -3,6 +3,8 @@
 These routes do not change the production detector and do not start training.
 """
 
+from pathlib import Path
+
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import Response
 
@@ -92,6 +94,34 @@ def get_v1_readiness() -> ResearchReadiness:
 @router.get("/v1/fixture", response_model=ResearchFixture)
 def get_v1_fixture() -> ResearchFixture:
     return research_fixture()
+
+
+@router.get("/multiclass-review")
+def get_multiclass_review(offset: int = 0, limit: int = 24) -> dict[str, object]:
+    from app.research.airportvisionnet.v1.class_review import quarantine_queue
+    from app.research.unified import UNIFIED_RELEASE
+
+    manifest = Path(__file__).resolve().parents[2] / "data" / "external" / "unified" / UNIFIED_RELEASE / "manifest.json"
+    if not manifest.is_file():
+        raise HTTPException(status_code=404, detail="The unified manifest is not on this machine.")
+    return quarantine_queue(manifest, offset=max(0, offset), limit=min(100, max(1, limit)))
+
+
+@router.get("/multiclass-review/image")
+def get_multiclass_image(id: str) -> Response:
+    from fastapi.responses import FileResponse
+
+    from app.research.airportvisionnet.v1.class_review import train_image_path
+    from app.research.unified import UNIFIED_RELEASE
+
+    manifest = Path(__file__).resolve().parents[2] / "data" / "external" / "unified" / UNIFIED_RELEASE / "manifest.json"
+    try:
+        path = train_image_path(manifest, id)
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail="That training image is not available.") from exc
+    return FileResponse(path)
 
 
 @router.get("/splits/{dataset_id}")

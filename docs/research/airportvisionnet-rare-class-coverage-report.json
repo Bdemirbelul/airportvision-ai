@@ -1,0 +1,190 @@
+{
+  "manifest": "airport-unified-v1.0.0",
+  "before_equals_after": true,
+  "accepted_new_boxes": 0,
+  "classes": [
+    {
+      "class": "aircraft",
+      "training_boxes_before": 16938,
+      "training_images_before": 6800,
+      "training_sequences_before": 54,
+      "accepted_new_boxes": 0,
+      "training_boxes_after": 16938,
+      "training_images_after": 6800,
+      "provisional_boxes_admitted": 0
+    },
+    {
+      "class": "tug",
+      "training_boxes_before": 700,
+      "training_images_before": 201,
+      "training_sequences_before": 7,
+      "accepted_new_boxes": 0,
+      "training_boxes_after": 700,
+      "training_images_after": 201,
+      "provisional_boxes_admitted": 0
+    },
+    {
+      "class": "connected-boarding-bridge",
+      "training_boxes_before": 242,
+      "training_images_before": 196,
+      "training_sequences_before": 8,
+      "accepted_new_boxes": 0,
+      "training_boxes_after": 242,
+      "training_images_after": 196,
+      "provisional_boxes_admitted": 0
+    },
+    {
+      "class": "cargo-loading-equipment",
+      "training_boxes_before": 174,
+      "training_images_before": 140,
+      "training_sequences_before": 7,
+      "accepted_new_boxes": 0,
+      "training_boxes_after": 174,
+      "training_images_after": 140,
+      "provisional_boxes_admitted": 0
+    },
+    {
+      "class": "connected-catering-truck",
+      "training_boxes_before": 93,
+      "training_images_before": 79,
+      "training_sequences_before": 11,
+      "accepted_new_boxes": 0,
+      "training_boxes_after": 93,
+      "training_images_after": 79,
+      "provisional_boxes_admitted": 0
+    },
+    {
+      "class": "connected-pushback-tug",
+      "training_boxes_before": 179,
+      "training_images_before": 163,
+      "training_sequences_before": 5,
+      "accepted_new_boxes": 0,
+      "training_boxes_after": 179,
+      "training_images_after": 163,
+      "provisional_boxes_admitted": 0
+    },
+    {
+      "class": "worker",
+      "training_boxes_before": 15432,
+      "training_images_before": 5835,
+      "training_sequences_before": 3,
+      "accepted_new_boxes": 0,
+      "training_boxes_after": 15432,
+      "training_images_after": 5835,
+      "provisional_boxes_admitted": 0
+    },
+    {
+      "class": "safety-vest",
+      "training_boxes_before": 10207,
+      "training_images_before": 4388,
+      "training_sequences_before": 3,
+      "accepted_new_boxes": 0,
+      "training_boxes_after": 10207,
+      "training_images_after": 4388,
+      "provisional_boxes_admitted": 0
+    },
+    {
+      "class": "cone",
+      "training_boxes_before": 3394,
+      "training_images_before": 1282,
+      "training_sequences_before": 1,
+      "accepted_new_boxes": 0,
+      "training_boxes_after": 3394,
+      "training_images_after": 1282,
+      "provisional_boxes_admitted": 0
+    },
+    {
+      "class": "baggage-truck",
+      "training_boxes_before": 14,
+      "training_images_before": 14,
+      "training_sequences_before": 6,
+      "accepted_new_boxes": 0,
+      "training_boxes_after": 14,
+      "training_images_after": 14,
+      "provisional_boxes_admitted": 0
+    },
+    {
+      "class": "catering-truck",
+      "training_boxes_before": 21,
+      "training_images_before": 21,
+      "training_sequences_before": 9,
+      "accepted_new_boxes": 0,
+      "training_boxes_after": 21,
+      "training_images_after": 21,
+      "provisional_boxes_admitted": 0
+    },
+    {
+      "class": "fuel-truck",
+      "training_boxes_before": 66,
+      "training_images_before": 66,
+      "training_sequences_before": 27,
+      "accepted_new_boxes": 0,
+      "training_boxes_after": 66,
+      "training_images_after": 66,
+      "provisional_boxes_admitted": 0
+    },
+    {
+      "class": "ground-power-unit",
+      "training_boxes_before": 19,
+      "training_images_before": 19,
+      "training_sequences_before": 9,
+      "accepted_new_boxes": 0,
+      "training_boxes_after": 19,
+      "training_images_after": 19,
+      "provisional_boxes_admitted": 0
+    },
+    {
+      "class": "jet-bridge",
+      "training_boxes_before": 29,
+      "training_images_before": 28,
+      "training_sequences_before": 12,
+      "accepted_new_boxes": 0,
+      "training_boxes_after": 29,
+      "training_images_after": 28,
+      "provisional_boxes_admitted": 0
+    },
+    {
+      "class": "ramp-loader",
+      "training_boxes_before": 4,
+      "training_images_before": 4,
+      "training_sequences_before": 2,
+      "accepted_new_boxes": 0,
+      "training_boxes_after": 4,
+      "training_images_after": 4,
+      "provisional_boxes_admitted": 0
+    },
+    {
+      "class": "rolling-stairway",
+      "training_boxes_before": 33,
+      "training_images_before": 33,
+      "training_sequences_before": 13,
+      "accepted_new_boxes": 0,
+      "training_boxes_after": 33,
+      "training_images_after": 33,
+      "provisional_boxes_admitted": 0
+    },
+    {
+      "class": "stairway",
+      "training_boxes_before": 13,
+      "training_images_before": 10,
+      "training_sequences_before": 4,
+      "accepted_new_boxes": 0,
+      "training_boxes_after": 13,
+      "training_images_after": 10,
+      "provisional_boxes_admitted": 0
+    },
+    {
+      "class": "tank-hose",
+      "training_boxes_before": 36,
+      "training_images_before": 33,
+      "training_sequences_before": 14,
+      "accepted_new_boxes": 0,
+      "training_boxes_after": 36,
+      "training_images_after": 33,
+      "provisional_boxes_admitted": 0
+    }
+  ],
+  "planning_target_boxes_per_rare_class": 500,
+  "planning_target_still_unmet": true,
+  "note": "NASA pseudo-label counts stay on the source registry. They are not added to these official classes."
+}

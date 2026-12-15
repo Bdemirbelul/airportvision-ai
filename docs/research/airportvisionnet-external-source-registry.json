@@ -1,0 +1,160 @@
+{
+  "recorded_on": "2026-12-15",
+  "credentials_used": false,
+  "sources": [
+    {
+      "id": "nagano-real1",
+      "publisher": "Nutchanon Suvittawat, airport-turnaroundmy-own",
+      "url": "https://universe.roboflow.com/airport-turnaroundmy-own/airport_turnaround_nagano_real1",
+      "version_url": "https://universe.roboflow.com/airport-turnaroundmy-own/airport_turnaround_nagano_real1/dataset/2",
+      "version": "v2 2025-05-28, 1446 images, 640x640 stretch, no augmentations",
+      "paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13363769/",
+      "download_date": "2026-12-15",
+      "http_status": {
+        "api": 401,
+        "coco_export_page": "login dialog"
+      },
+      "archive_sha256": null,
+      "download_status": "blocked",
+      "raw_images": 0,
+      "decoded_images": 0,
+      "license_listing": "CC BY 4.0 on the Roboflow project and on the paper",
+      "underlying_media": "Webcam footage cited as webcamtaxi.com Shinshu Matsumoto Airport. That site's reuse terms were not retrieved as a grant.",
+      "commercial_eligibility": "unresolved",
+      "annotation_generation": "manual bounding boxes, according to the paper; files were not downloaded",
+      "decision": "BLOCKED"
+    },
+    {
+      "id": "ait-apron",
+      "publisher": "AIT Austrian Institute of Technology",
+      "url": "https://github.com/apronai/apron-dataset",
+      "access_portal": "https://wilddash.cc/aprondataset",
+      "taxonomy_blob": "0a7776cd9e085aa40dfcd1aef87ab33b2c5083ac",
+      "download_date": "2026-12-15",
+      "archive_sha256": null,
+      "download_status": "blocked-registration",
+      "raw_images": 0,
+      "decoded_images": 0,
+      "license_listing": "Non-commercial research, teaching, publication, or personal experimentation. Registration and approval required.",
+      "commercial_eligibility": "research-only",
+      "annotation_generation": "not downloaded",
+      "decision": "BLOCKED",
+      "registration": "https://wilddash.cc/accounts/login"
+    },
+    {
+      "id": "airport-ground-vehicles",
+      "publisher": "airport-gse",
+      "url": "https://universe.roboflow.com/airport-gse/airport-ground-vehicles/dataset/2",
+      "http_status": 401,
+      "download_date": "2026-12-15",
+      "archive_sha256": null,
+      "download_status": "blocked",
+      "raw_images": 0,
+      "decoded_images": 0,
+      "license_listing": "MIT was listed on a previous public page. This session's API call returned 401 before a file or license body was downloaded.",
+      "commercial_eligibility": "unresolved",
+      "annotation_generation": "not downloaded",
+      "decision": "BLOCKED"
+    },
+    {
+      "id": "airplane-turnaround-9740",
+      "publisher": "airplaneturnarounddetection / airport-gse",
+      "urls": [
+        "https://api.roboflow.com/airplaneturnarounddetection/airplane-turnaround-object-detection-dataset-final/1",
+        "https://api.roboflow.com/airport-gse/airplane-turnaround-object-detection-dataset-final-fp8h7/1"
+      ],
+      "http_status": 401,
+      "download_date": "2026-12-15",
+      "archive_sha256": null,
+      "download_status": "blocked",
+      "raw_images": 0,
+      "decoded_images": 0,
+      "leakage_against_locked_splits": "not measured; no images were downloaded",
+      "reported_map50_not_used": 0.978,
+      "decision": "BLOCKED"
+    },
+    {
+      "id": "nasa-aeroconf",
+      "publisher": "Aero-MOVE",
+      "url": "https://huggingface.co/datasets/Aero-MOVE/NASA_Labeled_AEROCONF",
+      "dataset_sha": "e849b31c15bc5fb86ef1500a1a4abf6ce9c05dba",
+      "download_date": "2026-12-15",
+      "license_listing": "cc-by-nc-4.0",
+      "commercial_eligibility": "research-only",
+      "annotation_generation": "automatic SAM3 and YOLO pseudo-labels; the data.yaml says val repeats train",
+      "decision": "QUARANTINE",
+      "raw_images": 2720,
+      "decoded_images": 2720,
+      "unique_stems": 2720,
+      "filename_clip_groups": 442,
+      "exact_duplicate_extras": 0,
+      "near_duplicate_sorted_hash_pairs": 1793,
+      "archive_sha256": "bea1a6a051d04b639c3ee5ee5f29234b1d88c79342849046522deb7390829470",
+      "dataset_revision": "e849b31c15bc5fb86ef1500a1a4abf6ce9c05dba",
+      "download_status": "local-tree-inspected",
+      "accepted_boxes": 0,
+      "rejected_boxes": 4089,
+      "provisional_boxes": 4089,
+      "inspection": {
+        "images_found": 2720,
+        "decoded": 2720,
+        "unreadable": [],
+        "exif_orientations_not_identity": 0,
+        "invalid_boxes": 0,
+        "boxes": 4089,
+        "locked_split_sha256_overlaps": 0,
+        "exact_hash_extras": 0,
+        "near_duplicate_pairs_in_sorted_hash": 1793,
+        "near_duplicate_method": "Adjacent pairs after sorting 8x8 average hashes, Hamming distance at most 6. This is not a consecutive-frame count.",
+        "accepted_boxes": 0,
+        "provisional_boxes": 4089,
+        "rejected_boxes": 4089,
+        "repairs_applied": 0,
+        "pseudo_label_counts": {
+          "Safety Vehicle": 102,
+          "Business Aircraft": 878,
+          "Cargo Aircraft": 243,
+          "Common Aircraft": 378,
+          "Container Trolley": 112,
+          "Helicopter": 25,
+          "Passenger Bus": 23,
+          "Passenger Stairway": 102,
+          "Person": 447,
+          "Standard Car": 925,
+          "Tank Truck": 19,
+          "Taxiing Vehicle": 135,
+          "Traffic Cone": 10,
+          "Traffic Cone Light": 5,
+          "Traffic Sign": 469,
+          "Transport Container": 102,
+          "Transport Vehicle": 114
+        },
+        "images_by_top_folder": {
+          "images": 2466,
+          "test_3class": 254
+        },
+        "label_splits": {
+          "images": {
+            "images": 2466,
+            "boxes": 3826,
+            "empty_label_files": 224,
+            "missing_label_files": 0
+          },
+          "test_3class": {
+            "images": 254,
+            "boxes": 263,
+            "empty_label_files": 181,
+            "missing_label_files": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "aircraft-turnaround-activity",
+      "url": "https://universe.roboflow.com/apron-activities/aircraft-turnaround-dataset",
+      "download_status": "not-requested",
+      "decision": "EXCLUDED",
+      "reason": "Activity regions are not converted into physical object boxes."
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "accepted_into_training": 0,
+  "sources": [
+    {
+      "id": "nasa-aeroconf",
+      "decision": "QUARANTINE",
+      "reason": "Labels are automatic pseudo-labels, validation repeats training, and the licence is CC BY-NC 4.0.",
+      "rejected_boxes": 4089,
+      "provisional_boxes_not_admitted": 4089
+    },
+    {
+      "id": "nagano-real1",
+      "decision": "BLOCKED",
+      "rejected_boxes": 0,
+      "reason": "Official export returned 401."
+    },
+    {
+      "id": "ait-apron",
+      "decision": "BLOCKED",
+      "rejected_boxes": 0,
+      "reason": "Registration required. Access was not bypassed."
+    },
+    {
+      "id": "airport-ground-vehicles",
+      "decision": "BLOCKED",
+      "rejected_boxes": 0,
+      "reason": "Official export returned 401."
+    },
+    {
+      "id": "airplane-turnaround-9740",
+      "decision": "BLOCKED",
+      "rejected_boxes": 0,
+      "reason": "Official export returned 401."
+    },
+    {
+      "id": "aircraft-turnaround-activity",
+      "decision": "EXCLUDED",
+      "rejected_boxes": 0,
+      "reason": "Activity regions are not object boxes."
+    }
+  ]
+}

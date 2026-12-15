@@ -1,0 +1,20 @@
+{
+  "human_boxes_reviewed": 0,
+  "reference_boxes": 0,
+  "sample_size_per_source_class": 0,
+  "wrong_class_rate": null,
+  "missing_object_rate": null,
+  "invalid_box_rate_on_nasa_pseudo_labels": 0.0,
+  "median_iou": null,
+  "confidence_intervals": null,
+  "reason": "No independent reference boxes exist for the downloaded files. No operator completed a 60-image class-correctness sample. Structural validity was measured on every decoded NASA image. Class-correctness, missing-object, and IoU rates are not invented.",
+  "nasa_structural": {
+    "decoded": 2720,
+    "invalid_boxes": 0,
+    "boxes": 4089,
+    "repairs_applied": 0
+  },
+  "thresholds_are_project_policy": true,
+  "accepted_unverified_pseudo_labels": 0,
+  "existing_quarantine_boxes_relabeled": 0
+}

@@ -1,0 +1,16 @@
+{
+  "method": [
+    "sha256 of file bytes against locked val and test",
+    "decoded 8x8 average hash, reported only inside the NASA tree"
+  ],
+  "validation_or_test_files_modified": 0,
+  "external_images_admitted_to_training": 0,
+  "nagano": "not compared; download blocked",
+  "ground_vehicles": "not compared; download blocked",
+  "turnaround_9740": "not compared; download blocked",
+  "apron": "not compared; download blocked",
+  "nasa_sha256_overlaps_with_locked_manifest": 0,
+  "nasa_overlap_examples_capped": [],
+  "nasa_exact_duplicate_extras": 0,
+  "nasa_sorted_hash_near_pairs": 1793
+}
